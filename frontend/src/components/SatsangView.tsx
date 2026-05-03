@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { I18nContent, ChatRoom as ChatRoomType } from '../types';
 import * as api from '../services/apiService';
 import { useToast } from '../contexts/ToastContext';
@@ -31,7 +31,7 @@ const SatsangCard = ({ room, t, index }: { room: ChatRoomType; t: I18nContent; i
     const navigateTo = (path: string) => { window.location.hash = path; };
     const roomName = t[room.name as keyof I18nContent] || room.name;
     const roomDesc = t[room.description as keyof I18nContent] || room.description;
-    const typeStyle = TYPE_COLORS[room.type] || TYPE_COLORS.public;
+    const typeStyle = (room.type && TYPE_COLORS[room.type]) || TYPE_COLORS.public;
 
     return (
         <CardAnimator>
@@ -51,7 +51,7 @@ const SatsangCard = ({ room, t, index }: { room: ChatRoomType; t: I18nContent; i
                         <div className="relative">
                             <div className="absolute inset-0 bg-primary/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                             <div className="relative w-14 h-14 bg-white/[0.06] rounded-2xl border border-white/10 group-hover:border-primary/40 group-hover:bg-primary/20 flex items-center justify-center transition-all duration-500">
-                                <Icon name={room.icon} className="w-7 h-7 text-stone-400 group-hover:text-primary transition-colors duration-500" />
+                                <Icon name={room.icon} className="w-7 h-7 text-stone-500 group-hover:text-primary transition-colors duration-500" />
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
@@ -86,20 +86,20 @@ const SatsangCard = ({ room, t, index }: { room: ChatRoomType; t: I18nContent; i
                                 {room.messageCount} messages
                             </span>
                         )}
-                        <span className="flex items-center gap-1.5 text-stone-400">
+                        <span className="flex items-center gap-1.5 text-stone-500">
                             <Icon name="clock" className="w-3.5 h-3.5" />
                             {room.lastActive || 'New'}
                         </span>
                     </div>
 
                     {/* Description */}
-                    <p className="text-stone-400 flex-grow mb-5 text-sm leading-relaxed line-clamp-2">{roomDesc}</p>
+                    <p className="text-stone-500 flex-grow mb-5 text-sm leading-relaxed line-clamp-2">{roomDesc}</p>
 
                     {/* Tags */}
                     {room.tags && (
                         <div className="flex flex-wrap gap-1.5 mb-5">
                             {room.tags.map(tag => (
-                                <span key={tag} className="text-[10px] uppercase tracking-wider font-semibold bg-white/[0.04] text-stone-500 px-2 py-0.5 rounded-md border border-white/[0.06] group-hover:border-primary/20 group-hover:text-stone-400 transition-all duration-300">#{tag}</span>
+                                <span key={tag} className="text-[10px] uppercase tracking-wider font-semibold bg-white/[0.04] text-stone-500 px-2 py-0.5 rounded-md border border-white/[0.06] group-hover:border-primary/20 group-hover:text-stone-500 transition-all duration-300">#{tag}</span>
                             ))}
                         </div>
                     )}
@@ -184,7 +184,7 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
     }, [rooms, activeCategory, searchQuery, t]);
 
     return (
-        <div className="min-h-full bg-[#08090f] pb-20 animate-fade-in relative overflow-hidden">
+        <div className="min-h-0 bg-[#08090f] pb-10 animate-fade-in relative overflow-hidden">
             {/* Cosmic background */}
             <div className="absolute inset-0 pointer-events-none">
                 <div className="absolute top-[-20%] left-[-15%] w-[50%] h-[50%] bg-primary/8 rounded-full blur-[150px] animate-cosmic-drift" />
@@ -244,7 +244,7 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                         </span>
-                        <span className="text-[10px] font-mono tracking-[0.2em] text-stone-400 uppercase">{rooms.length} circles active now</span>
+                        <span className="text-[10px] font-mono tracking-[0.2em] text-stone-500 uppercase">{rooms.length} circles active now</span>
                     </div>
 
                     <h1 className="text-5xl sm:text-6xl md:text-7xl font-serif font-bold text-white tracking-tight mb-6 leading-[1.1]">
@@ -252,7 +252,7 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
                         <span className="block text-2xl sm:text-3xl mt-3 text-transparent bg-clip-text bg-gradient-to-r from-primary via-amber-400 to-secondary font-sans font-light tracking-wide">Where Seekers Unite</span>
                     </h1>
 
-                    <p className="text-base sm:text-lg max-w-2xl mx-auto text-stone-400 font-light leading-relaxed mb-10">{t.satsangDesc}</p>
+                    <p className="text-base sm:text-lg max-w-2xl mx-auto text-stone-500 font-light leading-relaxed mb-10">{t.satsangDesc}</p>
 
                     {/* Stats */}
                     <CommunityStats roomCount={rooms.length} totalMessages={totalMessages} />
@@ -336,7 +336,7 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
                     <div className="relative z-10">
                         <Icon name="users-group" className="w-10 h-10 text-primary mx-auto mb-4" />
                         <h3 className="font-serif text-2xl font-bold text-white mb-2">Start Your Own Circle</h3>
-                        <p className="text-stone-400 text-sm max-w-md mx-auto mb-6">Gather like-minded seekers around a shared spiritual interest. Create a local, practice, or study circle.</p>
+                        <p className="text-stone-500 text-sm max-w-md mx-auto mb-6">Gather like-minded seekers around a shared spiritual interest. Create a local, practice, or study circle.</p>
                         <button className="px-8 py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-xl font-bold text-sm tracking-wider hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(234,88,12,0.4)] transition-all duration-300">
                             Coming Soon
                         </button>
@@ -352,7 +352,7 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
                     </div>
                     <div>
                         <h3 className="font-serif text-lg font-bold text-white mb-1">{t.satsangCommunityGuidelines}</h3>
-                        <p className="text-sm text-stone-400 leading-relaxed">{t.satsangGuidelinesContent}</p>
+                        <p className="text-sm text-stone-500 leading-relaxed">{t.satsangGuidelinesContent}</p>
                     </div>
                 </div>
             </aside>

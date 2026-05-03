@@ -1,17 +1,20 @@
-﻿// This file acts as a secure backend proxy for Gemini API calls.
-// It assumes an Express.js server environment where 'express' and '@google/genai' are available.
+﻿// Secure backend proxy for Gemini API calls. The browser never holds the
+// Gemini key — it must call this endpoint instead.
 
 import express from 'express';
+import joi from 'joi';
 import { GoogleGenAI } from '@google/genai';
 import rateLimit from 'express-rate-limit';
 import jwt from 'jsonwebtoken';
 import db from '../db.js';
+import { validateRequest } from '../middleware/validator.js';
+import logger from '../logger.js';
 
 const router = express.Router();
 
-// This middleware is for demonstration to simulate a JSON body parser.
-// In a real Express app, you would use `app.use(express.json());`
-router.use(express.json());
+// In a real Express app the global parser handles this; we keep it for
+// safety in case the AI router is ever mounted under a different parent.
+router.use(express.json({ limit: '128kb' }));
 
 let ai;
 const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
@@ -19,11 +22,29 @@ const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
 if (apiKey) {
   ai = new GoogleGenAI({ apiKey });
 } else {
-  console.error('CRITICAL: No Gemini API key is configured. Set GEMINI_API_KEY or API_KEY.');
+  logger.error('CRITICAL: No Gemini API key is configured. Set GEMINI_API_KEY or API_KEY.');
 }
 
-// Ethical Hacker Fix: Whitelist allowed models to prevent unauthorized model usage.
+// Whitelist of allowed Gemini models. Reject any other identifier.
 const ALLOWED_MODELS = ['gemini-2.5-flash'];
+
+const ALLOWED_CONFIG_KEYS = new Set([
+  'temperature', 'topP', 'topK', 'maxOutputTokens',
+  'stopSequences', 'systemInstruction', 'safetySettings',
+  'responseMimeType', 'responseSchema', 'tools',
+  'toolConfig', 'cachedContent',
+]);
+
+const sanitizeConfig = (config) => {
+  if (!config || typeof config !== 'object') return {};
+  const sanitized = {};
+  for (const [key, value] of Object.entries(config)) {
+    if (ALLOWED_CONFIG_KEYS.has(key)) {
+      sanitized[key] = value;
+    }
+  }
+  return sanitized;
+};
 
 const getClientIp = (req) => {
   const forwarded = req.headers['x-forwarded-for'];
@@ -50,17 +71,18 @@ const logAiActivity = async (entry) => {
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
-    console.error('Failed to log AI activity:', error);
+    logger.warn({ err: error.message }, 'Failed to log AI activity');
   }
 };
 
 router.use((req, _res, next) => {
   const sessionId = req.headers['x-ai-session-id'] || req.headers['x-session-id'];
-  const roleHeader = req.headers['x-user-role'];
   const authHeader = req.headers.authorization;
 
+  // SECURITY: role is *only* determined from a verified JWT. Any value in the
+  // x-user-role header is ignored to prevent role spoofing.
   let userId = null;
-  let role = typeof roleHeader === 'string' && roleHeader.trim() ? roleHeader.trim() : 'guest';
+  let role = 'guest';
 
   if (typeof authHeader === 'string' && authHeader.startsWith('Bearer ')) {
     const token = authHeader.split(' ')[1];
@@ -68,9 +90,9 @@ router.use((req, _res, next) => {
       try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         userId = decoded?.id || decoded?.userId || null;
-        role = decoded?.role || role;
+        role = decoded?.role || 'user';
       } catch {
-        // Ignore invalid tokens for AI usage; AI endpoint remains optional-auth.
+        // Invalid/expired token -> stay anonymous (AI endpoint is optional-auth)
       }
     }
   }
@@ -78,7 +100,7 @@ router.use((req, _res, next) => {
   req.requester = {
     userId,
     role,
-    sessionId: typeof sessionId === 'string' ? sessionId : null,
+    sessionId: typeof sessionId === 'string' ? sessionId.slice(0, 200) : null,
     ip: getClientIp(req),
   };
 
@@ -136,7 +158,7 @@ router.post('/generate', aiGenerateLimiter, async (req, res) => {
     const response = await ai.models.generateContent({
       model: modelToUse,
       contents,
-      config: config,
+      config: sanitizeConfig(config),
     });
 
     // The response from generateContent has a `text` property for the result.
@@ -154,7 +176,7 @@ router.post('/generate', aiGenerateLimiter, async (req, res) => {
     });
 
   } catch (error) {
-    console.error('Error in /api/ai/generate:', error);
+    logger.error({ err: error.message }, 'Error in /api/ai/generate');
     await logAiActivity({
       type: 'ai_generate',
       endpoint: '/api/ai/generate',
@@ -206,7 +228,7 @@ router.post('/stream', aiStreamLimiter, async (req, res) => {
     const stream = await ai.models.generateContentStream({
         model: modelToUse,
         contents: contents,
-        config: config
+        config: sanitizeConfig(config)
     });
     // --- END REFACTOR ---
 
@@ -232,7 +254,7 @@ router.post('/stream', aiStreamLimiter, async (req, res) => {
     });
 
   } catch (error) {
-    console.error('Error in /api/ai/stream:', error);
+    logger.error({ err: error.message }, 'Error in /api/ai/stream');
     await logAiActivity({
       type: 'ai_stream',
       endpoint: '/api/ai/stream',

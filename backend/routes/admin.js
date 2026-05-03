@@ -1,9 +1,10 @@
-﻿import express from 'express';
+import express from 'express';
 import joi from 'joi';
 import { authenticate, authorize } from './middleware/auth.js';
 import db from '../db.js';
 import { standardResponse, errorResponse } from '../middleware/responseHandler.js';
 import { validateRequest } from '../middleware/validator.js';
+import logger from '../logger.js';
 
 const router = express.Router();
 
@@ -40,7 +41,7 @@ router.get('/users', async (req, res, next) => {
 router.get('/activity-log', async (req, res, next) => {
     try {
         const logs = await db.read('activity_log.json');
-        return standardResponse(res, 200, logs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)));
+        return standardResponse(res, 200, (logs || []).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)));
     } catch (error) {
         next(error);
     }
@@ -59,7 +60,7 @@ router.get('/bookings', async (req, res, next) => {
 // GET admin stats
 router.get('/stats', async (req, res, next) => {
     try {
-        const [users, bookings, temples, poojas, yatras, events, pandits, books, festivals] = await Promise.all([
+        const [users, bookings, temples, poojas, yatras, events, pandits, books, festivals, products] = await Promise.all([
             db.read('users.json'),
             db.read('bookings.json'),
             db.read('temples.json'),
@@ -68,7 +69,8 @@ router.get('/stats', async (req, res, next) => {
             db.read('events.json'),
             db.read('pandits.json'),
             db.read('books.json'),
-            db.read('festivals.json')
+            db.read('festivals.json'),
+            db.read('products.json')
         ]);
 
         return standardResponse(res, 200, {
@@ -80,7 +82,8 @@ router.get('/stats', async (req, res, next) => {
             events: events.length,
             pandits: pandits.length,
             books: books.length,
-            festivals: festivals.length
+            festivals: festivals.length,
+            products: products.length
         });
     } catch (error) {
         next(error);
@@ -145,18 +148,27 @@ router.put('/users/:id/role', validateRequest(updateRoleSchema), async (req, res
 });
 
 const cascadeDeleteUserData = async (userId) => {
-    const files = ['bookings.json', 'activity_log.json', 'chat_messages.json', 'posts.json', 'user_preferences.json'];
-    for (const file of files) {
+    // Fixed: correct collection names (was referencing missing chat_messages.json)
+    const collections = [
+        'bookings.json',
+        'activity_log.json',
+        'satsang_messages.json',
+        'posts.json',
+        'user_preferences.json',
+        'bookmarks.json',
+        'chat_history.json',
+    ];
+    for (const collection of collections) {
         try {
-            let data = await db.read(file);
+            let data = await db.read(collection);
             if (Array.isArray(data)) {
-                const newData = data.filter(item => item.userId !== userId);
+                const newData = data.filter((item) => Number(item.userId) !== Number(userId));
                 if (data.length !== newData.length) {
-                    await db.write(file, newData);
+                    await db.write(collection, newData);
                 }
             }
         } catch (error) {
-            console.error(`Error cascading delete for ${file}:`, error);
+            logger.error({ collection, err: error.message }, 'Error cascading delete');
         }
     }
 };
@@ -210,9 +222,104 @@ router.post('/reject-pandit/:id', async (req, res, next) => {
 });
 
 // --- Generic CRUD helper for admin entity management ---
+const idParamSchema = joi.object({ id: joi.number().integer().positive().required() });
+
+// Strict per-entity Joi schemas. Unknown keys are stripped to prevent
+// mass-assignment attacks (e.g. an attacker setting `role` or `id`).
+const entitySchemas = {
+    temples: joi.object({
+        name: joi.string().trim().min(1).max(200).required(),
+        location: joi.string().trim().max(300).allow('', null),
+        history: joi.string().max(5000).allow('', null),
+        imageUrl: joi.string().uri().allow('', null),
+        lat: joi.number().min(-90).max(90),
+        lng: joi.number().min(-180).max(180),
+        crowdLevel: joi.string().valid('Low', 'Medium', 'High', 'Very High'),
+        darshanTimings: joi.string().max(500).allow('', null),
+        deity: joi.string().max(200).allow('', null),
+        tags: joi.array().items(joi.string()).max(50),
+        estimatedCost: joi.number().min(0),
+        estimatedDays: joi.number().integer().min(0),
+        featuredOrder: joi.number().integer(),
+    }),
+    poojas: joi.object({
+        name: joi.string().trim().min(1).max(200).required(),
+        description: joi.string().max(5000).allow('', null),
+        cost: joi.number().min(0),
+        duration: joi.string().max(100).allow('', null),
+        imageUrl: joi.string().uri().allow('', null),
+        serviceType: joi.string().max(100).allow('', null),
+        templeIds: joi.array().items(joi.number().integer()),
+        deity: joi.string().max(200).allow('', null),
+        benefits: joi.array().items(joi.string()),
+        samagri: joi.array().items(joi.string()),
+        procedure: joi.string().max(10000).allow('', null),
+        isOnline: joi.boolean(),
+    }),
+    yatras: joi.object({
+        name: joi.string().trim().min(1).max(200).required(),
+        description: joi.string().max(5000).allow('', null),
+        itinerary: joi.array(),
+        imageUrl: joi.string().uri().allow('', null),
+        tiers: joi.array(),
+        durationDays: joi.number().integer().min(1),
+        groupSize: joi.string().max(100).allow('', null),
+    }),
+    books: joi.object({
+        name: joi.string().trim().min(1).max(200).required(),
+        description: joi.string().max(5000).allow('', null),
+        imageUrl: joi.string().uri().allow('', null),
+        contentKey: joi.string().alphanum().min(1).max(100),
+        tags: joi.array().items(joi.string()),
+    }),
+    festivals: joi.object({
+        name: joi.string().trim().min(1).max(200).required(),
+        date: joi.string().max(100).allow('', null),
+        description: joi.string().max(5000).allow('', null),
+        imageUrl: joi.string().uri().allow('', null),
+    }),
+    events: joi.object({
+        name: joi.string().trim().min(1).max(200).required(),
+        description: joi.string().max(5000).allow('', null),
+        dates: joi.string().max(200).allow('', null),
+        location: joi.string().max(300).allow('', null),
+        imageUrl: joi.string().uri().allow('', null),
+        crowdLevel: joi.string().valid('Low', 'Medium', 'High', 'Very High').allow('', null),
+    }),
+    pandits: joi.object({
+        name: joi.string().trim().min(1).max(200).required(),
+        location: joi.string().max(300).allow('', null),
+        specialization: joi.string().max(300).allow('', null),
+        specialties: joi.array().items(joi.string()),
+        services: joi.array().items(joi.string()),
+        experience: joi.number().integer().min(0).max(100),
+        rating: joi.number().min(0).max(5),
+        cost: joi.number().min(0),
+        imageUrl: joi.string().uri().allow('', null),
+        status: joi.string().valid('verified', 'pending', 'rejected'),
+        availability: joi.array(),
+        coordinates: joi.object(),
+        isRural: joi.boolean(),
+        transportCostPerKm: joi.number().min(0),
+        eventId: joi.number().integer(),
+    }),
+    products: joi.object({
+        name: joi.string().trim().min(1).max(200).required(),
+        desc: joi.string().max(5000).allow('', null),
+        price: joi.number().min(0).required(),
+        originalPrice: joi.number().min(0).allow(null),
+        type: joi.string().max(100).allow('', null),
+        imageUrl: joi.string().uri().allow('', null),
+        tag: joi.string().max(100).allow('', null),
+        featured: joi.boolean(),
+    }),
+};
+
 const createEntityRoutes = (entityName, collection) => {
+    const schema = entitySchemas[entityName];
+
     // POST - Add item
-    router.post(`/${entityName}`, async (req, res, next) => {
+    router.post(`/${entityName}`, validateRequest(schema), async (req, res, next) => {
         try {
             const itemData = { ...req.body, id: Date.now() };
             const newItem = await db.insert(collection, itemData);
@@ -231,29 +338,34 @@ const createEntityRoutes = (entityName, collection) => {
     });
 
     // PUT - Update item
-    router.put(`/${entityName}/:id`, async (req, res, next) => {
-        const itemId = parseInt(req.params.id);
-        try {
-            const { id, ...updates } = req.body;
-            const updated = await db.update(collection, itemId, updates);
-            if (!updated) return errorResponse(res, 404, `${entityName} not found`);
-            await db.insert('activity_log.json', {
-                id: Date.now(),
-                type: 'update',
-                message: `${entityName} updated: "${updated.name || itemId}"`,
-                userId: req.user.id,
-                userName: req.user.name,
-                timestamp: new Date().toISOString()
-            });
-            return standardResponse(res, 200, updated, `${entityName} updated successfully.`);
-        } catch (error) {
-            next(error);
+    router.put(
+        `/${entityName}/:id`,
+        validateRequest(idParamSchema, 'params'),
+        validateRequest(schema.fork(Object.keys(schema.describe().keys), (s) => s.optional())),
+        async (req, res, next) => {
+            const itemId = Number(req.params.id);
+            try {
+                const { id, ...updates } = req.body;
+                const updated = await db.update(collection, itemId, updates);
+                if (!updated) return errorResponse(res, 404, `${entityName} not found`);
+                await db.insert('activity_log.json', {
+                    id: Date.now(),
+                    type: 'update',
+                    message: `${entityName} updated: "${updated.name || itemId}"`,
+                    userId: req.user.id,
+                    userName: req.user.name,
+                    timestamp: new Date().toISOString()
+                });
+                return standardResponse(res, 200, updated, `${entityName} updated successfully.`);
+            } catch (error) {
+                next(error);
+            }
         }
-    });
+    );
 
     // DELETE - Delete item
-    router.delete(`/${entityName}/:id`, async (req, res, next) => {
-        const itemId = parseInt(req.params.id);
+    router.delete(`/${entityName}/:id`, validateRequest(idParamSchema, 'params'), async (req, res, next) => {
+        const itemId = Number(req.params.id);
         try {
             const deleted = await db.delete(collection, itemId);
             if (!deleted) return errorResponse(res, 404, `${entityName} not found`);
@@ -280,6 +392,7 @@ createEntityRoutes('books', 'books.json');
 createEntityRoutes('festivals', 'festivals.json');
 createEntityRoutes('events', 'events.json');
 createEntityRoutes('pandits', 'pandits.json');
+createEntityRoutes('products', 'products.json');
 
 // DELETE event with cascade (also remove associated pandits)
 router.delete('/events/:id/cascade', async (req, res, next) => {
@@ -300,8 +413,11 @@ router.delete('/events/:id/cascade', async (req, res, next) => {
 });
 
 // PUT - Update crowd level for a temple
-router.put('/temples/:id/crowd', async (req, res, next) => {
-    const templeId = parseInt(req.params.id);
+const crowdSchema = joi.object({
+    crowdLevel: joi.string().valid('Low', 'Medium', 'High', 'Very High').required()
+});
+router.put('/temples/:id/crowd', validateRequest(idParamSchema, 'params'), validateRequest(crowdSchema), async (req, res, next) => {
+    const templeId = Number(req.params.id);
     const { crowdLevel } = req.body;
     try {
         const updated = await db.update('temples.json', templeId, { crowdLevel });
@@ -321,21 +437,25 @@ router.put('/temples/:id/crowd', async (req, res, next) => {
 });
 
 // PUT - Update pooja associations for a temple
-router.put('/temples/:id/pooja-associations', async (req, res, next) => {
-    const templeId = parseInt(req.params.id);
+const poojaAssocSchema = joi.object({
+    selectedPoojaIds: joi.array().items(joi.number().integer()).required()
+});
+router.put('/temples/:id/pooja-associations', validateRequest(idParamSchema, 'params'), validateRequest(poojaAssocSchema), async (req, res, next) => {
+    const templeId = Number(req.params.id);
     const { selectedPoojaIds } = req.body;
     try {
         const poojas = await db.read('poojas.json');
-        poojas.forEach(pooja => {
-            const isSelected = selectedPoojaIds.includes(pooja.id);
-            const isAssociated = pooja.templeIds?.includes(templeId);
+        const updated = poojas.map((pooja) => {
+            const isSelected = selectedPoojaIds.includes(Number(pooja.id));
+            const isAssociated = (pooja.templeIds || []).includes(templeId);
             if (isSelected && !isAssociated) {
-                pooja.templeIds = [...(pooja.templeIds || []), templeId];
+                return { ...pooja, templeIds: [...(pooja.templeIds || []), templeId] };
             } else if (!isSelected && isAssociated) {
-                pooja.templeIds = pooja.templeIds.filter(id => id !== templeId);
+                return { ...pooja, templeIds: (pooja.templeIds || []).filter((id) => id !== templeId) };
             }
+            return pooja;
         });
-        await db.write('poojas.json', poojas);
+        await db.write('poojas.json', updated);
         return standardResponse(res, 200, null, 'Pooja associations updated successfully.');
     } catch (error) {
         next(error);

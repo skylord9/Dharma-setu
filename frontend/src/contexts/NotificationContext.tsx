@@ -16,7 +16,7 @@ const STORAGE_KEY = 'dharmasetu_notifications';
 const MAX_NOTIFICATIONS = 50;
 
 function loadNotifications(): AppNotification[] {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').slice(0, MAX_NOTIFICATIONS); }
     catch { return []; }
 }
 

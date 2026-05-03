@@ -1,26 +1,35 @@
-﻿import express from 'express';
+import express from 'express';
 import joi from 'joi';
-import db from '../db.js';
+import { activityRepo, bookingsRepo } from '../repositories/index.js';
 import { authenticate } from './middleware/auth.js';
 import { standardResponse, errorResponse } from '../middleware/responseHandler.js';
 import { validateRequest } from '../middleware/validator.js';
+import logger from '../logger.js';
 
 const router = express.Router();
 
 const bookingSchema = joi.object({
-    type: joi.string().valid('darshan', 'pooja', 'yatra', 'donation').required(),
-    itemId: joi.number().integer().required(),
+    type: joi.string().valid('darshan', 'pooja', 'yatra', 'donation', 'pandit', 'custom_yatra', 'mart').required(),
+    itemId: joi.alternatives().try(joi.number().integer(), joi.string()).required(),
     itemName: joi.string().required(),
     cost: joi.number().min(0).required(),
-    details: joi.string().allow('', null),
+    details: joi.alternatives().try(
+        joi.object().unknown(true),
+        joi.string().allow('', null),
+        joi.allow(null)
+    ),
     tierName: joi.string().allow('', null),
     duration: joi.number().integer().min(1)
 });
 
-// Helper to create a unified booking object (similar to client-side createBooking)
+const userIdParamsSchema = joi.object({ userId: joi.number().integer().required() });
+const bookingIdParamsSchema = joi.object({ bookingId: joi.number().integer().required() });
+
+// Helper to create a unified booking object. The DB layer assigns the id —
+// we no longer pre-compute it here so JSON and PostgreSQL drivers behave
+// identically and the persisted id is always authoritative.
 const createBookingObject = (type, user, itemId, itemName, cost, details, tierName, duration = 30) => {
     return {
-        id: Date.now() + Math.floor(Math.random() * 1000),
         userId: user.id,
         userName: user.name,
         userEmail: user.email,
@@ -40,12 +49,11 @@ const createBookingObject = (type, user, itemId, itemName, cost, details, tierNa
 router.post('/', authenticate, validateRequest(bookingSchema), async (req, res, next) => {
     const { type, itemId, itemName, cost, details, tierName, duration } = req.body;
     try {
-        const newBooking = createBookingObject(type, req.user, itemId, itemName, cost, details, tierName, duration);
-        await db.insert('bookings.json', newBooking);
+        const draft = createBookingObject(type, req.user, itemId, itemName, cost, details, tierName, duration);
+        const persisted = await bookingsRepo.insert(draft);
+        const newBooking = persisted || draft;
 
-        // Optional: Log activity
-        await db.insert('activity_log.json', {
-            id: Date.now(),
+        await activityRepo.insert({
             type: 'booking',
             message: `Booked ${itemName} (${type}) for ₹${cost}`,
             userId: req.user.id,
@@ -53,15 +61,46 @@ router.post('/', authenticate, validateRequest(bookingSchema), async (req, res, 
             timestamp: new Date().toISOString()
         });
 
-        return standardResponse(res, 201, { booking: newBooking }, `${type.charAt(0).toUpperCase() + type.slice(1)} booked successfully!`);
+        // --- Google Sheets Integration ---
+        // If the admin has configured a Google Apps Script Webhook, forward the order data.
+        if (process.env.GOOGLE_SHEETS_WEBHOOK_URL && type === 'mart') {
+            try {
+                // Ensure we don't block the response if the webhook is slow
+                fetch(process.env.GOOGLE_SHEETS_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        orderId: newBooking.id,
+                        userId: req.user.id,
+                        userName: req.user.name,
+                        userEmail: req.user.email,
+                        itemName: itemName,
+                        quantity: details?.quantity || 1,
+                        cost: cost,
+                        status: newBooking.status,
+                        timestamp: newBooking.timestamp
+                    })
+                }).catch(err => logger.error({ err: err.message }, 'Google Sheets Webhook Error'));
+            } catch (err) {
+                logger.error({ err: err.message }, 'Failed to trigger Google Sheets webhook');
+            }
+        }
+        // ---------------------------------
+
+        return standardResponse(
+            res,
+            201,
+            { booking: newBooking },
+            `${type.charAt(0).toUpperCase() + type.slice(1)} booked successfully!`
+        );
     } catch (error) {
         next(error);
     }
 });
 
 // GET user bookings
-router.get('/user/:userId', authenticate, async (req, res, next) => {
-    const userId = parseInt(req.params.userId);
+router.get('/user/:userId', authenticate, validateRequest(userIdParamsSchema, 'params'), async (req, res, next) => {
+    const userId = Number(req.params.userId);
 
     // Authorization: User can only see their own bookings unless they are an admin
     if (req.user.id !== userId && req.user.role !== 'admin') {
@@ -69,21 +108,19 @@ router.get('/user/:userId', authenticate, async (req, res, next) => {
     }
 
     try {
-        const bookings = await db.read('bookings.json');
-        const userBookings = bookings.filter(b => b.userId === userId);
-        return standardResponse(res, 200, userBookings.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)));
+        const userBookings = await bookingsRepo.listByUserId(userId);
+        return standardResponse(res, 200, userBookings);
     } catch (error) {
         next(error);
     }
 });
 
 // Cancel a booking
-router.put('/:bookingId/cancel', authenticate, async (req, res, next) => {
-    const bookingId = parseInt(req.params.bookingId);
+router.put('/:bookingId/cancel', authenticate, validateRequest(bookingIdParamsSchema, 'params'), async (req, res, next) => {
+    const bookingId = Number(req.params.bookingId);
 
     try {
-        const bookings = await db.read('bookings.json');
-        const booking = bookings.find(b => b.id === bookingId);
+        const booking = await bookingsRepo.findById(bookingId);
 
         if (!booking) {
             return errorResponse(res, 404, 'Booking not found');
@@ -98,13 +135,13 @@ router.put('/:bookingId/cancel', authenticate, async (req, res, next) => {
             return errorResponse(res, 400, 'Booking is already cancelled');
         }
 
-        const updated = await db.update('bookings.json', bookingId, {
+        const updated = await bookingsRepo.updateStatus(bookingId, {
             status: 'cancelled',
             cancelledAt: new Date().toISOString(),
             cancelReason: req.body.reason || 'User requested cancellation'
         });
 
-        await db.insert('activity_log.json', {
+        await activityRepo.insert({
             id: Date.now(),
             type: 'cancellation',
             message: `Cancelled ${booking.itemName} (${booking.type}) booking`,
@@ -125,13 +162,12 @@ const rescheduleSchema = joi.object({
 });
 
 // Reschedule a booking
-router.put('/:bookingId/reschedule', authenticate, validateRequest(rescheduleSchema), async (req, res, next) => {
-    const bookingId = parseInt(req.params.bookingId);
+router.put('/:bookingId/reschedule', authenticate, validateRequest(bookingIdParamsSchema, 'params'), validateRequest(rescheduleSchema), async (req, res, next) => {
+    const bookingId = Number(req.params.bookingId);
     const { bookingDate, timeSlot } = req.body;
 
     try {
-        const bookings = await db.read('bookings.json');
-        const booking = bookings.find(b => b.id === bookingId);
+        const booking = await bookingsRepo.findById(bookingId);
 
         if (!booking) {
             return errorResponse(res, 404, 'Booking not found');
@@ -152,9 +188,9 @@ router.put('/:bookingId/reschedule', authenticate, validateRequest(rescheduleSch
             status: 'confirmed'
         };
 
-        const updated = await db.update('bookings.json', bookingId, updates);
+        const updated = await bookingsRepo.updateStatus(bookingId, updates);
 
-        await db.insert('activity_log.json', {
+        await activityRepo.insert({
             id: Date.now(),
             type: 'reschedule',
             message: `Rescheduled ${booking.itemName} (${booking.type}) to ${bookingDate}`,

@@ -1,13 +1,25 @@
-﻿import express from 'express';
+import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import joi from 'joi';
+import rateLimit from 'express-rate-limit';
 import { OAuth2Client } from 'google-auth-library';
-import db from '../db.js';
+import { usersRepo } from '../repositories/index.js';
 import { standardResponse, errorResponse } from '../middleware/responseHandler.js';
 import { validateRequest } from '../middleware/validator.js';
 
 const router = express.Router();
+
+// Stricter limit on credential-handling endpoints to mitigate brute-force.
+// 10 attempts per 15 minutes per IP.
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    skipSuccessfulRequests: true,
+    message: { success: false, error: 'Too many authentication attempts. Please try again in a few minutes.' },
+});
 
 const registerSchema = joi.object({
     name: joi.string().required(),
@@ -22,43 +34,55 @@ const loginSchema = joi.object({
 });
 
 // Register a new user
-router.post('/register', validateRequest(registerSchema), async (req, res, next) => {
+router.post('/register', authLimiter, validateRequest(registerSchema), async (req, res, next) => {
     try {
         const { name, email, password, phone } = req.body;
+        const normalisedEmail = String(email).trim().toLowerCase();
 
-        const existingUser = await db.findOne('users.json', u => u.email === email);
+        const existingUser = await usersRepo.findByEmail(normalisedEmail);
 
         if (existingUser) {
-            return errorResponse(res, 409, 'User already exists');
+            return errorResponse(res, 409, 'An account with this email already exists. Please log in.');
         }
 
-        const hashedPassword = await bcrypt.hash(password, 10);
+        const hashedPassword = await bcrypt.hash(password, 12);
         const newUser = {
-            name,
-            email,
+            name: String(name).trim(),
+            email: normalisedEmail,
             password: hashedPassword,
             phone: phone || '',
             role: 'user',
             createdAt: new Date().toISOString()
         };
 
-        const insertedUser = await db.insert('users.json', newUser);
+        const insertedUser = await usersRepo.insert({ id: Date.now(), ...newUser });
+
+        if (!process.env.JWT_SECRET) {
+            throw new Error('JWT_SECRET is not defined in environment variables');
+        }
+
+        const token = jwt.sign(
+            { id: insertedUser.id, email: insertedUser.email, role: insertedUser.role },
+            process.env.JWT_SECRET,
+            { expiresIn: '24h' }
+        );
 
         const { password: _, ...userWithoutPassword } = insertedUser;
-        return standardResponse(res, 201, { user: userWithoutPassword }, 'User registered successfully');
+        return standardResponse(res, 201, { user: userWithoutPassword, token }, 'User registered successfully');
     } catch (error) {
         next(error);
     }
 });
 
 // Login user
-router.post('/login', validateRequest(loginSchema), async (req, res, next) => {
+router.post('/login', authLimiter, validateRequest(loginSchema), async (req, res, next) => {
     try {
         const { email, password } = req.body;
+        const normalisedEmail = String(email).trim().toLowerCase();
 
-        const user = await db.findOne('users.json', u => u.email === email);
+        const user = await usersRepo.findByEmail(normalisedEmail);
 
-        if (!user) {
+        if (!user || !user.password) {
             return errorResponse(res, 401, 'Invalid credentials');
         }
 
@@ -92,13 +116,16 @@ const googleSchema = joi.object({
     email: joi.string().email().when('mock', { is: true, then: joi.required() })
 });
 
-router.post('/google', validateRequest(googleSchema), async (req, res, next) => {
+router.post('/google', authLimiter, validateRequest(googleSchema), async (req, res, next) => {
     try {
         const { credential, mock, name: mockName, email: mockEmail } = req.body;
         let payload;
 
         if (mock && credential === 'mock_google_credential') {
-            // Mock mode for local development
+            // Mock mode for local development only - NEVER allow in production
+            if (process.env.NODE_ENV === 'production') {
+                return errorResponse(res, 403, 'Mock authentication is disabled in production.');
+            }
             payload = { email: mockEmail, name: mockName, picture: '' };
         } else {
             const clientId = process.env.GOOGLE_CLIENT_ID;
@@ -122,14 +149,16 @@ router.post('/google', validateRequest(googleSchema), async (req, res, next) => 
             return errorResponse(res, 401, 'Invalid Google credential');
         }
 
+        const normalisedEmail = String(payload.email).trim().toLowerCase();
+
         // Find or create user
-        let user = await db.findOne('users.json', u => u.email === payload.email);
+        let user = await usersRepo.findByEmail(normalisedEmail);
 
         if (!user) {
             // Create new user from Google profile
             const newUser = {
-                name: payload.name || payload.email.split('@')[0],
-                email: payload.email,
+                name: payload.name || normalisedEmail.split('@')[0],
+                email: normalisedEmail,
                 password: '',
                 phone: '',
                 role: 'user',
@@ -137,7 +166,7 @@ router.post('/google', validateRequest(googleSchema), async (req, res, next) => 
                 createdAt: new Date().toISOString(),
                 authProvider: 'google'
             };
-            user = await db.insert('users.json', newUser);
+            user = await usersRepo.insert({ id: Date.now(), ...newUser });
         }
 
         if (!process.env.JWT_SECRET) {
@@ -171,7 +200,7 @@ router.get('/verify', async (req, res, next) => {
         }
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        const user = await db.findOne('users.json', u => u.id === decoded.id);
+        const user = await usersRepo.findById(decoded.id);
 
         if (!user) {
             return errorResponse(res, 401, 'User not found');

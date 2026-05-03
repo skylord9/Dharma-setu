@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Icon } from './Icon';
-import { I18nContent } from '../types';
+import { I18nContent, View } from '../types';
 
 interface WelcomeFlowProps {
     t: I18nContent;
     onComplete: () => void;
-    onNavigate: (view: string) => void;
+    onNavigate: (view: View) => void;
 }
 
 const STEPS = [
@@ -114,7 +114,7 @@ export const WelcomeFlow: React.FC<WelcomeFlowProps> = ({ t, onComplete, onNavig
                     <div className="flex items-center justify-between">
                         <button
                             onClick={handleSkip}
-                            className="text-sm text-stone-400 hover:text-stone-600 font-medium transition-colors"
+                            className="text-sm text-stone-500 hover:text-stone-600 font-medium transition-colors"
                         >
                             Skip
                         </button>

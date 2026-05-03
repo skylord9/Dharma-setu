@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Icon } from './Icon';
 import { I18nContent, IconName } from '../types';
@@ -42,53 +42,53 @@ interface FestivalPlaylist {
 
 // --- Constants ---
 const DAY_WISE_DATA: DayWise[] = [
-    { day: 'Monday', deity: 'Shiva', theme: 'Trident & Moon', gradient: 'from-blue-600 to-indigo-800', iconBg: 'bg-blue-500/20', symbol: '🔱' },
-    { day: 'Tuesday', deity: 'Hanuman', theme: 'Mace & Fire', gradient: 'from-red-600 to-rose-800', iconBg: 'bg-red-500/20', symbol: '💪' },
-    { day: 'Wednesday', deity: 'Ganesha', theme: 'Modak & Lotus', gradient: 'from-orange-500 to-amber-700', iconBg: 'bg-orange-500/20', symbol: '🐘' },
-    { day: 'Thursday', deity: 'Vishnu', theme: 'Chakra & Gold', gradient: 'from-yellow-500 to-amber-600', iconBg: 'bg-yellow-500/20', symbol: '🌟' },
-    { day: 'Friday', deity: 'Lakshmi', theme: 'Lotus & Pink', gradient: 'from-pink-500 to-rose-600', iconBg: 'bg-pink-500/20', symbol: '🪷' },
-    { day: 'Saturday', deity: 'Shani', theme: 'Dark & Deep', gradient: 'from-slate-700 to-indigo-900', iconBg: 'bg-slate-500/20', symbol: '🪐' },
-    { day: 'Sunday', deity: 'Surya', theme: 'Golden Sun', gradient: 'from-amber-400 to-orange-600', iconBg: 'bg-amber-500/20', symbol: '☀️' },
+    { day: 'Monday', deity: 'Shiva', theme: 'Trident & Moon', gradient: 'from-blue-600 to-indigo-800', iconBg: 'bg-blue-500/20', symbol: '??' },
+    { day: 'Tuesday', deity: 'Hanuman', theme: 'Mace & Fire', gradient: 'from-red-600 to-rose-800', iconBg: 'bg-red-500/20', symbol: '??' },
+    { day: 'Wednesday', deity: 'Ganesha', theme: 'Modak & Lotus', gradient: 'from-orange-500 to-amber-700', iconBg: 'bg-orange-500/20', symbol: '??' },
+    { day: 'Thursday', deity: 'Vishnu', theme: 'Chakra & Gold', gradient: 'from-yellow-500 to-amber-600', iconBg: 'bg-yellow-500/20', symbol: '??' },
+    { day: 'Friday', deity: 'Lakshmi', theme: 'Lotus & Pink', gradient: 'from-pink-500 to-rose-600', iconBg: 'bg-pink-500/20', symbol: '??' },
+    { day: 'Saturday', deity: 'Shani', theme: 'Dark & Deep', gradient: 'from-slate-700 to-indigo-900', iconBg: 'bg-slate-500/20', symbol: '??' },
+    { day: 'Sunday', deity: 'Surya', theme: 'Golden Sun', gradient: 'from-amber-400 to-orange-600', iconBg: 'bg-amber-500/20', symbol: '??' },
 ];
 
 const PURPOSE_DATA: { id: MeditationPurpose; label: string; emoji: string; gradient: string; desc: string }[] = [
-    { id: 'anxiety-relief', label: 'Anxiety Relief', emoji: '🧠', gradient: 'from-teal-500 to-cyan-600', desc: 'Calm your mind' },
-    { id: 'deep-sleep', label: 'Deep Sleep', emoji: '😴', gradient: 'from-indigo-600 to-purple-800', desc: 'Restful night' },
-    { id: 'morning-energy', label: 'Morning Energy', emoji: '🌅', gradient: 'from-orange-400 to-rose-500', desc: 'Energize your day' },
-    { id: 'focus', label: 'Study / Focus', emoji: '📚', gradient: 'from-blue-500 to-indigo-600', desc: 'Sharpen concentration' },
-    { id: 'stress-relief', label: 'Stress Relief', emoji: '💆', gradient: 'from-green-500 to-emerald-600', desc: 'Release tension' },
-    { id: 'inner-peace', label: 'Inner Peace', emoji: '🧘', gradient: 'from-violet-500 to-purple-600', desc: 'Find serenity' },
-    { id: 'heart-healing', label: 'Heart Healing', emoji: '💖', gradient: 'from-rose-500 to-pink-600', desc: 'Emotional balance' },
-    { id: 'positive-energy', label: 'Positive Energy', emoji: '⚡', gradient: 'from-yellow-400 to-amber-500', desc: 'Uplift your spirit' },
+    { id: 'anxiety-relief', label: 'Anxiety Relief', emoji: '??', gradient: 'from-teal-500 to-cyan-600', desc: 'Calm your mind' },
+    { id: 'deep-sleep', label: 'Deep Sleep', emoji: '??', gradient: 'from-indigo-600 to-purple-800', desc: 'Restful night' },
+    { id: 'morning-energy', label: 'Morning Energy', emoji: '??', gradient: 'from-orange-400 to-rose-500', desc: 'Energize your day' },
+    { id: 'focus', label: 'Study / Focus', emoji: '??', gradient: 'from-blue-500 to-indigo-600', desc: 'Sharpen concentration' },
+    { id: 'stress-relief', label: 'Stress Relief', emoji: '??', gradient: 'from-green-500 to-emerald-600', desc: 'Release tension' },
+    { id: 'inner-peace', label: 'Inner Peace', emoji: '??', gradient: 'from-violet-500 to-purple-600', desc: 'Find serenity' },
+    { id: 'heart-healing', label: 'Heart Healing', emoji: '??', gradient: 'from-rose-500 to-pink-600', desc: 'Emotional balance' },
+    { id: 'positive-energy', label: 'Positive Energy', emoji: '?', gradient: 'from-yellow-400 to-amber-500', desc: 'Uplift your spirit' },
 ];
 
 const DEITY_DATA = [
-    { deity: 'Shiva', emoji: '🕉', gradient: 'from-blue-600 to-indigo-700', label: 'Shiva Meditation' },
-    { deity: 'Krishna', emoji: '🎵', gradient: 'from-blue-500 to-cyan-600', label: 'Krishna Bhajans' },
-    { deity: 'Rama', emoji: '🏹', gradient: 'from-orange-500 to-amber-600', label: 'Ram Bhakti Music' },
-    { deity: 'Durga', emoji: '🔥', gradient: 'from-red-600 to-rose-700', label: 'Shakti Mantras' },
-    { deity: 'Ganesha', emoji: '🐘', gradient: 'from-orange-500 to-yellow-600', label: 'Ganesha Meditation' },
-    { deity: 'Vishnu', emoji: '🌊', gradient: 'from-blue-700 to-indigo-800', label: 'Narayana Chants' },
-    { deity: 'Hanuman', emoji: '💪', gradient: 'from-red-500 to-orange-600', label: 'Hanuman Meditation' },
-    { deity: 'Lakshmi', emoji: '💰', gradient: 'from-yellow-400 to-amber-500', label: 'Prosperity Meditation' },
+    { deity: 'Shiva', emoji: '??', gradient: 'from-blue-600 to-indigo-700', label: 'Shiva Meditation' },
+    { deity: 'Krishna', emoji: '??', gradient: 'from-blue-500 to-cyan-600', label: 'Krishna Bhajans' },
+    { deity: 'Rama', emoji: '??', gradient: 'from-orange-500 to-amber-600', label: 'Ram Bhakti Music' },
+    { deity: 'Durga', emoji: '??', gradient: 'from-red-600 to-rose-700', label: 'Shakti Mantras' },
+    { deity: 'Ganesha', emoji: '??', gradient: 'from-orange-500 to-yellow-600', label: 'Ganesha Meditation' },
+    { deity: 'Vishnu', emoji: '??', gradient: 'from-blue-700 to-indigo-800', label: 'Narayana Chants' },
+    { deity: 'Hanuman', emoji: '??', gradient: 'from-red-500 to-orange-600', label: 'Hanuman Meditation' },
+    { deity: 'Lakshmi', emoji: '??', gradient: 'from-yellow-400 to-amber-500', label: 'Prosperity Meditation' },
 ];
 
 const FESTIVAL_PLAYLISTS: FestivalPlaylist[] = [
-    { id: 'shivratri', name: 'Maha Shivratri', emoji: '🕉', gradient: 'from-blue-700 to-indigo-900', tracks: [1, 4, 7, 18] },
-    { id: 'diwali', name: 'Diwali Bhajans', emoji: '🪔', gradient: 'from-amber-500 to-orange-700', tracks: [12, 15, 11] },
-    { id: 'navratri', name: 'Navratri Devi Chants', emoji: '🌸', gradient: 'from-red-500 to-pink-700', tracks: [9, 5] },
-    { id: 'janmashtami', name: 'Krishna Janmashtami', emoji: '🎂', gradient: 'from-blue-500 to-cyan-700', tracks: [2, 8] },
-    { id: 'ramnavami', name: 'Ram Navami', emoji: '🏹', gradient: 'from-orange-500 to-amber-700', tracks: [15, 5] },
-    { id: 'ganesh', name: 'Ganesh Chaturthi', emoji: '🐘', gradient: 'from-orange-400 to-yellow-600', tracks: [10] },
+    { id: 'shivratri', name: 'Maha Shivratri', emoji: '??', gradient: 'from-blue-700 to-indigo-900', tracks: [1, 4, 7, 18] },
+    { id: 'diwali', name: 'Diwali Bhajans', emoji: '??', gradient: 'from-amber-500 to-orange-700', tracks: [12, 15, 11] },
+    { id: 'navratri', name: 'Navratri Devi Chants', emoji: '??', gradient: 'from-red-500 to-pink-700', tracks: [9, 5] },
+    { id: 'janmashtami', name: 'Krishna Janmashtami', emoji: '??', gradient: 'from-blue-500 to-cyan-700', tracks: [2, 8] },
+    { id: 'ramnavami', name: 'Ram Navami', emoji: '??', gradient: 'from-orange-500 to-amber-700', tracks: [15, 5] },
+    { id: 'ganesh', name: 'Ganesh Chaturthi', emoji: '??', gradient: 'from-orange-400 to-yellow-600', tracks: [10] },
 ];
 
 const AMBIENT_SOUNDS = [
-    { id: 'bells', label: 'Temple Bells', emoji: '🔔' },
-    { id: 'river', label: 'River Flow', emoji: '🌊' },
-    { id: 'wind', label: 'Mountain Wind', emoji: '🌬️' },
-    { id: 'om', label: 'Om Vibration', emoji: '🕉️' },
-    { id: 'rain', label: 'Sacred Rain', emoji: '🌧️' },
-    { id: 'birds', label: 'Forest Birds', emoji: '🐦' },
+    { id: 'bells', label: 'Temple Bells', emoji: '??' },
+    { id: 'river', label: 'River Flow', emoji: '??' },
+    { id: 'wind', label: 'Mountain Wind', emoji: '???' },
+    { id: 'om', label: 'Om Vibration', emoji: '???' },
+    { id: 'rain', label: 'Sacred Rain', emoji: '???' },
+    { id: 'birds', label: 'Forest Birds', emoji: '??' },
 ];
 
 const TIMER_OPTIONS = [5, 10, 20, 30, 60];
@@ -102,7 +102,7 @@ const FloatingLotus = ({ delay: d }: { delay: number }) => (
         animate={{ y: '-10%', rotate: 360 * (Math.random() > 0.5 ? 1 : -1), opacity: [0.1, 0.3, 0.1] }}
         transition={{ duration: 15 + Math.random() * 10, delay: d, repeat: Infinity, ease: 'linear' }}
     >
-        🪷
+        ??
     </motion.div>
 );
 
@@ -149,7 +149,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
             return saved ? JSON.parse(saved) : [];
         } catch { return []; }
     });
-    const [dailyStreak, setDailyStreak] = useState(() => {
+    const [dailyStreak, setDailyStreak] = useState<{ count: number; lastDate: string }>(() => {
         try {
             const saved = localStorage.getItem('dharma-meditation-streak');
             return saved ? JSON.parse(saved) : { count: 0, lastDate: '' };
@@ -223,7 +223,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
                     setTimerActive(false);
                     setIsPlaying(false);
                     audioEngineRef.current?.playSingingBowl();
-                    addToast('🔔 Meditation timer complete. Namaste! 🙏', 'success');
+                    addToast('?? Meditation timer complete. Namaste! ??', 'success');
                     logMeditationSession(timerMinutes);
                     return 0;
                 }
@@ -274,7 +274,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
                 addToast('Removed from favorites.', 'info');
                 return prev.filter(f => f !== id);
             }
-            addToast('Added to favorites! ❤️', 'success');
+            addToast('Added to favorites! ??', 'success');
             return [...prev, id];
         });
     }, [addToast]);
@@ -352,7 +352,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
                     <img src={track.imageUrl} alt={track.title} className="w-12 h-12 rounded-xl object-cover flex-shrink-0" loading="lazy" />
                     <div className="flex-1 min-w-0">
                         <p className="font-semibold text-white text-sm truncate">{track.title}</p>
-                        <p className="text-xs text-white/50 truncate">{track.artist} · {track.duration}</p>
+                        <p className="text-xs text-white/50 truncate">{track.artist} � {track.duration}</p>
                     </div>
                     <div className="flex items-center gap-2 flex-shrink-0">
                         <button
@@ -540,7 +540,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
     // --- Timer View ---
     const renderTimer = () => (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="p-6">
-            <SectionHeader title="Meditation Timer" emoji="⏳" onBack={() => setActiveSection('home')} />
+            <SectionHeader title="Meditation Timer" emoji="?" onBack={() => setActiveSection('home')} />
             <div className="max-w-md mx-auto">
                 {/* Timer Display */}
                 <div className="relative flex items-center justify-center my-12">
@@ -589,9 +589,9 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
                         <div className="space-y-2 mb-8">
                             <p className="text-xs text-white/40 uppercase tracking-widest font-bold">Mode</p>
                             {([
-                                { id: 'silent' as const, label: 'Silent Meditation', icon: '🧘' },
-                                { id: 'bell' as const, label: 'Bell Start/End', icon: '🔔' },
-                                { id: 'mantra' as const, label: 'Background Mantra', icon: '🎵' },
+                                { id: 'silent' as const, label: 'Silent Meditation', icon: '??' },
+                                { id: 'bell' as const, label: 'Bell Start/End', icon: '??' },
+                                { id: 'mantra' as const, label: 'Background Mantra', icon: '??' },
                             ]).map(mode => (
                                 <button
                                     key={mode.id}
@@ -614,7 +614,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
                             setIsPlaying(false);
                             audioEngineRef.current?.playSingingBowl();
                             logMeditationSession(Math.round((timerMinutes * 60 - timerSecondsLeft) / 60));
-                            addToast('Session ended. Peace be with you. 🙏', 'info');
+                            addToast('Session ended. Peace be with you. ??', 'info');
                         } else {
                             setTimerSecondsLeft(timerMinutes * 60);
                             setTimerActive(true);
@@ -626,7 +626,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
                     }}
                     className={`w-full py-4 rounded-2xl font-bold text-lg transition-all ${timerActive ? 'bg-white/10 text-white/70 hover:bg-red-500/20 hover:text-red-300 border border-white/10' : 'bg-gradient-to-r from-amber-400 to-orange-600 text-white shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50'}`}
                 >
-                    {timerActive ? '⏹ End Session' : '▶ Begin Meditation'}
+                    {timerActive ? '? End Session' : '? Begin Meditation'}
                 </button>
             </div>
         </motion.div>
@@ -635,15 +635,15 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
     // --- Personal Space ---
     const renderPersonal = () => (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="p-6">
-            <SectionHeader title="Spiritual Space" emoji="❤️" onBack={() => setActiveSection('home')} />
+            <SectionHeader title="Spiritual Space" emoji="??" onBack={() => setActiveSection('home')} />
 
             {/* Stats Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
                 {[
-                    { label: 'Saved Bhajans', value: favoriteTracks.length, emoji: '❤️', color: 'from-rose-500/20 to-pink-500/20' },
-                    { label: 'Sessions', value: meditationHistory.length, emoji: '📊', color: 'from-blue-500/20 to-indigo-500/20' },
-                    { label: 'Daily Streak', value: `${dailyStreak.count} 🔥`, emoji: '', color: 'from-orange-500/20 to-amber-500/20' },
-                    { label: 'Total Time', value: `${totalMeditationMinutes}m`, emoji: '⏱', color: 'from-purple-500/20 to-violet-500/20' },
+                    { label: 'Saved Bhajans', value: favoriteTracks.length, emoji: '??', color: 'from-rose-500/20 to-pink-500/20' },
+                    { label: 'Sessions', value: meditationHistory.length, emoji: '??', color: 'from-blue-500/20 to-indigo-500/20' },
+                    { label: 'Daily Streak', value: `${dailyStreak.count} ??`, emoji: '', color: 'from-orange-500/20 to-amber-500/20' },
+                    { label: 'Total Time', value: `${totalMeditationMinutes}m`, emoji: '?', color: 'from-purple-500/20 to-violet-500/20' },
                 ].map(stat => (
                     <div key={stat.label} className={`bg-gradient-to-br ${stat.color} border border-white/10 rounded-2xl p-4 text-center backdrop-blur-sm`}>
                         <p className="text-2xl font-bold text-white">{stat.emoji}{stat.value}</p>
@@ -655,38 +655,38 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
             {/* Daily Streak Banner */}
             {dailyStreak.count > 0 && (
                 <div className="bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-400/30 rounded-2xl p-4 mb-8 text-center">
-                    <p className="text-lg font-bold text-amber-300">🔥 You meditated {dailyStreak.count} day{dailyStreak.count > 1 ? 's' : ''} in a row!</p>
+                    <p className="text-lg font-bold text-amber-300">?? You meditated {dailyStreak.count} day{dailyStreak.count > 1 ? 's' : ''} in a row!</p>
                     <p className="text-sm text-white/50 mt-1">Total: {Math.floor(totalMeditationMinutes / 60)}h {totalMeditationMinutes % 60}m of mindfulness</p>
                 </div>
             )}
 
             {/* Favorites */}
             <div className="mb-8">
-                <h3 className="text-lg font-bold text-white mb-3">❤️ Saved Bhajans</h3>
+                <h3 className="text-lg font-bold text-white mb-3">?? Saved Bhajans</h3>
                 {favoriteTracks.length > 0 ? (
                     <div className="space-y-2">
                         {favoriteTracks.map(t => <TrackCard key={t.id} track={t} compact />)}
                     </div>
                 ) : (
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8 text-center">
-                        <p className="text-white/40">No favorites yet. Tap the ❤️ on any track to save it.</p>
+                        <p className="text-white/40">No favorites yet. Tap the ?? on any track to save it.</p>
                     </div>
                 )}
             </div>
 
             {/* Recent Sessions */}
             <div>
-                <h3 className="text-lg font-bold text-white mb-3">📊 Recent Sessions</h3>
+                <h3 className="text-lg font-bold text-white mb-3">?? Recent Sessions</h3>
                 {meditationHistory.length > 0 ? (
                     <div className="space-y-2">
                         {meditationHistory.slice(-5).reverse().map((h, i) => {
                             const track = tracks.find(t => t.id === h.trackId);
                             return (
                                 <div key={i} className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-xl">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500/30 to-purple-500/30 flex items-center justify-center text-sm">🧘</div>
+                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500/30 to-purple-500/30 flex items-center justify-center text-sm">??</div>
                                     <div className="flex-1 min-w-0">
                                         <p className="text-sm font-medium text-white truncate">{track?.title || 'Meditation'}</p>
-                                        <p className="text-xs text-white/40">{h.date} · {h.minutes} min</p>
+                                        <p className="text-xs text-white/40">{h.date} � {h.minutes} min</p>
                                     </div>
                                 </div>
                             );
@@ -728,7 +728,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
                     animate={{ rotate: [0, 5, -5, 0] }}
                     transition={{ duration: 6, repeat: Infinity }}
                 >
-                    <span className="text-5xl">🕉️</span>
+                    <span className="text-5xl">???</span>
                 </motion.div>
                 <h1 className="text-4xl md:text-5xl font-bold text-white font-serif mb-2">Meditation Zone</h1>
                 <p className="text-amber-300/60 text-sm italic">"Find Peace Through Divine Sound"</p>
@@ -780,7 +780,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
             {!searchQuery && getTimeRecommendation && (
                 <section>
                     <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">
-                        {new Date().getHours() < 12 ? '🌅 Morning Recommendation' : '🌙 Evening Recommendation'}
+                        {new Date().getHours() < 12 ? '?? Morning Recommendation' : '?? Evening Recommendation'}
                     </p>
                     <motion.button
                         onClick={() => playTrack(getTimeRecommendation)}
@@ -799,7 +799,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
                                     </div>
                                     <div className="flex gap-2">
                                         {[10, 20, 30].map(min => (
-                                            <span key={min} className="px-3 py-1 rounded-full bg-white/10 text-xs text-white/60 border border-white/10">⏱ {min} min</span>
+                                            <span key={min} className="px-3 py-1 rounded-full bg-white/10 text-xs text-white/60 border border-white/10">? {min} min</span>
                                         ))}
                                     </div>
                                 </div>
@@ -813,7 +813,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
                 <>
                     {/* === TODAY'S DEITY === */}
                     <section>
-                        <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">📅 Today's Divine Energy</p>
+                        <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">?? Today's Divine Energy</p>
                         <button
                             onClick={() => {
                                 setSelectedDay(todayDayWise);
@@ -830,7 +830,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
 
                     {/* === DAY-WISE BHAJANS === */}
                     <section>
-                        <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">📅 Day-Wise Divine Bhajans</p>
+                        <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">?? Day-Wise Divine Bhajans</p>
                         <div className="flex gap-3 overflow-x-auto pb-2 -mx-2 px-2 scrollbar-hide">
                             {DAY_WISE_DATA.map((day, i) => (
                                 <motion.button
@@ -849,7 +849,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
 
                     {/* === GOD-WISE LIBRARY === */}
                     <section>
-                        <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">🛕 God-Wise Meditation Library</p>
+                        <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">?? God-Wise Meditation Library</p>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                             {DEITY_DATA.map(d => (
                                 <motion.button
@@ -868,7 +868,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
 
                     {/* === PURPOSE-BASED === */}
                     <section>
-                        <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">🌿 Purpose-Based Meditation</p>
+                        <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">?? Purpose-Based Meditation</p>
                         <div className="flex gap-3 overflow-x-auto pb-2 -mx-2 px-2 scrollbar-hide">
                             {PURPOSE_DATA.map(p => (
                                 <motion.button
@@ -887,7 +887,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
 
                     {/* === FESTIVAL MUSIC === */}
                     <section>
-                        <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">🎉 Festival & Occasion Music</p>
+                        <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">?? Festival & Occasion Music</p>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                             {FESTIVAL_PLAYLISTS.map(f => (
                                 <motion.button
@@ -907,14 +907,14 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
 
                     {/* === ALL TRACKS === */}
                     <section>
-                        <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">🎧 All Tracks</p>
+                        <p className="text-xs text-amber-300/50 uppercase tracking-widest font-bold mb-3">?? All Tracks</p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                             {tracks.slice(0, 6).map(t => <TrackCard key={t.id} track={t} />)}
                         </div>
                         {tracks.length > 6 && (
                             <div className="mt-4 text-center">
                                 <button className="px-6 py-2 rounded-full bg-white/5 border border-white/10 text-white/50 text-sm hover:bg-white/10 transition-all">
-                                    View all {tracks.length} tracks →
+                                    View all {tracks.length} tracks ?
                                 </button>
                             </div>
                         )}
@@ -969,7 +969,7 @@ export const MeditationZone = ({ t }: MeditationZoneProps) => {
                     {activeSection === 'player' && renderPlayer()}
                     {activeSection === 'timer' && renderTimer()}
                     {activeSection === 'personal' && renderPersonal()}
-                    {activeSection === 'day' && selectedDay && renderTrackList(filteredTracksByDay, `${selectedDay.symbol} ${selectedDay.day} – ${selectedDay.deity}`, '')}
+                    {activeSection === 'day' && selectedDay && renderTrackList(filteredTracksByDay, `${selectedDay.symbol} ${selectedDay.day} � ${selectedDay.deity}`, '')}
                     {activeSection === 'deity' && selectedDeity && renderTrackList(filteredTracksByDeity, `${DEITY_DATA.find(d => d.deity === selectedDeity)?.emoji || ''} ${selectedDeity} Meditation`, '')}
                     {activeSection === 'purpose' && selectedPurpose && renderTrackList(filteredTracksByPurpose, PURPOSE_DATA.find(p => p.id === selectedPurpose)?.label || '', PURPOSE_DATA.find(p => p.id === selectedPurpose)?.emoji || '')}
                     {activeSection === 'festival' && selectedFestival && renderTrackList(filteredTracksByFestival, selectedFestival.name, selectedFestival.emoji)}

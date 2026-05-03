@@ -1,4 +1,4 @@
-﻿import React, { createContext, useState, useContext, ReactNode, useCallback } from 'react';
+﻿import React, { createContext, useState, useContext, ReactNode, useCallback, useEffect, useRef } from 'react';
 import { Toast } from '../components/Toast';
 
 type ToastType = 'success' | 'error' | 'info';
@@ -19,26 +19,43 @@ const MAX_TOASTS = 3;
 
 export const ToastProvider = ({ children }: { children: ReactNode }) => {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const timersRef = useRef<Map<number, ReturnType<typeof setTimeout>>>(new Map());
+
+  useEffect(() => {
+    return () => {
+      for (const timer of timersRef.current.values()) {
+        clearTimeout(timer);
+      }
+      timersRef.current.clear();
+    };
+  }, []);
 
   const removeToast = useCallback((id: number) => {
     setToasts(prevToasts => prevToasts.filter(toast => toast.id !== id));
+    const timer = timersRef.current.get(id);
+    if (timer) {
+      clearTimeout(timer);
+      timersRef.current.delete(id);
+    }
   }, []);
 
   const addToast = useCallback((message: string, type: ToastType) => {
+    const id = Date.now();
+
+    const timer = setTimeout(() => removeToast(id), 5000);
+    timersRef.current.set(id, timer);
+
     setToasts(prevToasts => {
-      // Deduplicate: don't show the same message if it's already visible
       const isDuplicate = prevToasts.some(t => t.message === message && t.type === type);
-      if (isDuplicate) return prevToasts;
-
-      const id = Date.now();
-
-      // Schedule auto-remove after 5s
-      setTimeout(() => removeToast(id), 5000);
+      if (isDuplicate) {
+        clearTimeout(timer);
+        timersRef.current.delete(id);
+        return prevToasts;
+      }
 
       const newToast = { id, message, type };
       const updatedToasts = [...prevToasts, newToast];
 
-      // If we exceed MAX_TOASTS, remove the oldest ones to prevent flooding
       if (updatedToasts.length > MAX_TOASTS) {
         return updatedToasts.slice(updatedToasts.length - MAX_TOASTS);
       }

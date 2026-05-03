@@ -1,6 +1,6 @@
-﻿
+
 import React, { useState, useEffect } from 'react';
-import { I18nContent, Temple, Language } from '../types';
+import { ModalType, I18nContent, Temple, Language, View } from '../types';
 import { Icon } from './Icon';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getTemples } from '../services/apiService';
@@ -9,9 +9,9 @@ import { useToast } from '../contexts/ToastContext';
 interface RestorationSanctuaryProps {
     t: I18nContent;
     language: Language;
-    onNavigate: (view: any, props?: any) => void;
+    onNavigate: (view: View, props?: any) => void;
     onDonate: (temple: Temple) => void;
-    openModal: (type: string, props?: any) => void;
+    openModal: (type: ModalType, props?: any) => void;
 }
 
 export const RestorationSanctuary = ({ t, language, onNavigate, onDonate, openModal }: RestorationSanctuaryProps) => {
@@ -36,14 +36,14 @@ export const RestorationSanctuary = ({ t, language, onNavigate, onDonate, openMo
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#0f172a] flex items-center justify-center">
+            <div className="min-h-0 bg-[#0f172a] flex items-center justify-center">
                 <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-amber-500"></div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#0f172a] text-white p-6 md:p-12 font-sans pt-24">
+        <div className="min-h-0 bg-[#0f172a] text-white p-6 md:p-12 font-sans pt-24">
             <div className="max-w-7xl mx-auto space-y-16">
 
                 {/* Hero Header */}
@@ -54,10 +54,10 @@ export const RestorationSanctuary = ({ t, language, onNavigate, onDonate, openMo
                             animate={{ opacity: 1, x: 0 }}
                             className="flex items-center gap-2 text-amber-500 font-bold tracking-widest uppercase text-sm"
                         >
-                            <Icon name="heart-hand" className="w-5 h-5" /> Dharma Uddhar
+                            <Icon name="heart-hand" className="w-5 h-5" /> {t.navRestorationSanctuary}
                         </motion.div>
                         <h1 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500">
-                            Heritage Sanctuary
+                            {t.restorationSanctuaryTitle}
                         </h1>
                         <p className="text-xl text-slate-400 max-w-2xl">
                             Restoring forgotten shrines to their former glory. Help us identify lost temples and contribute to their physical and spiritual revival.
@@ -145,11 +145,11 @@ const RestorationCard = ({ temple, onDonate }: { temple: Temple; onDonate: () =>
                         <div className="grid grid-cols-2 gap-3 pb-2">
                             <div className="p-3 rounded-2xl bg-amber-500/5 border border-amber-500/10">
                                 <p className="text-[10px] text-slate-500 font-bold uppercase">Heritage Goal</p>
-                                <p className="text-lg font-bold text-amber-200">₹{temple.restorationGoal?.toLocaleString()}</p>
+                                <p className="text-lg font-bold text-amber-200">?{temple.restorationGoal?.toLocaleString()}</p>
                             </div>
                             <div className="p-3 rounded-2xl bg-indigo-500/5 border border-indigo-500/10">
                                 <p className="text-[10px] text-slate-500 font-bold uppercase">Raised So Far</p>
-                                <p className="text-lg font-bold text-indigo-300">₹{temple.restorationReceived?.toLocaleString()}</p>
+                                <p className="text-lg font-bold text-indigo-300">?{temple.restorationReceived?.toLocaleString()}</p>
                             </div>
                         </div>
 
@@ -165,7 +165,7 @@ const RestorationCard = ({ temple, onDonate }: { temple: Temple; onDonate: () =>
                                 className="flex-1 py-4 bg-slate-800 border border-slate-700 hover:border-amber-500/50 text-amber-400 font-bold rounded-2xl transition-all flex items-center justify-center gap-2 group"
                             >
                                 <Icon name="plus" className="w-4 h-4 group-hover:scale-125 transition-transform" />
-                                Adopt a Brick (₹{brickCost})
+                                Adopt a Brick (?{brickCost})
                             </button>
                         </div>
                     </div>

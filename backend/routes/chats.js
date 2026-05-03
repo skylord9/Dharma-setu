@@ -5,6 +5,15 @@ import { standardResponse, errorResponse } from '../middleware/responseHandler.j
 
 const router = express.Router();
 
+function sanitizeText(text) {
+    return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#x27;');
+}
+
 // ==========================================
 // SATSANG COMMUNITY CHAT - Real-time Group Chat
 // ==========================================
@@ -110,7 +119,7 @@ router.post('/satsang/rooms/:roomId/messages', authenticate, async (req, res, ne
             userName: req.user.name || 'Seeker',
             userAvatar: req.user.avatarUrl || null,
             timestamp: new Date().toISOString(),
-            text: text.trim(),
+            text: sanitizeText(text.trim()),
         };
 
         await db.insert('satsang_messages.json', newMessage);

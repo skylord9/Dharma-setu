@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { I18nContent, Language, Temple, RemoteSeva, Pandit, Sankalpa } from '../types';
+import { I18nContent, Language, Temple, RemoteSeva, Pandit, Sankalpa, ModalType, View } from '../types';
 import { Icon } from './Icon';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as api from '../services/apiService';
@@ -11,8 +11,8 @@ import { useNotifications } from '../contexts/NotificationContext';
 interface DivyaMargaProps {
     t: I18nContent;
     language: Language;
-    onNavigate: (view: any, props?: any) => void;
-    openModal: (type: string, props?: any) => void;
+    onNavigate: (view: View, props?: any) => void;
+    openModal: (type: ModalType, props?: any) => void;
 }
 
 const GOTRA_LIST = [
@@ -213,7 +213,7 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal }: DivyaMargaPro
     );
 
     return (
-        <div className="min-h-screen bg-[#022c22] text-white overflow-x-hidden font-sans pt-20 pb-24 relative">
+        <div className="min-h-0 bg-[#022c22] text-white overflow-hidden font-sans pt-20 pb-4 relative">
             {/* Background */}
             <div className="fixed inset-0 pointer-events-none z-0">
                 <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-emerald-900/40 rounded-full blur-[120px]" />
@@ -229,7 +229,7 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal }: DivyaMargaPro
                             Digital Sanctuary • Rural Temples
                         </div>
                         <h1 className="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-100 via-teal-300 to-emerald-200" style={{ fontFamily: '"Playfair Display", serif' }}>
-                            Divya Marga
+                            {t.divyaMargaTitle}
                         </h1>
                         <p className="text-lg text-emerald-100/60 max-w-xl font-light">
                             Remote poojas at sacred rural temples. Geotagged video proof, prasad & sacred items delivered to your doorstep.
