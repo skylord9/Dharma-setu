@@ -1,4 +1,4 @@
-﻿
+
 
 import React, { useState, useEffect, useCallback } from 'react';
 // FIX: Import 'YatraQuoteRequest' type for use in the handleGetQuotes function.
@@ -14,19 +14,21 @@ import { YatraCard } from './YatraCard';
 import { YatraCardSkeleton } from './YatraCardSkeleton';
 import { CardAnimator } from './CardAnimator';
 
+import { useYatraPlanner } from '../contexts/YatraPlannerContext';
+
 interface YatraPlannerViewProps {
     t: I18nContent;
     language: Language;
-    yatraPlan: YatraPlanItem[];
-    setYatraPlan: (plan: YatraPlanItem[]) => void;
-    toggleInYatraPlan: (temple: Temple) => void;
-    settings: YatraPlanSettings;
-    setSettings: React.Dispatch<React.SetStateAction<YatraPlanSettings>>;
 }
 
 type ActiveTab = 'packages' | 'custom';
 
-export const YatraPlannerView = ({ t, language, yatraPlan, setYatraPlan, toggleInYatraPlan, settings, setSettings }: YatraPlannerViewProps) => {
+export const YatraPlannerView = ({ t, language }: YatraPlannerViewProps) => {
+    const { 
+        yatraPlan, setYatraPlan, toggleInYatraPlan, 
+        yatraPlanSettings: settings, setYatraPlanSettings: setSettings 
+    } = useYatraPlanner();
+
     // State for custom planner
     const [allTemples, setAllTemples] = useState<Temple[]>([]);
     const [isLoadingTemples, setIsLoadingTemples] = useState(false);

@@ -1,5 +1,5 @@
-﻿import React, { useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { Icon } from './Icon';
 import { I18nContent } from '../types';
@@ -117,7 +117,7 @@ export const EcoInnovationModal = ({ onClose, t }: EcoInnovationModalProps) => {
                                     <h3 className="text-4xl font-serif font-bold text-white leading-tight">
                                         {t.ecoFloralWasteTitle.split('Exchange')[0]} <br /><span className="text-emerald-500">Exchange Program</span>
                                     </h3>
-                                    <p className="text-stone-400 leading-relaxed text-lg">
+                                    <p className="text-stone-500 leading-relaxed text-lg">
                                         {t.ecoFloralWasteDesc}
                                     </p>
                                     <ul className="space-y-4">
@@ -185,7 +185,7 @@ export const EcoInnovationModal = ({ onClose, t }: EcoInnovationModalProps) => {
                             >
                                 <div className="text-center max-w-2xl mx-auto space-y-4">
                                     <h3 className="text-5xl font-serif font-bold text-white">{t.ecoPoojaGadiTitle.split('Construction')[0]} <span className="text-amber-400">Construction</span></h3>
-                                    <p className="text-stone-400">{t.ecoPoojaGadiDesc}</p>
+                                    <p className="text-stone-500">{t.ecoPoojaGadiDesc}</p>
                                 </div>
 
                                 <div className="grid lg:grid-cols-3 gap-8">
@@ -200,7 +200,7 @@ export const EcoInnovationModal = ({ onClose, t }: EcoInnovationModalProps) => {
                                                     onChange={(e) => setBrickCount(Number(e.target.value))}
                                                     className="w-full bg-[#051510] border border-amber-500/20 rounded-2xl px-6 py-4 text-2xl font-bold text-white focus:border-amber-500 outline-none transition-all"
                                                 />
-                                                <div className="text-xs text-stone-500">Unit Price: <span className="text-amber-400">₹501</span></div>
+                                                <div className="text-xs text-stone-500">Unit Price: <span className="text-amber-400">?501</span></div>
                                             </div>
                                             <div className="space-y-4">
                                                 <label className="block text-xs font-bold uppercase text-amber-500/60 tracking-widest">{t.ecoCraftsmanshipLevel}</label>
@@ -223,17 +223,17 @@ export const EcoInnovationModal = ({ onClose, t }: EcoInnovationModalProps) => {
 
                                         <div className="p-8 bg-[#051510] rounded-[2rem] border border-amber-500/20">
                                             <div className="flex justify-between items-center mb-6">
-                                                <span className="text-stone-400">{t.ecoTotalEstimate}</span>
-                                                <span className="text-4xl font-serif font-bold text-white">₹{totalCost.toLocaleString()}</span>
+                                                <span className="text-stone-500">{t.ecoTotalEstimate}</span>
+                                                <span className="text-4xl font-serif font-bold text-white">?{totalCost.toLocaleString()}</span>
                                             </div>
                                             <div className="grid grid-cols-2 gap-4 text-xs">
                                                 <div className="flex justify-between text-stone-500">
                                                     <span>Bricks ({brickCount}):</span>
-                                                    <span>₹{(brickCount * brickPrice).toLocaleString()}</span>
+                                                    <span>?{(brickCount * brickPrice).toLocaleString()}</span>
                                                 </div>
                                                 <div className="flex justify-between text-stone-500">
                                                     <span>Labour ({laborType}):</span>
-                                                    <span>₹{(brickCount * laborRate).toLocaleString()}</span>
+                                                    <span>?{(brickCount * laborRate).toLocaleString()}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -293,7 +293,7 @@ export const EcoInnovationModal = ({ onClose, t }: EcoInnovationModalProps) => {
                                         Open Source Spirituality
                                     </div>
                                     <h3 className="text-4xl font-serif font-bold text-white">{t.ecoPortalTitle.split(' ')[0]} <span className="text-primary italic">{t.ecoPortalTitle.split(' ')[1]}</span></h3>
-                                    <p className="text-stone-400">{t.ecoPortalDesc}</p>
+                                    <p className="text-stone-500">{t.ecoPortalDesc}</p>
                                 </div>
 
                                 <div className="bg-white/5 p-10 rounded-[3rem] border border-white/10 space-y-8">

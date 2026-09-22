@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Temple, I18nContent, Language } from '../types';
 import * as api from '../services/apiService';
 import { TempleMap } from './TempleMap';
@@ -21,7 +21,7 @@ const JyotirlingaCard = ({ temple }: { temple: Temple }) => {
             <div className="w-20 h-20 bg-stone-200 rounded-md flex-shrink-0 relative">
                 {status !== 'loaded' && (
                     <div className="absolute inset-0 flex items-center justify-center">
-                        <Icon name="lotus" className="w-6 h-6 text-stone-400 animate-spin" />
+                        <Icon name="lotus" className="w-6 h-6 text-stone-500 animate-spin" />
                     </div>
                 )}
                 <img

@@ -1,356 +1,175 @@
-﻿import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useMemo } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { AnimatedSwastik } from './AnimatedSwastik';
 
 interface SplashScreenProps {
-    onFinished: () => void;
+  onFinished: () => void;
 }
 
-// Pre-generate stable particle data
-const PARTICLES = Array.from({ length: 55 }, (_, i) => ({
-    id: i,
-    left: Math.random() * 100,
-    size: Math.random() * 4 + 1.5,
-    duration: Math.random() * 15 + 12,
-    delay: -(Math.random() * 20),
-    opacity: Math.random() * 0.5 + 0.15,
-}));
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+
+// Devanagari characters for matrix rain effect
+const DEVANAGARI = 'ॐअआइईउऊऋएऐओऔकखगघचछजझटठडढणतथदधनपफबभमयरलवशषसह।॥'.split('');
+
+const MatrixRainColumn = ({ delay, left, speed }: { delay: number; left: number; speed: number }) => {
+  const chars = useMemo(() =>
+    Array.from({ length: 12 }, () => DEVANAGARI[Math.floor(Math.random() * DEVANAGARI.length)]),
+    []
+  );
+
+  return (
+    <motion.div
+      className="absolute top-0 text-amber-500/20 font-mono text-xs leading-relaxed pointer-events-none select-none"
+      style={{ left: `${left}%`, writingMode: 'vertical-rl' }}
+      initial={{ y: '-100%', opacity: 0 }}
+      animate={{ y: '100vh', opacity: [0, 0.4, 0.3, 0] }}
+      transition={{ duration: speed, delay, repeat: Infinity, ease: 'linear' }}
+    >
+      {chars.map((ch, i) => (
+        <span key={i} style={{ opacity: 1 - i * 0.07 }}>{ch}</span>
+      ))}
+    </motion.div>
+  );
+};
 
 export const SplashScreen = ({ onFinished }: SplashScreenProps) => {
-    const [isFadingOut, setIsFadingOut] = useState(false);
-    const [stage, setStage] = useState<'tracing' | 'pulsing' | 'fading'>('tracing');
-    const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [phase, setPhase] = useState<1 | 2>(1);
 
-    useEffect(() => {
-        const timer1 = setTimeout(() => setStage('pulsing'), 5000);
-        const timer2 = setTimeout(() => {
-            setIsFadingOut(true);
-            setTimeout(onFinished, 1000);
-        }, 9500);
-        return () => { clearTimeout(timer1); clearTimeout(timer2); };
-    }, [onFinished]);
+  useEffect(() => {
+    // 2.5s playback time for full Swastik animation
+    const t1 = setTimeout(() => setPhase(2), 2500); // Start fade-out exit
+    const t2 = setTimeout(() => {
+      onFinished();
+    }, 2900);
 
-    const handleStart = () => {
-        audioRef.current?.play().catch(() => { });
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
     };
+  }, [onFinished]);
 
-    return (
+  const handleSkip = () => {
+    onFinished();
+  };
+
+  const matrixColumns = useMemo(() =>
+    Array.from({ length: 20 }, (_, i) => ({
+      id: i,
+      left: Math.random() * 100,
+      delay: Math.random() * 3,
+      speed: 4 + Math.random() * 4,
+    })),
+    []
+  );
+
+  return (
+    <AnimatePresence>
+      {phase === 1 && (
         <motion.div
-            onClick={handleStart}
-            animate={isFadingOut ? { opacity: 0, scale: 1.06 } : { opacity: 1, scale: 1 }}
-            transition={isFadingOut ? { duration: 1, ease: 'easeInOut' } : {}}
-            className="fixed inset-0 z-[200] flex flex-col items-center justify-center cursor-pointer overflow-hidden"
-            style={{ background: 'radial-gradient(ellipse at 40% 30%, #1a0802 0%, #08080f 55%, #030308 100%)' }}
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#050505] text-white select-none touch-none overflow-hidden"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4, ease: EASE_OUT }}
         >
-            {/* Floating particles */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                {PARTICLES.map(p => (
-                    <div
-                        key={p.id}
-                        className="absolute rounded-full"
-                        style={{
-                            left: `${p.left}%`,
-                            width: `${p.size}px`,
-                            height: `${p.size}px`,
-                            opacity: p.opacity,
-                            background: `radial-gradient(circle, rgba(217,119,6,0.9), rgba(180,83,9,0.3) 70%, transparent)`,
-                            boxShadow: `0 0 ${p.size * 2}px rgba(217,119,6,0.5)`,
-                            animation: `float-up ${p.duration}s ${p.delay}s linear infinite`,
-                        }}
-                    />
-                ))}
+          {/* Deep Sacred Ambient Radiance */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 50%, rgba(245,158,11,0.15) 0%, rgba(139,92,246,0.08) 30%, rgba(5,5,5,0.98) 70%)',
+            }}
+          />
+
+          {/* Sacred Grid Overlay */}
+          <div
+            className="absolute inset-0 pointer-events-none opacity-20"
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(245,158,11,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.05) 1px, transparent 1px)',
+              backgroundSize: '40px 40px',
+            }}
+          />
+
+          {/* Matrix Rain of Devanagari Characters */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            {matrixColumns.map(col => (
+              <MatrixRainColumn key={col.id} left={col.left} delay={col.delay} speed={col.speed} />
+            ))}
+          </div>
+
+          {/* Expanding Pulse Rings from Center */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            {[0, 0.6, 1.2].map((delay, i) => (
+              <motion.div
+                key={i}
+                className="absolute rounded-full border border-amber-500/20"
+                style={{ width: 200, height: 200 }}
+                initial={{ scale: 0.5, opacity: 0.5 }}
+                animate={{ scale: 3, opacity: 0 }}
+                transition={{ duration: 3, delay, repeat: Infinity, ease: 'easeOut' }}
+              />
+            ))}
+          </div>
+
+          {/* Main Swastik & Brand Content */}
+          <motion.div
+            className="relative z-10 flex flex-col items-center text-center px-6"
+            initial={{ opacity: 1, scale: 1, y: 0 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+          >
+            {/* Dynamic Animated Swastik */}
+            <div className="mb-4 relative">
+              <AnimatedSwastik size={130} />
+              {/* Holographic glow ring behind swastik */}
+              <motion.div
+                className="absolute inset-[-20px] rounded-full border border-amber-500/30"
+                animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.6, 0.3] }}
+                transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+              />
             </div>
 
-            {/* Distant ambient glow behind everything */}
-            <div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
+            {/* Brand Title with holographic effect */}
+            <div className="relative">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 tracking-[0.3em] drop-shadow-[0_0_20px_rgba(245,158,11,0.5)]"
+                  style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>
+                DHARMA SETU
+              </h1>
+              {/* Holographic scanline sweep */}
+              <motion.div
+                className="absolute inset-0 pointer-events-none"
                 style={{
-                    width: '600px', height: '600px',
-                    background: 'radial-gradient(circle, rgba(180,83,9,0.08) 0%, transparent 70%)',
-                    filter: 'blur(60px)',
+                  background: 'linear-gradient(90deg, transparent, rgba(245,158,11,0.3), transparent)',
+                  width: '40%',
                 }}
-            />
-
-            {/* Main Content */}
-            <div className="relative flex flex-col items-center z-10 max-w-4xl px-6">
-
-                {/* === SWASTIKA + ORBITING RINGS (all in same container) === */}
-                <div className="relative flex items-center justify-center mb-12" style={{ width: 320, height: 320 }}>
-
-                    {/* Far outer dashed ring - 300px, rotates slowly */}
-                    <motion.svg
-                        className="absolute inset-0"
-                        width="320" height="320" viewBox="0 0 320 320"
-                        initial={{ opacity: 0, rotate: 0 }}
-                        animate={{ opacity: stage === 'tracing' ? 0.18 : 0.35, rotate: -360 }}
-                        transition={{ opacity: { duration: 2 }, rotate: { duration: 40, repeat: Infinity, ease: 'linear' } }}
-                    >
-                        <defs>
-                            <linearGradient id="outerRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stopColor="#B45309" />
-                                <stop offset="50%" stopColor="#D97706" stopOpacity="0.4" />
-                                <stop offset="100%" stopColor="#B45309" stopOpacity="0" />
-                            </linearGradient>
-                        </defs>
-                        <circle cx="160" cy="160" r="155" fill="none" stroke="url(#outerRingGrad)" strokeWidth="1" strokeDasharray="10 20" strokeLinecap="round" />
-                        {/* Thin solid ring just inside */}
-                        <circle cx="160" cy="160" r="148" fill="none" stroke="rgba(180,83,9,0.15)" strokeWidth="0.5" />
-                    </motion.svg>
-
-                    {/* Middle spinning gradient ring - 230px */}
-                    <motion.svg
-                        className="absolute"
-                        style={{ top: '45px', left: '45px' }}
-                        width="230" height="230" viewBox="0 0 230 230"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: stage === 'tracing' ? 0.35 : 0.75, rotate: 360 }}
-                        transition={{ opacity: { duration: 2 }, rotate: { duration: 18, repeat: Infinity, ease: 'linear' } }}
-                    >
-                        <defs>
-                            <linearGradient id="midRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stopColor="#D97706" />
-                                <stop offset="40%" stopColor="#F59E0B" />
-                                <stop offset="100%" stopColor="#B45309" stopOpacity="0" />
-                            </linearGradient>
-                        </defs>
-                        <circle cx="115" cy="115" r="110" fill="none" stroke="url(#midRingGrad)" strokeWidth="1.2" strokeDasharray="8 14" strokeLinecap="round" />
-                    </motion.svg>
-
-                    {/* Inner sacred geometry SVG - triangles + circles - 200px */}
-                    <motion.svg
-                        className="absolute"
-                        style={{ top: '60px', left: '60px' }}
-                        width="200" height="200" viewBox="0 0 200 200"
-                        initial={{ opacity: 0, scale: 0.6, rotate: -15 }}
-                        animate={{ opacity: stage === 'tracing' ? 0.15 : 0.3, scale: 1, rotate: 0 }}
-                        transition={{ duration: 2.5, ease: 'easeOut' }}
-                    >
-                        {/* Outer circle of geometry */}
-                        <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(180,83,9,0.4)" strokeWidth="0.5" strokeDasharray="3 5" />
-                        <circle cx="100" cy="100" r="76" fill="none" stroke="rgba(180,83,9,0.25)" strokeWidth="0.5" />
-                        {/* Star of David / double triangle */}
-                        <polygon points="100,10 180,150 20,150" fill="none" stroke="rgba(180,83,9,0.2)" strokeWidth="0.5" />
-                        <polygon points="100,190 20,50 180,50" fill="none" stroke="rgba(180,83,9,0.2)" strokeWidth="0.5" />
-                        {/* 8 directional tick marks */}
-                        {[0, 45, 90, 135, 180, 225, 270, 315].map(angle => {
-                            const rad = (angle * Math.PI) / 180;
-                            const x1 = 100 + 90 * Math.cos(rad);
-                            const y1 = 100 + 90 * Math.sin(rad);
-                            const x2 = 100 + 80 * Math.cos(rad);
-                            const y2 = 100 + 80 * Math.sin(rad);
-                            return <line key={angle} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(180,83,9,0.3)" strokeWidth="0.8" />;
-                        })}
-                    </motion.svg>
-
-                    {/* Innermost close orbit ring - just around swastika ~ 145px */}
-                    <motion.svg
-                        className="absolute"
-                        style={{ top: '87px', left: '87px' }}
-                        width="146" height="146" viewBox="0 0 146 146"
-                        initial={{ opacity: 0 }}
-                        animate={{
-                            opacity: stage === 'tracing' ? 0.5 : 0.95,
-                            rotate: stage === 'pulsing' ? [0, 360] : 0,
-                        }}
-                        transition={{
-                            opacity: { duration: 1.5 },
-                            rotate: { duration: 10, repeat: Infinity, ease: 'linear' },
-                        }}
-                    >
-                        <defs>
-                            <linearGradient id="innerRingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stopColor="#F59E0B" />
-                                <stop offset="50%" stopColor="#D97706" stopOpacity="0.6" />
-                                <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
-                            </linearGradient>
-                        </defs>
-                        <circle cx="73" cy="73" r="68" fill="none" stroke="url(#innerRingGrad)" strokeWidth="1.5" strokeDasharray="5 8" strokeLinecap="round" />
-                        {/* 4 dot markers on the ring */}
-                        {[0, 90, 180, 270].map(angle => {
-                            const rad = (angle * Math.PI) / 180;
-                            return (
-                                <motion.circle
-                                    key={angle}
-                                    cx={73 + 68 * Math.cos(rad)}
-                                    cy={73 + 68 * Math.sin(rad)}
-                                    r="2.5"
-                                    fill="#F59E0B"
-                                    initial={{ opacity: 0, scale: 0 }}
-                                    animate={{ opacity: 0.8, scale: 1 }}
-                                    transition={{ delay: 1.5 + angle / 360, duration: 0.4 }}
-                                />
-                            );
-                        })}
-                    </motion.svg>
-
-                    {/* SWASTIKA at absolute center */}
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                        {/* Radial glow that pulses */}
-                        <motion.div
-                            animate={stage === 'pulsing' ? {
-                                scale: [1, 1.5, 1],
-                                opacity: [0.4, 0.8, 0.4],
-                            } : { scale: 1, opacity: 0.3 }}
-                            transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-                            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
-                            style={{
-                                width: '140px', height: '140px',
-                                background: 'radial-gradient(circle, rgba(180,83,9,0.55) 0%, transparent 70%)',
-                                filter: 'blur(12px)',
-                            }}
-                        />
-
-                        <svg
-                            width="110"
-                            height="110"
-                            viewBox="0 0 100 100"
-                            className="relative z-10"
-                            style={{ filter: 'drop-shadow(0 0 14px rgba(217,119,6,0.85))' }}
-                        >
-                            <defs>
-                                <filter id="splashGlow">
-                                    <feGaussianBlur stdDeviation="2" result="blur" />
-                                    <feMerge>
-                                        <feMergeNode in="blur" />
-                                        <feMergeNode in="SourceGraphic" />
-                                    </feMerge>
-                                </filter>
-                                <linearGradient id="swastikaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stopColor="#D97706" />
-                                    <stop offset="50%" stopColor="#F59E0B" />
-                                    <stop offset="100%" stopColor="#B45309" />
-                                </linearGradient>
-                            </defs>
-
-                            {/* Glow outer pass */}
-                            <motion.path
-                                d="M 10 10 V 50 H 90 V 90 M 90 10 H 50 V 90 H 10"
-                                fill="none"
-                                stroke="rgba(255,200,100,0.25)"
-                                strokeWidth="12"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                initial={{ pathLength: 0, opacity: 0 }}
-                                animate={{ pathLength: 1, opacity: 0.5 }}
-                                transition={{ duration: 4.5, ease: 'easeInOut', delay: 0.1 }}
-                            />
-                            {/* Main swastika */}
-                            <motion.path
-                                d="M 10 10 V 50 H 90 V 90 M 90 10 H 50 V 90 H 10"
-                                fill="none"
-                                stroke="url(#swastikaGrad)"
-                                strokeWidth="5.5"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                filter="url(#splashGlow)"
-                                initial={{ pathLength: 0, opacity: 0 }}
-                                animate={{ pathLength: 1, opacity: 1 }}
-                                transition={{ duration: 4.5, ease: 'easeInOut' }}
-                            />
-
-                            {/* Corner dots - appear after tracing */}
-                            {[
-                                { cx: 28, cy: 28, delay: 3.5 },
-                                { cx: 72, cy: 28, delay: 4.0 },
-                                { cx: 28, cy: 72, delay: 4.3 },
-                                { cx: 72, cy: 72, delay: 4.6 },
-                            ].map((dot, i) => (
-                                <motion.circle
-                                    key={i}
-                                    cx={dot.cx} cy={dot.cy} r="3.5"
-                                    fill="#F59E0B"
-                                    filter="url(#splashGlow)"
-                                    initial={{ opacity: 0, scale: 0 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    transition={{ delay: dot.delay, duration: 0.4, type: 'spring', stiffness: 280 }}
-                                />
-                            ))}
-                        </svg>
-                    </div>
-                </div>
-
-                {/* Text reveal section */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: stage === 'tracing' ? 0 : 1, y: stage === 'tracing' ? 30 : 0 }}
-                    transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-center"
-                >
-                    <div className="overflow-hidden mb-3">
-                        <motion.h1
-                            initial={{ y: 60 }}
-                            animate={{ y: stage === 'tracing' ? 60 : 0 }}
-                            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-                            className="text-5xl md:text-7xl font-serif font-bold text-white tracking-[0.25em] uppercase"
-                            style={{ textShadow: '0 0 40px rgba(180,83,9,0.6), 0 0 80px rgba(180,83,9,0.3)' }}
-                        >
-                            DHARMA SETU
-                        </motion.h1>
-                    </div>
-
-                    <motion.div
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: stage === 'tracing' ? 0 : 1 }}
-                        transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
-                        className="h-px mx-auto mb-6"
-                        style={{ width: '220px', background: 'linear-gradient(90deg, transparent, #D97706, transparent)' }}
-                    />
-
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: stage === 'tracing' ? 0 : 1 }}
-                        transition={{ duration: 1, delay: 0.5 }}
-                        className="text-xl md:text-2xl font-serif italic mb-4"
-                        style={{ color: 'rgba(255,255,255,0.8)', textShadow: '0 2px 20px rgba(0,0,0,0.5)' }}
-                    >
-                        "The Distance Between You and the Divine is{' '}
-                        <span style={{ color: '#D97706', fontWeight: 700 }}>Now Zero.</span>"
-                    </motion.p>
-
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: stage === 'tracing' ? 0 : 1 }}
-                        transition={{ duration: 1, delay: 0.8 }}
-                        className="text-stone-500 text-xs tracking-[0.25em] uppercase"
-                    >
-                        India's First Phygital Spiritual Infrastructure
-                    </motion.p>
-                </motion.div>
+                animate={{ x: ['-100%', '350%'] }}
+                transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1 }}
+              />
             </div>
 
-            {/* Audio */}
-            <audio
-                ref={audioRef}
-                src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Om_chanting.ogg"
-                autoPlay loop preload="auto"
-                className="hidden"
-            />
+            {/* Subtitle */}
+            <p className="mt-3 text-xs sm:text-sm font-medium tracking-[0.4em] text-amber-300/60 uppercase"
+               style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>
+              Shubha • Labha • Dharma
+            </p>
 
-            {/* Tap hint */}
-            <AnimatePresence>
-                {stage === 'tracing' && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ delay: 1.2 }}
-                        className="absolute bottom-12 flex flex-col items-center gap-2"
-                    >
-                        <motion.div
-                            animate={{ opacity: [0.3, 0.7, 0.3] }}
-                            transition={{ duration: 2, repeat: Infinity }}
-                            className="text-white/30 text-[11px] tracking-[0.3em] uppercase"
-                        >
-                            Tap to enable sound
-                        </motion.div>
-                        <motion.div
-                            animate={{ y: [0, 6, 0] }}
-                            transition={{ duration: 1.5, repeat: Infinity }}
-                            className="w-px h-8 rounded-full"
-                            style={{ background: 'linear-gradient(to bottom, transparent, rgba(180,83,9,0.6))' }}
-                        />
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            {/* Sacred Mantra Shloka */}
+            <p className="mt-6 text-sm sm:text-base font-serif italic text-stone-400/80 tracking-wide max-w-md">
+              स्वस्ति न इन्द्रो वृद्धश्रवाः स्वस्ति नः पूषा विश्ववेदाः ।
+            </p>
+          </motion.div>
+
+          {/* Skip Button */}
+          <button
+            onClick={handleSkip}
+            className="absolute bottom-8 right-8 z-20 text-xs text-stone-500 hover:text-amber-400 font-medium tracking-[0.2em] px-4 py-2 rounded-xl border border-white/[0.06] hover:border-amber-500/40 bg-white/[0.03] backdrop-blur-md transition-all duration-300 active:scale-95 cursor-pointer"
+            style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}
+            aria-label="Skip introduction"
+          >
+            SKIP
+          </button>
         </motion.div>
-    );
+      )}
+    </AnimatePresence>
+  );
 };
+

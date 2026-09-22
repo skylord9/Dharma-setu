@@ -1,4 +1,4 @@
-﻿// This file is repurposed to house the new "Bhakti Chanting Zone" feature for all ages.
+// This file is repurposed to house the new "Bhakti Chanting Zone" feature for all ages.
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { I18nContent, Chant, User, Badge } from '../types';
 import { CHANTS_DATA, CHANTING_BADGES_DATA } from '../constants';
@@ -56,7 +56,7 @@ const XPBar = ({ xp, level }: { xp: number; level: number }) => {
                 <span className="text-amber-300 font-bold flex items-center gap-1">
                     <span className="text-base">🏆</span> Level {level}
                 </span>
-                <span className="text-stone-400">{xp % xpForLevel}/{xpForLevel} XP</span>
+                <span className="text-stone-500">{xp % xpForLevel}/{xpForLevel} XP</span>
             </div>
             <div className="h-3 bg-stone-800 rounded-full overflow-hidden border border-stone-700">
                 <div className="h-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400 rounded-full transition-all duration-1000 ease-out relative"
@@ -90,8 +90,11 @@ const StreakFlame = ({ streak }: { streak: number }) => {
     );
 };
 
+import { useTTS } from '../hooks/useTTS';
+
 // --- Spelling Practice Game ---
 const SpellingPractice = ({ chant, onComplete, t }: { chant: Chant; onComplete: () => void; t: I18nContent }) => {
+    const { speak } = useTTS();
     const [currentLineIdx, setCurrentLineIdx] = useState(0);
     const [currentWordIdx, setCurrentWordIdx] = useState(0);
     const [userInput, setUserInput] = useState('');
@@ -172,7 +175,7 @@ const SpellingPractice = ({ chant, onComplete, t }: { chant: Chant; onComplete: 
             {/* Progress bar */}
             <div className="w-full max-w-md">
                 <div className="flex items-center justify-between text-xs mb-2">
-                    <span className="text-stone-400">Line {currentLineIdx + 1}/{chant.mantra.length}</span>
+                    <span className="text-stone-500">Line {currentLineIdx + 1}/{chant.mantra.length}</span>
                     <StarReward count={stars} />
                 </div>
                 <div className="h-2 bg-stone-800 rounded-full overflow-hidden">
@@ -245,12 +248,7 @@ const SpellingPractice = ({ chant, onComplete, t }: { chant: Chant; onComplete: 
                             <span>💡</span> Show Hint
                         </button>
                         <button onClick={() => {
-                            const utterance = new SpeechSynthesisUtterance(currentWord);
-                            utterance.rate = 0.7;
-                            utterance.pitch = 1.1;
-                            const voices = window.speechSynthesis.getVoices();
-                            utterance.voice = voices.find(v => v.lang.startsWith('hi-IN')) || voices.find(v => v.lang.startsWith('en-IN')) || null;
-                            window.speechSynthesis.speak(utterance);
+                            speak(currentWord, { lang: 'hi-IN', rate: 0.7, pitch: 1.1 });
                         }}
                             className="text-xs text-stone-500 hover:text-amber-400 transition-colors flex items-center gap-1">
                             <span>🔊</span> Listen
@@ -278,6 +276,11 @@ const JapaMala = ({ chant, onComplete, t }: { chant: Chant; onComplete: () => vo
     const { addToast } = useToast();
     const [isListening, setIsListening] = useState(false);
     const recognitionRef = useRef<any>(null);
+
+    // Gamification Punya Balance (Stored locally for offline mode)
+    const [punyaBalance, setPunyaBalance] = useState(() => {
+        try { const s = localStorage.getItem('dd-punya-balance'); return s ? parseInt(s, 10) : 0; } catch { return 0; }
+    });
 
     useEffect(() => {
         audioRef.current = new Audio("https://actions.google.com/sounds/v1/switches/switch_1.ogg");
@@ -351,7 +354,7 @@ const JapaMala = ({ chant, onComplete, t }: { chant: Chant; onComplete: () => vo
         setIsListening(!isListening);
     };
 
-    const handleBeadPress = () => {
+    const handleBeadPress = useCallback(() => {
         setJapaCount(count => {
             if (count < targetCount) {
                 beadRef.current?.classList.add('bead-press-anim');
@@ -360,17 +363,41 @@ const JapaMala = ({ chant, onComplete, t }: { chant: Chant; onComplete: () => vo
                     audioRef.current.currentTime = 0;
                     audioRef.current.play().catch(e => console.error("Bead sound failed:", e));
                 }
+                // Haptic feedback
+                if (window.navigator && window.navigator.vibrate) {
+                    window.navigator.vibrate(15);
+                }
                 return count + 1;
             }
             return count;
         });
-    };
+    }, [targetCount]);
+
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.code === 'Space' && japaCount < targetCount) {
+                e.preventDefault();
+                handleBeadPress();
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [handleBeadPress, japaCount, targetCount]);
 
     const handleComplete = () => {
         if (japaCount >= targetCount) {
             onComplete();
             setJapaCount(0);
             setIsListening(false);
+            
+            // Gamification Reward Let's say 1 bead = 1 Punya
+            const earnedPunya = targetCount;
+            const newPunya = punyaBalance + earnedPunya;
+            setPunyaBalance(newPunya);
+            localStorage.setItem('dd-punya-balance', String(newPunya));
+            window.dispatchEvent(new Event('punyaUpdated'));
+            
+            addToast(`✨ Japa Mala Completed! Earned +${earnedPunya} Punya. (Total: ${newPunya})`, 'success');
         }
     };
 
@@ -403,37 +430,49 @@ const JapaMala = ({ chant, onComplete, t }: { chant: Chant; onComplete: () => vo
                 </select>
             </div>
 
-            <div className="relative w-56 h-56 md:w-80 md:h-80 flex items-center justify-center">
+            <div className="relative w-72 h-72 md:w-96 md:h-96 flex items-center justify-center -translate-y-4">
                 {/* Outer Glow Ring */}
-                <div className="absolute inset-0 bg-amber-500/20 rounded-full blur-2xl animate-pulse"></div>
+                <div className="absolute inset-0 bg-amber-500/10 rounded-full blur-2xl animate-pulse"></div>
 
-                {/* SVG Progress Circle */}
-                <svg className="absolute w-full h-full drop-shadow-[0_0_20px_rgba(245,158,11,0.5)] z-10" viewBox="0 0 100 100">
-                    <circle className="text-white/5" strokeWidth="2" stroke="currentColor" fill="transparent" r="48" cx="50" cy="50" />
-                    <circle
-                        className="text-amber-400 transition-all duration-300 ease-out"
-                        strokeWidth="3"
-                        strokeDasharray={2 * Math.PI * 48}
-                        strokeDashoffset={(2 * Math.PI * 48) * (1 - japaCount / targetCount)}
-                        strokeLinecap="round"
-                        stroke="currentColor"
-                        fill="transparent"
-                        r="48"
-                        cx="50"
-                        cy="50"
-                        style={{ transform: 'rotate(-90deg)', transformOrigin: '50% 50%' }}
-                    />
-                </svg>
+                {/* 108 Physical 3D Beads Mala */}
+                {Array.from({ length: 108 }).map((_, i) => {
+                    const radius = window.innerWidth < 768 ? 130 : 170;
+                    const angle = (i / 108) * 360 - 90;
+                    const radians = (angle * Math.PI) / 180;
+                    const x = Math.cos(radians) * radius;
+                    const y = Math.sin(radians) * radius;
+                    
+                    // Determine how many beads should light up based on japaCount % 108
+                    const currentRoundBeads = japaCount % 108;
+                    const isPassed = japaCount > 0 && (currentRoundBeads === 0 || i < currentRoundBeads);
+                    
+                    // Meru Bead (the top 108th bead)
+                    const isMeru = i === 0;
+
+                    return (
+                        <div 
+                            key={i}
+                            className={`absolute rounded-full transition-all duration-300 ${isPassed ? 'bg-amber-400 shadow-[0_0_12px_rgba(245,158,11,1)] z-10 scale-125' : 'bg-stone-700 shadow-inner'}`}
+                            style={{
+                                width: isMeru ? '14px' : '8px',
+                                height: isMeru ? '14px' : '8px',
+                                transform: `translate(${x}px, ${y}px)`,
+                            }}
+                        />
+                    );
+                })}
 
                 {/* Main Japa Button */}
-                <button ref={beadRef} onClick={handleBeadPress} className="relative z-20 w-40 h-40 md:w-56 md:h-56 rounded-full bg-gradient-to-br from-amber-600 via-amber-500 to-orange-600 shadow-[inset_0_-10px_20px_rgba(0,0,0,0.5),0_0_30px_rgba(245,158,11,0.5)] flex flex-col items-center justify-center text-amber-50 focus:outline-none transition-all hover:brightness-110 group border-4 border-amber-300/30">
+                <button ref={beadRef} onClick={handleBeadPress} className="relative z-20 w-32 h-32 md:w-48 md:h-48 rounded-full bg-gradient-to-br from-amber-600 via-amber-500 to-orange-600 shadow-[inset_0_-10px_20px_rgba(0,0,0,0.5),0_0_30px_rgba(245,158,11,0.5)] flex flex-col items-center justify-center text-amber-50 focus:outline-none transition-all hover:brightness-110 group border-4 border-amber-300/30">
                     <div className="absolute inset-0 bg-white/20 rounded-full blur-[2px] backdrop-blur-sm shadow-[inset_0_5px_15px_rgba(255,255,255,0.4)] mix-blend-overlay"></div>
-                    <span className="font-serif font-bold text-6xl md:text-8xl drop-shadow-lg relative z-10 group-hover:scale-105 transition-transform">{japaCount}</span>
-                    <span className="text-sm font-medium tracking-widest text-amber-200/80 relative z-10 mt-1 uppercase">/ {targetCount}</span>
+                    <span className="font-serif font-bold text-5xl md:text-7xl drop-shadow-lg relative z-10 group-hover:scale-105 transition-transform">{japaCount}</span>
+                    <span className="text-xs font-medium tracking-widest text-amber-200/80 relative z-10 mt-1 uppercase">/ {targetCount}</span>
                 </button>
             </div>
+            
+            <p className="text-stone-500 text-sm mt-2 mb-2">Tap bead or press <kbd className="bg-stone-800 px-2 py-1 rounded text-stone-300 font-mono text-xs border border-stone-700">Spacebar</kbd></p>
 
-            <p className="text-stone-400 mt-8 font-light tracking-wide">{t.japaMalaProgress}</p>
+            <p className="text-stone-500 mt-8 font-light tracking-wide">{t.japaMalaProgress}</p>
 
             <button
                 onClick={toggleListening}
@@ -558,7 +597,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
     const audioChunksRef = useRef<Blob[]>([]);
     const audioUrlRef = useRef<string | null>(null);
-    const synthRef = useRef(window.speechSynthesis);
+    const { speak, stop: stopAllAudio } = useTTS();
 
     // --- API Integration ---
     const handleCompleteSadhana = async () => {
@@ -623,35 +662,11 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
         }
     }, [chantCount, unlockedBadges, addToast, t]);
 
-    // --- Kids Mode Audio Logic ---
-    const stopAllAudio = useCallback(() => {
-        if (synthRef.current.speaking) synthRef.current.cancel();
-    }, []);
-
-    useEffect(() => {
-        return () => {
-            stopAllAudio();
-            if (mediaRecorderRef.current?.state === 'recording') {
-                mediaRecorderRef.current.stream.getTracks().forEach(track => track.stop());
-                mediaRecorderRef.current.stop();
-            }
-        };
-    }, [stopAllAudio]);
-
-    const speak = useCallback((text: string, onEnd: () => void) => {
-        stopAllAudio(); // Ensure any previous speech is stopped.
-        const doSpeak = () => {
-            const utterance = new SpeechSynthesisUtterance(text);
-            const voices = synthRef.current.getVoices();
-            utterance.voice = voices.find(v => v.lang.startsWith('hi-IN')) || voices.find(v => v.lang.startsWith('en-IN')) || null;
-            utterance.rate = 0.8;
-            utterance.pitch = 1.2;
-            utterance.onend = onEnd;
-            synthRef.current.speak(utterance);
-        };
-        if (synthRef.current.getVoices().length === 0) synthRef.current.onvoiceschanged = doSpeak;
-        else doSpeak();
-    }, [stopAllAudio]);
+    // `speak` is now coming from useTTS, we can use it directly, but the API expects slightly different usage.
+    // The previously local `speak` is now `speakFromHook`. Let's wrap it to match the signature.
+    const speakLocal = useCallback((text: string, onEnd: () => void) => {
+        speak(text, { lang: 'hi-IN', rate: 0.8, pitch: 1.2, onEnd });
+    }, [speak]);
 
     const handleKidChantCompletion = useCallback(() => {
         setChantState('idle');
@@ -670,7 +685,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
             return;
         }
 
-        speak(selectedChant.mantra[currentLine], () => {
+        speakLocal(selectedChant.mantra[currentLine], () => {
             setChantState('user');
             setTimeout(() => {
                 if (currentLine + 1 < selectedChant.mantra.length) {
@@ -685,7 +700,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
 
     const startRepeatLearn = () => {
         setChantState('guru');
-        speak(selectedChant.mantra.join(' '), () => setChantState('user'));
+        speakLocal(selectedChant.mantra.join(' '), () => setChantState('user'));
     };
 
     const startRecording = async () => {
@@ -765,7 +780,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
                         <p className="text-6xl">🎊</p>
                         <p className="text-4xl font-bold text-amber-400 font-serif drop-shadow-[0_0_30px_rgba(245,158,11,0.8)]">Level Up!</p>
                         <p className="text-2xl text-white">Level {kidsLevel} 🏆</p>
-                        <p className="text-stone-400">Keep chanting for more rewards!</p>
+                        <p className="text-stone-500">Keep chanting for more rewards!</p>
                     </div>
                 </div>
             )}
@@ -779,8 +794,8 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
             <header className="relative z-10 w-full max-w-4xl mx-auto mb-8 pt-4">
                 <h1 className="text-4xl md:text-6xl font-serif text-white tracking-widest drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">{t.chantingZoneTitle}</h1>
                 <div className="mt-6 bg-white/5 backdrop-blur-md p-1.5 rounded-full border border-white/10 inline-flex gap-2">
-                    <button onClick={() => setViewMode('kids')} className={`px-6 py-2.5 rounded-full text-sm tracking-wider uppercase transition-all duration-300 ${viewMode === 'kids' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]' : 'text-stone-400 hover:text-white'}`}>{t.chantingZoneKidsMode}</button>
-                    <button onClick={() => setViewMode('sadhana')} className={`px-6 py-2.5 rounded-full text-sm tracking-wider uppercase transition-all duration-300 ${viewMode === 'sadhana' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]' : 'text-stone-400 hover:text-white'}`}>{t.chantingZoneSadhanaMode}</button>
+                    <button onClick={() => setViewMode('kids')} className={`px-6 py-2.5 rounded-full text-sm tracking-wider uppercase transition-all duration-300 ${viewMode === 'kids' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]' : 'text-stone-500 hover:text-white'}`}>{t.chantingZoneKidsMode}</button>
+                    <button onClick={() => setViewMode('sadhana')} className={`px-6 py-2.5 rounded-full text-sm tracking-wider uppercase transition-all duration-300 ${viewMode === 'sadhana' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]' : 'text-stone-500 hover:text-white'}`}>{t.chantingZoneSadhanaMode}</button>
                 </div>
             </header>
 
@@ -811,16 +826,17 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
                                 </div>
                                 <div className="flex-1">
                                     <p className="text-white font-bold text-sm tracking-wider">
-                                        {kidsStreak === 0 ? '🎯 Start Your Chanting Journey!' :
+                                        {kidsStreak === 0 ? '✨ Awaken Your Inner Voice — Begin Your Japa Today!' :
                                             kidsStreak >= 7 ? `🔥 ${kidsStreak}-Day Master Streak!` :
                                                 kidsStreak >= 3 ? `⚡ ${kidsStreak}-Day Streak — Keep Going!` :
                                                     `✨ Day ${kidsStreak} — You're Doing Great!`}
                                     </p>
-                                    <p className="text-stone-400 text-xs mt-0.5">
-                                        {chantCount < 5 ? 'Complete 5 chants to earn your first badge!' :
-                                            chantCount < 25 ? `${25 - chantCount} more to unlock 🌿 Devotee badge!` :
-                                                chantCount < 50 ? `${50 - chantCount} more to unlock 🪷 Scholar badge!` :
-                                                    `Level ${kidsLevel} — ${(kidsLevel * 100) - kidsXP} XP to next level!`}
+                                    <p className="text-stone-500 text-xs mt-0.5">
+                                        {chantCount === 0 ? 'Chant any sacred mantra below to unlock divine blessings and earn your first Punya.' :
+                                            chantCount < 5 ? 'Complete 5 chants to earn your first badge!' :
+                                                chantCount < 25 ? `${25 - chantCount} more to unlock 🌿 Devotee badge!` :
+                                                    chantCount < 50 ? `${50 - chantCount} more to unlock 🪷 Scholar badge!` :
+                                                        `Level ${kidsLevel} — ${(kidsLevel * 100) - kidsXP} XP to next level!`}
                                     </p>
                                 </div>
                                 <div className="shrink-0 bg-white/10 rounded-xl px-3 py-2 border border-white/10 text-center">
@@ -856,7 +872,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
                                             }`}
                                     >
                                         <span className="text-2xl">{DEITY_SYMBOLS[c.deity] || '🙏'}</span>
-                                        <span className={`text-[9px] font-bold tracking-wide uppercase leading-tight text-center ${selectedChant.id === c.id ? 'text-amber-300' : 'text-stone-400'}`}>
+                                        <span className={`text-[9px] font-bold tracking-wide uppercase leading-tight text-center ${selectedChant.id === c.id ? 'text-amber-300' : 'text-stone-500'}`}>
                                             {c.deity.split(' ')[0]}
                                         </span>
                                         {c.difficulty && <DifficultyBadge difficulty={c.difficulty} />}
@@ -934,7 +950,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
 
                         {/* Badges Section */}
                         <div className="relative z-10 mt-8 w-full pt-6 border-t border-white/10">
-                            <h4 className="font-medium text-stone-400 tracking-wider text-xs uppercase mb-4">{t.badgeCollection}</h4>
+                            <h4 className="font-medium text-stone-500 tracking-wider text-xs uppercase mb-4">{t.badgeCollection}</h4>
                             <div className="flex justify-center gap-4">
                                 {CHANTING_BADGES_DATA.map(badge => (
                                     <div key={badge.id} className={`p-3 rounded-full relative group transition-all duration-500 ${chantCount >= badge.chantCount ? 'bg-amber-500/20 border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]' : 'bg-white/5 border border-white/10 opacity-50 grayscale'}`} title={`${t[badge.nameKey as keyof I18nContent]}: ${t[badge.descriptionKey as keyof I18nContent]}`}>
@@ -950,14 +966,14 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
                     <div className="relative bg-white/5 backdrop-blur-2xl rounded-[2.5rem] border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] p-8 md:p-12 flex flex-col items-center overflow-hidden">
                         <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none"></div>
                         <h2 className="relative z-10 text-3xl md:text-4xl font-serif text-white tracking-widest mb-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">{t.sadhanaModeTitle}</h2>
-                        <p className="relative z-10 text-stone-400 font-light tracking-wide mb-4">{t.sadhanaModeSubtitle}</p>
+                        <p className="relative z-10 text-stone-500 font-light tracking-wide mb-4">{t.sadhanaModeSubtitle}</p>
 
                         {/* Sadhana Sub-Mode Tabs */}
                         <div className="relative z-10 flex gap-2 bg-black/30 p-1.5 rounded-full border border-white/10 mb-6">
-                            <button onClick={() => setSadhanaTab('mala')} className={`px-5 py-2 rounded-full text-sm tracking-wider transition-all duration-300 ${sadhanaTab === 'mala' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50' : 'text-stone-400 hover:text-white'}`}>
+                            <button onClick={() => setSadhanaTab('mala')} className={`px-5 py-2 rounded-full text-sm tracking-wider transition-all duration-300 ${sadhanaTab === 'mala' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50' : 'text-stone-500 hover:text-white'}`}>
                                 🕉️ Japa Mala
                             </button>
-                            <button onClick={() => setSadhanaTab('recite')} className={`px-5 py-2 rounded-full text-sm tracking-wider transition-all duration-300 ${sadhanaTab === 'recite' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50' : 'text-stone-400 hover:text-white'}`}>
+                            <button onClick={() => setSadhanaTab('recite')} className={`px-5 py-2 rounded-full text-sm tracking-wider transition-all duration-300 ${sadhanaTab === 'recite' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50' : 'text-stone-500 hover:text-white'}`}>
                                 🎙️ Recite & Verify
                             </button>
                         </div>
@@ -966,7 +982,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
                             <select onChange={(e) => handleChantSelection(CHANTS_DATA.find(c => c.id === parseInt(e.target.value))!)} value={selectedChant.id} className="w-full bg-black/50 border border-white/20 text-stone-200 text-base md:text-lg rounded-xl focus:ring-amber-500 focus:border-amber-500 block p-3.5 appearance-none shadow-[0_4px_20px_rgba(0,0,0,0.5)] outline-none tracking-wide cursor-pointer transition-all hover:border-white/40">
                                 {CHANTS_DATA.map(c => <option key={c.id} value={c.id} className="bg-stone-900">{c.title}</option>)}
                             </select>
-                            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-stone-400">
+                            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-stone-500">
                                 &#9660;
                             </div>
                         </div>
@@ -1002,12 +1018,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
                                                 <button
                                                     onClick={(e) => {
                                                         e.stopPropagation();
-                                                        const utterance = new SpeechSynthesisUtterance(line);
-                                                        utterance.rate = 0.7; utterance.pitch = 1.0;
-                                                        const voices = window.speechSynthesis.getVoices();
-                                                        utterance.voice = voices.find(v => v.lang.startsWith('hi-IN')) || voices.find(v => v.lang.startsWith('en-IN')) || null;
-                                                        window.speechSynthesis.cancel();
-                                                        window.speechSynthesis.speak(utterance);
+                                                        speak(line, { lang: 'hi-IN', rate: 0.7, pitch: 1.0 });
                                                     }}
                                                     className="shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-amber-500/30 flex items-center justify-center transition-all hover:scale-110 border border-white/10"
                                                     title="Listen to correct pronunciation"
@@ -1023,12 +1034,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
                                 <button
                                     onClick={() => {
                                         const text = selectedChant.mantra.join('. ');
-                                        const utterance = new SpeechSynthesisUtterance(text);
-                                        utterance.rate = 0.65; utterance.pitch = 1.0;
-                                        const voices = window.speechSynthesis.getVoices();
-                                        utterance.voice = voices.find(v => v.lang.startsWith('hi-IN')) || voices.find(v => v.lang.startsWith('en-IN')) || null;
-                                        window.speechSynthesis.cancel();
-                                        window.speechSynthesis.speak(utterance);
+                                        speak(text, { lang: 'hi-IN', rate: 0.65, pitch: 1.0 });
                                     }}
                                     className="w-full bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/30 rounded-xl p-4 text-amber-300 font-medium hover:bg-amber-500/20 transition-all flex items-center justify-center gap-3 tracking-wider"
                                 >
@@ -1092,7 +1098,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
                                                 </button>
                                                 <button
                                                     onClick={() => setReciteRecording(null)}
-                                                    className="bg-white/10 text-stone-400 border border-white/10 px-6 py-3 rounded-full font-bold flex items-center gap-2 hover:bg-white/20 transition-all"
+                                                    className="bg-white/10 text-stone-500 border border-white/10 px-6 py-3 rounded-full font-bold flex items-center gap-2 hover:bg-white/20 transition-all"
                                                 >
                                                     <Icon name="microphone" className="w-5 h-5" /> Re-Record
                                                 </button>

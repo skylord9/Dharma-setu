@@ -1,5 +1,5 @@
-﻿import React, { useState, useEffect, useCallback } from 'react';
-import { AdminTemple, User, ActivityLogItem, Temple, CrowdLevel, Festival, I18nContent, Pooja, Yatra, Book, Language, MajorEvent, Pandit } from '../types';
+import React, { useState, useEffect, useCallback } from 'react';
+import { AdminTemple, User, ActivityLogItem, Temple, CrowdLevel, Festival, I18nContent, Pooja, Yatra, Book, Language, MajorEvent, Pandit, Product, Booking } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { useModal } from '../contexts/ModalContext';
@@ -17,7 +17,7 @@ const PendingItemRow = React.memo(({ item, type }: { item: AdminTemple | Pandit;
         <div className="relative w-full md:w-40 h-40 flex-shrink-0 bg-stone-200 rounded-md border-4 border-white shadow-sm">
             {status !== 'loaded' && (
                 <div className="absolute inset-0 flex items-center justify-center">
-                    {status === 'loading' && <Icon name="lotus" className="w-8 h-8 text-stone-400 animate-spin" />}
+                    {status === 'loading' && <Icon name="lotus" className="w-8 h-8 text-stone-500 animate-spin" />}
                     {status === 'error' && <Icon name="alert-triangle" className="w-8 h-8 text-red-400" />}
                 </div>
             )}
@@ -40,7 +40,7 @@ const Thumbnail = React.memo(({ src, alt, onClick }: { src: string; alt: string;
         <button onClick={onClick} className="relative w-12 h-12 flex-shrink-0 focus:outline-none focus:ring-2 ring-primary rounded-md bg-stone-200">
             {status !== 'loaded' && (
                 <div className="absolute inset-0 flex items-center justify-center">
-                    {status === 'loading' && <Icon name="lotus" className="w-5 h-5 text-stone-400 animate-spin" />}
+                    {status === 'loading' && <Icon name="lotus" className="w-5 h-5 text-stone-500 animate-spin" />}
                 </div>
             )}
             <img
@@ -136,6 +136,7 @@ interface AdminStats {
     books: number;
     pandits: number;
     events: number;
+    products: number;
 }
 
 export const AdminDashboard = ({ t }: AdminDashboardProps) => {
@@ -147,7 +148,7 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
     const [pendingPandits, setPendingPandits] = useState<Pandit[]>([]);
     const [allTemples, setAllTemples] = useState<Temple[]>([]);
     const [users, setUsers] = useState<User[]>([]);
-    const [stats, setStats] = useState<AdminStats | null>(null);
+    const [bookings, setBookings] = useState<Booking[]>([]);
     const [activityLog, setActivityLog] = useState<ActivityLogItem[]>([]);
     const [festivals, setFestivals] = useState<Festival[]>([]);
     const [poojas, setPoojas] = useState<Pooja[]>([]);
@@ -155,6 +156,8 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
     const [books, setBooks] = useState<Book[]>([]);
     const [pandits, setPandits] = useState<Pandit[]>([]);
     const [events, setEvents] = useState<MajorEvent[]>([]);
+    const [products, setProducts] = useState<Product[]>([]);
+    const [stats, setStats] = useState<AdminStats | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [processingId, setProcessingId] = useState<number | null>(null);
 
@@ -177,6 +180,7 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
                 pending_pandits: () => fetchData('pending pandits', () => api.getPendingPandits(currentUser!.token!), setPendingPandits),
                 stats: () => fetchData('stats', () => api.getAdminStats(currentUser!.token!), setStats),
                 users: () => fetchData('users', () => api.getUsersList(currentUser!.token!), setUsers),
+                bookings: () => fetchData('bookings', () => api.getBookings(currentUser!.token!), setBookings),
                 activity_log: () => fetchData('activity log', () => api.getActivityLog(currentUser!.token!), setActivityLog),
                 temples: () => fetchData('temples', () => api.getTemples(Language.EN), (data) => setAllTemples(data.sort((a: Temple, b: Temple) => a.name.localeCompare(b.name)))),
                 festivals: () => fetchData('festivals', () => api.getFestivals(Language.EN), (data) => setFestivals(data.sort((a: Festival, b: Festival) => a.name.localeCompare(b.name)))),
@@ -185,6 +189,7 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
                 books: () => fetchData('books', () => api.getBooks(Language.EN), (data) => setBooks(data.sort((a: Book, b: Book) => a.name.localeCompare(b.name)))),
                 pandits: () => fetchData('pandits', () => api.getPandits(Language.EN), (data) => setPandits(data.sort((a: Pandit, b: Pandit) => a.name.localeCompare(b.name)))),
                 events: () => fetchData('events', () => api.getMajorEvents(Language.EN), (data) => setEvents(data.sort((a: MajorEvent, b: MajorEvent) => a.name.localeCompare(b.name)))),
+                products: () => fetchData('products', () => api.getProducts(Language.EN), (data) => setProducts(data.sort((a: Product, b: Product) => a.name.localeCompare(b.name)))),
             };
             await Promise.all(Object.values(dataFetchers).map(fn => fn()));
         } finally {
@@ -213,6 +218,7 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
                     books: () => fetchData('books', () => api.getBooks(Language.EN), (data) => setBooks(data.sort((a: Book, b: Book) => a.name.localeCompare(b.name)))),
                     pandits: () => fetchData('pandits', () => api.getPandits(Language.EN), (data) => setPandits(data.sort((a: Pandit, b: Pandit) => a.name.localeCompare(b.name)))),
                     events: () => fetchData('events', () => api.getMajorEvents(Language.EN), (data) => setEvents(data.sort((a: MajorEvent, b: MajorEvent) => a.name.localeCompare(b.name)))),
+                    products: () => fetchData('products', () => api.getProducts(Language.EN), (data) => setProducts(data.sort((a: Product, b: Product) => a.name.localeCompare(b.name)))),
                 };
                 const fetcher = dataFetchers[key];
                 if (fetcher) {
@@ -260,7 +266,7 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
     };
 
     // --- Generic Item Handlers ---
-    const handleItemSubmit = (type: 'pooja' | 'yatra' | 'book' | 'festival' | 'pandit' | 'event' | 'temple') => async (itemData: any) => {
+    const handleItemSubmit = (type: 'pooja' | 'yatra' | 'book' | 'festival' | 'pandit' | 'event' | 'temple' | 'product') => async (itemData: any) => {
         if (!currentUser?.token) return;
         try {
             let result;
@@ -274,6 +280,7 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
                 case 'pandit': result = isUpdate ? await api.updatePandit(itemData, currentUser.token) : await api.addPandit(itemData, currentUser.token); break;
                 case 'event': result = isUpdate ? await api.updateEvent(itemData, currentUser.token) : await api.addEvent(itemData, currentUser.token); break;
                 case 'temple': result = isUpdate ? await api.updateTemple(itemData.id, itemData, currentUser.token) : await api.addTempleDirectly(itemData, currentUser.token); break;
+                case 'product': result = isUpdate ? await api.updateProduct(itemData, currentUser.token) : await api.addProduct(itemData, currentUser.token); break;
             }
 
             addToast(result.message, 'success');
@@ -283,7 +290,7 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
         }
     };
 
-    const handleItemDelete = (type: 'pooja' | 'yatra' | 'book' | 'festival' | 'pandit' | 'event' | 'temple') => async (item: { id: number, name: string }) => {
+    const handleItemDelete = (type: 'pooja' | 'yatra' | 'book' | 'festival' | 'pandit' | 'event' | 'temple' | 'product') => async (item: { id: number, name: string }) => {
         if (!currentUser?.token) return;
         openModal('confirmation', {
             title: t.confirmDeleteTitle,
@@ -298,6 +305,7 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
                         case 'pandit': await api.deletePandit(item.id!, currentUser.token!); break;
                         case 'event': await api.deleteEvent(item.id!, currentUser.token!); break;
                         case 'temple': await api.deleteTemple(item.id!, currentUser.token!); break;
+                        case 'product': await api.deleteProduct(item.id!, currentUser.token!); break;
                     }
                     addToast(`'${item.name}' deleted.`, 'success');
                     closeModal();
@@ -358,6 +366,7 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
                     <StatCard title="Pandits" value={stats?.pandits ?? '...'} icon={<Icon name="user-circle" className="h-6 w-6" />} />
                     <StatCard title="Books" value={stats?.books ?? '...'} icon={<Icon name="book-open" className="h-6 w-6" />} />
                     <StatCard title="Festivals" value={stats?.festivals ?? '...'} icon={<Icon name="calendar" className="h-6 w-6" />} />
+                    <StatCard title="Mart Items" value={stats?.products ?? '...'} icon={<Icon name="shopping-bag" className="h-6 w-6" />} />
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
@@ -408,12 +417,13 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
 
                         {/* Content Management Tables */}
                         <ManagementTable<Temple> title="Temple Management" icon={<Icon name="temple" className="w-7 h-7 mr-3" />} data={allTemples} isLoading={isLoading} columns={[{ header: 'Name', accessor: (i) => i.name }, { header: 'Location', accessor: (i) => i.location }, { header: 'Deity', accessor: (i) => i.deity }]} onAddItem={() => openModal('uploadTemple', { onSubmit: handleItemSubmit('temple'), t, title: t.addTemple, buttonText: t.addTemple })} onEditItem={(item) => openModal('uploadTemple', { initialData: item, onSubmit: handleItemSubmit('temple'), t, title: t.editTemple, buttonText: t.saveChanges })} onDeleteItem={handleItemDelete('temple')} onManagePoojas={(item) => openModal('manageTemplePoojas', { temple: item })} addItemText={t.addTemple} />
-                        <ManagementTable<Pooja> title="Pooja Management" icon={<Icon name="bell" className="w-7 h-7 mr-3" />} data={poojas} isLoading={isLoading} columns={[{ header: 'Name', accessor: (i) => i.name }, { header: 'Cost', accessor: (i) => `₹${i.cost}` }, { header: 'Duration', accessor: (i) => i.duration }]} onAddItem={() => openModal('poojaAdmin', { onSubmit: handleItemSubmit('pooja'), t })} onEditItem={(item) => openModal('poojaAdmin', { initialData: item, onSubmit: handleItemSubmit('pooja'), t })} onDeleteItem={handleItemDelete('pooja')} addItemText={t.addPooja} />
+                        <ManagementTable<Pooja> title="Pooja Management" icon={<Icon name="bell" className="w-7 h-7 mr-3" />} data={poojas} isLoading={isLoading} columns={[{ header: 'Name', accessor: (i) => i.name }, { header: 'Cost', accessor: (i) => `?${i.cost}` }, { header: 'Duration', accessor: (i) => i.duration }]} onAddItem={() => openModal('poojaAdmin', { onSubmit: handleItemSubmit('pooja'), t })} onEditItem={(item) => openModal('poojaAdmin', { initialData: item, onSubmit: handleItemSubmit('pooja'), t })} onDeleteItem={handleItemDelete('pooja')} addItemText={t.addPooja} />
                         <ManagementTable<Yatra> title="Yatra Management" icon={<Icon name="compass" className="w-7 h-7 mr-3" />} data={yatras} isLoading={isLoading} columns={[{ header: 'Name', accessor: (i) => i.name }, { header: 'Duration', accessor: (i) => `${i.durationDays} Days` }, { header: 'Group Size', accessor: (i) => i.groupSize }]} onAddItem={() => openModal('yatraAdmin', { onSubmit: handleItemSubmit('yatra'), t })} onEditItem={(item) => openModal('yatraAdmin', { initialData: item, onSubmit: handleItemSubmit('yatra'), t })} onDeleteItem={handleItemDelete('yatra')} addItemText={t.addYatra} />
                         <ManagementTable<MajorEvent> title="Event Management" icon={<Icon name="users-group" className="w-7 h-7 mr-3" />} data={events} isLoading={isLoading} columns={[{ header: 'Name', accessor: (i) => i.name }, { header: 'Dates', accessor: (i) => i.dates }, { header: 'Location', accessor: (i) => i.location }]} onAddItem={() => openModal('eventAdmin', { onSubmit: handleItemSubmit('event'), t })} onEditItem={(item) => openModal('eventAdmin', { initialData: item, onSubmit: handleItemSubmit('event'), t })} onDeleteItem={handleItemDelete('event')} addItemText={t.addEvent} />
                         <ManagementTable<Pandit> title="Pandit Management" icon={<Icon name="user-circle" className="w-7 h-7 mr-3" />} data={pandits} isLoading={isLoading} columns={[{ header: 'Name', accessor: (i) => i.name }, { header: 'Location', accessor: (i) => i.location }, { header: 'Specialization', accessor: (i) => i.specialization }]} onAddItem={() => openModal('panditAdmin', { onSubmit: handleItemSubmit('pandit'), events, t })} onEditItem={(item) => openModal('panditAdmin', { initialData: item, onSubmit: handleItemSubmit('pandit'), events, t })} onDeleteItem={handleItemDelete('pandit')} addItemText={t.addPandit} />
                         <ManagementTable<Book> title="Book Management" icon={<Icon name="book-open" className="w-7 h-7 mr-3" />} data={books} isLoading={isLoading} columns={[{ header: 'Name', accessor: (i) => i.name }, { header: 'Description', accessor: (i) => <p className="line-clamp-2">{i.description}</p> }]} onAddItem={() => openModal('bookAdmin', { onSubmit: handleItemSubmit('book'), t })} onEditItem={(item) => openModal('bookAdmin', { initialData: item, onSubmit: handleItemSubmit('book'), t })} onDeleteItem={handleItemDelete('book')} addItemText={t.addBook} />
                         <ManagementTable<Festival> title="Festival Management" icon={<Icon name="calendar" className="w-7 h-7 mr-3" />} data={festivals} isLoading={isLoading} columns={[{ header: 'Name', accessor: (i) => i.name }, { header: 'Date', accessor: (i) => i.date }]} onAddItem={() => openModal('festivalAdmin', { onSubmit: handleItemSubmit('festival'), t })} onEditItem={(item) => openModal('festivalAdmin', { initialData: item, onSubmit: handleItemSubmit('festival'), t })} onDeleteItem={handleItemDelete('festival')} addItemText={t.addFestival} />
+                        <ManagementTable<Product> title="Dharma Mart Management" icon={<Icon name="shopping-bag" className="w-7 h-7 mr-3" />} data={products} isLoading={isLoading} columns={[{ header: 'Name', accessor: (i) => i.name }, { header: 'Price', accessor: (i) => `₹${i.price}` }, { header: 'Category', accessor: (i) => i.type }]} onAddItem={() => openModal('productAdmin', { onSubmit: handleItemSubmit('product') })} onEditItem={(item) => openModal('productAdmin', { initialData: item, onSubmit: handleItemSubmit('product') })} onDeleteItem={handleItemDelete('product')} addItemText="Add Product" />
 
                     </div>
 
@@ -443,7 +453,7 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
                                         <button
                                             onClick={() => handleUserDelete(user)}
                                             disabled={user.id === currentUser.id}
-                                            className="text-red-600 hover:text-red-800 p-2 disabled:text-stone-400 disabled:cursor-not-allowed"
+                                            className="text-red-600 hover:text-red-800 p-2 disabled:text-stone-500 disabled:cursor-not-allowed"
                                             aria-label={`Delete ${user.name}`}
                                             title={user.id === currentUser.id ? "Cannot delete yourself" : `Delete ${user.name}`}
                                         >
@@ -470,6 +480,31 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
                                     <ActivityLogItemComponent key={item.id} item={item} />
                                 )) : (
                                     <p className="text-center py-8 text-stone-500">No recent activity.</p>
+                                )}
+                            </div>
+                        </div>
+                        {/* Recent Bookings & Orders */}
+                        <div className="bg-white p-8 rounded-xl shadow-lg mt-12">
+                            <h2 className="text-2xl font-bold font-heading mb-6 flex items-center"><Icon name="shopping-bag" className="w-7 h-7 mr-3" />Recent Orders & Bookings</h2>
+                            <div className="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+                                {isLoading ? <p>Loading...</p> : bookings.length > 0 ? bookings.slice().reverse().map(booking => (
+                                    <div key={booking.id} className="flex flex-col p-4 border rounded-lg bg-stone-50 border-l-4 border-l-amber-500">
+                                        <div className="flex justify-between items-start">
+                                            <div>
+                                                <h3 className="text-lg font-bold text-stone-800 capitalize">{booking.type} - {booking.itemName}</h3>
+                                                <p className="text-sm text-stone-500">Booking ID: #{booking.id} • User ID: {booking.userId}</p>
+                                                <p className="text-sm text-stone-600 mt-1">
+                                                    Status: <span className="font-semibold">{booking.status}</span>
+                                                    {booking.type === 'mart' && booking.details?.quantity && ` • Quantity: ${booking.details.quantity}`}
+                                                </p>
+                                            </div>
+                                            <div className="text-right">
+                                                <span className="text-lg font-bold text-amber-600">₹{booking.cost}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )) : (
+                                    <p className="text-center py-8 text-stone-500">No recent orders.</p>
                                 )}
                             </div>
                         </div>

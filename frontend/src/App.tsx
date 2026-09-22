@@ -50,6 +50,11 @@ const RestorationSanctuary = React.lazy(() => import('./components/RestorationSa
 const RestorationSubmission = React.lazy(() => import('./components/RestorationSubmission').then(m => ({ default: m.RestorationSubmission })));
 const DivyaMarga = React.lazy(() => import('./components/DivyaMarga').then(m => ({ default: m.DivyaMarga })));
 const MeditationZone = React.lazy(() => import('./components/MeditationZone').then(m => ({ default: m.MeditationZone })));
+const CosmosView = React.lazy(() => import('./components/CosmosView').then(m => ({ default: m.CosmosView })));
+const DharmaMart = React.lazy(() => import('./components/DharmaMart').then(m => ({ default: m.DharmaMart })));
+const VedasView = React.lazy(() => import('./components/VedasView').then(m => ({ default: m.VedasView })));
+const ExploreView = React.lazy(() => import('./components/ExploreView').then(m => ({ default: m.ExploreView })));
+const DocsView = React.lazy(() => import('./components/DocsView').then(m => ({ default: m.DocsView })));
 
 import { SubscreenLoader, IshtaDevataModal } from './components/SubscreenLoader';
 
@@ -100,6 +105,7 @@ export const App = () => {
   const { modalType, modalProps, openModal, closeModal } = useModal();
   const { addToast } = useToast();
   const { view, id } = useHashRouter();
+
   const [showSplash, setShowSplash] = React.useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [showWelcome, setShowWelcome] = useState(() => !localStorage.getItem('dharmasetu_onboarded'));
@@ -331,7 +337,8 @@ export const App = () => {
   }, []);
 
   const setView = useCallback((newView: View, newId?: string | number) => {
-    window.location.hash = newId ? `${newView}/${newId}` : newView;
+    const clean = newView === 'home' || !newView ? 'home' : newView;
+    window.location.hash = newId ? `#/${clean}/${newId}` : `#/${clean}`;
   }, []);
 
   useEffect(() => {
@@ -609,15 +616,7 @@ export const App = () => {
       case 'chakraSanctuary':
         return <ChakraSanctuary user={currentUser} t={t} />;
       case 'yatraPlanner':
-        return <YatraPlannerView
-          t={t}
-          language={language}
-          yatraPlan={yatraPlan}
-          setYatraPlan={setYatraPlan}
-          toggleInYatraPlan={toggleInYatraPlan}
-          settings={yatraPlanSettings}
-          setSettings={setYatraPlanSettings}
-        />;
+        return <YatraPlannerView t={t} language={language} />;
       case 'satsang':
         if (!currentUser) {
           return <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
@@ -636,21 +635,33 @@ export const App = () => {
       case 'bookReader':
         return <BookReader bookId={id!} t={t} language={language} />;
       case 'settings':
-        return currentUser ? <SettingsView user={currentUser} t={t} setLang={setLanguage} currentLang={language} tasks={tasks} deleteTask={handleDeleteTask} categories={categories} addCategory={addCategory} updateCategory={updateCategory} deleteCategory={deleteCategory} notificationPermission={notificationPermission} requestNotificationPermission={requestNotificationPermission} /> : <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
+        return currentUser ? <SettingsView user={currentUser} t={t} setLang={setLanguage} currentLang={language} /> : <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
       case 'dashboard':
         return currentUser?.role === 'admin' ? <AdminDashboard t={t} /> : <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
       case 'savedInsights':
         return currentUser ? <SavedInsights t={t} /> : <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
       case 'stateSanctuary':
-        return <StateSanctuary t={t} language={language} onNavigate={setView} userLocation={userLocation} />;
+        return <StateSanctuary t={t} language={language} onNavigate={setView} />;
       case 'restorationSanctuary':
         return <RestorationSanctuary t={t} language={language} onNavigate={setView} onDonate={(temple) => openModal('donation', { temple })} openModal={openModal} />;
       case 'restorationSubmission':
         return <RestorationSubmission t={t} language={language} onNavigate={setView} onSubmit={handleTempleSubmission} />;
       case 'divyaMarga':
-        return <DivyaMarga t={t} language={language} onNavigate={setView} openModal={openModal} />;
+        return <DivyaMarga t={t} language={language} onNavigate={setView} openModal={openModal} initialTab={id === 'sadhana' ? 'sadhana' : id === 'bookings' ? 'bookings' : 'explore'} />;
       case 'meditationZone':
         return <MeditationZone t={t} />;
+      case 'cosmos':
+        return <CosmosView t={t} />;
+      case 'mart':
+        return <DharmaMart t={t} language={language} />;
+      case 'library':
+        return <VedasView t={t} />;
+      case 'explore':
+        return <ExploreView t={t} />;
+      case 'nearby':
+        return <NearbyView t={t} language={language} {...yatraPlanProps} />;
+      case 'docs':
+        return <DocsView t={t} initialDocId={id} />;
       default:
         return <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
     }
@@ -694,6 +705,8 @@ export const App = () => {
         <Header
           currentUser={currentUser}
           t={t}
+          currentLang={language}
+          setLang={setLanguage}
           onMenuClick={() => setIsSidebarOpen(true)}
           onUserClick={() => setView('settings')}
           onLoginClick={() => openModal('login')}
@@ -715,7 +728,11 @@ export const App = () => {
                       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                       className="h-full"
                     >
-                      {isTransitioning ? <SubscreenLoader /> : renderView()}
+                      {isTransitioning ? (
+                        <div onClick={() => setIsTransitioning(false)} className="cursor-pointer" title="Click to continue">
+                          <SubscreenLoader />
+                        </div>
+                      ) : renderView()}
                     </motion.div>
                   </AnimatePresence>
               </Suspense>

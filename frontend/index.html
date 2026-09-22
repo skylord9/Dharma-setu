@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=Orbitron:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -39,103 +39,113 @@
     :root {
       --font-sans: 'Inter', sans-serif;
       --font-serif: 'Playfair Display', serif;
-      --font-heading: 'Playfair Display', serif;
+      --font-heading: 'Orbitron', 'Inter', sans-serif;
       --font-kid-friendly: 'Baloo 2', cursive;
+      --font-futuristic: 'Orbitron', 'Inter', sans-serif;
 
-      /* Default Theme: Sahasrara (Spiritual Paper) */
-      --color-primary-val: 180 83 9;
-      /* Burnt Orange / Saffron */
-      --color-secondary-val: 217 119 6;
-      /* Amber */
-      --color-text-base-val: 28 25 23;
-      /* stone-900 */
-      --color-text-muted-val: 120 113 108;
-      /* stone-500 */
-      --color-main-bg-val: 253 252 246;
-      /* Warm Paper */
-      --background-image: url('https://www.transparenttextures.com/patterns/asanoha.png');
-      --background-opacity: 0.1;
+      /* Default Theme: Neo-Vedic Dark Cosmos */
+      --color-primary-val: 245 158 11;
+      /* Amber-Gold */
+      --color-secondary-val: 234 88 12;
+      /* Deep Orange */
+      --color-accent-val: 139 92 246;
+      /* Violet */
+      --color-text-base-val: 237 233 225;
+      /* Warm Light */
+      --color-text-muted-val: 156 148 139;
+      /* Stone-400 */
+      --color-main-bg-val: 8 8 16;
+      /* Deep Cosmic Black */
+      --color-surface-val: 16 16 28;
+      /* Elevated Surface */
+      --color-card-val: 20 20 35;
+      /* Card Background */
+      --background-image: none;
+      --background-opacity: 0;
 
       --bg-start-val: var(--color-main-bg-val);
 
+      /* Neon Glow Colors */
+      --neon-primary: rgba(245, 158, 11, 0.6);
+      --neon-secondary: rgba(234, 88, 12, 0.5);
+      --neon-accent: rgba(139, 92, 246, 0.5);
+
       /* Sidebar colors */
-      --color-sidebar-val: 23 23 23;
-      /* neutral-900 */
-      --color-sidebar-text-val: 229 231 235;
-      /* gray-200 */
+      --color-sidebar-val: 10 10 20;
+      --color-sidebar-text-val: 200 196 190;
       --color-sidebar-text-hover-val: 255 255 255;
-      --color-sidebar-active-val: 0 0 0;
+      --color-sidebar-active-val: 16 16 28;
       --color-sidebar-active-text-val: var(--color-primary-val);
     }
 
     .theme-sahasrara {
-      --color-primary-val: 180 83 9;
-      --color-secondary-val: 217 119 6;
-      --color-text-base-val: 28 25 23;
-      --color-text-muted-val: 120 113 108;
-      --color-main-bg-val: 253 252 246;
-      --background-image: url('https://www.transparenttextures.com/patterns/asanoha.png');
-      --background-opacity: 0.1;
+      --color-primary-val: 245 158 11;
+      --color-secondary-val: 234 88 12;
+      --color-accent-val: 168 85 247;
+      --color-text-base-val: 237 233 225;
+      --color-text-muted-val: 156 148 139;
+      --color-main-bg-val: 8 8 16;
+      --neon-primary: rgba(245, 158, 11, 0.6);
     }
 
     .theme-ajna {
-      --color-primary-val: 79 70 229;
-      --color-secondary-val: 34 211 238;
-      --color-text-base-val: 30 41 59;
-      --color-text-muted-val: 71 85 105;
-      --color-main-bg-val: 245 247 254;
-      --background-image: url('https://www.transparenttextures.com/patterns/subtle-prism.png');
-      --background-opacity: 0.15;
+      --color-primary-val: 129 120 255;
+      --color-secondary-val: 56 189 248;
+      --color-accent-val: 192 132 252;
+      --color-text-base-val: 226 232 240;
+      --color-text-muted-val: 148 163 184;
+      --color-main-bg-val: 8 8 22;
+      --neon-primary: rgba(129, 120, 255, 0.6);
     }
 
     .theme-vishuddha {
-      --color-primary-val: 37 99 235;
-      --color-secondary-val: 132 204 22;
-      --color-text-base-val: 28 36 51;
-      --color-text-muted-val: 63 76 95;
-      --color-main-bg-val: 240 249 255;
-      --background-image: url('https://www.transparenttextures.com/patterns/wavecut.png');
-      --background-opacity: 0.1;
+      --color-primary-val: 56 189 248;
+      --color-secondary-val: 74 222 128;
+      --color-accent-val: 96 165 250;
+      --color-text-base-val: 224 242 254;
+      --color-text-muted-val: 125 180 220;
+      --color-main-bg-val: 6 10 20;
+      --neon-primary: rgba(56, 189, 248, 0.6);
     }
 
     .theme-anahata {
-      --color-primary-val: 34 197 94;
-      --color-secondary-val: 244 114 182;
-      --color-text-base-val: 27 41 33;
-      --color-text-muted-val: 64 81 70;
-      --color-main-bg-val: 240 253 244;
-      --background-image: url('https://www.transparenttextures.com/patterns/leaves.png');
-      --background-opacity: 0.08;
+      --color-primary-val: 74 222 128;
+      --color-secondary-val: 251 113 133;
+      --color-accent-val: 52 211 153;
+      --color-text-base-val: 220 252 231;
+      --color-text-muted-val: 110 190 140;
+      --color-main-bg-val: 6 14 10;
+      --neon-primary: rgba(74, 222, 128, 0.6);
     }
 
     .theme-manipura {
-      --color-primary-val: 234 179 8;
-      --color-secondary-val: 239 68 68;
-      --color-text-base-val: 51 44 28;
-      --color-text-muted-val: 87 79 63;
-      --color-main-bg-val: 255 251 235;
-      --background-image: url('https://www.transparenttextures.com/patterns/inspiration-geometry.png');
-      --background-opacity: 0.1;
+      --color-primary-val: 250 204 21;
+      --color-secondary-val: 248 113 113;
+      --color-accent-val: 253 224 71;
+      --color-text-base-val: 254 249 195;
+      --color-text-muted-val: 180 166 100;
+      --color-main-bg-val: 12 10 6;
+      --neon-primary: rgba(250, 204, 21, 0.6);
     }
 
     .theme-swadhisthana {
-      --color-primary-val: 249 115 22;
-      --color-secondary-val: 59 130 246;
-      --color-text-base-val: 51 38 28;
-      --color-text-muted-val: 87 72 63;
-      --color-main-bg-val: 255 247 237;
-      --background-image: url('https://www.transparenttextures.com/patterns/otis-redding.png');
-      --background-opacity: 0.2;
+      --color-primary-val: 251 146 60;
+      --color-secondary-val: 96 165 250;
+      --color-accent-val: 253 186 116;
+      --color-text-base-val: 255 237 213;
+      --color-text-muted-val: 170 130 90;
+      --color-main-bg-val: 14 10 6;
+      --neon-primary: rgba(251, 146, 60, 0.6);
     }
 
     .theme-muladhara {
-      --color-primary-val: 220 38 38;
-      --color-secondary-val: 245 158 11;
-      --color-text-base-val: 51 28 28;
-      --color-text-muted-val: 87 63 63;
-      --color-main-bg-val: 254 242 242;
-      --background-image: url('https://www.transparenttextures.com/patterns/rocky-wall.png');
-      --background-opacity: 0.08;
+      --color-primary-val: 248 113 113;
+      --color-secondary-val: 251 191 36;
+      --color-accent-val: 252 165 165;
+      --color-text-base-val: 254 226 226;
+      --color-text-muted-val: 180 100 100;
+      --color-main-bg-val: 16 6 6;
+      --neon-primary: rgba(248, 113, 113, 0.6);
     }
 
 
@@ -229,7 +239,138 @@
     }
 
     .hero-bg-image {
-      background-image: url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1920&auto=format&fit=crop');
+      background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1920&auto=format&fit=crop');
+    }
+
+    /* Futuristic Utility Classes */
+    .font-futuristic {
+      font-family: var(--font-futuristic);
+    }
+
+    .neo-glass {
+      background: rgba(16, 16, 28, 0.7);
+      backdrop-filter: blur(24px) saturate(1.4);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .neo-glass-light {
+      background: rgba(20, 20, 35, 0.5);
+      backdrop-filter: blur(20px) saturate(1.3);
+      -webkit-backdrop-filter: blur(20px) saturate(1.3);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .holo-border {
+      border: 1px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+    }
+
+    .holo-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.4), rgba(139,92,246,0.3), rgba(56,189,248,0.3), rgba(245,158,11,0.4));
+      background-size: 300% 300%;
+      animation: holo-shift 6s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes holo-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .scanner-line {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scanner-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,158,11,0.6), transparent);
+      animation: scanner-sweep 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scanner-sweep {
+      0% { left: -60%; }
+      100% { left: 100%; }
+    }
+
+    .cyber-card {
+      background: rgba(20, 20, 35, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .cyber-card::before,
+    .cyber-card::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      pointer-events: none;
+      transition: all 0.4s ease;
+    }
+
+    .cyber-card::before {
+      top: 8px;
+      left: 8px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .cyber-card::after {
+      bottom: 8px;
+      right: 8px;
+      border-left: none;
+      border-top: none;
+    }
+
+    .cyber-card:hover {
+      border-color: rgba(245, 158, 11, 0.3);
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.1), inset 0 0 20px rgba(245, 158, 11, 0.03);
+    }
+
+    .cyber-card:hover::before,
+    .cyber-card:hover::after {
+      width: 30px;
+      height: 30px;
+      border-color: rgba(245, 158, 11, 0.6);
+    }
+
+    /* Sacred Grid Pattern */
+    .sacred-grid-bg {
+      background-image:
+        linear-gradient(rgba(245, 158, 11, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    .animate-pulse-ring {
+      animation: pulse-ring 2s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
 
     /* Animations */
@@ -490,12 +631,14 @@
 
     /* AI Guru Chat Bubbles */
     .ai-guru-chat-bubble-user {
-      background-color: rgb(var(--color-primary-val));
+      background: linear-gradient(135deg, rgba(var(--color-primary-val), 0.9), rgba(var(--color-secondary-val), 0.9));
       color: white;
+      border: 1px solid rgba(var(--color-primary-val), 0.3);
     }
 
     .ai-guru-chat-bubble-guru {
-      background-color: #e5e7eb;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: rgb(var(--color-text-base-val));
     }
 
@@ -592,11 +735,11 @@
 
     /* Skeleton Loader */
     .skeleton-bg {
-      background-color: #e5e7eb;
+      background-color: rgba(255, 255, 255, 0.05);
     }
 
     .skeleton-bg-darker {
-      background-color: #d1d5db;
+      background-color: rgba(255, 255, 255, 0.08);
     }
 
     /* Chakra Sanctuary */
@@ -705,8 +848,8 @@
     /* Vedas & Knowledge View */
     .vedas-view-container,
     .knowledge-hub-container {
-      background: radial-gradient(circle, #fffbeb, #fef3c7);
-      color: #78350f;
+      background: radial-gradient(circle at 50% 0%, rgba(var(--color-primary-val), 0.08), rgb(var(--color-main-bg-val)) 70%);
+      color: rgb(var(--color-text-base-val));
     }
 
     .vedas-main-title,
@@ -715,10 +858,10 @@
     }
 
     .veda-card {
-      background-color: rgba(255, 255, 255, 0.6);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(120, 53, 15, 0.2);
-      box-shadow: 0 8px 32px 0 rgba(120, 53, 15, 0.1);
+      background-color: rgba(20, 20, 35, 0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
     }
 
     .veda-card-icon {
@@ -726,14 +869,16 @@
     }
 
     .veda-card-button {
-      background-color: #fff;
-      border: 1px solid #d4af37;
-      color: #78350f;
+      background-color: rgba(var(--color-primary-val), 0.1);
+      border: 1px solid rgba(var(--color-primary-val), 0.3);
+      color: rgb(var(--color-primary-val));
     }
 
     .veda-card-button:hover {
-      background-color: #d4af37;
-      color: #fff;
+      background-color: rgba(var(--color-primary-val), 0.2);
+      border-color: rgba(var(--color-primary-val), 0.5);
+      color: rgb(var(--color-text-base-val));
+      box-shadow: 0 0 15px rgba(var(--color-primary-val), 0.2);
     }
 
     .toggle-switch-vedas {
@@ -782,13 +927,15 @@
     }
 
     .accordion-item {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(5px);
+      background: rgba(20, 20, 35, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       transition: all 0.3s ease-in-out;
     }
 
     .accordion-item.open {
-      background: rgba(255, 255, 255, 1);
+      background: rgba(25, 25, 42, 0.9);
+      border-color: rgba(var(--color-primary-val), 0.15);
     }
 
     .accordion-header {
@@ -816,12 +963,13 @@
     }
 
     .daily-wisdom-card {
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: blur(10px);
+      background: rgba(20, 20, 35, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .book-entry-card {
-      background-color: #fefcf5;
+      background-color: rgba(20, 20, 35, 0.6);
     }
 
     .mandala-icon {

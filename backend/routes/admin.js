@@ -2,6 +2,7 @@ import express from 'express';
 import joi from 'joi';
 import { authenticate, authorize } from './middleware/auth.js';
 import db from '../db.js';
+import { usersRepo, bookingsRepo, activityRepo } from '../repositories/index.js';
 import { standardResponse, errorResponse } from '../middleware/responseHandler.js';
 import { validateRequest } from '../middleware/validator.js';
 import logger from '../logger.js';
@@ -22,35 +23,30 @@ const updateRoleSchema = joi.object({
 router.use(authenticate);
 router.use(authorize(['admin']));
 
-// GET all users
+// GET all users — uses repository for PG compatibility
 router.get('/users', async (req, res, next) => {
     try {
-        const users = await db.read('users.json');
-        // Return user data without password hashes
-        const usersWithoutPasswords = users.map(u => {
-            const { password, passwordHash, ...userWithoutPassword } = u;
-            return userWithoutPassword;
-        });
-        return standardResponse(res, 200, usersWithoutPasswords);
+        const users = await usersRepo.listAll();
+        return standardResponse(res, 200, users);
     } catch (error) {
         next(error);
     }
 });
 
-// GET activity log
+// GET activity log — uses repository for PG compatibility
 router.get('/activity-log', async (req, res, next) => {
     try {
-        const logs = await db.read('activity_log.json');
-        return standardResponse(res, 200, (logs || []).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)));
+        const logs = await activityRepo.listAll();
+        return standardResponse(res, 200, logs);
     } catch (error) {
         next(error);
     }
 });
 
-// GET all bookings
+// GET all bookings — uses repository for PG compatibility
 router.get('/bookings', async (req, res, next) => {
     try {
-        const bookings = await db.read('bookings.json');
+        const bookings = await bookingsRepo.listAll();
         return standardResponse(res, 200, bookings);
     } catch (error) {
         next(error);
@@ -61,16 +57,16 @@ router.get('/bookings', async (req, res, next) => {
 router.get('/stats', async (req, res, next) => {
     try {
         const [users, bookings, temples, poojas, yatras, events, pandits, books, festivals, products] = await Promise.all([
-            db.read('users.json'),
-            db.read('bookings.json'),
-            db.read('temples.json'),
-            db.read('poojas.json'),
-            db.read('yatras.json'),
-            db.read('events.json'),
-            db.read('pandits.json'),
-            db.read('books.json'),
-            db.read('festivals.json'),
-            db.read('products.json')
+            db.read('users'),
+            db.read('bookings'),
+            db.read('temples'),
+            db.read('poojas'),
+            db.read('yatras'),
+            db.read('events'),
+            db.read('pandits'),
+            db.read('books'),
+            db.read('festivals'),
+            db.read('products'),
         ]);
 
         return standardResponse(res, 200, {
@@ -93,7 +89,7 @@ router.get('/stats', async (req, res, next) => {
 // GET pending temples
 router.get('/pending-temples', async (req, res, next) => {
     try {
-        const temples = await db.read('pending_temples.json');
+        const temples = await db.read('pending_temples');
         return standardResponse(res, 200, temples);
     } catch (error) {
         next(error);
@@ -103,7 +99,7 @@ router.get('/pending-temples', async (req, res, next) => {
 // GET pending pandits
 router.get('/pending-pandits', async (req, res, next) => {
     try {
-        const pandits = await db.read('pending_pandits.json');
+        const pandits = await db.read('pending_pandits');
         return standardResponse(res, 200, pandits);
     } catch (error) {
         next(error);
@@ -114,18 +110,35 @@ router.get('/pending-pandits', async (req, res, next) => {
 router.post('/process-temple', validateRequest(processTempleSchema), async (req, res, next) => {
     const { templeId, status } = req.body;
     try {
-        let pending = await db.read('pending_temples.json');
+        let pending = await db.read('pending_temples');
         const submission = pending.find(t => t.id === templeId);
         if (!submission) return errorResponse(res, 404, 'Submission not found');
 
         pending = pending.filter(t => t.id !== templeId);
-        await db.write('pending_temples.json', pending);
+        await db.write('pending_temples', pending);
 
         if (status === 'approved') {
             const { submittedBy, status: _, ...newTemple } = submission;
-            await db.insert('temples.json', newTemple);
+            await db.insert('temples', newTemple);
+
+            await activityRepo.insert({
+                type: 'approval',
+                message: `Temple "${newTemple.name}" approved and published`,
+                userId: req.user.id,
+                userName: req.user.name,
+                timestamp: new Date().toISOString(),
+            });
+
             return standardResponse(res, 200, null, 'Temple approved and added successfully');
         } else {
+            await activityRepo.insert({
+                type: 'rejection',
+                message: `Temple submission "${submission.name}" rejected`,
+                userId: req.user.id,
+                userName: req.user.name,
+                timestamp: new Date().toISOString(),
+            });
+
             return standardResponse(res, 200, null, 'Temple submission rejected');
         }
     } catch (error) {
@@ -133,13 +146,21 @@ router.post('/process-temple', validateRequest(processTempleSchema), async (req,
     }
 });
 
-// Update user role
+// Update user role — uses repository for PG compatibility
 router.put('/users/:id/role', validateRequest(updateRoleSchema), async (req, res, next) => {
     const { role } = req.body;
     const userId = parseInt(req.params.id);
     try {
-        const updatedUser = await db.update('users.json', userId, { role });
+        const updatedUser = await usersRepo.setRole(userId, role);
         if (!updatedUser) return errorResponse(res, 404, 'User not found');
+
+        await activityRepo.insert({
+            type: 'role_change',
+            message: `Role for ${updatedUser.name} updated to ${role}`,
+            userId: req.user.id,
+            userName: req.user.name,
+            timestamp: new Date().toISOString(),
+        });
 
         return standardResponse(res, 200, null, `Role for ${updatedUser.name} updated to ${role}`);
     } catch (error) {
@@ -148,15 +169,14 @@ router.put('/users/:id/role', validateRequest(updateRoleSchema), async (req, res
 });
 
 const cascadeDeleteUserData = async (userId) => {
-    // Fixed: correct collection names (was referencing missing chat_messages.json)
     const collections = [
-        'bookings.json',
-        'activity_log.json',
-        'satsang_messages.json',
-        'posts.json',
-        'user_preferences.json',
-        'bookmarks.json',
-        'chat_history.json',
+        'bookings',
+        'activity_log',
+        'satsang_messages',
+        'posts',
+        'user_preferences',
+        'bookmarks',
+        'chat_history',
     ];
     for (const collection of collections) {
         try {
@@ -177,12 +197,20 @@ const cascadeDeleteUserData = async (userId) => {
 router.delete('/users/:id', async (req, res, next) => {
     const userId = parseInt(req.params.id);
     try {
-        const user = await db.findOne('users.json', u => u.id === userId);
+        const user = await usersRepo.findById(userId);
         if (!user) return errorResponse(res, 404, 'User not found');
 
         await cascadeDeleteUserData(userId);
+        await usersRepo.deleteById(userId);
 
-        await db.delete('users.json', userId);
+        await activityRepo.insert({
+            type: 'deletion',
+            message: `User ${user.name} and all associated data deleted`,
+            userId: req.user.id,
+            userName: req.user.name,
+            timestamp: new Date().toISOString(),
+        });
+
         return standardResponse(res, 200, null, `User ${user.name} and all associated data deleted successfully`);
     } catch (error) {
         next(error);
@@ -193,14 +221,22 @@ router.delete('/users/:id', async (req, res, next) => {
 router.post('/approve-pandit/:id', async (req, res, next) => {
     const panditId = parseInt(req.params.id);
     try {
-        const pending = await db.read('pending_pandits.json');
+        const pending = await db.read('pending_pandits');
         const pandit = pending.find(p => p.id === panditId);
         if (!pandit) return errorResponse(res, 404, 'Pending pandit not found');
 
         const newPending = pending.filter(p => p.id !== panditId);
-        await db.write('pending_pandits.json', newPending);
+        await db.write('pending_pandits', newPending);
 
-        await db.insert('pandits.json', { ...pandit, status: 'verified', rating: 4.5 });
+        await db.insert('pandits', { ...pandit, status: 'verified', rating: 4.5 });
+
+        await activityRepo.insert({
+            type: 'approval',
+            message: `Pandit ${pandit.name} approved and verified`,
+            userId: req.user.id,
+            userName: req.user.name,
+            timestamp: new Date().toISOString(),
+        });
 
         return standardResponse(res, 200, null, 'Pandit approved and verified');
     } catch (error) {
@@ -212,9 +248,18 @@ router.post('/approve-pandit/:id', async (req, res, next) => {
 router.post('/reject-pandit/:id', async (req, res, next) => {
     const panditId = parseInt(req.params.id);
     try {
-        const pending = await db.read('pending_pandits.json');
+        const pending = await db.read('pending_pandits');
         const newPending = pending.filter(p => p.id !== panditId);
-        await db.write('pending_pandits.json', newPending);
+        await db.write('pending_pandits', newPending);
+
+        await activityRepo.insert({
+            type: 'rejection',
+            message: `Pandit registration (ID: ${panditId}) rejected`,
+            userId: req.user.id,
+            userName: req.user.name,
+            timestamp: new Date().toISOString(),
+        });
+
         return standardResponse(res, 200, null, 'Pandit registration rejected');
     } catch (error) {
         next(error);
@@ -323,14 +368,15 @@ const createEntityRoutes = (entityName, collection) => {
         try {
             const itemData = { ...req.body, id: Date.now() };
             const newItem = await db.insert(collection, itemData);
-            await db.insert('activity_log.json', {
-                id: Date.now(),
+
+            await activityRepo.insert({
                 type: 'addition',
                 message: `${entityName} added: "${itemData.name || 'unnamed'}"`,
                 userId: req.user.id,
                 userName: req.user.name,
-                timestamp: new Date().toISOString()
+                timestamp: new Date().toISOString(),
             });
+
             return standardResponse(res, 201, newItem, `${entityName} added successfully.`);
         } catch (error) {
             next(error);
@@ -348,14 +394,15 @@ const createEntityRoutes = (entityName, collection) => {
                 const { id, ...updates } = req.body;
                 const updated = await db.update(collection, itemId, updates);
                 if (!updated) return errorResponse(res, 404, `${entityName} not found`);
-                await db.insert('activity_log.json', {
-                    id: Date.now(),
+
+                await activityRepo.insert({
                     type: 'update',
                     message: `${entityName} updated: "${updated.name || itemId}"`,
                     userId: req.user.id,
                     userName: req.user.name,
-                    timestamp: new Date().toISOString()
+                    timestamp: new Date().toISOString(),
                 });
+
                 return standardResponse(res, 200, updated, `${entityName} updated successfully.`);
             } catch (error) {
                 next(error);
@@ -369,14 +416,15 @@ const createEntityRoutes = (entityName, collection) => {
         try {
             const deleted = await db.delete(collection, itemId);
             if (!deleted) return errorResponse(res, 404, `${entityName} not found`);
-            await db.insert('activity_log.json', {
-                id: Date.now(),
+
+            await activityRepo.insert({
                 type: 'deletion',
                 message: `${entityName} deleted (ID: ${itemId})`,
                 userId: req.user.id,
                 userName: req.user.name,
-                timestamp: new Date().toISOString()
+                timestamp: new Date().toISOString(),
             });
+
             return standardResponse(res, 200, null, `${entityName} deleted successfully.`);
         } catch (error) {
             next(error);
@@ -385,26 +433,26 @@ const createEntityRoutes = (entityName, collection) => {
 };
 
 // Register CRUD routes for all entity types
-createEntityRoutes('temples', 'temples.json');
-createEntityRoutes('poojas', 'poojas.json');
-createEntityRoutes('yatras', 'yatras.json');
-createEntityRoutes('books', 'books.json');
-createEntityRoutes('festivals', 'festivals.json');
-createEntityRoutes('events', 'events.json');
-createEntityRoutes('pandits', 'pandits.json');
-createEntityRoutes('products', 'products.json');
+createEntityRoutes('temples', 'temples');
+createEntityRoutes('poojas', 'poojas');
+createEntityRoutes('yatras', 'yatras');
+createEntityRoutes('books', 'books');
+createEntityRoutes('festivals', 'festivals');
+createEntityRoutes('events', 'events');
+createEntityRoutes('pandits', 'pandits');
+createEntityRoutes('products', 'products');
 
 // DELETE event with cascade (also remove associated pandits)
 router.delete('/events/:id/cascade', async (req, res, next) => {
     const eventId = parseInt(req.params.id);
     try {
         // Remove associated pandits first
-        const pandits = await db.read('pandits.json');
+        const pandits = await db.read('pandits');
         const filtered = pandits.filter(p => p.eventId !== eventId);
         if (filtered.length !== pandits.length) {
-            await db.write('pandits.json', filtered);
+            await db.write('pandits', filtered);
         }
-        const deleted = await db.delete('events.json', eventId);
+        const deleted = await db.delete('events', eventId);
         if (!deleted) return errorResponse(res, 404, 'Event not found');
         return standardResponse(res, 200, null, 'Event and associated pandits deleted successfully.');
     } catch (error) {
@@ -420,16 +468,17 @@ router.put('/temples/:id/crowd', validateRequest(idParamSchema, 'params'), valid
     const templeId = Number(req.params.id);
     const { crowdLevel } = req.body;
     try {
-        const updated = await db.update('temples.json', templeId, { crowdLevel });
+        const updated = await db.update('temples', templeId, { crowdLevel });
         if (!updated) return errorResponse(res, 404, 'Temple not found');
-        await db.insert('activity_log.json', {
-            id: Date.now(),
+
+        await activityRepo.insert({
             type: 'update',
             message: `Crowd level for ${updated.name} set to ${crowdLevel}`,
             userId: req.user.id,
             userName: req.user.name,
-            timestamp: new Date().toISOString()
+            timestamp: new Date().toISOString(),
         });
+
         return standardResponse(res, 200, updated, `Crowd level for ${updated.name} updated.`);
     } catch (error) {
         next(error);
@@ -444,7 +493,7 @@ router.put('/temples/:id/pooja-associations', validateRequest(idParamSchema, 'pa
     const templeId = Number(req.params.id);
     const { selectedPoojaIds } = req.body;
     try {
-        const poojas = await db.read('poojas.json');
+        const poojas = await db.read('poojas');
         const updated = poojas.map((pooja) => {
             const isSelected = selectedPoojaIds.includes(Number(pooja.id));
             const isAssociated = (pooja.templeIds || []).includes(templeId);
@@ -455,7 +504,7 @@ router.put('/temples/:id/pooja-associations', validateRequest(idParamSchema, 'pa
             }
             return pooja;
         });
-        await db.write('poojas.json', updated);
+        await db.write('poojas', updated);
         return standardResponse(res, 200, null, 'Pooja associations updated successfully.');
     } catch (error) {
         next(error);

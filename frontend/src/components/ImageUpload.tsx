@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Icon } from './Icon';
 import { PLACEHOLDER_IMAGE_URL } from '../constants';
 import { useToast } from '../contexts/ToastContext';
@@ -8,9 +8,10 @@ interface ImageUploadProps {
     onImageUpload: (imageData: string) => void;
 }
 
-const MAX_FILE_SIZE_MB = 2;
+const MAX_FILE_SIZE_MB = 1;
 const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const MAX_UPLOAD_DATA_URL_CHARS = 700000; // keep payload safely below backend JSON limit
 
 const isHttpUrl = (str: string) => str.startsWith('http://') || str.startsWith('https://');
 const isDataUrl = (str: string) => str.startsWith('data:image');
@@ -19,8 +20,51 @@ const isDataUrl = (str: string) => str.startsWith('data:image');
 export const ImageUpload = ({ initialImage, onImageUpload }: ImageUploadProps) => {
     const [preview, setPreview] = useState<string | null>(null);
     const [imageUrlInput, setImageUrlInput] = useState('');
+    const [isProcessing, setIsProcessing] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const { addToast } = useToast();
+
+    const compressImageIfNeeded = async (file: File): Promise<string> => {
+        const fileDataUrl = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result as string);
+            reader.onerror = () => reject(new Error('Failed to read image'));
+            reader.readAsDataURL(file);
+        });
+
+        // If already safe size, keep original fidelity.
+        if (fileDataUrl.length <= MAX_UPLOAD_DATA_URL_CHARS) {
+            return fileDataUrl;
+        }
+
+        const image = await new Promise<HTMLImageElement>((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error('Failed to process image'));
+            img.src = fileDataUrl;
+        });
+
+        const canvas = document.createElement('canvas');
+        const maxDimension = 1200;
+        const ratio = Math.min(1, maxDimension / Math.max(image.width, image.height));
+        canvas.width = Math.max(1, Math.floor(image.width * ratio));
+        canvas.height = Math.max(1, Math.floor(image.height * ratio));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas not supported');
+        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+        let quality = 0.85;
+        let output = canvas.toDataURL('image/jpeg', quality);
+        while (output.length > MAX_UPLOAD_DATA_URL_CHARS && quality > 0.35) {
+            quality -= 0.1;
+            output = canvas.toDataURL('image/jpeg', quality);
+        }
+
+        if (output.length > MAX_UPLOAD_DATA_URL_CHARS) {
+            throw new Error('Image is still too large after compression. Please choose a smaller image.');
+        }
+        return output;
+    };
 
     useEffect(() => {
         if (initialImage) {
@@ -63,7 +107,7 @@ export const ImageUpload = ({ initialImage, onImageUpload }: ImageUploadProps) =
         };
     }, [imageUrlInput, onImageUpload, preview]);
 
-    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
         if (file) {
             if (!ALLOWED_MIME_TYPES.includes(file.type)) {
@@ -74,15 +118,19 @@ export const ImageUpload = ({ initialImage, onImageUpload }: ImageUploadProps) =
                 addToast(`File is too large. Maximum size is ${MAX_FILE_SIZE_MB}MB.`, 'error');
                 return;
             }
-            
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                const base64String = reader.result as string;
-                setPreview(base64String);
-                onImageUpload(base64String);
-                setImageUrlInput(''); // Clear URL input if file is uploaded
-            };
-            reader.readAsDataURL(file);
+
+            setIsProcessing(true);
+            try {
+                const optimizedDataUrl = await compressImageIfNeeded(file);
+                setPreview(optimizedDataUrl);
+                onImageUpload(optimizedDataUrl);
+                setImageUrlInput('');
+                addToast('Image uploaded successfully.', 'success');
+            } catch (error) {
+                addToast(error instanceof Error ? error.message : 'Failed to process image.', 'error');
+            } finally {
+                setIsProcessing(false);
+            }
         }
     };
 
@@ -118,6 +166,7 @@ export const ImageUpload = ({ initialImage, onImageUpload }: ImageUploadProps) =
                     </div>
                 )}
             </div>
+            {isProcessing && <p className="text-xs text-orange-700 mt-2">Optimizing image for upload...</p>}
              <div className="text-center my-2 text-stone-500 font-semibold">OR</div>
             <input
                 type="url"
@@ -126,6 +175,9 @@ export const ImageUpload = ({ initialImage, onImageUpload }: ImageUploadProps) =
                 placeholder="Paste an image URL"
                 className="w-full p-3 rounded-lg border-2 border-orange-200 bg-white focus:ring-2 focus:ring-orange-500 focus:outline-none shadow-sm"
             />
+            <p className="text-xs text-stone-500 mt-2">
+                Tip: use a clear square image for best profile visibility.
+            </p>
         </div>
     );
 };

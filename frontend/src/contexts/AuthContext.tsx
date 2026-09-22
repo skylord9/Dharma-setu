@@ -1,4 +1,4 @@
-﻿
+
 
 import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import { User } from '../types';
@@ -20,13 +20,7 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const saveUserToStorage = (user: User, storage: Storage) => {
-  const userToStore = { ...user };
-  // If avatar is a large base64 string (>50KB), don't save it to prevent storage bloat.
-  // The full user data is re-validated on app load from the "DB" anyway.
-  if (userToStore.avatarUrl && userToStore.avatarUrl.startsWith('data:image') && userToStore.avatarUrl.length > 50000) {
-    delete userToStore.avatarUrl;
-  }
-  storage.setItem('dharma-setu-user', JSON.stringify(userToStore));
+  storage.setItem('dharma-setu-user', JSON.stringify(user));
 };
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
@@ -49,7 +43,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           if (savedUser.token) {
             try {
               const validatedUser = await api.verifyToken(savedUser.token);
-              setCurrentUser(validatedUser);
+              setCurrentUser({ ...validatedUser, token: savedUser.token });
             } catch (err) {
               // Token invalid/expired
               logout();
@@ -72,11 +66,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     validateAndSetUser();
   }, []);
 
+  const buildUserWithToken = (response: { user: User; token?: string }): User => {
+    const token = response.token ?? (response.user as User & { token?: string })?.token;
+    if (!token) {
+      throw new Error('Authentication failed: no token returned by the server.');
+    }
+    return { ...response.user, token };
+  };
+
   const login = async (email: string, pass: string, rememberMe: boolean) => {
     setIsLoading(true);
     try {
       const response = await api.loginUser(email, pass);
-      const user = { ...response.user, token: (response as any).token };
+      const user = buildUserWithToken(response as { user: User; token?: string });
       setCurrentUser(user);
 
       // Clear both storages before setting to prevent conflicts
@@ -88,9 +90,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       } else {
         saveUserToStorage(user, sessionStorage);
       }
-
     } catch (error) {
-      // Re-throw the error to be caught in the component
       throw error;
     } finally {
       setIsLoading(false);
@@ -101,7 +101,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setIsLoading(true);
     try {
       const response = await api.registerUser(name, email, pass);
-      const user = { ...response.user, token: (response as any).token };
+      const user = buildUserWithToken(response as { user: User; token?: string });
       setCurrentUser(user);
       // Signup defaults to "remember me" for a better first-time experience
       saveUserToStorage(user, localStorage);
@@ -145,13 +145,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setIsLoading(true);
     try {
       const { user: updatedUser } = await api.updateUserProfile(currentUser.id, updates, currentUser.token);
-      setCurrentUser(updatedUser);
+      const nextUser = { ...updatedUser, token: currentUser.token };
+      setCurrentUser(nextUser);
 
       // Check which storage was used to persist the update
       if (localStorage.getItem('dharma-setu-user')) {
-        saveUserToStorage(updatedUser, localStorage);
+        saveUserToStorage(nextUser, localStorage);
       } else if (sessionStorage.getItem('dharma-setu-user')) {
-        saveUserToStorage(updatedUser, sessionStorage);
+        saveUserToStorage(nextUser, sessionStorage);
       }
 
     } catch (error) {

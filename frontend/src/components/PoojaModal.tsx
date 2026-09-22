@@ -1,4 +1,4 @@
-﻿
+
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Icon } from './Icon';
 import { useToast } from '../contexts/ToastContext';
@@ -175,7 +175,7 @@ export const PoojaModal = ({ onClose, onSubmit, initialData, t, preselectedTempl
                     <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Pooja Name" className="w-full p-3 rounded-lg border-2 border-orange-200" required />
                     <textarea name="description" value={formData.description} onChange={handleChange} placeholder="Short Description" className="w-full p-3 rounded-lg border-2 border-orange-200" rows={5} required></textarea>
                     <div className="grid grid-cols-2 gap-4">
-                        <input type="number" name="cost" value={formData.cost} onChange={handleChange} placeholder="Cost (₹)" className="w-full p-3 rounded-lg border-2 border-orange-200" required />
+                        <input type="number" name="cost" value={formData.cost} onChange={handleChange} placeholder="Cost (?)" className="w-full p-3 rounded-lg border-2 border-orange-200" required />
                         <input type="text" name="duration" value={formData.duration} onChange={handleChange} placeholder="Duration (e.g., Approx 1.5 hours)" className="w-full p-3 rounded-lg border-2 border-orange-200" required />
                     </div>
 

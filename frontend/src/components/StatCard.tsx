@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 
 interface StatCardProps {
     title: string;
@@ -11,7 +11,7 @@ export const StatCard = React.memo(({ title, value, icon }: StatCardProps) => (
         <div className="text-orange-500 bg-orange-100 p-3 rounded-full">{icon}</div>
         <div>
             <p className="text-sm text-stone-600 font-medium">{title}</p>
-            <p className="text-xl lg:text-2xl font-bold text-orange-900">{value}</p>
+            <p className="text-lg sm:text-xl lg:text-2xl font-bold text-orange-900 break-words">{value}</p>
         </div>
     </div>
 ));

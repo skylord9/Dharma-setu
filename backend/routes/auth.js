@@ -1,12 +1,10 @@
 import express from 'express';
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
 import joi from 'joi';
 import rateLimit from 'express-rate-limit';
-import { OAuth2Client } from 'google-auth-library';
-import { usersRepo } from '../repositories/index.js';
+import { authService } from '../services/authService.js';
 import { standardResponse, errorResponse } from '../middleware/responseHandler.js';
 import { validateRequest } from '../middleware/validator.js';
+import { authenticate } from '../routes/middleware/auth.js';
 
 const router = express.Router();
 
@@ -36,39 +34,8 @@ const loginSchema = joi.object({
 // Register a new user
 router.post('/register', authLimiter, validateRequest(registerSchema), async (req, res, next) => {
     try {
-        const { name, email, password, phone } = req.body;
-        const normalisedEmail = String(email).trim().toLowerCase();
-
-        const existingUser = await usersRepo.findByEmail(normalisedEmail);
-
-        if (existingUser) {
-            return errorResponse(res, 409, 'An account with this email already exists. Please log in.');
-        }
-
-        const hashedPassword = await bcrypt.hash(password, 12);
-        const newUser = {
-            name: String(name).trim(),
-            email: normalisedEmail,
-            password: hashedPassword,
-            phone: phone || '',
-            role: 'user',
-            createdAt: new Date().toISOString()
-        };
-
-        const insertedUser = await usersRepo.insert({ id: Date.now(), ...newUser });
-
-        if (!process.env.JWT_SECRET) {
-            throw new Error('JWT_SECRET is not defined in environment variables');
-        }
-
-        const token = jwt.sign(
-            { id: insertedUser.id, email: insertedUser.email, role: insertedUser.role },
-            process.env.JWT_SECRET,
-            { expiresIn: '24h' }
-        );
-
-        const { password: _, ...userWithoutPassword } = insertedUser;
-        return standardResponse(res, 201, { user: userWithoutPassword, token }, 'User registered successfully');
+        const result = await authService.registerUser(req.body);
+        return standardResponse(res, 201, result, 'User registered successfully');
     } catch (error) {
         next(error);
     }
@@ -77,32 +44,8 @@ router.post('/register', authLimiter, validateRequest(registerSchema), async (re
 // Login user
 router.post('/login', authLimiter, validateRequest(loginSchema), async (req, res, next) => {
     try {
-        const { email, password } = req.body;
-        const normalisedEmail = String(email).trim().toLowerCase();
-
-        const user = await usersRepo.findByEmail(normalisedEmail);
-
-        if (!user || !user.password) {
-            return errorResponse(res, 401, 'Invalid credentials');
-        }
-
-        const isValidPassword = await bcrypt.compare(password, user.password);
-        if (!isValidPassword) {
-            return errorResponse(res, 401, 'Invalid credentials');
-        }
-
-        if (!process.env.JWT_SECRET) {
-            throw new Error('JWT_SECRET is not defined in environment variables');
-        }
-
-        const token = jwt.sign(
-            { id: user.id, email: user.email, role: user.role },
-            process.env.JWT_SECRET,
-            { expiresIn: '24h' }
-        );
-
-        const { password: _, ...userWithoutPassword } = user;
-        return standardResponse(res, 200, { user: userWithoutPassword, token }, 'Login successful');
+        const result = await authService.loginUser(req.body);
+        return standardResponse(res, 200, result, 'Login successful');
     } catch (error) {
         next(error);
     }
@@ -110,77 +53,13 @@ router.post('/login', authLimiter, validateRequest(loginSchema), async (req, res
 
 // Google Sign-In
 const googleSchema = joi.object({
-    credential: joi.string().required(),
-    mock: joi.boolean().optional(),
-    name: joi.string().when('mock', { is: true, then: joi.required() }),
-    email: joi.string().email().when('mock', { is: true, then: joi.required() })
+    credential: joi.string().required()
 });
 
 router.post('/google', authLimiter, validateRequest(googleSchema), async (req, res, next) => {
     try {
-        const { credential, mock, name: mockName, email: mockEmail } = req.body;
-        let payload;
-
-        if (mock && credential === 'mock_google_credential') {
-            // Mock mode for local development only - NEVER allow in production
-            if (process.env.NODE_ENV === 'production') {
-                return errorResponse(res, 403, 'Mock authentication is disabled in production.');
-            }
-            payload = { email: mockEmail, name: mockName, picture: '' };
-        } else {
-            const clientId = process.env.GOOGLE_CLIENT_ID;
-            if (!clientId || clientId === 'your_google_client_id_here') {
-                return errorResponse(res, 500, 'Google Sign-In is not configured on the server.');
-            }
-
-            const client = new OAuth2Client(clientId);
-            try {
-                const ticket = await client.verifyIdToken({
-                    idToken: credential,
-                    audience: clientId,
-                });
-                payload = ticket.getPayload();
-            } catch (err) {
-                return errorResponse(res, 401, 'Invalid Google credential');
-            }
-        }
-
-        if (!payload || !payload.email) {
-            return errorResponse(res, 401, 'Invalid Google credential');
-        }
-
-        const normalisedEmail = String(payload.email).trim().toLowerCase();
-
-        // Find or create user
-        let user = await usersRepo.findByEmail(normalisedEmail);
-
-        if (!user) {
-            // Create new user from Google profile
-            const newUser = {
-                name: payload.name || normalisedEmail.split('@')[0],
-                email: normalisedEmail,
-                password: '',
-                phone: '',
-                role: 'user',
-                avatarUrl: payload.picture || '',
-                createdAt: new Date().toISOString(),
-                authProvider: 'google'
-            };
-            user = await usersRepo.insert({ id: Date.now(), ...newUser });
-        }
-
-        if (!process.env.JWT_SECRET) {
-            throw new Error('JWT_SECRET is not defined in environment variables');
-        }
-
-        const token = jwt.sign(
-            { id: user.id, email: user.email, role: user.role },
-            process.env.JWT_SECRET,
-            { expiresIn: '24h' }
-        );
-
-        const { password: _, ...userWithoutPassword } = user;
-        return standardResponse(res, 200, { user: userWithoutPassword, token }, 'Login successful');
+        const result = await authService.loginGoogle(req.body);
+        return standardResponse(res, 200, result, 'Login successful');
     } catch (error) {
         next(error);
     }
@@ -190,28 +69,68 @@ router.post('/google', authLimiter, validateRequest(googleSchema), async (req, r
 router.get('/verify', async (req, res, next) => {
     try {
         const token = req.headers.authorization?.split(' ')[1];
-
-        if (!token) {
-            return errorResponse(res, 401, 'Access token required');
-        }
-
-        if (!process.env.JWT_SECRET) {
-            throw new Error('JWT_SECRET is not defined in environment variables');
-        }
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-        const user = await usersRepo.findById(decoded.id);
-
-        if (!user) {
-            return errorResponse(res, 401, 'User not found');
-        }
-
-        const { password: _, ...userWithoutPassword } = user;
-        return standardResponse(res, 200, { user: { ...userWithoutPassword, token } }, 'Token verified');
+        const result = await authService.verifyToken(token);
+        return standardResponse(res, 200, result, 'Token verified');
     } catch (error) {
         if (error.name === 'JsonWebTokenError' || error.name === 'TokenExpiredError') {
             return errorResponse(res, 401, 'Invalid or expired token');
         }
+        next(error);
+    }
+});
+
+// Refresh token
+router.post('/refresh', async (req, res, next) => {
+    try {
+        const { refreshToken } = req.body;
+        const result = await authService.refreshToken(refreshToken);
+        return standardResponse(res, 200, result, 'Token refreshed');
+    } catch (error) {
+        if (error.name === 'JsonWebTokenError' || error.name === 'TokenExpiredError') {
+            return errorResponse(res, 401, 'Invalid or expired refresh token');
+        }
+        next(error);
+    }
+});
+
+// --- Multi-Factor Authentication (MFA) Routes ---
+
+// Request MFA Setup (authenticated)
+router.post('/mfa/enable', authenticate, async (req, res, next) => {
+    try {
+        const result = await authService.requestMfaEnable(req.user.id);
+        return standardResponse(res, 200, result, 'MFA setup secret generated');
+    } catch (error) {
+        next(error);
+    }
+});
+
+// Confirm MFA Setup (authenticated)
+const confirmMfaSchema = joi.object({
+    secret: joi.string().required(),
+    code: joi.string().length(6).required()
+});
+
+router.post('/mfa/confirm', authenticate, validateRequest(confirmMfaSchema), async (req, res, next) => {
+    try {
+        const result = await authService.confirmMfaEnable(req.user.id, req.body);
+        return standardResponse(res, 200, result, 'MFA enabled successfully');
+    } catch (error) {
+        next(error);
+    }
+});
+
+// Verify MFA Code during Login (public)
+const loginVerifySchema = joi.object({
+    tempToken: joi.string().required(),
+    code: joi.string().length(6).required()
+});
+
+router.post('/mfa/login-verify', authLimiter, validateRequest(loginVerifySchema), async (req, res, next) => {
+    try {
+        const result = await authService.verifyMfaLogin(req.body);
+        return standardResponse(res, 200, result, 'MFA verification successful');
+    } catch (error) {
         next(error);
     }
 });

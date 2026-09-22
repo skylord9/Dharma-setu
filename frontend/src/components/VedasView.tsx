@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { I18nContent, IconName } from '../types';
 import { useToast } from '../contexts/ToastContext';
 import { Icon } from './Icon';
@@ -70,7 +70,7 @@ export const VedasView = ({ t }: VedasViewProps) => {
 
             <header className="text-center my-8">
                 <h1 className="text-5xl md:text-7xl font-bold vedas-main-title text-amber-800">{t.vedasTitle}</h1>
-                <p className="font-noto-serif text-3xl md:text-5xl mt-2 vedas-main-title text-amber-900">वेद</p>
+                <p className="font-noto-serif text-3xl md:text-5xl mt-2 vedas-main-title text-amber-900">???</p>
                 <p className="mt-4 text-lg max-w-3xl mx-auto">{t.vedasSubtitle}</p>
             </header>
 

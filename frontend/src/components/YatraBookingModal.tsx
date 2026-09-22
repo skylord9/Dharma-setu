@@ -1,4 +1,4 @@
-﻿
+
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { I18nContent, Yatra, YatraTier, YatraBookingDetails, FamilyMember } from '../types';
 import { Icon } from './Icon';
@@ -117,7 +117,7 @@ export const YatraBookingModal = ({ yatra, onClose, onConfirm, t }: YatraBooking
                                             <span className="font-bold text-stone-800">{tier.name}</span>
                                             <p className="text-xs text-stone-600">{tier.description}</p>
                                         </div>
-                                        <span className="font-bold text-orange-700">₹{tier.cost.toLocaleString('en-IN')}</span>
+                                        <span className="font-bold text-orange-700">?{tier.cost.toLocaleString('en-IN')}</span>
                                     </label>
                                 </div>
                             ))}
@@ -197,7 +197,7 @@ export const YatraBookingModal = ({ yatra, onClose, onConfirm, t }: YatraBooking
                     {/* Total Cost */}
                     <div className="pt-4 border-t-2 border-dashed border-orange-200 flex justify-between items-center">
                         <span className="text-lg font-bold text-orange-800">{t.totalCost}</span>
-                        <span className="text-2xl font-bold text-orange-900">₹{totalCost.toLocaleString('en-IN')}</span>
+                        <span className="text-2xl font-bold text-orange-900">?{totalCost.toLocaleString('en-IN')}</span>
                     </div>
 
                 </div>
@@ -207,7 +207,7 @@ export const YatraBookingModal = ({ yatra, onClose, onConfirm, t }: YatraBooking
                     disabled={isLoading || !selectedDate}
                     className="w-full mt-8 bg-orange-600 text-white font-bold py-3 px-8 rounded-full hover:bg-orange-700 transition-colors duration-300 shadow-lg transform hover:scale-105 disabled:bg-orange-400 disabled:cursor-not-allowed"
                 >
-                    {isLoading ? 'Booking...' : `${t.confirmBooking} (₹${totalCost.toLocaleString('en-IN')})`}
+                    {isLoading ? 'Booking...' : `${t.confirmBooking} (?${totalCost.toLocaleString('en-IN')})`}
                 </button>
             </div>
         </div>

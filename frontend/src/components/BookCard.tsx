@@ -1,4 +1,4 @@
-﻿
+
 import React from 'react';
 import type { Book, I18nContent } from '../types';
 import { Icon } from './Icon';
@@ -75,7 +75,7 @@ export const BookCard = ({ book, t, onSelectBook, isAdmin, onEdit, onDelete, onV
             <div className="relative h-56 bg-stone-200">
                 {status !== 'loaded' && (
                     <div className="absolute inset-0 flex items-center justify-center">
-                        {status === 'loading' && <Icon name="lotus" className="w-8 h-8 text-stone-400 animate-spin" />}
+                        {status === 'loading' && <Icon name="lotus" className="w-8 h-8 text-stone-500 animate-spin" />}
                         {status === 'error' && <Icon name="alert-triangle" className="w-8 h-8 text-red-400" />}
                     </div>
                 )}

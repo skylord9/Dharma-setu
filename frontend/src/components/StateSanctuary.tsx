@@ -1,23 +1,25 @@
-﻿import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { I18nContent, Temple, Language } from '../types';
 import { Icon } from './Icon';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { getTemples } from '../services/apiService';
 import { fuzzySearch, calculateDistance } from '../utils/geolocation';
 import { useToast } from '../contexts/ToastContext';
+
+import { useSpiritualJourney } from '../contexts/SpiritualJourneyContext';
 
 interface StateSanctuaryProps {
     t: I18nContent;
     language: Language;
     onNavigate: (view: any, props?: any) => void;
-    userLocation?: { latitude: number; longitude: number } | null;
 }
 
 interface TempleWithDistance extends Temple {
     distance: number;
 }
 
-export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateSanctuaryProps) => {
+export const StateSanctuary = ({ t, language, onNavigate }: StateSanctuaryProps) => {
+    const { userLocation } = useSpiritualJourney();
     const [searchQuery, setSearchQuery] = useState('');
     const [allTemples, setAllTemples] = useState<Temple[]>([]);
     const [loading, setLoading] = useState(true);
@@ -84,7 +86,7 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
         const dominant = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
         const key = dominant?.[0] || 'shiva';
         const labels: Record<string, string> = { shiva: 'Shiva', vishnu: 'Vishnu', devi: 'Shakti', hanuman: 'Hanuman' };
-        const labelsTe: Record<string, string> = { shiva: 'శివ', vishnu: 'విష్ణు', devi: 'శక్తి', hanuman: 'హనుమాన్' };
+        const labelsTe: Record<string, string> = { shiva: 'శివుడు', vishnu: 'విష్ణువు', devi: 'శక్తి', hanuman: 'హనుమంతుడు' };
         const topIds = new Set(topTemples.slice(0, 5).map(t => t.id));
         const match = (d: string) => {
             if (key === 'shiva') return d.includes('shiva');
@@ -102,7 +104,7 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#0a1128] pt-20 pb-24 relative overflow-hidden">
+            <div className="min-h-0 bg-[#0a1128] pt-20 pb-24 relative overflow-hidden">
                 {/* Skeleton Header */}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
                     <div className="text-center pt-8 max-w-2xl mx-auto space-y-4">
@@ -141,7 +143,7 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
     }
 
     return (
-        <div className="min-h-screen bg-[#0a1128] text-white overflow-x-hidden pt-20 pb-24 relative font-sans">
+        <div className="min-h-0 bg-[#0a1128] text-white overflow-x-hidden pt-20 pb-24 relative font-sans">
             {/* Ethereal Background */}
             <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center opacity-30">
                 <div className="absolute w-[800px] h-[800px] bg-amber-500/10 rounded-full blur-[120px]" />
@@ -176,10 +178,10 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
                     className="text-center pt-8"
                 >
                     <h1 className="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 mb-4" style={{ fontFamily: '"Playfair Display", serif' }}>
-                        {displayCity} Sanctum
+                        {displayCity} - {t.stateSanctuaryTitle}
                     </h1>
                     <p className="text-xl md:text-2xl text-blue-200 font-light tracking-wide">
-                        {language === Language.TE ? `${displayCity} సమీపంలోని ఆలయాలను అన్వేషించండి` : `Explore Temples Near ${displayCity}`}
+                        {language === Language.TE ? `${displayCity} సమీపంలోని అతి పురాతన ఆలయాలు` : `Explore Temples Near ${displayCity}`}
                     </p>
 
                     <div className="mt-8 max-w-2xl mx-auto">
@@ -192,7 +194,7 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 className="block w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-blue-300/50 backdrop-blur-md focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-transparent transition-all shadow-[0_4px_30px_rgba(0,0,0,0.1)]"
-                                placeholder={language === Language.TE ? 'దేవాలయాలు, దేవతలు, ప్రాంతాలు వెతకండి...' : `Search temples near ${displayCity}...`}
+                                placeholder={language === Language.TE ? '?????????, ??????, ????????? ???????...' : `Search temples near ${displayCity}...`}
                             />
                         </div>
                     </div>
@@ -254,7 +256,7 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
                             {topTemples.length > 0 && (
                             <section>
                                 <h2 className="text-3xl font-semibold mb-6 text-amber-100 flex items-center gap-3">
-                                    <Icon name="sun" className="text-amber-400" /> {language === Language.TE ? `${displayCity} సమీప క్షేత్రాలు` : `Temples Near ${displayCity}`}
+                                    <Icon name="sun" className="text-amber-400" /> {language === Language.TE ? `${displayCity} ???? ??????????` : `Temples Near ${displayCity}`}
                                 </h2>
                                 <div className="flex overflow-x-auto pb-8 -mx-4 px-4 sm:mx-0 sm:px-0 gap-6 snap-x hide-scrollbar">
                                     {topTemples.map(temple => (
@@ -272,7 +274,7 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
                                             <div className="p-6">
                                                 <h3 className="text-xl font-bold text-white">{temple.name}</h3>
                                                 <p className="text-blue-200 text-sm mt-1">{temple.deity}</p>
-                                                <div className="mt-4 flex items-center justify-between text-sm text-stone-400 border-t border-white/10 pt-4">
+                                                <div className="mt-4 flex items-center justify-between text-sm text-stone-500 border-t border-white/10 pt-4">
                                                     <span className="flex items-center gap-1"><Icon name="map-pin" className="w-4 h-4" /> {temple.location.split(',')[0]}</span>
                                                 </div>
                                             </div>
@@ -286,7 +288,7 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
                             {deityCircuit.temples.length > 0 && (
                             <section>
                                 <h2 className="text-3xl font-semibold mb-6 text-amber-100 flex items-center gap-3">
-                                    <Icon name="moon" className="text-blue-300" /> {language === Language.TE ? `${deityCircuit.labelTe} క్షేత్రాలు` : `The ${deityCircuit.label} Circuit`}
+                                    <Icon name="moon" className="text-blue-300" /> {language === Language.TE ? `${deityCircuit.labelTe} ??????????` : `The ${deityCircuit.label} Circuit`}
                                 </h2>
                                 <div className="flex overflow-x-auto pb-8 -mx-4 px-4 sm:mx-0 sm:px-0 gap-6 snap-x hide-scrollbar">
                                     {deityCircuit.temples.map(temple => (
@@ -308,14 +310,14 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
                             {/* Nearby Gems (within 100km) */}
                             <section>
                                 <h2 className="text-3xl font-semibold mb-6 text-amber-100 flex items-center gap-3">
-                                    <Icon name="lotus" className="text-indigo-400" /> {language === Language.TE ? `${displayCity} వైభవం` : `${displayCity} Nearby Gems`}
+                                    <Icon name="lotus" className="text-indigo-400" /> {language === Language.TE ? `${displayCity} ?????` : `${displayCity} Nearby Gems`}
                                 </h2>
 
                                 {nearestTemples.length === 0 ? (
                                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8 text-center backdrop-blur-sm">
                                         <Icon name="map-pin" className="mx-auto h-12 w-12 text-blue-300 opacity-50 mb-3" />
                                         <p className="text-blue-200 text-lg">No major Kshetras found within 100km of your location.</p>
-                                        <p className="text-stone-400 text-sm mt-2">Explore the nearest temples above or search to discover divine destinations.</p>
+                                        <p className="text-stone-500 text-sm mt-2">Explore the nearest temples above or search to discover divine destinations.</p>
                                     </div>
                                 ) : (
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -342,14 +344,14 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
                             {/* Curated Trails (Local to user) */}
                             <section>
                                 <h2 className="text-3xl font-semibold mb-6 text-amber-100 flex items-center gap-3 mt-12">
-                                    <Icon name="map-pin" className="text-emerald-400" /> {language === Language.TE ? `${displayCity} ఆధ్యాత్మిక యాత్రలు` : `Curated Trails from ${displayCity}`}
+                                    <Icon name="map-pin" className="text-emerald-400" /> {language === Language.TE ? `${displayCity} ?????????? ???????` : `Curated Trails from ${displayCity}`}
                                 </h2>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur-sm shadow-xl relative overflow-hidden group">
                                         <div className="absolute inset-0 bg-gradient-to-tr from-emerald-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                                         <h3 className="text-xl font-bold text-emerald-400 mb-2">Weekend Heritage Trail</h3>
                                         <p className="text-stone-300 text-sm mb-4">A perfectly optimized 2-day journey covering the highest-energy kshetras closest to your current location.</p>
-                                        <div className="flex items-center gap-3 text-sm text-stone-400 font-mono bg-black/20 p-3 rounded-xl border border-white/5">
+                                        <div className="flex items-center gap-3 text-sm text-stone-500 font-mono bg-black/20 p-3 rounded-xl border border-white/5">
                                             <span>Starts at {displayCity}</span>
                                             <Icon name="chevron-right" className="w-4 h-4" />
                                             <span>3 Temples</span>
@@ -361,7 +363,7 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
                                         <div className="absolute inset-0 bg-gradient-to-tr from-amber-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                                         <h3 className="text-xl font-bold text-amber-400 mb-2">The Architecture Circuit</h3>
                                         <p className="text-stone-300 text-sm mb-4">Explore the finest ancient temple architecture within driving distance of your city.</p>
-                                        <div className="flex items-center gap-3 text-sm text-stone-400 font-mono bg-black/20 p-3 rounded-xl border border-white/5">
+                                        <div className="flex items-center gap-3 text-sm text-stone-500 font-mono bg-black/20 p-3 rounded-xl border border-white/5">
                                             <span>Starts at {displayCity}</span>
                                             <Icon name="chevron-right" className="w-4 h-4" />
                                             <span>2 Temples</span>
@@ -382,7 +384,7 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
                 >
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-500/10 to-transparent animate-pulse" />
                     <Icon name="heart" className="w-12 h-12 text-amber-500 mx-auto mb-4" />
-                    <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Dharma Uddhar: Restore Our Heritage</h2>
+                    <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">{t.restorationSanctuaryTitle}: Restore Our Heritage</h2>
                     <p className="text-stone-300 max-w-2xl mx-auto mb-8">
                         Join hands to help restore forgotten ancient shrines near {displayCity}. Your contribution breathes life back into our history.
                     </p>
@@ -390,7 +392,7 @@ export const StateSanctuary = ({ t, language, onNavigate, userLocation }: StateS
                         onClick={() => onNavigate('restorationSanctuary')}
                         className="bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 px-8 rounded-full shadow-[0_0_20px_rgba(217,119,6,0.4)] transition-colors"
                     >
-                        Adopt a Local Brick (₹100)
+                        Adopt a Local Brick (?100)
                     </button>
                 </motion.div>
 

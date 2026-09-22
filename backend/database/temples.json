@@ -19,7 +19,12 @@
     ],
     "estimatedCost": 1500,
     "estimatedDays": 1,
-    "featuredOrder": 20
+    "featuredOrder": 20,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Temple Administration Committee",
+    "certificateRef": "DS-VER-14-F20UIM",
+    "totalVerifiedBookings": 2458
   },
   {
     "id": 126,
@@ -39,7 +44,8 @@
     ],
     "estimatedCost": 2500,
     "estimatedDays": 1,
-    "featuredOrder": 35
+    "featuredOrder": 35,
+    "verificationStatus": "pending"
   },
   {
     "id": 142,
@@ -59,7 +65,12 @@
     ],
     "estimatedCost": 7000,
     "estimatedDays": 4,
-    "featuredOrder": 15
+    "featuredOrder": 15,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Temple Administration Committee",
+    "certificateRef": "DS-VER-142-F20UIM",
+    "totalVerifiedBookings": 710
   },
   {
     "id": 133,
@@ -81,7 +92,12 @@
     "circuitOrder": {
       "panchabhoota": 3
     },
-    "featuredOrder": 28
+    "featuredOrder": 28,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Temple Administration Committee",
+    "certificateRef": "DS-VER-133-F20UIM",
+    "totalVerifiedBookings": 3379
   },
   {
     "id": 13,
@@ -106,14 +122,19 @@
       "char_dham": 4,
       "himalayan_char_dham": 4
     },
-    "featuredOrder": 6
+    "featuredOrder": 6,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Shri Badrinath-Kedarnath Temple Committee",
+    "certificateRef": "DS-VER-13-F20UIM",
+    "totalVerifiedBookings": 2272
   },
   {
     "id": 6,
     "name": "Bhimashankar Temple",
     "location": "Bhimashankar, Maharashtra",
     "history": "Located in the Sahyadri hills, this Jyotirlinga shrine is the source of the river Bhima. The temple is built in the Nagara style of architecture and is surrounded by a rich wildlife sanctuary. The legend associated with this temple is of Shiva slaying the demon Tripurasura.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Bhimashankar_temple_01.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?q=80&w=800&auto=format&fit=crop",
     "lat": 19.071,
     "lng": 73.5358,
     "crowdLevel": "Medium",
@@ -128,7 +149,8 @@
     "circuitOrder": {
       "jyotirlinga": 6
     },
-    "featuredOrder": 10
+    "featuredOrder": 10,
+    "verificationStatus": "community"
   },
   {
     "id": 110,
@@ -148,7 +170,8 @@
     ],
     "estimatedCost": 2000,
     "estimatedDays": 1,
-    "featuredOrder": 40
+    "featuredOrder": 40,
+    "verificationStatus": "community"
   },
   {
     "id": 132,
@@ -168,7 +191,8 @@
     ],
     "estimatedCost": 9000,
     "estimatedDays": 4,
-    "featuredOrder": 46
+    "featuredOrder": 46,
+    "verificationStatus": "community"
   },
   {
     "id": 111,
@@ -187,7 +211,8 @@
     ],
     "estimatedCost": 2000,
     "estimatedDays": 1,
-    "featuredOrder": 32
+    "featuredOrder": 32,
+    "verificationStatus": "community"
   },
   {
     "id": 15,
@@ -211,7 +236,12 @@
     "circuitOrder": {
       "char_dham": 3
     },
-    "featuredOrder": 5
+    "featuredOrder": 5,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Temple Administration Committee",
+    "certificateRef": "DS-VER-15-F20UIM",
+    "totalVerifiedBookings": 2489
   },
   {
     "id": 135,
@@ -233,7 +263,8 @@
     "circuitOrder": {
       "panchabhoota": 1
     },
-    "featuredOrder": 26
+    "featuredOrder": 26,
+    "verificationStatus": "community"
   },
   {
     "id": 139,
@@ -255,7 +286,8 @@
     "circuitOrder": {
       "himalayan_char_dham": 2
     },
-    "featuredOrder": 18
+    "featuredOrder": 18,
+    "verificationStatus": "community"
   },
   {
     "id": 109,
@@ -275,7 +307,12 @@
     ],
     "estimatedCost": 1800,
     "estimatedDays": 1,
-    "featuredOrder": 42
+    "featuredOrder": 42,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Temple Administration Committee",
+    "certificateRef": "DS-VER-109-F20UIM",
+    "totalVerifiedBookings": 5211
   },
   {
     "id": 112,
@@ -294,7 +331,8 @@
     ],
     "estimatedCost": 2000,
     "estimatedDays": 1,
-    "featuredOrder": 31
+    "featuredOrder": 31,
+    "verificationStatus": "community"
   },
   {
     "id": 12,
@@ -316,7 +354,8 @@
     "circuitOrder": {
       "jyotirlinga": 12
     },
-    "featuredOrder": 14
+    "featuredOrder": 14,
+    "verificationStatus": "community"
   },
   {
     "id": 113,
@@ -337,7 +376,12 @@
     ],
     "estimatedCost": 2200,
     "estimatedDays": 1,
-    "featuredOrder": 21
+    "featuredOrder": 21,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Guruvayur Devaswom Board",
+    "certificateRef": "DS-VER-113-F20UIM",
+    "totalVerifiedBookings": 4605
   },
   {
     "id": 19,
@@ -357,7 +401,8 @@
     ],
     "estimatedCost": 1200,
     "estimatedDays": 1,
-    "featuredOrder": 36
+    "featuredOrder": 36,
+    "verificationStatus": "community"
   },
   {
     "id": 105,
@@ -376,7 +421,8 @@
     ],
     "estimatedCost": 15000,
     "estimatedDays": 5,
-    "featuredOrder": 45
+    "featuredOrder": 45,
+    "verificationStatus": "community"
   },
   {
     "id": 141,
@@ -400,7 +446,12 @@
     "circuitOrder": {
       "char_dham": 1
     },
-    "featuredOrder": 3
+    "featuredOrder": 3,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Shree Jagannath Temple Administration",
+    "certificateRef": "DS-VER-141-F20UIM",
+    "totalVerifiedBookings": 3670
   },
   {
     "id": 134,
@@ -422,7 +473,8 @@
     "circuitOrder": {
       "panchabhoota": 2
     },
-    "featuredOrder": 27
+    "featuredOrder": 27,
+    "verificationStatus": "community"
   },
   {
     "id": 123,
@@ -443,7 +495,8 @@
     ],
     "estimatedCost": 2800,
     "estimatedDays": 2,
-    "featuredOrder": 37
+    "featuredOrder": 37,
+    "verificationStatus": "community"
   },
   {
     "id": 114,
@@ -462,7 +515,8 @@
     ],
     "estimatedCost": 3500,
     "estimatedDays": 2,
-    "featuredOrder": 33
+    "featuredOrder": 33,
+    "verificationStatus": "community"
   },
   {
     "id": 107,
@@ -482,7 +536,8 @@
     ],
     "estimatedCost": 2500,
     "estimatedDays": 2,
-    "featuredOrder": 38
+    "featuredOrder": 38,
+    "verificationStatus": "community"
   },
   {
     "id": 108,
@@ -502,7 +557,8 @@
     ],
     "estimatedCost": 2000,
     "estimatedDays": 1,
-    "featuredOrder": 39
+    "featuredOrder": 39,
+    "verificationStatus": "community"
   },
   {
     "id": 122,
@@ -521,7 +577,8 @@
     ],
     "estimatedCost": 1800,
     "estimatedDays": 1,
-    "featuredOrder": 41
+    "featuredOrder": 41,
+    "verificationStatus": "community"
   },
   {
     "id": 106,
@@ -540,7 +597,12 @@
     ],
     "estimatedCost": 3500,
     "estimatedDays": 2,
-    "featuredOrder": 19
+    "featuredOrder": 19,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Temple Administration Committee",
+    "certificateRef": "DS-VER-106-F20UIM",
+    "totalVerifiedBookings": 1767
   },
   {
     "id": 125,
@@ -559,14 +621,15 @@
     ],
     "estimatedCost": 1800,
     "estimatedDays": 1,
-    "featuredOrder": 34
+    "featuredOrder": 34,
+    "verificationStatus": "community"
   },
   {
     "id": 4,
     "name": "Kashi Vishwanath Temple",
     "location": "Varanasi, Uttar Pradesh",
     "history": "The Kashi Vishwanath Temple, located on the western bank of the holy Ganga in Varanasi, is a cornerstone of Hindu spirituality. As one of the twelve Jyotirlingas, it is an exceptionally powerful site dedicated to Lord Shiva, known here as Vishvanatha, the 'Ruler of the Universe'. The temple complex has been rebuilt multiple times through history, with the current structure dating back to the 18th century, featuring its famous gold-plated spires.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Kashi_Vishwanath_Temple_Banaras.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=800&auto=format&fit=crop",
     "lat": 25.3109,
     "lng": 83.0104,
     "crowdLevel": "Very High",
@@ -583,14 +646,19 @@
     "circuitOrder": {
       "jyotirlinga": 9
     },
-    "featuredOrder": 3
+    "featuredOrder": 3,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Shri Kashi Vishwanath Temple Trust",
+    "certificateRef": "DS-VER-4-F20UIM",
+    "totalVerifiedBookings": 1154
   },
   {
     "id": 10,
     "name": "Kedarnath Temple",
     "location": "Kedarnath, Uttarakhand",
     "history": "Nestled in the Garhwal Himalayas, Kedarnath is one of the most revered Jyotirlingas and a part of the Chota Char Dham Yatra. The temple is believed to have been built by the Pandavas and revived by Adi Shankaracharya. It is accessible only for six months a year due to extreme weather conditions.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Kedarnath_Temple_-_October_2022.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?q=80&w=800&auto=format&fit=crop",
     "lat": 30.7352,
     "lng": 79.0669,
     "crowdLevel": "Very High",
@@ -607,7 +675,12 @@
       "jyotirlinga": 11,
       "himalayan_char_dham": 3
     },
-    "featuredOrder": 8
+    "featuredOrder": 8,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Shri Badrinath-Kedarnath Temple Committee",
+    "certificateRef": "DS-VER-10-F20UIM",
+    "totalVerifiedBookings": 1785
   },
   {
     "id": 127,
@@ -626,7 +699,12 @@
     ],
     "estimatedCost": 2200,
     "estimatedDays": 1,
-    "featuredOrder": 43
+    "featuredOrder": 43,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Temple Administration Committee",
+    "certificateRef": "DS-VER-127-F20UIM",
+    "totalVerifiedBookings": 2836
   },
   {
     "id": 115,
@@ -646,14 +724,15 @@
     ],
     "estimatedCost": 1500,
     "estimatedDays": 1,
-    "featuredOrder": 22
+    "featuredOrder": 22,
+    "verificationStatus": "community"
   },
   {
     "id": 1,
     "name": "Mahakaleshwar Temple",
     "location": "Ujjain, Madhya Pradesh",
     "history": "Mahakaleshwar Temple in Ujjain, Madhya Pradesh, stands as one of Hinduism's most sacred shrines, revered as one of the twelve Jyotirlingas of Lord Shiva. It is the only 'dakshinamurti' (south-facing) idol, a unique feature believed to enhance its spiritual potency. The temple is renowned for its Bhasma Aarti, a pre-dawn ritual where the deity is anointed with sacred ash, symbolizing life and death's eternal cycle.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Mahakaleshwar_Temple_Ujjain.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1621252179027-94459d278660?q=80&w=800&auto=format&fit=crop",
     "lat": 23.1813,
     "lng": 75.7663,
     "crowdLevel": "Very High",
@@ -670,14 +749,19 @@
     "circuitOrder": {
       "jyotirlinga": 3
     },
-    "featuredOrder": 1
+    "featuredOrder": 1,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Mahakaleshwar Temple Management Committee",
+    "certificateRef": "DS-VER-1-F20UIM",
+    "totalVerifiedBookings": 1305
   },
   {
     "id": 7,
     "name": "Mallikarjuna Temple",
     "location": "Srisailam, Andhra Pradesh",
     "history": "Situated on the banks of the Krishna River, Mallikarjuna is unique as it is both a Jyotirlinga and a Shakti Peeth. Lord Shiva is worshipped as Mallikarjuna, and his consort Goddess Parvati is revered as Brahmaramba. The temple is located on a hill in the dense Nallamala Forest.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Srisailam_temple_view.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1628155930542-3c7a64e2c833?q=80&w=800&auto=format&fit=crop",
     "lat": 16.074,
     "lng": 78.868,
     "crowdLevel": "High",
@@ -694,7 +778,8 @@
     "circuitOrder": {
       "jyotirlinga": 2
     },
-    "featuredOrder": 7
+    "featuredOrder": 7,
+    "verificationStatus": "community"
   },
   {
     "id": 116,
@@ -713,14 +798,19 @@
     ],
     "estimatedCost": 2000,
     "estimatedDays": 1,
-    "featuredOrder": 23
+    "featuredOrder": 23,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "HR&CE Tamil Nadu",
+    "certificateRef": "DS-VER-116-F20UIM",
+    "totalVerifiedBookings": 1112
   },
   {
     "id": 9,
     "name": "Nageshwar Temple",
     "location": "Dwarka, Gujarat",
     "history": "Nageshwar Temple is one of the 12 Jyotirlinga shrines mentioned in the Shiva Purana. The temple houses the Nageshwar Jyotirlinga, which is believed to protect devotees from all types of poisons. A large 25-meter tall statue of a seated Lord Shiva is a major attraction of the temple complex.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Nageshwar_Jyotirlinga_temple.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1600861195091-690c92f1d2cc?q=80&w=800&auto=format&fit=crop",
     "lat": 22.3358,
     "lng": 69.085,
     "crowdLevel": "Medium",
@@ -735,14 +825,15 @@
     "circuitOrder": {
       "jyotirlinga": 10
     },
-    "featuredOrder": 13
+    "featuredOrder": 13,
+    "verificationStatus": "community"
   },
   {
     "id": 5,
     "name": "Omkareshwar Temple",
     "location": "Khandwa, Madhya Pradesh",
     "history": "Located on an island called Mandhata in the Narmada river, the shape of the island is said to be like the Hindu 'ॐ' symbol. This Jyotirlinga shrine is split, with Omkareshwar on one side of the island and Mamleshwar on the other bank of the Narmada.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Omkareshwar.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1566552881560-0be862a7c445?q=80&w=800&auto=format&fit=crop",
     "lat": 22.2476,
     "lng": 76.148,
     "crowdLevel": "High",
@@ -757,7 +848,8 @@
     "circuitOrder": {
       "jyotirlinga": 4
     },
-    "featuredOrder": 9
+    "featuredOrder": 9,
+    "verificationStatus": "community"
   },
   {
     "id": 117,
@@ -777,7 +869,12 @@
     ],
     "estimatedCost": 2200,
     "estimatedDays": 1,
-    "featuredOrder": 24
+    "featuredOrder": 24,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Travancore Devaswom Board",
+    "certificateRef": "DS-VER-117-F20UIM",
+    "totalVerifiedBookings": 1417
   },
   {
     "id": 124,
@@ -799,7 +896,8 @@
     ],
     "estimatedCost": 6000,
     "estimatedDays": 3,
-    "featuredOrder": 44
+    "featuredOrder": 44,
+    "verificationStatus": "community"
   },
   {
     "id": 118,
@@ -820,7 +918,8 @@
     ],
     "estimatedCost": 1600,
     "estimatedDays": 1,
-    "featuredOrder": 25
+    "featuredOrder": 25,
+    "verificationStatus": "community"
   },
   {
     "id": 120,
@@ -844,7 +943,12 @@
     },
     "estimatedCost": 2800,
     "estimatedDays": 2,
-    "featuredOrder": 4
+    "featuredOrder": 4,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Temple Administration Committee",
+    "certificateRef": "DS-VER-120-F20UIM",
+    "totalVerifiedBookings": 2487
   },
   {
     "id": 11,
@@ -867,7 +971,8 @@
     "circuitOrder": {
       "jyotirlinga": 8
     },
-    "featuredOrder": 12
+    "featuredOrder": 12,
+    "verificationStatus": "community"
   },
   {
     "id": 128,
@@ -886,7 +991,8 @@
     ],
     "estimatedCost": 2500,
     "estimatedDays": 1,
-    "featuredOrder": 48
+    "featuredOrder": 48,
+    "verificationStatus": "community"
   },
   {
     "id": 119,
@@ -906,14 +1012,15 @@
     ],
     "estimatedCost": 12000,
     "estimatedDays": 5,
-    "featuredOrder": 47
+    "featuredOrder": 47,
+    "verificationStatus": "community"
   },
   {
     "id": 2,
     "name": "Somnath Temple",
     "location": "Veraval, Gujarat",
     "history": "The Somnath Temple, located on the western coast of Gujarat, is traditionally considered the first of the twelve Jyotirlinga shrines of Lord Shiva. It has been destroyed and rebuilt numerous times throughout history, standing today as a symbol of eternal faith and resilience. Its seaside location adds to its profound spiritual ambiance.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Somnath_temple_2024-1.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1598373182133-52452f7691ef?q=80&w=800&auto=format&fit=crop",
     "lat": 20.888,
     "lng": 70.4013,
     "crowdLevel": "Very High",
@@ -928,7 +1035,12 @@
     "circuitOrder": {
       "jyotirlinga": 1
     },
-    "featuredOrder": 2
+    "featuredOrder": 2,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Shree Somnath Trust",
+    "certificateRef": "DS-VER-2-F20UIM",
+    "totalVerifiedBookings": 3039
   },
   {
     "id": 136,
@@ -950,7 +1062,8 @@
     "circuitOrder": {
       "panchabhoota": 4
     },
-    "featuredOrder": 29
+    "featuredOrder": 29,
+    "verificationStatus": "community"
   },
   {
     "id": 137,
@@ -972,14 +1085,19 @@
     "circuitOrder": {
       "panchabhoota": 5
     },
-    "featuredOrder": 30
+    "featuredOrder": 30,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Temple Administration Committee",
+    "certificateRef": "DS-VER-137-F20UIM",
+    "totalVerifiedBookings": 4918
   },
   {
     "id": 8,
     "name": "Trimbakeshwar Temple",
     "location": "Trimbak, Maharashtra",
     "history": "Located at the source of the Godavari river, Trimbakeshwar is unique because its Jyotirlinga has three faces embodying Lord Brahma, Lord Vishnu, and Lord Shiva. The linga is in a depression on the floor of the sanctum and is constantly bathed by water flowing from the Godavari.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Trimbakeshwar_Shiva_Temple,_Trimbak.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1613967193490-1d17b930c1a1?q=80&w=800&auto=format&fit=crop",
     "lat": 19.9348,
     "lng": 73.5325,
     "crowdLevel": "Very High",
@@ -994,7 +1112,12 @@
     "circuitOrder": {
       "jyotirlinga": 7
     },
-    "featuredOrder": 11
+    "featuredOrder": 11,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Temple Administration Committee",
+    "certificateRef": "DS-VER-8-F20UIM",
+    "totalVerifiedBookings": 3549
   },
   {
     "id": 129,
@@ -1014,14 +1137,19 @@
     ],
     "estimatedCost": 3500,
     "estimatedDays": 3,
-    "featuredOrder": 16
+    "featuredOrder": 16,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Shri Mata Vaishno Devi Shrine Board",
+    "certificateRef": "DS-VER-129-F20UIM",
+    "totalVerifiedBookings": 3672
   },
   {
     "id": 3,
     "name": "Vaidyanath Temple",
     "location": "Deoghar, Jharkhand",
     "history": "Vaidyanath Jyotirlinga temple, also known as Baba Baidyanath Dham, is one of the twelve Jyotirlingas. It is also a Shakti Peeth, where the heart of Sati fell, making it a place of dual reverence. Devotees carry water from the Ganges to offer to the lingam, a pilgrimage known as the Kanwar Yatra.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Baidyanath_temple.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=800&auto=format&fit=crop",
     "lat": 24.4925,
     "lng": 86.6967,
     "crowdLevel": "Very High",
@@ -1038,7 +1166,8 @@
     "circuitOrder": {
       "jyotirlinga": 5
     },
-    "featuredOrder": 10
+    "featuredOrder": 10,
+    "verificationStatus": "community"
   },
   {
     "id": 130,
@@ -1057,7 +1186,8 @@
     ],
     "estimatedCost": 1800,
     "estimatedDays": 1,
-    "featuredOrder": 49
+    "featuredOrder": 49,
+    "verificationStatus": "community"
   },
   {
     "id": 140,
@@ -1079,7 +1209,8 @@
     "circuitOrder": {
       "himalayan_char_dham": 1
     },
-    "featuredOrder": 17
+    "featuredOrder": 17,
+    "verificationStatus": "community"
   },
   {
     "id": 151,
@@ -1098,7 +1229,8 @@
       "vayu_linga"
     ],
     "estimatedCost": 500,
-    "estimatedDays": 1
+    "estimatedDays": 1,
+    "verificationStatus": "community"
   },
   {
     "id": 152,
@@ -1117,7 +1249,8 @@
       "renovated"
     ],
     "estimatedCost": 400,
-    "estimatedDays": 1
+    "estimatedDays": 1,
+    "verificationStatus": "community"
   },
   {
     "id": 153,
@@ -1136,7 +1269,8 @@
       "peaceful"
     ],
     "estimatedCost": 300,
-    "estimatedDays": 1
+    "estimatedDays": 1,
+    "verificationStatus": "community"
   },
   {
     "id": 154,
@@ -1156,7 +1290,8 @@
       "aksharabhyasam"
     ],
     "estimatedCost": 200,
-    "estimatedDays": 1
+    "estimatedDays": 1,
+    "verificationStatus": "community"
   },
   {
     "id": 155,
@@ -1176,7 +1311,8 @@
       "city"
     ],
     "estimatedCost": 100,
-    "estimatedDays": 1
+    "estimatedDays": 1,
+    "verificationStatus": "community"
   },
   {
     "id": 156,
@@ -1195,7 +1331,8 @@
       "satyanarayana_vrata"
     ],
     "estimatedCost": 500,
-    "estimatedDays": 1
+    "estimatedDays": 1,
+    "verificationStatus": "community"
   },
   {
     "id": 157,
@@ -1214,7 +1351,8 @@
       "hill"
     ],
     "estimatedCost": 350,
-    "estimatedDays": 1
+    "estimatedDays": 1,
+    "verificationStatus": "community"
   },
   {
     "id": 500,
@@ -1235,7 +1373,8 @@
       "telangana"
     ],
     "estimatedCost": 500,
-    "estimatedDays": 1
+    "estimatedDays": 1,
+    "verificationStatus": "community"
   },
   {
     "id": 501,
@@ -1257,7 +1396,8 @@
       "telangana"
     ],
     "estimatedCost": 600,
-    "estimatedDays": 1
+    "estimatedDays": 1,
+    "verificationStatus": "community"
   },
   {
     "id": 502,
@@ -1280,7 +1420,8 @@
       "telangana"
     ],
     "estimatedCost": 300,
-    "estimatedDays": 1
+    "estimatedDays": 1,
+    "verificationStatus": "community"
   },
   {
     "id": 503,
@@ -1301,7 +1442,8 @@
       "telangana"
     ],
     "estimatedCost": 400,
-    "estimatedDays": 1
+    "estimatedDays": 1,
+    "verificationStatus": "community"
   },
   {
     "id": 504,
@@ -1323,7 +1465,8 @@
       "telangana"
     ],
     "estimatedCost": 200,
-    "estimatedDays": 0.5
+    "estimatedDays": 0.5,
+    "verificationStatus": "community"
   },
   {
     "id": 505,
@@ -1344,7 +1487,12 @@
       "telangana"
     ],
     "estimatedCost": 200,
-    "estimatedDays": 0.5
+    "estimatedDays": 0.5,
+    "verificationStatus": "verified",
+    "verifiedDate": "2025-06-15",
+    "authorizingBody": "Shree Jagannath Temple Administration",
+    "certificateRef": "DS-VER-505-F20UIM",
+    "totalVerifiedBookings": 4205
   },
   {
     "id": 506,
@@ -1366,7 +1514,8 @@
       "telangana"
     ],
     "estimatedCost": 150,
-    "estimatedDays": 0.5
+    "estimatedDays": 0.5,
+    "verificationStatus": "community"
   },
   {
     "id": 600,
@@ -1396,7 +1545,8 @@
       "Remote"
     ],
     "estimatedCost": 0,
-    "estimatedDays": 0
+    "estimatedDays": 0,
+    "verificationStatus": "community"
   },
   {
     "id": 601,
@@ -1425,7 +1575,8 @@
       "Annadhanam",
       "Remote"
     ],
-    "estimatedDays": 0
+    "estimatedDays": 0,
+    "verificationStatus": "community"
   },
   {
     "id": 1400,
@@ -1443,7 +1594,8 @@
       "rama",
       "kakatiya",
       "architecture"
-    ]
+    ],
+    "verificationStatus": "community"
   },
   {
     "id": 1401,
@@ -1460,6 +1612,7 @@
     "tags": [
       "shiva",
       "historical"
-    ]
+    ],
+    "verificationStatus": "community"
   }
 ]

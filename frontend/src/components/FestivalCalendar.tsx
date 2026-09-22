@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Festival, I18nContent, Language } from '../types';
 import { useToast } from '../contexts/ToastContext';
 import * as api from '../services/apiService';
@@ -6,6 +6,7 @@ import { Icon } from './Icon';
 
 interface FestivalCalendarProps {
     t: I18nContent;
+    language?: Language;
 }
 
 const Countdown = ({ toDate }: { toDate: Date }) => {
@@ -63,7 +64,7 @@ const Skeleton = () => (
     </div>
 );
 
-export const FestivalCalendar = ({ t }: FestivalCalendarProps) => {
+export const FestivalCalendar = ({ t, language = Language.EN }: FestivalCalendarProps) => {
     const [festivals, setFestivals] = useState<Festival[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -74,7 +75,7 @@ export const FestivalCalendar = ({ t }: FestivalCalendarProps) => {
         setIsLoading(true);
         setError(null);
         try {
-            const data = await api.getFestivals(Language.EN);
+            const data = await api.getFestivals(language);
             const now = new Date();
             const processedData = data.map(f => {
                 let nextOccurrence: Date | undefined;

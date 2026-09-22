@@ -12,6 +12,10 @@ import rateLimit from 'express-rate-limit';
 import { errorResponse } from './middleware/responseHandler.js';
 import logger from './logger.js';
 import db from './db.js';
+import { csrfProtection } from './middleware/csrf.js';
+
+import { traceMiddleware } from './middleware/tracing.js';
+import { metricsMiddleware, getMetricsSnapshot } from './middleware/metrics.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -33,6 +37,8 @@ import chatsRoute from './routes/chats.js';
 import growthRoute from './routes/growth.js';
 import postsRoute from './routes/posts.js';
 import sankalpasRoute from './routes/sankalpas.js';
+import notificationsRoute from './routes/notifications.js';
+import docsRoute from './routes/docs.js';
 
 // Create express app
 const app = express();
@@ -48,14 +54,49 @@ if (!process.env.JWT_SECRET) {
 // Trust proxy for accurate rate limiting behind reverse proxies (Nginx, Cloudflare, etc.)
 app.set('trust proxy', 1);
 
-// Security Middleware
+// Security Middleware - Strict Content Security Policy (CSP)
 app.use(helmet({
-    contentSecurityPolicy: isProduction ? undefined : false,
+    contentSecurityPolicy: {
+        directives: {
+            defaultSrc: ["'self'"],
+            scriptSrc: ["'self'", "'unsafe-inline'", "https://accounts.google.com"],
+            connectSrc: [
+                "'self'",
+                "https://accounts.google.com",
+                "https://api.groq.com",
+                "https://api.gemini.com",
+                "https://generativelanguage.googleapis.com"
+            ],
+            frameSrc: ["'self'", "https://accounts.google.com"],
+            styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+            fontSrc: ["'self'", "https://fonts.gstatic.com"],
+            imgSrc: ["'self'", "data:", "https://lh3.googleusercontent.com", "https://images.unsplash.com"],
+            upgradeInsecureRequests: [],
+        }
+    },
     crossOriginEmbedderPolicy: false,
+    hsts: { maxAge: 31536000, includeSubDomains: true, preload: true }
 }));
 
-// Compression — gzip/brotli for all responses
-app.use(compression());
+// HTTPS Redirect for Production
+app.use((req, res, next) => {
+    if (isProduction && req.headers['x-forwarded-proto'] !== 'https') {
+        return res.redirect(301, 'https://' + req.headers.host + req.url);
+    }
+    next();
+});
+
+import { cdnCacheHeaders } from './middleware/cdnHeaders.js';
+
+// Compression — optimal Brotli/Gzip compression (1KB threshold, level 6)
+app.use(compression({
+    threshold: 1024,
+    level: 6,
+    filter: (req, res) => {
+        if (req.headers['x-no-compression']) return false;
+        return compression.filter(req, res);
+    }
+}));
 
 // CORS Configuration - restrict in production
 const allowedOrigins = isProduction
@@ -88,8 +129,18 @@ const limiter = rateLimit({
     message: { success: false, error: 'Too many requests. Please try again later.' },
 });
 
-// Apply the rate limiting middleware to all API requests.
+import { featureFlags } from './services/featureFlags.js';
+
+// Maintenance Mode Middleware (blocks non-admin traffic during scheduled maintenance)
+app.use(featureFlags.maintenanceMiddleware());
+
+// Enable Distributed Tracing and System Metrics Collection
+app.use(traceMiddleware);
+app.use(metricsMiddleware);
+
+// Apply rate limiting and CSRF Double-Submit protection to all API endpoints.
 app.use('/api/', limiter);
+app.use('/api/', csrfProtection);
 
 // Request logging in development
 if (!isProduction) {
@@ -137,7 +188,6 @@ app.use('/data', (req, res, next) => {
 }));
 
 // API Routes
-import { readFileSync } from 'fs';
 
 let appVersion = '1.0.0';
 try {
@@ -177,20 +227,11 @@ app.get('/api/ready', async (_req, res) => {
     }
 });
 
-app.get('/api/readiness', async (_req, res) => {
-    const dbHealth = await db.healthCheck();
-    if (!dbHealth.ok) {
-        return res.status(503).json({
-            status: 'degraded',
-            db: dbHealth,
-            timestamp: new Date().toISOString()
-        });
-    }
-    return res.json({
-        status: 'ready',
-        db: dbHealth,
-        timestamp: new Date().toISOString()
-    });
+
+
+// Metrics endpoint — returns system performance, memory, request volume, and latency distribution
+app.get('/api/metrics', (_req, res) => {
+    res.json(getMetricsSnapshot());
 });
 
 app.use('/api/temples', templesRoute);
@@ -206,13 +247,15 @@ app.use('/api/chats', chatsRoute);
 app.use('/api/growth', growthRoute);
 app.use('/api/posts', postsRoute);
 app.use('/api/sankalpas', sankalpasRoute);
+app.use('/api/notifications', notificationsRoute);
+app.use('/api/docs', docsRoute);
 
 // Serve frontend build (for production)
 if (isProduction) {
     const distPath = path.join(__dirname, '../dist');
     app.use(express.static(distPath, { maxAge: '7d' }));
     // SPA fallback - serve index.html for all non-API routes
-    app.get('{*splat}', (req, res, next) => {
+    app.get('*splat', (req, res, next) => {
         if (req.path.startsWith('/api/') || req.path.startsWith('/data/')) {
             return next();
         }
@@ -221,54 +264,84 @@ if (isProduction) {
 }
 
 // 404 handler for unknown API routes
-app.use('/api/{*splat}', (_req, res) => {
+app.use('/api', (_req, res) => {
     errorResponse(res, 404, 'API endpoint not found');
 });
 
-// Error handling middleware
+// Global error handling middleware — auto-maps structured error types to HTTP codes
 app.use((err, req, res, next) => {
-    logger.error({ method: req.method, path: req.path, err: err.message }, 'Request error');
-    if (!isProduction) logger.debug(err.stack);
+    // Determine HTTP status from error type
+    let status = err.statusCode || err.status || 500;
+    let details = err.details || null;
 
-    const status = err.status || err.statusCode || 500;
+    // Handle Joi validation errors (thrown by validateRequest middleware or by Joi directly)
+    if (err.isJoi || err.name === 'ValidationError') {
+        status = 400;
+        if (err.details && Array.isArray(err.details)) {
+            details = err.details.map(d => ({
+                field: d.path ? d.path.join('.') : undefined,
+                message: d.message,
+            }));
+        }
+    }
+
+    // Handle JWT errors
+    if (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError') {
+        status = 401;
+    }
+
+    // Log at appropriate level
+    if (status >= 500) {
+        logger.error({ method: req.method, path: req.path, err: err.message, stack: err.stack }, 'Server error');
+    } else {
+        logger.warn({ method: req.method, path: req.path, status, err: err.message }, 'Client error');
+    }
+    if (!isProduction && status >= 500) logger.debug(err.stack);
+
     const message = isProduction && status === 500
         ? 'An internal server error occurred'
         : err.message || 'Something went wrong!';
 
-    errorResponse(res, status, message, !isProduction ? err.stack : undefined);
+    errorResponse(res, status, message, !isProduction ? (details || err.stack) : details);
 });
 
-// Start server
-const server = app.listen(PORT, () => {
-    logger.info(`\n🔱 Dharma Setu Server running on port ${PORT}`);
-    logger.info(`   Mode: ${isProduction ? 'PRODUCTION' : 'DEVELOPMENT'}`);
-    logger.info(`   API:  http://localhost:${PORT}/api\n`);
-});
+// Start server only when not running in test suite
+let server;
+const isTest = process.env.NODE_ENV === 'test' || process.argv.some(arg => arg.includes('test'));
+if (!isTest) {
+    server = app.listen(PORT, () => {
+        logger.info(`\n🔱 Dharma Setu Server running on port ${PORT}`);
+        logger.info(`   Mode: ${isProduction ? 'PRODUCTION' : 'DEVELOPMENT'}`);
+        logger.info(`   API:  http://localhost:${PORT}/api\n`);
+    });
+
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.on('SIGINT', () => shutdown('SIGINT'));
+}
 
 // Graceful shutdown
 const shutdown = async (signal) => {
     logger.info(`${signal} received. Shutting down gracefully...`);
-    server.close(async () => {
-        try {
-            const { default: db } = await import('./db.js');
-            if (typeof db.close === 'function') {
-                await db.close();
-                logger.info('Database connections closed.');
+    if (server) {
+        server.close(async () => {
+            try {
+                const { default: db } = await import('./db.js');
+                if (typeof db.close === 'function') {
+                    await db.close();
+                    logger.info('Database connections closed.');
+                }
+            } catch (err) {
+                logger.error({ err: err.message }, 'Error closing database');
             }
-        } catch (err) {
-            logger.error({ err: err.message }, 'Error closing database');
-        }
-        logger.info('Server closed.');
-        process.exit(0);
-    });
+            logger.info('Server closed.');
+            process.exit(0);
+        });
+    }
     // Force close after 10s
     setTimeout(() => {
         logger.error('Forced shutdown after timeout.');
         process.exit(1);
     }, 10000);
 };
-
-process.on('SIGTERM', () => shutdown('SIGTERM'));
-process.on('SIGINT', () => shutdown('SIGINT'));
 
 export default app;

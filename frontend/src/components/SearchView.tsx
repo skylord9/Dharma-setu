@@ -1,4 +1,4 @@
-﻿
+
 
 
 
@@ -14,13 +14,12 @@ import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { Icon } from './Icon';
 
+import { useYatraPlanner } from '../contexts/YatraPlannerContext';
+
 interface SearchViewProps {
     query: string;
     t: I18nContent;
     language: Language;
-    yatraPlan: Temple[];
-    isInYatraPlan: (templeId: number) => boolean;
-    onToggleYatraPlan: (temple: Temple) => void;
 }
 
 const SearchFilterPanel = ({ t, allDeities, filters, onFilterChange, onClearFilters, requestLocation, locationPermission }: { 
@@ -95,7 +94,8 @@ const SearchFilterPanel = ({ t, allDeities, filters, onFilterChange, onClearFilt
 };
 
 
-export const SearchView = ({ query, t, language, yatraPlan, isInYatraPlan, onToggleYatraPlan }: SearchViewProps) => {
+export const SearchView = ({ query, t, language }: SearchViewProps) => {
+    const { isInYatraPlan, toggleInYatraPlan: onToggleYatraPlan } = useYatraPlanner();
     const [results, setResults] = useState<SearchResults | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);

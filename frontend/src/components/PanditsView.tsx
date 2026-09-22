@@ -2,12 +2,9 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { I18nContent, Pandit, Language } from '../types';
 import * as api from '../services/apiService';
 import { useModal } from '../contexts/ModalContext';
-import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
-import { PanditCard } from './PanditCard';
 import { Icon } from './Icon';
 import { CardAnimator } from './CardAnimator';
-import { PLACEHOLDER_IMAGE_URL } from '../constants';
 
 interface PanditsViewProps {
     t: I18nContent;
@@ -30,6 +27,7 @@ const SERVICE_FILTERS = [
 ];
 
 export const PanditsView = ({ t, language }: PanditsViewProps) => {
+    const panditsView = (t as any).panditsView;
     const [pandits, setPandits] = useState<Pandit[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
@@ -37,7 +35,6 @@ export const PanditsView = ({ t, language }: PanditsViewProps) => {
     const [serviceFilter, setServiceFilter] = useState('all');
     const [sortBy, setSortBy] = useState<'rating' | 'experience' | 'cost'>('rating');
     const { openModal } = useModal();
-    const { currentUser } = useAuth();
     const { addToast } = useToast();
 
     useEffect(() => {
@@ -84,7 +81,7 @@ export const PanditsView = ({ t, language }: PanditsViewProps) => {
     }, []);
 
     const filteredPandits = useMemo(() => {
-        let result = pandits;
+        let result = [...pandits];
 
         if (searchQuery.trim()) {
             const q = searchQuery.toLowerCase();
@@ -140,22 +137,21 @@ export const PanditsView = ({ t, language }: PanditsViewProps) => {
 
     return (
         <div className="p-4 sm:p-6 lg:p-8">
-            {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-                <div>
-                    <h1 className="text-4xl md:text-5xl font-bold font-heading">Pandits & Purohits</h1>
-                    <p className="text-text-muted mt-2">
-                        Find experienced and verified Vedic scholars for all your spiritual needs — from temple rituals and home poojas to horoscope consultations.
-                    </p>
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <h1 className="text-4xl md:text-5xl font-bold font-heading">{panditsView?.title || 'Pandits & Purohits'}</h1>
+                        <p className="text-text-muted mt-2">
+                            {panditsView?.subtitle || 'Find experienced and verified Vedic scholars for all your spiritual needs — from temple rituals and home poojas to horoscope consultations.'}
+                        </p>
+                    </div>
+                    <button
+                        onClick={() => openModal('panditRegistration')}
+                        className="bg-primary text-white font-bold py-2 px-6 rounded-full hover:bg-primary/90 transition-colors flex items-center gap-2 shadow-md self-start md:self-auto"
+                    >
+                        <Icon name="user-edit" className="w-5 h-5" />
+                        <span>{panditsView?.registerBtn || 'Register as a Pandit'}</span>
+                    </button>
                 </div>
-                <button
-                    onClick={() => openModal('panditRegistration')}
-                    className="bg-blue-600 text-white font-bold py-2 px-6 rounded-full hover:bg-blue-700 transition-colors flex items-center gap-2 shadow-md self-start md:self-auto"
-                >
-                    <Icon name="user-edit" className="w-5 h-5" />
-                    <span>Register as a Pandit</span>
-                </button>
-            </div>
 
             {/* Filters */}
             <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 shadow-md mb-8 space-y-4">

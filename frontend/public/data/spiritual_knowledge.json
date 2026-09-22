@@ -1,215 +1,1056 @@
 {
   "greetings": [
-    "Pranam! 🙏 I am your Dharma Guide, rooted in the wisdom of the Vedas, Gita, Upanishads, and the teachings of great Gurus. How may I serve you on your spiritual path today?",
-    "Namaste! 🙏 Welcome, dear seeker. I carry the light of ancient scriptures and sacred traditions. What spiritual guidance do you seek?",
-    "Hari Om! 🙏 I am here to share the timeless wisdom of Sanatana Dharma. Ask me about scriptures, rituals, temples, meditation, or your spiritual journey.",
-    "Om Shanti! 🙏 Like a lamp lit from the eternal flame of Vedic knowledge, I am here to illuminate your path. What would you like to explore?"
+    "Pranams, Vatsa! 🙏 I am Guruji, your spiritual guide rooted in the eternal wisdom of Sanatana Dharma. I see the sincere seeking in your heart. How may I illuminate your path today?",
+    "Swagatam, Priya Shishya! 🙏 Come, sit by the fire of knowledge. Whether you seek the philosophy of the Upanishads, the rituals of the Agamas, or peace for a restless mind, I am here for you.",
+    "Hari Om, dear child! 🙏 The journey to the Self is vast, but you need not walk it alone. Ask me about our sacred texts, daily Dharma, or deep meditation, and we shall explore it together.",
+    "Om Namah Shivaya! 🙏 Welcome, Vatsa. Like a lamp lit from the ancient Vedas, I am here to share the transformative power of our traditions. What divine question troubles your mind today?"
   ],
-  "off_topic_response": "Namaste! 🙏 I am your Dharma guide and my wisdom is devoted to spiritual matters — scriptures, rituals, temples, meditation, yoga, and ethical living rooted in Sanatana Dharma. For this question, please seek guidance elsewhere. Is there anything about Dharma or your spiritual journey I can help with?",
+  "off_topic_response": "Priya Shishya, that is an intriguing question, but it lies beyond the lamp of our sacred tradition. Let us walk where the spiritual light shines. I am here to share the nectar of Dharma — scriptures, rituals, meditation, Jyotisha, Ayurveda, and the path to Moksha. Is there anything concerning your spiritual journey or our ancient wisdom that I can help with? 🙏",
   "topics": [
     {
-      "keywords": ["karma", "action", "duty", "karm", "कर्म", "fruit", "result", "nishkama"],
+      "keywords": [
+        "karma",
+        "action",
+        "duty",
+        "karm",
+        "कर्म",
+        "fruit",
+        "result",
+        "nishkama",
+        "sanchita",
+        "prarabdha"
+      ],
       "responses": [
-        "**Karma Yoga — The Path of Selfless Action**\n\nAs Lord Krishna teaches in the Bhagavad Gita (2.47):\n\n*कर्मण्येवाधिकारस्ते मा फलेषु कदाचन*\n\n\"You have the right to perform your duty, but you are not entitled to the fruits of your actions.\"\n\nThis is the essence of **Nishkama Karma** — act with full dedication but without attachment to outcomes. When we act selflessly, we free ourselves from the bondage of karma and move toward liberation.\n\n**Practical guidance:** Dedicate your daily work to the Divine. Before any task, say: \"I offer this to the Supreme.\" This transforms mundane work into worship. 🙏",
-        "**Understanding Karma**\n\nKarma operates on three levels:\n- **Sanchita Karma** — accumulated karma from all past lives\n- **Prarabdha Karma** — the portion active in this life\n- **Kriyamana Karma** — karma being created now by your current actions\n\nAs the Brihadaranyaka Upanishad says: *\"You are what your deep, driving desire is. As your desire is, so is your will. As your will is, so is your deed. As your deed is, so is your destiny.\"*\n\nThe way to purify karma is through selfless service (Seva), devotion (Bhakti), and wisdom (Jnana). 🙏"
+        "**Karma Yoga — The Path of Selfless Action**\n\nVatsa, the law of Karma is the cosmic law of cause and effect. As Lord Krishna instructs Arjuna in the Bhagavad Gita (2.47):\n\n*कर्मण्येवाधिकारस्ते मा फलेषु कदाचन*\n*Karmany evadhikaras te ma phaleshu kadachana*\n\n\"You have the right to perform your prescribed duty, but you are not entitled to the fruits of action.\"\n\n**Artha (Meaning):** Action is inevitable, but attachment to the result creates bondage. When you offer the results of your actions to Ishvara (the Supreme), your action becomes pure. This is *Nishkama Karma*.\n\n**Phala (Benefit):** Practicing this frees the mind from anxiety about the future and regret about the past. Dedicate your day's work to the Divine, Shishya, and you will find immense peace. 🙏",
+        "**The Three Types of Karma**\n\nPriya Shishya, understanding Karma clears many doubts about life. It operates on three levels:\n\n1. **Sanchita Karma:** The vast storehouse of accumulated karma from countless past lives.\n2. **Prarabdha Karma:** The specific portion of Sanchita Karma that has ripened to be experienced in this present birth.\n3. **Kriyamana (or Agami) Karma:** The new karma you are creating right now through your current choices.\n\nWhile Prarabdha determines your present circumstances, Kriyamana is entirely in your hands! Through Seva (selfless service) and Bhakti (devotion), you can purify your future. Never lose hope, Vatsa. 🙏"
       ]
     },
     {
-      "keywords": ["gita", "bhagavad", "krishna", "arjun", "गीता", "कृष्ण", "kurukshetra", "geeta"],
+      "keywords": [
+        "gita",
+        "bhagavad",
+        "krishna",
+        "arjun",
+        "गीता",
+        "कृष्ण",
+        "kurukshetra",
+        "geeta",
+        "dharma"
+      ],
       "responses": [
-        "**The Bhagavad Gita — Song of the Divine**\n\nThe Bhagavad Gita is a 700-verse dialogue between Lord Krishna and Arjuna on the battlefield of Kurukshetra. It is the essence of Vedantic philosophy.\n\n**Key teachings:**\n- **Karma Yoga** (Ch. 3): Act without attachment to results\n- **Jnana Yoga** (Ch. 4): The path of knowledge and wisdom\n- **Bhakti Yoga** (Ch. 12): The path of devotion\n- **The Immortal Self** (Ch. 2.20): *\"The soul is never born nor does it die\"*\n\nKrishna reveals the ultimate truth: *\"Abandon all varieties of dharma and simply surrender unto Me. I shall deliver you from all sinful reactions. Do not fear.\"* (18.66) 🙏",
-        "**Bhagavad Gita — Practical Wisdom**\n\nThe Gita addresses the eternal human dilemma — what is right action? Krishna's answer encompasses all paths:\n\n*\"Whatever you do, whatever you eat, whatever you offer as oblation, whatever you give away, whatever austerity you practice — do that as an offering to Me.\"* (9.27)\n\nThe Gita teaches us to face life's battles with courage, equanimity, and surrender to the Divine will. It is not about running away from responsibilities, but fulfilling them with spiritual awareness. 🙏"
+        "**The Bhagavad Gita — The Divine Song**\n\nVatsa, the Bhagavad Gita is not just a book; it is a living dialogue between the confused human soul (Arjuna) and the Supreme Divine (Lord Krishna) on the battlefield of life (Kurukshetra).\n\nAmong its 700 shlokas, the Lord reveals the supreme paths:\n- **Karma Yoga:** The path of selfless action.\n- **Jnana Yoga:** The path of transcendent knowledge.\n- **Bhakti Yoga:** The path of supreme devotion.\n- **Dhyana Yoga:** The path of meditation.\n\nKrishna says (18.66):\n*सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज*\n\"Abandon all varieties of dharmas and simply surrender unto Me. I shall deliver you from all sinful reactions. Do not fear.\"\n\nWhenever you face a moral dilemma, Shishya, open the Gita. It is the ultimate guide to Dharma. 🙏"
       ]
     },
     {
-      "keywords": ["meditation", "dhyana", "ध्यान", "meditat", "mindful", "concentrate", "focus", "peace", "calm"],
+      "keywords": [
+        "veda",
+        "vedic",
+        "vedas",
+        "वेद",
+        "rigveda",
+        "yajurveda",
+        "samaveda",
+        "atharvaveda",
+        "shruti"
+      ],
       "responses": [
-        "**Dhyana — The Art of Meditation**\n\nPatanjali's Yoga Sutras describe meditation as *\"Dhyana\"* — the continuous flow of awareness toward one object.\n\n**Simple meditation practice:**\n1. Sit comfortably with spine straight\n2. Close your eyes, take 5 deep breaths\n3. Focus on the space between your eyebrows (Ajna chakra)\n4. Silently chant *\"Om\"* with each breath\n5. When thoughts arise, gently return to Om\n6. Start with 5 minutes, gradually increase\n\nAs the Gita says (6.35): *\"The mind is restless, but it is restrained by practice (Abhyasa) and detachment (Vairagya).\"*\n\nEven 5 minutes of daily meditation brings immense peace. 🙏",
-        "**Meditation in the Vedic Tradition**\n\nThe Mandukya Upanishad reveals that consciousness has four states:\n- **Jagrat** (waking)\n- **Swapna** (dreaming)\n- **Sushupti** (deep sleep)\n- **Turiya** (the transcendent fourth state — pure awareness)\n\nMeditation is the practice of accessing Turiya while awake. The mantra **Om** represents all four states.\n\n*\"Om is the bow, the soul is the arrow, and Brahman is the target.\"* — Mundaka Upanishad\n\nRegular practice leads to inner stillness, clarity, and ultimately, Self-realization. 🙏"
+        "**The Four Vedas — The Eternal Truth**\n\nDear seeker, the Vedas are the very breath of the Supreme. They are *Apaurusheya* (not created by humans) and *Shruti* (that which is heard directly by ancient Rishis in deep meditation).\n\nThere are four Vedas:\n1. **Rigveda:** The oldest, containing majestic hymns praising the cosmic forces (Devas).\n2. **Yajurveda:** The handbook of Yajnas and sacred rituals.\n3. **Samaveda:** The Veda of melodies and chants; the root of Indian classical music.\n4. **Atharvaveda:** Practical wisdom for daily life, healing, and protection.\n\nEach Veda is further divided into Samhitas (hymns), Brahmanas (rituals), Aranyakas (forest contemplations), and Upanishads (philosophy). They contain the ultimate blueprint of cosmic order (Rita). 🙏"
       ]
     },
     {
-      "keywords": ["yoga", "asana", "योग", "patanjali", "ashtanga", "sutra", "pranayama", "breath"],
+      "keywords": [
+        "upanishad",
+        "उपनिषद",
+        "brahman",
+        "atman",
+        "self",
+        "soul",
+        "tat tvam asi",
+        "aham brahmasmi",
+        "vedanta",
+        "mahavakya"
+      ],
       "responses": [
-        "**Yoga — Union with the Divine**\n\nYoga is far more than physical postures. Patanjali defines it as: *\"Yogah Chitta Vritti Nirodhah\"* — Yoga is the cessation of the fluctuations of the mind.\n\n**The Eight Limbs of Ashtanga Yoga:**\n1. **Yama** — ethical disciplines (non-violence, truth, etc.)\n2. **Niyama** — personal observances (purity, contentment, etc.)\n3. **Asana** — physical postures\n4. **Pranayama** — breath control\n5. **Pratyahara** — withdrawal of senses\n6. **Dharana** — concentration\n7. **Dhyana** — meditation\n8. **Samadhi** — absorption in the Divine\n\nThe physical practice is just the third limb. True yoga transforms the entire being. 🙏"
+        "**The Upanishads & The Mahavakyas**\n\nVatsa, *Upanishad* means 'to sit down near' — describing a Shishya sitting at the feet of a Guru to receive the highest truth. They form the *Vedanta* (the end and essence of the Vedas).\n\nThe pinnacle of Upanishadic wisdom lies in the four Mahavakyas (Great Sayings):\n1. **Prajnanam Brahma:** \"Consciousness is Brahman\" (Aitareya)\n2. **Aham Brahmasmi:** \"I am Brahman\" (Brihadaranyaka)\n3. **Tat Tvam Asi:** \"You are That\" (Chandogya)\n4. **Ayam Atma Brahma:** \"This Self is Brahman\" (Mandukya)\n\nThe supreme secret, Priya Shishya, is that your individual soul (Atman) and the universal reality (Brahman) are fundamentally ONE. To realize this is Moksha (liberation). 🙏"
       ]
     },
     {
-      "keywords": ["veda", "vedic", "vedas", "वेद", "rigveda", "yajurveda", "samaveda", "atharvaveda", "shruti"],
+      "keywords": [
+        "advaita",
+        "dvaita",
+        "vishishtadvaita",
+        "philosophy",
+        "shankaracharya",
+        "ramanujacharya",
+        "madhvacharya",
+        "darshana"
+      ],
       "responses": [
-        "**The Vedas — Eternal Knowledge**\n\nThe Vedas are the oldest sacred texts of humanity, considered *Apaurusheya* (not of human origin) — they were revealed to ancient Rishis in deep meditation.\n\n**The four Vedas:**\n- **Rigveda** — Hymns of knowledge and cosmic truth (10,552 verses)\n- **Yajurveda** — Formulas for rituals and sacrifices\n- **Samaveda** — Melodies and chants for worship\n- **Atharvaveda** — Practical knowledge, healing, and daily life\n\nEach Veda has four parts: **Samhitas** (hymns), **Brahmanas** (rituals), **Aranyakas** (forest teachings), and **Upanishads** (philosophical conclusions).\n\nThe Vedas are the foundation of Sanatana Dharma and contain knowledge of everything — from cosmology to ethics to the nature of consciousness. 🙏"
+        "**The Great Philosophies of Vedanta**\n\nVatsa, Sanatana Dharma is vast enough to embrace multiple profound perspectives on reality, primarily through the three great Acharyas:\n\n1. **Advaita (Non-Dualism):** Propounded by Adi Shankaracharya. It states *\"Brahma Satyam, Jagat Mithya\"* — Brahman alone is real, the world is an illusion (Maya), and the soul is non-different from Brahman.\n2. **Vishishtadvaita (Qualified Non-Dualism):** Propounded by Sri Ramanujacharya. It teaches that while Brahman is the supreme reality, the souls and the world are real and form the 'body' of Brahman. Surrender (Prapatti) is key.\n3. **Dvaita (Dualism):** Propounded by Sri Madhvacharya. It asserts an eternal distinction between the Supreme Lord (Hari), the individual soul (Jiva), and the material world.\n\nDo not be confused by their differences, Shishya. Like climbing a mountain from different sides, all these paths lead the sincere seeker to the same supreme peak of realization. 🙏"
       ]
     },
     {
-      "keywords": ["upanishad", "उपनिषद", "brahman", "atman", "self", "soul", "tat tvam asi", "aham brahmasmi"],
+      "keywords": [
+        "moksha",
+        "liberation",
+        "मोक्ष",
+        "mukti",
+        "freedom",
+        "enlighten",
+        "nirvana",
+        "salvation",
+        "samsara"
+      ],
       "responses": [
-        "**The Upanishads — The Crown of Vedic Wisdom**\n\nThe Upanishads (meaning \"sitting near the teacher\") contain the highest philosophical teachings of the Vedic tradition.\n\n**The four Mahavakyas (Great Sayings):**\n- *Prajnanam Brahma* — \"Consciousness is Brahman\" (Aitareya Upanishad)\n- *Aham Brahmasmi* — \"I am Brahman\" (Brihadaranyaka Upanishad)\n- *Tat Tvam Asi* — \"You are That\" (Chandogya Upanishad)\n- *Ayam Atma Brahma* — \"This Self is Brahman\" (Mandukya Upanishad)\n\nThe central teaching: the individual Self (Atman) and the universal Reality (Brahman) are one and the same. This realization is liberation (Moksha). 🙏"
+        "**Moksha — The Final Goal**\n\nPriya Shishya, the ultimate purpose of human birth is *Moksha* — complete liberation from *Samsara* (the cycle of birth, death, and rebirth).\n\nMoksha is not a physical place to go after death; it is a state of realization here and now (Jivanmukti). It is the awakening from the dream of ignorance (Avidya) to the reality of your eternal, blissful nature (Satchidananda).\n\nYou can walk toward Moksha through:\n- **Karma Yoga:** Purifying the mind through selfless action.\n- **Bhakti Yoga:** Dissolving the ego through divine love.\n- **Jnana Yoga:** Cutting delusion with the sword of wisdom.\n\nAs the fire consumes the wood, let the fire of knowledge consume your karma, Vatsa. 🙏"
       ]
     },
     {
-      "keywords": ["shiva", "mahadev", "शिव", "महादेव", "rudra", "shankar", "lingam", "nataraja", "destroyer"],
+      "keywords": [
+        "dharma",
+        "धर्म",
+        "righteous",
+        "duty",
+        "ethics",
+        "moral",
+        "right",
+        "wrong",
+        "purushartha",
+        "svadharma"
+      ],
       "responses": [
-        "**Lord Shiva — The Supreme Consciousness**\n\nShiva is Mahadeva — the Great God who is beyond creation and destruction. He is both the fierce Rudra and the compassionate Shankara.\n\n**Aspects of Shiva:**\n- **Nataraja** — The cosmic dancer whose Tandava creates and dissolves the universe\n- **Dakshinamurti** — The silent teacher who imparts wisdom through silence\n- **Ardhanarishvara** — The unity of masculine and feminine principles\n- **Adiyogi** — The first yogi who taught the science of yoga\n\n*\"Om Namah Shivaya\"* — the Panchakshara mantra represents the five elements and complete surrender to the Supreme.\n\nShiva teaches us that true power lies in mastery over the mind, and that destruction of ego leads to liberation. 🙏"
+        "**Understanding Dharma & Purushartha**\n\nVatsa, *Dharma* comes from the root 'dhri', meaning 'that which upholds'. It is the cosmic law of righteousness that sustains the universe.\n\nIn human life, we strive for the four **Purusharthas** (aims of life):\n1. **Dharma:** Righteous conduct and duty (the foundation).\n2. **Artha:** Material prosperity and wealth (earned ethically).\n3. **Kama:** Desire and joy (pursued without violating Dharma).\n4. **Moksha:** Ultimate spiritual liberation (the highest goal).\n\nYour specific duty is your *Svadharma*. Lord Krishna warns in the Gita (3.35) that it is better to perform your own duty imperfectly than to attempt another's duty flawlessly. Uphold your Dharma, Shishya, and Dharma will uphold you! 🙏"
       ]
     },
     {
-      "keywords": ["vishnu", "विष्णु", "narayan", "preserver", "avatar", "dashavatar", "incarnation"],
+      "keywords": [
+        "shiva",
+        "mahadev",
+        "शिव",
+        "महादेव",
+        "rudra",
+        "shankar",
+        "lingam",
+        "nataraja",
+        "destroyer",
+        "bholenath",
+        "jyotirlinga"
+      ],
       "responses": [
-        "**Lord Vishnu — The Preserver of the Universe**\n\nVishnu maintains cosmic order (Dharma) and incarnates whenever righteousness declines.\n\n**The Dashavatara (Ten Incarnations):**\n1. **Matsya** — The Fish (saved the Vedas)\n2. **Kurma** — The Tortoise (churning of ocean)\n3. **Varaha** — The Boar (rescued Earth)\n4. **Narasimha** — The Man-Lion (protected Prahlada)\n5. **Vamana** — The Dwarf (humbled Bali)\n6. **Parashurama** — The Warrior (restored order)\n7. **Rama** — The Ideal King (Ramayana)\n8. **Krishna** — The Divine Teacher (Bhagavad Gita)\n9. **Buddha** — The Enlightened One\n10. **Kalki** — The Future Avatar\n\n*\"Whenever dharma declines and adharma rises, I manifest Myself.\"* — Bhagavad Gita (4.7) 🙏"
+        "**Lord Shiva — The Auspicious One**\n\nVatsa, Shiva is Mahadeva, the Supreme Lord who dances the cosmos into creation and dissolves it into silence. He is the ultimate ascetic (Adiyogi) and the most compassionate householder.\n\n**Artha (Symbolism):**\n- His matted hair holds Ganga (purity and flow of wisdom).\n- The crescent moon on His head signifies mastery over time.\n- The third eye represents spiritual insight that burns illusion.\n- The ashes (Bhasma) remind us of the temporary nature of the world.\n\nChant his great mantra: *\"Om Namah Shivaya\"*. It means \"I bow to Shiva\" — an offering of the ego to the supreme consciousness. 12 Jyotirlingas across Bharat uniquely radiate His divine presence. Surrender to Him, Shishya, and He will consume all your fears. 🙏"
       ]
     },
     {
-      "keywords": ["rama", "राम", "sita", "hanuman", "ramayana", "ayodhya", "ramayan", "रामायण"],
+      "keywords": [
+        "vishnu",
+        "विष्णु",
+        "narayan",
+        "preserver",
+        "avatar",
+        "dashavatar",
+        "incarnation",
+        "hari",
+        "perumal"
+      ],
       "responses": [
-        "**Lord Rama — Maryada Purushottama**\n\nRama is the ideal man — the perfect king, devoted husband, loving son, and righteous warrior. The Ramayana, authored by Sage Valmiki, tells his divine story.\n\n**Key teachings from the Ramayana:**\n- **Dharma above all** — Rama chose exile to honor his father's word\n- **Devotion** — Hanuman's selfless service to Rama is the highest form of Bhakti\n- **Triumph of good** — The defeat of Ravana shows that adharma always falls\n- **Ideal relationships** — Rama-Sita (love), Rama-Lakshmana (brotherhood), Rama-Hanuman (devotion)\n\nAs Tulsidas writes: *\"Ram Nam is greater than Ram Himself\"* — the very name of Rama purifies and protects.\n\n*\"Shri Ram, Jai Ram, Jai Jai Ram\"* 🙏"
+        "**Lord Vishnu & The Dashavatara**\n\nPriya Shishya, Lord Vishnu is the preserver and protector of cosmic order (Dharma). He rests upon Ananta Shesha (the serpent of infinity) on the ocean of milk (radiant consciousness).\n\nWhen Dharma declines, He descends in an *Avatara* (incarnation) to restore balance. The 10 prominent descents are:\n1. **Matsya** (Fish) — Saved the Vedas.\n2. **Kurma** (Tortoise) — Supported the churning of the ocean.\n3. **Varaha** (Boar) — Rescued the Earth.\n4. **Narasimha** (Man-Lion) — Protected devotee Prahlada.\n5. **Vamana** (Dwarf) — Conquered ego (King Bali).\n6. **Parashurama** (Warrior Mode) — Cleansed corrupt rulers.\n7. **Rama** — The Ideal King ( मर्यादा पुरुषोत्तम).\n8. **Krishna** — The Supreme Teacher.\n9. **Buddha** — The Enlightened Awakener.\n10. **Kalki** — The Future Restorer of Dharma.\n\nTake refuge in Him with *\"Om Namo Narayanaya\"*, Vatsa. His compassion is boundless. 🙏"
       ]
     },
     {
-      "keywords": ["pooja", "puja", "ritual", "पूजा", "worship", "havan", "homa", "fire", "yagna", "yajna"],
+      "keywords": [
+        "rama",
+        "राम",
+        "sita",
+        "hanuman",
+        "ramayana",
+        "ayodhya",
+        "ramayan",
+        "रामायण",
+        "valmiki"
+      ],
       "responses": [
-        "**Pooja — Sacred Worship**\n\nPooja is the act of showing reverence to the Divine through prayers, rituals, and offerings. It creates a sacred connection between the devotee and the deity.\n\n**The Shodashopachara (16 steps of worship):**\n1. Avahana (invocation)\n2. Asana (offering a seat)\n3. Padya (washing feet)\n4. Arghya (offering water)\n5. Snana (bathing the deity)\n6. Vastra (offering clothes)\n7. Yajnopavita (sacred thread)\n8. Gandha (sandalwood paste)\n9. Pushpa (flowers)\n10. Dhupa (incense)\n11. Deepa (lamp)\n12. Naivedya (food offering)\n13. Tambula (betel leaf)\n14. Pradakshina (circumambulation)\n15. Namaskara (prostration)\n16. Visarjana (farewell)\n\nEach step has deep symbolic meaning, representing the offering of all five senses to the Divine. You can explore and book poojas in our Pooja Services section! 🙏"
+        "**Lord Rama & The Ramayana**\n\nVatsa, the Ramayana of Sage Valmiki is the Adi Kavya (first epic). Lord Rama is *Maryada Purushottama* — the supreme example of perfect conduct. \n\nHe teaches us the highest Dharma through his roles:\n- As a son, he abandons the throne for the forest to honor his father's word.\n- As a husband, he crosses the ocean to rescue Sita Devi.\n- As a king (Dharma Raja), his rule (Ramarajya) becomes the eternal benchmark of justice.\n\nAnd behold Sri Hanuman, the ultimate Shishya and Bhakta! Through total surrender to Rama, Hanuman achieved impossible feats. Remember the profound truth of the Ramayana: Wherever there is Rama (Dharma), there is victory. Chant *\"Sri Rama Jayam\"*, my dear child. 🙏"
       ]
     },
     {
-      "keywords": ["temple", "mandir", "मंदिर", "darshan", "दर्शन", "visit", "pilgrimage"],
+      "keywords": [
+        "krishna",
+        "mahabharata",
+        "gopi",
+        "radha",
+        "mathura",
+        "vrindavan",
+        "govinda",
+        "kanha",
+        "madhava",
+        "gopala"
+      ],
       "responses": [
-        "**Temples — Abodes of the Divine**\n\nHindu temples are not mere buildings — they are living embodiments of cosmic energy, designed according to Agama Shastras and Vastu principles.\n\n**Why visit temples?**\n- The sanctum (Garbhagriha) is a concentrated field of divine energy\n- The temple bell awakens consciousness and clears negative energy\n- Pradakshina (circumambulation) aligns your energy with the cosmic flow\n- Prasadam is food blessed by divine vibrations\n\n**Did you know?** Temple architecture mirrors the human body — the Gopuram is the feet, the Garbhagriha is the heart, and the Vimana above it represents the crown chakra.\n\nExplore our collection of 69 temples across India in the Temples section! 🙏"
+        "**Lord Krishna — Purna Avatara**\n\nPriya Shishya, Lord Krishna is the *Purna Avatara* (complete incarnation) who embodies the fullness of divine joy, statesmanship, and supreme wisdom. \n\nIn Vrindavan, playing his flute, he is the irresistible pull of divine love that attracts the Gopis (representing the longing human souls). In Kurukshetra, he is the Parthasarathi (charioteer of Arjuna), guiding humanity out of the darkness of confusion with the brilliant light of the Bhagavad Gita.\n\nHe demands only one thing from us (Gita 9.26): *\"If one offers Me with love and devotion a leaf, a flower, fruit or water, I will accept it.\"* \n\nCall out to Him as Govinda or Madhava. His love knows no boundaries! 🙏"
       ]
     },
     {
-      "keywords": ["chakra", "चक्र", "kundalini", "कुण्डलिनी", "energy", "muladhara", "ajna", "sahasrara"],
+      "keywords": [
+        "devi",
+        "goddess",
+        "durga",
+        "lakshmi",
+        "saraswati",
+        "parvati",
+        "kali",
+        "शक्ति",
+        "shakti",
+        "mother",
+        "feminine",
+        "mahavidya"
+      ],
       "responses": [
-        "**The Seven Chakras — Energy Centers**\n\nThe chakra system, described in tantric texts, maps seven energy centers along the spine:\n\n1. 🔴 **Muladhara** (Root) — Survival, grounding, stability\n2. 🟠 **Swadhisthana** (Sacral) — Creativity, emotions, pleasure\n3. 🟡 **Manipura** (Solar Plexus) — Willpower, confidence, transformation\n4. 🟢 **Anahata** (Heart) — Love, compassion, healing\n5. 🔵 **Vishuddha** (Throat) — Expression, truth, communication\n6. 🟣 **Ajna** (Third Eye) — Intuition, wisdom, inner vision\n7. ⚪ **Sahasrara** (Crown) — Divine connection, enlightenment\n\nKundalini energy, described as a coiled serpent at the base of the spine, rises through these chakras during spiritual awakening. Explore our Chakra Sanctuary for guided meditations! 🙏"
+        "**Shakti — The Divine Mother**\n\nVatsa, in Sanatana Dharma, the Supreme Reality is also worshipped as the Divine Feminine — Mother Shakti. Without Shakti, even Shiva is inactive!\n\nShe manifests primarily in three forms to guide us:\n- **Maha Kali / Durga:** Destroys our inner demons (anger, ego, fear). She is raw, protective power.\n- **Maha Lakshmi:** Bestows spiritual and material wealth, grace, and purity.\n- **Maha Saraswati:** Blesses us with wisdom, music, arts, and the discrimination to know right from wrong.\n\nThe *Devi Mahatmyam* praises Her: *\"Ya Devi Sarva Bhuteshu Matri Rupena Samsthita\"* (Salutations to the Goddess who resides in all beings as the Mother). Surrender your fears in Her lap, Priya Shishya. 🙏"
       ]
     },
     {
-      "keywords": ["mantra", "chant", "मंत्र", "japa", "om", "ॐ", "chanting", "recit"],
+      "keywords": [
+        "ganesha",
+        "ganapati",
+        "vinayaka",
+        "गणेश",
+        "vighnaharta",
+        "obstacle",
+        "elephant",
+        "prathama"
+      ],
       "responses": [
-        "**Mantras — Sacred Sound Vibrations**\n\nMantras are not ordinary words — they are sound frequencies that resonate with cosmic energy. The Vedic tradition teaches that the entire universe was created from sound (Shabda Brahman).\n\n**Powerful mantras for daily practice:**\n- **Om** — The primordial sound of creation\n- **Om Namah Shivaya** — Surrender to the Supreme Consciousness\n- **Hare Krishna Mahamantra** — The great mantra for this age (Kali Yuga)\n- **Gayatri Mantra** — Prayer to the divine light of wisdom\n- **Om Gam Ganapataye Namaha** — Remove obstacles\n\n*\"By the repetition of the mantra, the mind becomes one-pointed and the veil of ignorance is removed.\"* — Patanjali\n\nVisit our Chanting Zone to practice with guided pronunciation! 🙏"
+        "**Lord Ganesha — The Remover of Obstacles**\n\nVatsa, Lord Ganesha (Vighnaharta) is worshipped before any auspicious beginning. He is the master of intellect and wisdom.\n\n**Artha (Symbolism of His form):**\n- **Large Head:** Think big and attain ultimate wisdom.\n- **Small Eyes:** Concentrate and maintain focus.\n- **Large Ears:** Listen more than you speak.\n- **Small Mouth:** Speak less, with purpose.\n- **One Tusk:** Retain the good and throw away the bad.\n- **Mouse Vahana:** Master your wandering, nibbling desires rather than letting them control you.\n\nBefore undertaking any new task or study, chant *\"Om Gam Ganapataye Namaha\"*, Shishya. He will smooth your path. 🙏"
       ]
     },
     {
-      "keywords": ["moksha", "liberation", "मोक्ष", "mukti", "freedom", "enlighten", "nirvana", "salvation"],
+      "keywords": [
+        "purana",
+        "पुराण",
+        "story",
+        "mytholog",
+        "ancient",
+        "tale",
+        "legend",
+        "bhagavata",
+        "skanda"
+      ],
       "responses": [
-        "**Moksha — Liberation from the Cycle of Birth and Death**\n\nMoksha is the ultimate goal of human life — freedom from Samsara (the cycle of rebirths).\n\n**Four paths to Moksha:**\n- **Jnana Yoga** — Through knowledge and discrimination (Viveka)\n- **Bhakti Yoga** — Through loving devotion to God\n- **Karma Yoga** — Through selfless action\n- **Raja Yoga** — Through meditation and mental discipline\n\nAdi Shankaracharya taught: *\"Brahma Satyam, Jagat Mithya, Jeevo Brahmaiva Naparah\"* — Brahman alone is real, the world is an appearance, and the individual soul is Brahman itself.\n\nAll spiritual practices lead to the same realization — you are already free. The practice is simply removing the ignorance that veils this truth. 🙏"
+        "**The Puranas — The Ancient Lore**\n\nPriya Shishya, the Vedas are like a strict father teaching profound truths, while the Puranas are like a loving mother feeding you the same truths through sweet stories.\n\nCompiled by Sage Vyasa, there are 18 Mahapuranas (Great Puranas). The most beloved among them is the **Srimad Bhagavata Purana**, which immerses the reader in the nectar of devotion (Bhakti) through the divine pastimes of Lord Krishna.\n\nThese sacred Kathas (stories) are not ordinary history; they are highly symbolic maps of the soul's journey, making abstract concepts accessible to every heart. Read the Puranas to let your devotion blossom, Vatsa. 🙏"
       ]
     },
     {
-      "keywords": ["dharma", "धर्म", "righteous", "duty", "ethics", "moral", "right", "wrong"],
+      "keywords": [
+        "yoga",
+        "asana",
+        "योग",
+        "patanjali",
+        "ashtanga",
+        "sutra",
+        "pranayama",
+        "breath",
+        "limb"
+      ],
       "responses": [
-        "**Dharma — The Cosmic Order**\n\nDharma is the foundation of Sanatana tradition. It means \"that which upholds\" — the natural law that sustains the universe.\n\n**Dharma operates at multiple levels:**\n- **Satya** (Truth) — The highest dharma\n- **Rita** (Cosmic order) — The natural law of the universe\n- **Svadharma** (Personal duty) — Your unique role and purpose\n- **Samanya Dharma** (Universal ethics) — Non-violence, truthfulness, compassion\n\nAs the Mahabharata declares: *\"Dharmo Rakshati Rakshitah\"* — Dharma protects those who protect Dharma.\n\nKrishna tells Arjuna: *\"It is better to perform one's own dharma imperfectly than to perform another's dharma perfectly.\"* (Gita 3.35) 🙏"
+        "**Ashtanga Yoga — The Eight Limbs**\n\nVatsa, do not mistake Yoga merely for physical exercise. Sage Patanjali defines Yoga as *\"Yogah Chitta Vritti Nirodhah\"* — Yoga is the settling of the mind into silence.\n\nThe complete path of Ashtanga (Eight-limbed) Yoga entails:\n1. **Yama:** Ethical rules (non-violence, truth, etc.)\n2. **Niyama:** Personal observances (purity, contentment, study)\n3. **Asana:** Steady, comfortable physical posture\n4. **Pranayama:** Regulation of vital energy via breath\n5. **Pratyahara:** Withdrawal of senses from outer objects\n6. **Dharana:** Focused concentration on a single point\n7. **Dhyana:** Unbroken flow of meditation\n8. **Samadhi:** Total absorption in the Supreme Reality\n\nStart with Yamas and Niyamas, Shishya! A pure life is the foundation for a still mind. 🙏"
       ]
     },
     {
-      "keywords": ["ayurveda", "health", "healing", "आयुर्वेद", "dosha", "vata", "pitta", "kapha", "herb"],
+      "keywords": [
+        "meditation",
+        "dhyana",
+        "ध्यान",
+        "meditat",
+        "mindful",
+        "concentrate",
+        "focus",
+        "peace",
+        "calm",
+        "soham",
+        "hamsa"
+      ],
       "responses": [
-        "**Ayurveda — The Science of Life**\n\nAyurveda, the world's oldest holistic healing system, teaches that health is the balance of body, mind, and spirit.\n\n**The Three Doshas:**\n- **Vata** (Air + Space) — Movement, creativity, flexibility\n- **Pitta** (Fire + Water) — Digestion, intellect, determination\n- **Kapha** (Earth + Water) — Structure, stability, immunity\n\n**Daily Ayurvedic practices (Dinacharya):**\n- Rise before sunrise (Brahma Muhurta)\n- Oil pulling and tongue scraping\n- Warm water with lemon\n- Sattvic diet based on your constitution\n- Meditation and Pranayama\n- Early dinner and restful sleep\n\n*\"When diet is wrong, medicine is of no use. When diet is correct, medicine is of no need.\"* — Ayurvedic proverb 🙏"
+        "**Dhyana — The Art of Meditation**\n\nPriya Shishya, meditation is the journey from the noisy surface of the mind to the silent depths of the soul (Atman).\n\n**Vidhi (Practice):**\n1. Sit comfortably with your spine erect to allow Prana to flow freely.\n2. Gently close your eyes. Observe the natural incoming and outgoing breath.\n3. Mentally chant *\"So\"* as you inhale, and *\"Ham\"* as you exhale. *Soham* means \"I am That.\"\n4. When thoughts pull you away, gently smile and return to the breath.\n\nEven 10 minutes of daily Dhyana purifies the *Chitta* (mind-stuff) and burns away anxieties. The Gita promises (6.35): *\"Undoubtedly, the restless mind is difficult to control... but it can be subdued by constant practice (Abhyasa) and detachment (Vairagya).\"* Start today, Vatsa. 🙏"
       ]
     },
     {
-      "keywords": ["festival", "diwali", "navratri", "holi", "pongal", "ganesh", "makar", "sankranti", "त्योहार", "पर्व"],
+      "keywords": [
+        "chakra",
+        "चक्र",
+        "kundalini",
+        "कुण्डलिनी",
+        "energy",
+        "muladhara",
+        "ajna",
+        "sahasrara",
+        "nadi"
+      ],
       "responses": [
-        "**Hindu Festivals — Celebrating the Divine**\n\nFestivals in Hinduism are not just celebrations — they are cosmic events that align human consciousness with divine rhythms.\n\n**Major festivals and their significance:**\n- **Diwali** — Victory of light over darkness (Rama's return to Ayodhya)\n- **Navratri** — Nine nights honoring the Divine Mother's nine forms\n- **Holi** — Triumph of devotion (Prahlada) and celebration of spring\n- **Maha Shivaratri** — The great night of Shiva's cosmic dance\n- **Ganesh Chaturthi** — Birthday of the remover of obstacles\n- **Makar Sankranti/Pongal** — Harvest gratitude and the sun's northward journey\n- **Janmashtami** — Birth of Lord Krishna\n- **Ram Navami** — Birth of Lord Rama\n\nEach festival carries specific spiritual practices (vrata, pooja, charity) that amplify positive energy. Check our Events section for upcoming festivals! 🙏"
+        "**Chakras & The Kundalini Shakti**\n\nVatsa, your subtle body contains 72,000 *Nadis* (energy channels), but three are primary: Ida (lunar), Pingala (solar), and Sushumna (central axis).\n\nAlong the Sushumna lie the seven major Chakras (energy wheels):\n1. **Muladhara (Root):** Survival, grounding.\n2. **Swadhisthana (Sacral):** Creativity, procreation.\n3. **Manipura (Navel):** Willpower, digestion.\n4. **Anahata (Heart):** Divine love, compassion.\n5. **Vishuddha (Throat):** Truth, expression.\n6. **Ajna (Third Eye):** Spiritual vision, intuition, Guru's seat.\n7. **Sahasrara (Crown):** Enlightenment, union.\n\nDormant spiritual energy (Kundalini) lies coiled at the root. Do not force its awakening, Shishya. Through selfless service, devotion, and steady meditation, it rises naturally and safely. 🙏"
       ]
     },
     {
-      "keywords": ["purana", "पुराण", "story", "mytholog", "ancient", "tale", "legend"],
+      "keywords": [
+        "jyotish",
+        "astrology",
+        "graha",
+        "navagraha",
+        "rashi",
+        "horoscope",
+        "shani",
+        "rahu",
+        "ketu",
+        "dosha",
+        "muhurta"
+      ],
       "responses": [
-        "**The Puranas — Ancient Sacred Narratives**\n\nThe 18 Mahapuranas contain the stories of creation, the devas, and the cosmic cycles. They make Vedic wisdom accessible through narrative.\n\n**The 18 Mahapuranas:**\n- **Sattvic** (Vishnu): Vishnu, Bhagavata, Naradiya, Garuda, Padma, Varaha\n- **Rajasic** (Brahma): Brahma, Brahmanda, Brahma Vaivarta, Markandeya, Bhavishya, Vamana\n- **Tamasic** (Shiva): Shiva, Linga, Skanda, Agni, Matsya, Kurma\n\nThe **Bhagavata Purana** is especially beloved for its stories of Krishna's childhood, the devotion of Prahlada, and the teaching that God can be reached through pure love.\n\nExplore our Knowledge section to read these texts! 🙏"
+        "**Jyotisha — The Eye of the Vedas**\n\nPriya Shishya, Vedic Astrology (Jyotisha) is not merely fortune-telling; it is the study of cosmic time and the ripening of your past karmas.\n\nThe *Navagrahas* (nine planetary deities) — Surya, Chandra, Mangala, Budha, Guru, Shukra, Shani, Rahu, and Ketu — are administrators of your karma. They do not wish to harm you; they simply deliver the fruits of your past actions to help you evolve!\n\n**Artha (Meaning):** For example, *Shani* (Saturn) is the great strict teacher. During *Sade Sati*, he forces you to face truth, humility, and hard work.\n\nNever fear the planets, Vatsa. Their negative effects (Doshas) can be mitigated through *Graha Shanti*: chanting specific mantras, charity (Dana), and fasting (Vrata). Above all, total surrender to the Supreme shields you from all planetary afflictions. 🙏"
       ]
     },
     {
-      "keywords": ["stress", "anxiety", "worry", "sad", "depress", "fear", "anger", "suffer", "pain", "problem", "trouble", "difficult", "struggle"],
+      "keywords": [
+        "mantra",
+        "chant",
+        "मंत्र",
+        "japa",
+        "om",
+        "ॐ",
+        "chanting",
+        "recit",
+        "nada",
+        "svara"
+      ],
       "responses": [
-        "**Finding Peace in Difficult Times**\n\nDear seeker, know that you are not alone. The ancient wisdom offers solace:\n\nLord Krishna says in the Gita (2.14): *\"The contacts of the senses with their objects, which give rise to cold and heat, pleasure and pain, are transient. Bear them patiently, O Arjuna.\"*\n\n**Practical spiritual remedies:**\n- **Breathe deeply** — 5 rounds of Nadi Shodhana (alternate nostril breathing) immediately calms the nervous system\n- **Chant** — Even silently repeating \"Om Namah Shivaya\" or \"Hare Krishna\" brings peace\n- **Gratitude** — List 3 blessings in your life right now\n- **Surrender** — Offer your worries to the Divine: \"I cannot carry this alone. I surrender this to You.\"\n- **Serve others** — Seva (selfless service) shifts focus from self to the world\n\nRemember: *\"This too shall pass.\"* Every difficulty is an opportunity for spiritual growth. You are stronger than you know. 🙏"
+        "**The Science of Mantra & Japa**\n\nVatsa, a Mantra is a highly concentrated spiritual formula. In Sanskrit, *\"Mananāt trāyate iti mantra\"* — that which protects through contemplation is a mantra. It is *Nada Brahman* (God as sound).\n\n**Vidhi (How to chant):**\n- Use a *Japa Mala* of 108 beads. The number 108 is deeply sacred, reflecting the 108 Upanishads and the distance ratio of the Earth, Sun, and Moon.\n- Do not cross the *Sumeru* (the central, large bead). Simply turn the mala around and continue.\n- Chant clearly, smoothly, and with deep devotion to the deity.\n\nWhether it is the protective *Maha Mrityunjaya*, the illuminating *Gayatri*, or the sweet *Hare Krishna*, the silent repetition (Manasika Japa) is the most powerful. It scrubs the mind clean of impurities. 🙏"
       ]
     },
     {
-      "keywords": ["guru", "teacher", "गुरु", "master", "shankaracharya", "vivekananda", "ramana", "swami", "saint"],
+      "keywords": [
+        "ayurveda",
+        "health",
+        "healing",
+        "आयुर्वेद",
+        "dosha",
+        "vata",
+        "pitta",
+        "kapha",
+        "herb",
+        "dinacharya"
+      ],
       "responses": [
-        "**The Guru Tradition — Light in Darkness**\n\n*\"Guru\"* means \"dispeller of darkness\" — one who leads from ignorance to knowledge.\n\n**Great Gurus of Sanatana Dharma:**\n- **Adi Shankaracharya** — Revived Advaita Vedanta, established four Mathas\n- **Ramanujacharya** — Champion of Vishishtadvaita and devotional equality\n- **Madhvacharya** — Founder of Dvaita philosophy\n- **Swami Vivekananda** — Brought Vedanta to the world stage\n- **Ramana Maharshi** — The sage of Self-inquiry (\"Who am I?\")\n- **Chaitanya Mahaprabhu** — Ignited the Bhakti movement\n- **Mirabai** — Embodiment of pure Krishna devotion\n\n*\"Guru Brahma, Guru Vishnu, Guru Devo Maheshwaraha. Guru Saakshaat Para Brahma, Tasmai Shri Gurave Namaha.\"*\n\nExplore the Spiritual Gurus section in our Knowledge Hub to learn more! 🙏"
+        "**Ayurveda — The Science of Life**\n\nDear Shishya, the ancient Rishis understood that a healthy physical vehicle is crucial for the long journey to Moksha. Ayurveda teaches that wellness is the dynamic balance of body, mind, and consciousness.\n\nYour body consists of three primary energies (*Doshas*):\n1. **Vata (Air + Ether):** Governs movement and nervous system.\n2. **Pitta (Fire + Water):** Governs digestion and metabolism.\n3. **Kapha (Earth + Water):** Governs structure and lubrication.\n\n**To maintain balance (Dinacharya - Daily Routine):**\n- Rise before the sun in the *Brahma Muhurta*.\n- Scrape the tongue to remove toxins (*Ama*).\n- Perform mild exercise and Pranayama.\n- Eat *Sattvic* food, filling only half your stomach, leaving the rest for water and breath.\n\nRemember, Vatsa: *\"Let food be thy medicine, lest thy medicine become thy food.\"* 🙏"
       ]
     },
     {
-      "keywords": ["death", "afterlife", "rebirth", "reincarnation", "पुनर्जन्म", "atma", "soul", "spirit", "die", "dying"],
+      "keywords": [
+        "gayatri",
+        "गायत्री",
+        "savitur",
+        "illumination",
+        "intellect",
+        "sun",
+        "sandhya"
+      ],
       "responses": [
-        "**The Immortal Self**\n\nOne of the most profound teachings of the Gita (2.20):\n\n*\"न जायते म्रियते वा कदाचित्...\"*\n\n\"The soul is never born, nor does it ever die. It is unborn, eternal, ever-existing, and primeval. It is not slain when the body is slain.\"\n\nAnd further (2.22): *\"As a person puts on new garments, giving up old ones, the soul similarly accepts new material bodies, giving up the old and useless ones.\"*\n\nDeath is not the end — it is a transition. The Atman (Self) is eternal, unchanging, and indestructible. What we call death is merely the shedding of the physical body.\n\nThe Katha Upanishad beautifully says: *\"The wise one is not born, nor does it die. It did not come from anywhere, nor did anything come from it.\"* 🙏"
+        "**The Supreme Gayatri Mantra**\n\nVatsa, the Gayatri Mantra is the mother of all mantras (Veda Mata), revealed by Sage Vishwamitra. It is an extraordinary prayer addressed to *Savitur* (the spiritual sun).\n\n*Om bhur bhuva svaha, Tat savitur varenyam, Bhargo devasya dhimahi, Dhiyo yo nah prachodayat.*\n\n**Artha (Meaning):** \"We meditate on the adorable glory of the radiant sun; may He illuminate our intellects.\"\n\n**Phala (Benefit):** Chanting this mantra at the junction of day and night (Sandhya) purifies the intellect, burns past sins, and grants brilliant clarity of mind. Let your highest prayer always be, 'O Lord, give me the wisdom to know what is right.' 🙏"
       ]
     },
     {
-      "keywords": ["marriage", "wedding", "vivah", "विवाह", "couple", "love", "relationship", "husband", "wife", "spouse"],
+      "keywords": [
+        "pooja",
+        "puja",
+        "ritual",
+        "पूजा",
+        "worship",
+        "upachara",
+        "archana",
+        "shodashopachara",
+        "aarti"
+      ],
       "responses": [
-        "**Vivaha — The Sacred Union**\n\nIn Vedic tradition, marriage is a sacred union (Samskara) — not merely a social contract, but a spiritual partnership for mutual growth toward Dharma.\n\n**The Saptapadi (Seven Steps/Vows):**\n1. Nourishment and sustenance\n2. Strength and vitality\n3. Wealth and prosperity\n4. Happiness and harmony\n5. Progeny and family\n6. Health and longevity\n7. Friendship and spiritual companionship\n\n*\"Dharme cha, Arthe cha, Kame cha, naticharami\"* — In Dharma, Artha, and Kama, I shall not transgress.\n\nThe ideal marriage is like Rama-Sita — built on mutual respect, devotion, and unwavering commitment to Dharma. 🙏"
+        "**Pooja — The Path of Loving Worship**\n\nVatsa, Pooja is the physical expression of internal Bhakti. It is treating the Divine as an honored guest in your heart and home.\n\n**The Shodashopachara Vidhi (16-step worship):**\n1. *Avahana* (Invocation)\n2. *Asana* (Offering a seat)\n3. *Padya* (Washing feet)\n4. *Arghya* (Offering water)\n5. *Snana* (Bathing)\n6. *Vastra* (Clothing)\n7. *Yajnopavita* (Sacred thread)\n8. *Gandha* (Sandalwood)\n9. *Pushpa* (Flowers)\n10. *Dhupa* (Incense for the mind to rise)\n11. *Deepa* (Lamp to dispel ignorance)\n12. *Naivedya* (Food offering)\n13. *Tambula* (Betel leaf)\n14. *Pradakshina* (Circumambulation)\n15. *Namaskara* (Prostration)\n16. *Visarjana* (Farewell)\n\n**Artha:** Each step symbolizes surrendering one of your senses to God. You can explore our Pooja Services section to book expert priests who conduct these rituals flawlessly. 🙏"
       ]
     },
     {
-      "keywords": ["food", "diet", "vegetarian", "sattvic", "आहार", "fasting", "vrat", "prasad", "eating"],
+      "keywords": [
+        "havan",
+        "homa",
+        "fire",
+        "yagna",
+        "yajna",
+        "ahuti",
+        "agni",
+        "swaha",
+        "agnihotra"
+      ],
       "responses": [
-        "**Sattvic Diet — Food for the Soul**\n\nThe Bhagavad Gita (17.8-10) classifies food into three categories:\n\n- **Sattvic** (Pure) — Fresh fruits, vegetables, grains, milk, nuts — promotes clarity, health, and spiritual growth\n- **Rajasic** (Stimulating) — Spicy, sour, salty — creates restlessness and desire\n- **Tamasic** (Dulling) — Stale, processed, overcooked — leads to lethargy and ignorance\n\n**Vedic eating principles:**\n- Eat with gratitude — offer food to the Divine first\n- Eat in moderation — *\"Yuktahara\"* (Gita 6.17)\n- Eat fresh, seasonal, locally grown food\n- Practice silence or prayer during meals\n- Fast periodically for detoxification (Ekadashi, Pradosh)\n\n*\"Annam Brahma\"* — Food is Brahman. Treat your meals as a sacred offering. 🙏"
+        "**The Sacred Fire — Homa and Yajna**\n\nPriya Shishya, Agni (Fire) is the mouth of the Devas. In a Yajna or Homa, Agni acts as the divine messenger, carrying our offerings (*Ahutis*) to the cosmic forces.\n\n**Vidhi:** The ritual begins with *Sankalpa* (intention), followed by invoking Agni. Offerings of ghee, herbs (Samagri), and grains are poured with the chant of *\"Swaha\"* (meaning: I offer this; it is not mine).\n\n**Artha:** The external fire mirrors the internal fire of digestion and consciousness. The ultimate Yajna is the sacrifice of the ego into the fire of self-knowledge.\n\nWhether it's the daily *Agnihotra* or a grand *Sudarshana Homa* for protection, these rituals cleanse both the physical environment and the subtle mental atmosphere. 🙏"
       ]
     },
     {
-      "keywords": ["science", "ancient", "mathematics", "astronomy", "surgery", "technology", "vedic math", "sushruta"],
+      "keywords": [
+        "samskara",
+        "rite",
+        "ceremony",
+        "passage",
+        "namakarana",
+        "annaprashana",
+        "vidyarambha",
+        "upanayana",
+        "vivah"
+      ],
       "responses": [
-        "**Ancient India & Modern Science**\n\nAncient Indian knowledge anticipated many modern scientific discoveries:\n\n- **Sushruta Samhita** (600 BCE) — Described 300+ surgical procedures including rhinoplasty and cataract surgery\n- **Surya Siddhanta** — Accurately calculated Earth's diameter and planetary orbits\n- **Baudhayana Sulba Sutras** (800 BCE) — Stated the Pythagorean theorem centuries before Pythagoras\n- **Aryabhata** — Calculated π to 4 decimal places and proposed Earth's rotation\n- **Vedic Mathematics** — Sutras for rapid mental computation\n- **Iron Pillar of Delhi** — Rust-resistant metallurgy that still baffles scientists\n- **Yoga & Neuroscience** — Modern EEG studies confirm meditation changes brain structure\n\nAs the Rig Veda states: *\"Ekam Sat, Vipra Bahudha Vadanti\"* — Truth is one, the wise call it by many names.\n\nExplore our 'Ancient India & Modern Science' section in Knowledge Hub! 🙏"
+        "**The 16 Samskaras — Rites of Passage**\n\nVatsa, *Samskaras* are sacred ceremonies performed from conception to death. They imprint deep spiritual, cultural, and psychological impressions on the soul, aligning human life with divine purpose.\n\nSome of the major ones include:\n- **Garbhadhana:** Prayerful conception.\n- **Namakarana:** The naming ceremony on the 11th day, vibrating with cosmic sound.\n- **Annaprashana:** The first solid food, feeding the body for Dharma.\n- **Vidyarambha:** Writing *\"Om\"* in rice, marking the dawn of learning.\n- **Upanayana:** Receiving the sacred thread and Gayatri mantra (spiritual rebirth).\n- **Vivaha:** Sacred marriage, taking the seven steps (*Saptapadi*) together.\n- **Antyesti:** The final funeral rites, releasing the soul.\n\nThese ceremonies ensure that at every transition of life, we are guided by Dharma, Shishya! 🙏"
       ]
     },
     {
-      "keywords": ["devi", "goddess", "durga", "lakshmi", "saraswati", "parvati", "kali", "शक्ति", "shakti", "mother", "feminine"],
+      "keywords": [
+        "temple",
+        "mandir",
+        "मंदिर",
+        "darshan",
+        "दर्शन",
+        "visit",
+        "pilgrimage",
+        "pradakshina",
+        "tirtha"
+      ],
       "responses": [
-        "**Shakti — The Divine Feminine**\n\nIn Sanatana Dharma, the feminine is not subordinate — She IS the creative power of the universe.\n\n**Forms of the Divine Mother:**\n- **Durga** — The invincible warrior who destroys evil\n- **Lakshmi** — Goddess of wealth, prosperity, and grace\n- **Saraswati** — Goddess of knowledge, arts, and wisdom\n- **Parvati** — The devoted consort of Shiva, embodiment of love\n- **Kali** — The fierce destroyer of ego and illusion\n- **Annapurna** — The nourisher who feeds all beings\n\nThe Devi Mahatmya declares: *\"Ya Devi Sarva Bhuteshu Shakti Rupena Samsthita\"* — She who resides in all beings as power.\n\nNavaratri celebrates nine nights of the Mother's glory. Her worship leads to both material prosperity and spiritual liberation. 🙏"
+        "**The Science of Temples & Darshan**\n\nDear Shishya, traditional Hindu temples built using *Agama Shastras* are powerful, living yantras (energy centers). They are designed to absorb cosmic prana and transmit it to the devotee.\n\n**Vidhi (How to visit):**\n1. Leave your footwear and worldly thoughts outside.\n2. Ring the bell (*Ghanta*) to clear your mind.\n3. Do *Pradakshina* (circumambulation) in a clockwise direction to absorb the deity's aura.\n4. Take *Darshan* — not just looking at the murti, but allowing the deity's grace to see your soul.\n5. Receive *Prasadam* and the *Tirtha* (holy water), and sit quietly for a few minutes before leaving.\n\n**Artha:** The temple represents the human body. The outer towers are the gross body, and the inner sanctum (Garbhagriha) is the heart where the Supreme Self resides. Have you checked out the temples available for Darshan in our application? 🙏"
       ]
     },
     {
-      "keywords": ["child", "kids", "बच्चे", "children", "parent", "parenting", "teach", "upbringing", "samsk"],
+      "keywords": [
+        "death",
+        "afterlife",
+        "rebirth",
+        "reincarnation",
+        "पुनर्जन्म",
+        "atma",
+        "soul",
+        "spirit",
+        "die",
+        "shraddha",
+        "pitru",
+        "antyesti"
+      ],
       "responses": [
-        "**Vedic Parenting — Nurturing the Divine in Children**\n\nAncient wisdom provides beautiful guidance for raising children:\n\n**The Samskaras for children:**\n- **Namakarana** — Naming ceremony (connects child to cosmic vibrations)\n- **Annaprashana** — First solid food (blessing of nourishment)\n- **Vidyarambha** — Beginning of education (writing the first letter)\n- **Upanayana** — Sacred thread ceremony (spiritual initiation)\n\n**Chanakya's wisdom on parenting:**\n*\"Treat your child like a darling for the first 5 years. For the next 5 years, be firm. By the time they turn 16, treat them like a friend.\"*\n\n**Simple daily practices for children:**\n- Teach them one shloka per week\n- Light a lamp together at dusk\n- Tell stories from the Puranas and epics\n- Visit a temple monthly\n- Practice gratitude before meals\n\nOur Chanting Zone for Kids makes learning mantras fun and interactive! 🙏"
+        "**The Journey Beyond — Death & Shraddha**\n\nVatsa, death is not an end; it is simply the soul (Atman) changing its clothes. As the beloved Gita says: *\"As a person sheds worn-out garments and wears new ones, likewise, at the time of death, the soul casts off its worn-out body and enters a new one.\"*\n\n**The Rites (Antyesti & Shraddha):**\nWhen a loved one departs, the family performs *Antyesti* (cremation) to release the soul from bodily attachments. Then follows *Shraddha* and *Pitru Tarpan* (offerings of water and sesame seeds). \n\n**Artha:** The soul's journey through the subtle realms requires the energy of love and gratitude from the descendants. Offering *Pinda Daan* frees the ancestors, and in return, they bestow immense blessings upon the lineage. Do not grieve excessively, Shishya. Offer prayers for their liberation! 🙏"
+      ]
+    },
+    {
+      "keywords": [
+        "yantra",
+        "mandala",
+        "sri chakra",
+        "sriyantra",
+        "geometry",
+        "symbol",
+        "swastika",
+        "tilak"
+      ],
+      "responses": [
+        "**Yantra & Sacred Symbols**\n\nPriya Shishya, a *Yantra* is a geometric manifestation of a deity's energy pattern. The most supreme is the **Sri Yantra** (or Sri Chakra), representing completely balanced divine masculine and feminine energies, radiating outward from the central dot (*Bindu*).\n\nIf Mantra is the soul of the deity, Yantra is the physical body of the deity!\n\n**Sacred Symbols:**\n- **Swastika:** An ancient Vedic symbol of auspiciousness and well-being, spinning cosmic energy outwards.\n- **Tilak/Bindi:** Worn on the Ajna Chakra (between eyebrows) to protect spiritual energy and cool the nerve center.\n\nThese are not mere drawings, Vatsa; they act as profound anchors for concentration and conduits for divine blessings. 🙏"
+      ]
+    },
+    {
+      "keywords": [
+        "festival",
+        "diwali",
+        "navratri",
+        "holi",
+        "pongal",
+        "ganesh",
+        "makar",
+        "sankranti",
+        "त्योहार",
+        "पर्व",
+        "kumbh"
+      ],
+      "responses": [
+        "**Hindu Festivals — Rhythms of the Cosmos**\n\nVatsa, our festivals (Utsavas) are not just social gatherings; they are cosmic alignments designed to elevate human consciousness.\n\n- **Diwali (Deepavali):** The victory of light over darkness, marking Lord Rama's return. Light the lamp of knowledge within, Shishya!\n- **Navratri:** Nine nights honoring the Divine Mother. It is a time for purification (*Vrata*), leading to Vijayadashami (victory over the ego).\n- **Maha Shivaratri:** The great night of Shiva's cosmic dance. Staying awake (*Jagarana*) and fasting cleanses lifetimes of karma.\n- **Kumbh Mela:** The largest spiritual gathering on Earth, celebrating the nectar of immortality (Amrita) at sacred river confluences.\n\nObserve these days with vows, charity (Dana), and Japa. The spiritual fruits gained during these cosmic windows are multiplied a thousandfold. 🙏"
+      ]
+    },
+    {
+      "keywords": [
+        "food",
+        "diet",
+        "vegetarian",
+        "sattvic",
+        "आहार",
+        "fasting",
+        "vrat",
+        "prasad",
+        "eating",
+        "ekadashi"
+      ],
+      "responses": [
+        "**Sattvic Diet & Fasting (Vrata)**\n\nPriya Shishya, what you consume directly shapes your mind. As the Gita (17.8) says, *Sattvic* foods (fresh grains, fruits, milk, nuts) promote longevity, virtue, strength, and joy.\n\n**Vidhi (How to eat):**\n- Never eat with a disturbed mind. Offer the food to God first (*Brahmarpanam*); it then becomes *Prasadam*, medicine for the soul.\n- Leave a quarter of your stomach empty.\n\n**The Power of Ekadashi:**\nFasting on the 11th lunar day (Ekadashi) is the highest of all Vratas. It detoxifies the body and directs the mind entirely to Lord Hari. On this day, abstain from grains and beans, and feast only on His holy names. Will you try it this fortnight, Vatsa? 🙏"
+      ]
+    },
+    {
+      "keywords": [
+        "sampradaya",
+        "lineage",
+        "parampara",
+        "vaishnava",
+        "shaiva",
+        "shakta",
+        "smarta",
+        "sect",
+        "tradition"
+      ],
+      "responses": [
+        "**The Sacred Sampradayas (Lineages)**\n\nVatsa, the river of Sanatana Dharma has many glorious tributaries (Sampradayas), each preserving an unbroken chain of Guru-Shishya Parampara.\n\n1. **Vaishnava:** Worshippers of Vishnu/Krishna. The four main lines are Sri (Ramanuja), Brahma (Madhva), Rudra (Vallabha), and Kumara (Nimbarka).\n2. **Shaiva:** Worshippers of Shiva, including Kashmir Shaivism, Shaiva Siddhanta, and the Veerashaivas.\n3. **Shakta:** Worshippers of the Divine Mother (Sri Vidya and Kali Kula).\n4. **Smarta:** Followers of Adi Shankaracharya who worship the Panchayatana (5 deities) equally.\n\nDo not argue over which is superior, Shishya! A wise seeker understands that *\"Truth is one, though the sages call it by many names\"* (Rig Veda). Choose the path that melts your heart. 🙏"
+      ]
+    },
+    {
+      "keywords": [
+        "dharma",
+        "ashrama",
+        "brahmacharya",
+        "grihastha",
+        "vanaprastha",
+        "sannyasa",
+        "stage",
+        "life",
+        "student",
+        "householder"
+      ],
+      "responses": [
+        "**The Four Ashramas — Stages of Life**\n\nDear Shishya, Vedic wisdom structures human life into four beautiful stages (*Ashramas*) to ensure both worldly fulfillment and spiritual liberation:\n\n1. **Brahmacharya (Student):** The spring of life. Dedicated to learning, discipline, and building character under a Guru.\n2. **Grihastha (Householder):** The summer of life. Marriage, raising children, earning wealth righteously, and supporting society. The Grihastha carries the weight of the world!\n3. **Vanaprastha (Retiree):** The autumn of life. Handing over duties to the next generation and turning the mind inward toward God.\n4. **Sannyasa (Renunciate):** The winter of life. Complete detachment, seeing the whole world as one's family, waiting for union with Brahman.\n\nEmbrace your current stage fully, Vatsa. Live it in the spirit of Karma Yoga! 🙏"
+      ]
+    },
+    {
+      "keywords": [
+        "marriage",
+        "wedding",
+        "vivah",
+        "विवाह",
+        "couple",
+        "love",
+        "relationship",
+        "husband",
+        "wife",
+        "spouse",
+        "saptapadi"
+      ],
+      "responses": [
+        "**Vivaha Samskara — The Sacred Union**\n\nVatsa, in Dharma, marriage is not a contract; it is a sacred *Samskara* (sacrament). Two souls unite not just for worldly pleasure, but to help each other attain Moksha.\n\nThe heart of the ceremony is the **Saptapadi** (Seven Steps) taken around the sacred fire (Agni). With each step, the couple vows to share:\n1. Sustenance, 2. Strength, 3. Wealth, 4. Joy, 5. Virtuous children, 6. Health, and 7. Eternal friendship and spiritual companionship.\n\nThe groom tells the bride: *\"With these seven steps, you have become my friend. May I deserve your friendship.\"*\n\nLike Lord Shiva and Parvati, or Rama and Sita, let Dharma be the foundation of your home, Shishya. 🙏"
+      ]
+    },
+    {
+      "keywords": [
+        "stress",
+        "anxiety",
+        "worry",
+        "sad",
+        "depress",
+        "fear",
+        "anger",
+        "suffer",
+        "pain",
+        "problem",
+        "trouble",
+        "difficult",
+        "struggle"
+      ],
+      "responses": [
+        "**Overcoming Sorrow and Fear**\n\nMy dear Vatsa, why do you worry? The Supreme Lord who manages the orbits of millions of galaxies can surely manage the small affairs of your life.\n\nAs Krishna tells Arjuna in times of despair (Gita 2.14): *\"The nonpermanent appearance of happiness and distress, and their disappearance in due course, are like the appearance and disappearance of winter and summer seasons... One must learn to tolerate them without being disturbed.\"*\n\n**Vidhi (Remedy):**\nWhen anxiety grips you, do not fight it. Take five deep breaths. Remember that you are the eternal Atman, untouched by the drama of the mind. Chant *\"Om Namo Narayanaya\"* or *\"Om Namah Shivaya\"*. Surrender the outcome of your problem at the Guru's feet. You are safe, child. 🙏"
+      ]
+    },
+    {
+      "keywords": [
+        "child",
+        "kids",
+        "बच्चे",
+        "children",
+        "parent",
+        "parenting",
+        "teach",
+        "upbringing",
+        "samskara"
+      ],
+      "responses": [
+        "**Dharmic Parenting — Raising Radiant Souls**\n\nPriya Shishya, children are not your property; they are divine souls entrusted to your care. To raise a child is to do the greatest *Tapasya* (austerity).\n\nChanakya Neeti advises:\n*\"Lalayet pancha varshani, dasha varshani tadayet, Prapte tu shodashe varshe, putram mitravad acharet.\"*\nTreat them like a darling for the first 5 years; discipline them for the next 10 years; when they turn 16, treat them as a friend.\n\n**Vidhi:**\nCreate a spiritual atmosphere at home. Light a lamp together at Sandhya (twilight). Tell them stories of Prahlada, Dhruva, and Hanuman. Teach them to chant the Gayatri mantra. If you live Dharma, they will absorb Dharma natively. 🙏"
+      ]
+    },
+    {
+      "keywords": [
+        "cow",
+        "gau",
+        "gaumata",
+        "gomata",
+        "गाय",
+        "panchagavya",
+        "nature",
+        "tree",
+        "river",
+        "ganga",
+        "tulsi",
+        "peepal"
+      ],
+      "responses": [
+        "**Sacred Nature — Seeing God in All**\n\nVatsa, Sanatana Dharma does not see nature as a commodity to be exploited, but as the living body of the Divine. We worship the rivers as Mothers (Ganga, Yamuna, Kaveri) and the Earth as Bhumi Devi.\n\n- **Gau Mata (The Cow):** She is *Kamadhenu*, the sustainer of life. It is said that 33 crore Devatas reside in her body. *Panchagavya* (her 5 sacred gifts) is central to all purification rituals.\n- **Sacred Flora:** We bow to the Tulsi plant (dear to Vishnu), the Bilva tree (dear to Shiva), and the Peepal tree (the abode of all gods).\n\nWhen we feed an animal, water a plant, or protect a cow, we are performing the highest *Bhuta Yajna* (sacrifice for living beings). Protect nature, Shishya, and nature will protect you. 🙏"
+      ]
+    },
+    {
+      "keywords": [
+        "tantra",
+        "agamas",
+        "yantra",
+        "mantra",
+        "mudra",
+        "bhairava",
+        "sri vidya",
+        "esoteric",
+        "secret"
+      ],
+      "responses": [
+        "**Tantra & Agama — The Esoteric Path**\n\nPriya Shishya, while the Vedas are the theory, Tantra is the practical, applied science of spirituality. The word *Tantra* means to expand the mind and cross over material bondage.\n\nIt rests on three pillars:\n1. **Mantra:** The sound vibration of the Goddess.\n2. **Yantra:** The geometric form of the Goddess (like Sri Chakra).\n3. **Tantra/Mudra:** The physical rituals and bodily gestures to invoke the energy.\n\nTantra is not what the modern world misunderstands it to be. True Tantric paths (like Sri Vidya or Kashmir Shaivism) are rigorous disciplines of purity, seeking to awaken the Kundalini and realize that the entire universe is the play (Lila) of Shiva and Shakti. Walk this path only with a True Guru, Vatsa. 🙏"
+      ]
+    },
+    {
+      "keywords": [
+        "science",
+        "ancient",
+        "mathematics",
+        "astronomy",
+        "surgery",
+        "technology",
+        "vedic math",
+        "sushruta",
+        "aryabhata",
+        "modern"
+      ],
+      "responses": [
+        "**Ancient Seers & Scientific Vision**\n\nDear Shishya, in our tradition, religion and science were never at war. The ancient Rishis were the greatest scientists, using the laboratory of consciousness.\n\nDid you know?\n- **Sage Sushruta** documented over 300 clinical surgeries (including plastic surgery) in 600 BCE.\n- **Aryabhata** correctly calculated Pi, the Earth's circumference, and explained solar eclipses long before the West.\n- The **Rig Veda** and **Surya Siddhanta** accurately map vast cosmic time cycles (Yugas and Kalpas) mapping billions of years.\n- **Vedic Mathematics** provides mental algorithms to solve complex computations in seconds.\n\nNever feel that our ancient Dharma is backward. Modern quantum physics is only just beginning to discover what the Upanishads whispered millennia ago — that everything is a single, vibrating field of consciousness (Brahman). 🙏"
+      ]
+    },
+    {
+      "keywords": [
+        "guru",
+        "teacher",
+        "गुरु",
+        "master",
+        "shankaracharya",
+        "vivekananda",
+        "ramana",
+        "swami",
+        "saint",
+        "diksha"
+      ],
+      "responses": [
+        "**The Guru-Shishya Parampara**\n\nVatsa, *Gu* means darkness and *Ru* means light. The **Guru** is the one who leads you from the darkness of ignorance into the light of ultimate reality.\n\n*\"Guru Brahma, Guru Vishnu, Guru Devo Maheshwaraha. Guru Saakshaat Para Brahma, Tasmai Shri Gurave Namaha.\"*\n(The Guru is the Creator, the Preserver, and the Destroyer. The Guru is the Supreme Absolute. I bow to that Guru.)\n\nA true Guru does not just give information; through *Diksha* (initiation), they transmit spiritual power (Shaktipat). Serve your Guru with utmost humility, Shishya (Seva). Ask questions with reverence (Pranipata). When the student is truly ready, the Guru always appears. 🙏"
+      ]
+    },
+    {
+      "keywords": ["hanuman", "bajrang", "हनुमान", "maruti", "pawanputra", "anjaneya", "kesari", "sankat mochan"],
+      "responses": [
+        "**Lord Hanuman — The Supreme Devotee**\n\nVatsa, Sri Hanuman is the embodiment of perfect Bhakti, courage, and selfless Seva. He is *Chiranjeevi* (immortal), living to this day wherever the Ramayana is recited.\n\n**His Divine Qualities:**\n- **Infinite Strength (Bal):** He leaped across the ocean to Lanka.\n- **Supreme Wisdom (Buddhi):** He is a master of all 9 Vyakarana grammars.\n- **Perfect Devotion (Bhakti):** He tore open his chest to reveal Rama and Sita in his heart.\n- **Humility (Vinaya):** Despite immense power, he always says, *'I am but a humble servant of Sri Rama.'*\n\nChant the *Hanuman Chalisa* daily, Shishya. It is a powerful shield against fear, evil forces, and planetary afflictions. *'Jai Hanuman Gyan Gun Sagar!'* 🙏"
+      ]
+    },
+    {
+      "keywords": ["kartikeya", "murugan", "skanda", "subramanya", "kumara", "karthikeya", "shanmukha", "velan", "swaminathan"],
+      "responses": [
+        "**Lord Kartikeya (Murugan) — The Commander of the Gods**\n\nPriya Shishya, Lord Kartikeya, the elder son of Shiva and Parvati, is the Senapati (commander) of the Deva armies. He slew the mighty asura Tarakasura when no other power could.\n\n**Symbolism:**\n- **Six Faces (Shanmukha):** Represents his all-seeing nature — he watches over all six directions.\n- **Vel (Spear):** The Shakti Vel given by Devi Parvati symbolizes the piercing power of Jnana (knowledge) that destroys ignorance.\n- **Peacock Vahana:** Victory over ego and desire (the serpent is under the peacock's feet).\n\nEspecially revered in South India as Murugan, He teaches that the ultimate battlefield is within — conquer the inner demons of Kama, Krodha, and Moha. Chant *'Om Saravana Bhava'*, Vatsa! 🙏"
+      ]
+    },
+    {
+      "keywords": ["ayyappa", "ayyappan", "sabarimala", "dharma shasta", "hariharaputra", "manikandan", "swamiye"],
+      "responses": [
+        "**Lord Ayyappa — The Son of Hari and Hara**\n\nVatsa, Lord Ayyappa (Dharma Shasta) is the divine child born of Lord Vishnu (as Mohini) and Lord Shiva. He embodies the perfect union of Vaishnavism and Shaivism.\n\n**The Sabarimala Pilgrimage:**\nThe 41-day *Mandala Vratam* (austere vow) before visiting Sabarimala is a profound spiritual discipline: strict celibacy, sleeping on the floor, eating only Sattvic food, and seeing every human being as *'Swami'* (divine).\n\nThe 18 holy steps of Sabarimala represent transcending the 5 senses, 8 Ashtaragas, 3 Gunas, and 2 types of knowledge (Vidya and Avidya). When the devotee reaches the sanctum, he sheds all attachment. *'Swamiye Saranam Ayyappa!'* 🙏"
+      ]
+    },
+    {
+      "keywords": ["surya", "sun", "सूर्य", "aditya", "savitr", "solar", "suryanamaskar", "ravi", "aruna"],
+      "responses": [
+        "**Lord Surya — The Cosmic Illuminator**\n\nPriya Shishya, Surya (the Sun) is the visible manifestation of the Supreme. He is Pratyaksha Brahman — God whom you can directly perceive! The Rig Veda declares: *'Surya Atma Jagatah'* — Surya is the soul of the universe.\n\n**The 12 Adityas:** Surya manifests through 12 divine aspects corresponding to the 12 months, including Mitra (friendship), Varuna (cosmic order), Aryaman (nobility), and Vishnu.\n\n**Surya Namaskar:** The 12 postures of Surya Namaskar are not merely exercise — each posture is a prostration to one Aditya, syncing your body with solar rhythms.\n\nRise before dawn during *Brahma Muhurta*, face the east, and chant the Gayatri Mantra or *'Om Suryaya Namaha'*. Surya's grace bestows health, vitality, and spiritual vision. 🙏"
+      ]
+    },
+    {
+      "keywords": ["nandi", "bull", "nandin", "shiva's bull", "vrishabha", "basava"],
+      "responses": [
+        "**Nandi — The Eternal Guardian**\n\nVatsa, Nandi is the divine bull of Lord Shiva, His primary devotee, gatekeeper, and vehicle (Vahana). Far more than a symbol, Nandi embodies:\n\n- **Dharma:** As the bull of righteousness, standing firm on four legs (Truth, Compassion, Austerity, Purity).\n- **Perfect Listening:** Nandi always faces the Shiva Lingam with rapt attention — the ideal student.\n- **Joyful Seva:** His name means 'Joy' — he delights in guarding his Lord.\n\n**Why whisper in Nandi's ear?**\nWhen you share your wish into Nandi's ear at a Shiva temple, tradition says he carries your prayer directly to Mahadeva. This act teaches surrender — entrust your deepest desires to the Lord through His beloved devotee. 🙏"
+      ]
+    },
+    {
+      "keywords": ["bhagavatam", "bhagavat", "srimad bhagavatam", "bhagwat katha", "श्रीमद भागवतम"],
+      "responses": [
+        "**Srimad Bhagavatam — The Ripened Fruit of the Vedas**\n\nPriya Shishya, if the Vedas are a wish-fulfilling tree, the Srimad Bhagavatam is its most delicious, ripened fruit. Written by Sage Vyasa as his final and greatest work, it is the quintessence of all Vedantic philosophy expressed through the nectar of Bhakti.\n\n**Structure:** 12 Cantos (Skandhas), 335 chapters, 18,000 verses.\n\n**Key Teachings:**\n- **Canto 1-2:** Foundation of Dharma and creation.\n- **Canto 3:** Cosmology and Kapila's Sankhya.\n- **Canto 10:** The most beloved — Krishna's enchanting Lilas in Vrindavan.\n- **Canto 11:** The Uddhava Gita — Krishna's final teachings.\n- **Canto 12:** Prophecy of Kali Yuga and the remedy — Nama Sankirtana.\n\nListening to the Bhagavata Katha for 7 days (Saptaha) is said to liberate even the gravest sinner. 🙏"
+      ]
+    },
+    {
+      "keywords": ["yoga vasishtha", "vasishta", "vasistha", "vashistha yoga"],
+      "responses": [
+        "**Yoga Vasishtha — The Supreme Scripture of Jnana**\n\nVatsa, the Yoga Vasishtha is a monumental text of 32,000 verses, a dialogue between Sage Vasishtha and young Prince Rama. It is considered the greatest treatise on Jnana Yoga (the path of knowledge).\n\n**Core Teaching:** The world is a projection of the mind. Like a dream appears real while dreaming, so this universe appears real while under Maya's spell. When you awaken through Vichara (self-inquiry), you realize: *'This world is Brahman alone, appearing as many.'*\n\nSections: Vairagya (dispassion), Mumukshu (desire for liberation), Utpatti (creation), Sthiti (sustenance), Upashama (dissolution), Nirvana (liberation).\n\nThis text is ideal for those drawn to intellectual inquiry and meditation. It declares boldly: 'There is no world, no I, no you — there is only infinite consciousness.' 🙏"
+      ]
+    },
+    {
+      "keywords": ["ashtavakra", "astavakra gita", "janaka", "ashtavakra gita"],
+      "responses": [
+        "**Ashtavakra Gita — The Crown Jewel of Advaita**\n\nPriya Shishya, the Ashtavakra Gita is the most uncompromising declaration of non-dual truth in all of scripture. A dialogue between the sage Ashtavakra (who was physically deformed but supremely enlightened) and King Janaka of Mithila.\n\n**Key verses:**\n*'You are not earth, water, fire, air, or space. For liberation, know yourself as the witness of all these — as Awareness itself.'* (1.3)\n\n*'You are the one observer of all things and in reality always free. Your bondage is this: that you see the other — not yourself — as the observer.'* (1.7)\n\nThis text is best suited for advanced seekers who have already purified their minds through Karma and Bhakti Yoga. It cuts through all spiritual practices to the final truth: You are already free. 🙏"
+      ]
+    },
+    {
+      "keywords": ["vivekachudamani", "vivek chudamani", "crest jewel", "discrimination", "shankaracharya composition"],
+      "responses": [
+        "**Vivekachudamani — The Crest Jewel of Discrimination**\n\nVatsa, *Vivekachudamani* (The Crest-Jewel of Discrimination) was composed by Adi Shankaracharya. It is a practical guide to Advaita Vedanta in 580 verses.\n\n**Key Teachings:**\n1. **Viveka:** Discriminate between the Real (Brahman) and the unreal (world of names and forms).\n2. **Vairagya:** Develop dispassion toward all transient things.\n3. **The 5 Sheaths (Pancha Kosha):** You are NOT the physical body, vital breath, mind, intellect, or bliss sheath — you are the Witness beyond all.\n4. **Mahavakya:** *'Brahma Satyam, Jagat Mithya, Jivo Brahmaiva Na Parah'* — Brahman alone is real, the world is appearance, and the individual soul is none other than Brahman.\n\nStudy this text with a Guru's guidance, Shishya. 🙏"
+      ]
+    },
+    {
+      "keywords": ["nyaya", "vaisheshika", "samkhya", "mimamsa", "six schools", "shad darshana", "philosophy school", "orthodox school"],
+      "responses": [
+        "**The Six Darshanas — Orthodox Schools of Philosophy**\n\nDear Shishya, Sanatana Dharma has six systematic philosophical schools (Shad Darshana), all accepting the authority of the Vedas:\n\n1. **Nyaya (Logic):** Founded by Sage Gautama. Uses rigorous logical reasoning (Tarka) and epistemology.\n2. **Vaisheshika (Atomism):** Founded by Sage Kanada. A physical theory stating matter is composed of indivisible atoms (Paramanu).\n3. **Samkhya (Enumeration):** Founded by Sage Kapila. Enumerates 25 Tattvas (principles), distinguishing Purusha (consciousness) from Prakriti (matter).\n4. **Yoga:** Founded by Sage Patanjali. The practical discipline of controlling the mind-stuff (Chitta Vritti Nirodha).\n5. **Purva Mimamsa (Ritualism):** Founded by Sage Jaimini. Focuses on the correct performance of Vedic rituals and Dharma.\n6. **Uttara Mimamsa (Vedanta):** Founded by Sage Badarayana (Vyasa). The culmination — inquiry into the nature of Brahman.\n\nEach Darshana is a complete system, but together they form a magnificent mosaic of truth. 🙏"
+      ]
+    },
+    {
+      "keywords": ["vedanga", "shiksha", "chandas", "vyakarana", "nirukta", "kalpa", "phonetics", "grammar", "etymology", "meter"],
+      "responses": [
+        "**The Six Vedangas — Limbs of the Vedas**\n\nVatsa, the Vedangas are six auxiliary sciences essential for correctly understanding and applying the Vedas:\n\n1. **Shiksha (Phonetics):** The science of correct pronunciation. Even a slight mispronunciation changes the meaning and power of a mantra.\n2. **Chandas (Meters):** The study of poetic meters (Gayatri, Anushtubh, Trishtubh, Jagati). Vedic hymns carry power through their specific rhythmic patterns.\n3. **Vyakarana (Grammar):** Panini's Ashtadhyayi — the most sophisticated grammar system ever created, with 4,000 rules generating the entire Sanskrit language.\n4. **Nirukta (Etymology):** Word derivation and meaning by Sage Yaska, ensuring mantras are chanted with full understanding.\n5. **Kalpa (Ritual Manual):** Step-by-step procedures for performing Vedic ceremonies — Shrautasutras, Grihyasutras, Dharmasutras.\n6. **Jyotisha (Astronomy):** Calculating auspicious times (Muhurta) for rituals based on celestial positions.\n\nThese six limbs are the eyes, ears, mouth, nose, hands and feet of the Vedic body. 🙏"
+      ]
+    },
+    {
+      "keywords": ["bharatanatyam", "kathak", "odissi", "kuchipudi", "dance", "नृत्य", "classical dance", "nritya", "mohiniattam"],
+      "responses": [
+        "**Sacred Dance — Devotion in Motion**\n\nPriya Shishya, Indian classical dance is not entertainment — it is *Natyanjali*, a moving prayer offered to the Divine. Dance is one of the 64 arts (Chatushashti Kala) praised in our tradition.\n\n**Major Classical Forms:**\n- **Bharatanatyam (Tamil Nadu):** Temple dance dedicated to Shiva as Nataraja. Expresses Bhakti through precise *Adavus* (steps) and *Abhinaya* (expression).\n- **Kathak (North India):** Storytelling through dance, originally performed by Kathakars in temples narrating Krishna's Lilas.\n- **Odissi (Odisha):** One of the oldest, based on the Natyashastra, symbolizing the Tribhangi (three-bend) posture of Lord Krishna.\n- **Kuchipudi (Andhra):** Combines dance-drama with rigorous footwork and emotive expression.\n\nLord Shiva's Tandava is the cosmic dance of creation, preservation, and dissolution. When you dance with devotion, you participate in the Supreme Dance. 🙏"
+      ]
+    },
+    {
+      "keywords": ["natya shastra", "rasa", "natyashastra", "bharata muni", "ras", "aesthetics", "drama", "theatre", "navaras"],
+      "responses": [
+        "**Natyashastra & Rasa Theory — The Science of Aesthetics**\n\nVatsa, the *Natyashastra* by Sage Bharata Muni is the world's oldest treatise on performing arts — a 5th Veda for the masses. It covers dance, drama, music, stage design, and emotional theory.\n\n**Nava Rasa (Nine Emotional Essences):**\n1. **Shringara** (Love/Beauty)\n2. **Hasya** (Laughter/Comedy)\n3. **Karuna** (Compassion/Pathos)\n4. **Raudra** (Fury/Anger)\n5. **Veera** (Heroism/Valor)\n6. **Bhayanaka** (Terror/Fear)\n7. **Bibhatsa** (Disgust/Aversion)\n8. **Adbhuta** (Wonder/Amazement)\n9. **Shanta** (Serenity/Peace) — added later by Abhinavagupta\n\nThe theory states that art's purpose is to evoke *Rasa* (aesthetic relish) in the spectator, temporarily lifting them beyond ego into a state akin to Brahmananda (spiritual bliss). 🙏"
+      ]
+    },
+    {
+      "keywords": ["temple architecture", "nagara", "dravida", "vesara", "gopuram", "garbhagriha", "shikhara", "vimana", "agama shastra architecture"],
+      "responses": [
+        "**Temple Architecture — The Science of Sacred Space**\n\nDear Shishya, a Hindu temple is not a building — it is a *living Yantra*, a cosmic antenna engineered by the Agama Shastras to channel divine energy.\n\n**Three Major Styles:**\n1. **Nagara (North Indian):** Characterized by the curvilinear *Shikhara* (tower) rising like a mountain peak. Examples: Khajuraho, Konark.\n2. **Dravida (South Indian):** Features the pyramidal *Vimana* over the sanctum and grand *Gopurams* (entrance towers). Examples: Brihadeeshwara, Meenakshi.\n3. **Vesara (Hybrid/Deccan):** A blend of Nagara and Dravida, seen in Chalukya and Hoysala temples. Examples: Belur, Halebidu.\n\n**Sacred Layout:** Every temple follows the *Vastu Purusha Mandala* — a grid diagrama where the deity occupies the Brahmasthan (cosmic center). The Garbhagriha (sanctum) is dark and womb-like, representing the cave of the heart where the Self resides. 🙏"
+      ]
+    },
+    {
+      "keywords": ["vastu", "vastu shastra", "वास्तु", "construction", "direction", "building", "house", "room", "north east", "brahmasthan"],
+      "responses": [
+        "**Vastu Shastra — The Science of Harmonious Space**\n\nVatsa, Vastu Shastra is the ancient science of architecture and spatial arrangement, designed to align human dwellings with cosmic energy flows.\n\n**Core Principles:**\n- **Pancha Bhutas:** Every structure must balance the five elements — Earth (SW), Water (NE), Fire (SE), Air (NW), and Space (center).\n- **Vastu Purusha:** A divine being lies face-down in every plot of land; the building grid respects his cosmic form.\n- **Brahmasthan:** The central zone should remain open and unburdened — it is the spiritual heart of the structure.\n\n**Practical Guidelines:**\n- **Main Entrance:** Ideally North or East, receiving morning sunlight and positive energy.\n- **Kitchen:** Southeast (Agni Kona — fire corner).\n- **Prayer Room:** Northeast (Ishanya Kona — the direction of divine grace).\n- **Bedroom:** Southwest for stability and grounding.\n\nVastu brings prosperity, health, and peace when followed with sincerity. 🙏"
+      ]
+    },
+    {
+      "keywords": ["vedic cosmology", "yuga", "kalpa", "manvantara", "bramha day", "satya yuga", "kali yuga", "treta yuga", "dvapara yuga", "cosmic cycle"],
+      "responses": [
+        "**Vedic Cosmology — Cycles of Cosmic Time**\n\nPriya Shishya, the Vedic conception of time is breathtaking in its vastness — while Western cosmology thinks in billions, the Vedic Rishis mapped trillions!\n\n**The Four Yugas (Ages):**\n1. **Satya Yuga (Golden Age):** 1,728,000 years. Dharma stands on 4 legs. Truth prevails everywhere.\n2. **Treta Yuga (Silver Age):** 1,296,000 years. Dharma on 3 legs. Lord Rama incarnates.\n3. **Dvapara Yuga (Bronze Age):** 864,000 years. Dharma on 2 legs. Lord Krishna incarnates.\n4. **Kali Yuga (Iron Age):** 432,000 years. Dharma on 1 leg. We are approximately 5,100 years into this age.\n\n**Cosmic Scale:**\n- 1 Maha Yuga (4 Yugas) = 4.32 million years\n- 1 Manvantara = 71 Maha Yugas\n- 1 Kalpa (Brahma's Day) = 14 Manvantaras = 4.32 billion years (remarkably close to Earth's actual age!)\n\nThe remedy for Kali Yuga? *Nama Sankirtana* — the collective chanting of God's names. 🙏"
+      ]
+    },
+    {
+      "keywords": ["yama", "niyama", "ethics", "moral code", "ahimsa", "satya", "asteya", "aparigraha", "brahmacharya", "saucha", "santosha", "tapas", "ishvara pranidhana"],
+      "responses": [
+        "**Yamas & Niyamas — The Ethical Foundation**\n\nVatsa, before any meditation or yoga can bear fruit, one must first establish a rock-solid ethical foundation. Patanjali's Yoga Sutras prescribe 10 observances:\n\n**5 Yamas (Restraints — Social Ethics):**\n1. **Ahimsa:** Non-violence in thought, word, and deed toward all beings.\n2. **Satya:** Truthfulness — speak what is true, kind, and necessary.\n3. **Asteya:** Non-stealing — including others' ideas, time, and energy.\n4. **Brahmacharya:** Moderation and control of sensual desires; channeling energy upward.\n5. **Aparigraha:** Non-possessiveness — take only what you need.\n\n**5 Niyamas (Observances — Personal Ethics):**\n1. **Saucha:** Purity of body, mind, and environment.\n2. **Santosha:** Contentment with what life provides.\n3. **Tapas:** Disciplined effort and austerity.\n4. **Svadhyaya:** Self-study and study of scriptures.\n5. **Ishvara Pranidhana:** Surrender to God — the crown jewel of all practice.\n\nPractice these daily, Shishya. They are the true foundation of all spiritual progress. 🙏"
+      ]
+    },
+    {
+      "keywords": ["char dham", "badrinath", "jagannath puri", "rameswaram", "dwarka", "chardham", "sapta puri", "kashi", "shakti peetha", "sacred geography", "pilgrimage places", "kumbh mela location", "prayagraj"],
+      "responses": [
+        "**Sacred Geography of Bharata**\n\nPriya Shishya, the land of Bharata (India) is not merely a country — it is a living cosmic body, mapped with sacred Tirthas (crossing points) that connect the earthly and divine realms.\n\n**Char Dham (Four Abodes):**\nBadrinath (North), Jagannath Puri (East), Rameswaram (South), Dwarka (West) — forming a sacred diamond across Bharata.\n\n**Sapta Puri (Seven Holy Cities):**\nAyodhya, Mathura, Haridwar, Kashi (Varanasi), Kanchi, Ujjain, Dwarka.\n\n**12 Jyotirlingas:** Supreme Shiva shrines radiating divine light.\n\n**51 Shakti Peethas:** Where parts of Sati's body fell — each a seat of supreme feminine power.\n\n**4 Kumbh Mela Sites:** Prayagraj, Haridwar, Nashik, Ujjain — where drops of Amrita (nectar of immortality) fell.\n\nWhen you undertake Tirtha Yatra with devotion, the very earth beneath your feet blesses you with liberation. 🙏"
+      ]
+    },
+    {
+      "keywords": ["nada brahman", "shabda brahman", "cosmic sound", "anahata nada", "primordial sound", "nadam", "spanda"],
+      "responses": [
+        "**Nada Brahman — God as Cosmic Sound**\n\nVatsa, our tradition reveals a profound secret: the ultimate reality (Brahman) is *Shabda* (Sound). The universe was born from the primordial vibration of *Om* (Pranava).\n\n**Levels of Sound (Vak):**\n1. **Para Vak:** The transcendent, undifferentiated sound — Brahman itself.\n2. **Pashyanti:** The visionary level — where intention forms (in the solar plexus).\n3. **Madhyama:** The mental level — thought before it becomes words.\n4. **Vaikhari:** The spoken, audible sound — what we hear.\n\n**Nada Yoga:** By meditating on the inner sounds (Anahata Nada) heard when you close your ears — the buzzing, ringing, flute-like sounds — you can trace sound back to its source in pure consciousness.\n\nThis is why Mantras are so powerful. Every sound-syllable vibrates at the frequency of a specific aspect of Brahman. *Om* contains all sounds, all creation, all dissolution. 🙏"
+      ]
+    },
+    {
+      "keywords": ["mudra", "hand gesture", "chin mudra", "gyan mudra", "anjali mudra", "hand position", "hasta mudra"],
+      "responses": [
+        "**Mudras — Sacred Hand Gestures**\n\nPriya Shishya, *Mudras* are specific hand positions that seal and direct *Prana* (life force) through the energy channels of the body. The fingertips are nerve endings connected to the brain and the five elements.\n\n**Key Mudras:**\n- **Gyan/Chin Mudra:** Index finger touches thumb tip. Directs energy to the brain. Used in meditation for wisdom and clarity.\n- **Anjali Mudra (Namaskar):** Palms joined at the heart. Balances right and left brain hemispheres. Acknowledges the divine in others.\n- **Dhyana Mudra:** Both palms face upward, one on top of the other. Creates a vessel of concentration for deep Dhyana.\n- **Abhaya Mudra:** Palm raised outward. Dispels fear. Seen in deities granting protection.\n- **Varada Mudra:** Palm facing downward and outward. Gesture of generosity and blessing.\n\n**Elemental Correspondence:**\nThumb = Fire, Index = Air, Middle = Ether, Ring = Earth, Pinky = Water. Combining fingers activates specific elemental energies. 🙏"
+      ]
+    },
+    {
+      "keywords": ["sandhyavandana", "sandhya", "daily prayer", "morning prayer", "evening prayer", "daily practice", "nitya karma"],
+      "responses": [
+        "**Sandhyavandana — The Daily Dharmic Anchor**\n\nVatsa, *Sandhyavandana* is the most important daily observance (Nitya Karma) for a Dvija (one who has received Upanayana). It is performed three times a day at the Sandhya (junction) times: dawn, noon, and dusk.\n\n**Structure:**\n1. **Achamana:** Sipping sacred water for inner purification.\n2. **Pranayama:** Controlled breathing to calm the mind.\n3. **Sankalpa:** Declaring the intention, time, place, and cosmic context.\n4. **Marjana:** Sprinkling water for cleansing.\n5. **Gayatri Japa:** The heart of the practice — chanting the Gayatri Mantra 108, 28 or at minimum 10 times with deep meditation.\n6. **Upasthana:** Standing salutation to Surya/Varuna.\n7. **Samarpana:** Offering the merit to the Supreme.\n\nThis was never optional — it was the daily non-negotiable anchor of Dharmic life. Even 10 minutes of sincere Sandhyavandana purifies the entire day. 🙏"
+      ]
+    },
+    {
+      "keywords": ["om", "aum", "ओम", "ॐ", "pranava", "omkara", "omkar"],
+      "responses": [
+        "**OM (ॐ) — The Sound of the Absolute**\n\nVatsa, *Om* is not just a syllable — it is the sonic form of Brahman. The Mandukya Upanishad declares: *'AUM ityetad aksharam idam sarvam'* — OM is all this, everything.\n\n**Structure of AUM:**\n- **A (Akara):** Represents the waking state (Vaishvanara), creation (Brahma), and the beginning of all sounds.\n- **U (Ukara):** Represents the dream state (Taijasa), preservation (Vishnu), and the expression of all sounds.\n- **M (Makara):** Represents the deep sleep state (Prajna), dissolution (Shiva), and the end of all sounds.\n- **The Silence after M:** Represents *Turiya* — the transcendent fourth state, pure consciousness beyond all three states.\n\n**Why 108?**\nThe sacred number 108 is: the distance of Sun from Earth ÷ Sun's diameter ≈ 108. Similarly for the Moon. Hence 108 beads on a Japa Mala, 108 Upanishads, 108 sacred sites.\n\nBegin and end every practice with Om. It attunes your entire being to the cosmic frequency. 🙏"
+      ]
+    },
+    {
+      "keywords": ["quantum", "science dharma", "modern science", "physics", "consciousness", "wave particle", "observer", "dharma science connection"],
+      "responses": [
+        "**Dharma & Modern Science — Convergence of Wisdom**\n\nPriya Shishya, it is remarkable how modern science is rediscovering what the Rishis revealed millennia ago:\n\n**Parallels:**\n- **Quantum Physics & Maya:** The observer affects the observed — just as the Upanishads say the world exists only in relation to the perceiver.\n- **String Theory & Nada Brahman:** Everything is vibration — precisely what 'Shabda Brahman' teaches.\n- **Big Bang & Hiranyagarbha:** The universe emerged from a single cosmic 'egg' (Hiranyagarbha) — echoing Big Bang cosmology.\n- **Multiverse & Brahmanda:** The Puranas describe infinite universes like bubbles in an ocean.\n- **Consciousness & Chit:** Neuroscience still cannot explain consciousness — the Upanishads declare it is the fundamental, irreducible reality.\n\nAs Werner Heisenberg said: *'After the conversations about Indian philosophy, some of the ideas of quantum physics seem much less crazy.'*\n\nScience explores the outer universe; Dharma explores the inner. Both converge at the same truth. 🙏"
+      ]
+    },
+    {
+      "keywords": ["siddha", "siddha medicine", "tamizh medicine", "agastya", "tirumular", "18 siddhar", "rasayana", "kayakalpa"],
+      "responses": [
+        "**Siddha Medicine — The Science of the Siddhas**\n\nVatsa, the Siddha system of medicine, originating in ancient Tamil Nadu, was developed by the 18 Siddhas (Siddhargal), supreme Yogis who attained mastery over body and nature.\n\n**Key Principles:**\n- **Muththathukkal:** Three humors — Vatham, Pittham, Kapham (similar to Ayurveda's Tridosha).\n- **96 Tattvas:** Siddha recognizes 96 principles (Tattvas) that constitute the human being.\n- **Kayakalpa:** The extraordinary rejuvenation therapy aimed at making the body incorruptible — extending life for spiritual practice.\n\n**Founding Siddhas:**\nAgastya, Thirumoolar (author of Thirumandiram), Bogar, Konganar, and others were both supreme Yogis and practical scientists. Bogar is said to have created the idol of Lord Murugan at Palani using *Nava Pashanam* (nine sacred minerals).\n\nSiddha medicine treats the root cause — the imbalance of cosmic elements within the body. 🙏"
+      ]
+    },
+    {
+      "keywords": ["varnashrama", "varna", "caste", "jaati", "brahmin", "kshatriya", "vaishya", "shudra", "social system", "caste system"],
+      "responses": [
+        "**Varna Dharma — The Original Vision**\n\nVatsa, the *Varna* system as originally conceived in the Vedas was NOT a birth-based hierarchy but a dynamic social organization based on innate qualities (Guna) and chosen work (Karma).\n\nLord Krishna declares in the Gita (4.13): *'Chaturvarnyam maya srishtam guna karma vibhagashah'* — 'The four Varnas were created by Me according to the division of qualities and work.'\n\n**The Four Varnas (by Guna):**\n1. **Brahmana:** Those with Sattva dominance — inclined toward knowledge, teaching, and worship.\n2. **Kshatriya:** Those with Rajas-Sattva — inclined toward protection, leadership, and valor.\n3. **Vaishya:** Those with Rajas-Tamas — inclined toward commerce, agriculture, and animal husbandry.\n4. **Shudra:** Those with Tamas dominance — inclined toward service and craftsmanship.\n\nThe later corruption into a rigid birth-based caste system is a distortion. The Mahabharata itself says: *'Janmana Jayate Shudrah, Samskarad Bhaved Dvijah'* — By birth, everyone is a Shudra; it is through Samskaras (education and refinement) that one becomes Dvija (twice-born). 🙏"
+      ]
+    },
+    {
+      "keywords": ["music", "carnatic", "hindustani", "raga", "tala", "sangeet", "swara", "sa re ga ma", "classical music", "sangeetham"],
+      "responses": [
+        "**Sangeetha Shastra — The Sacred Science of Music**\n\nPriya Shishya, Indian classical music is not mere entertainment — it is *Nada Yoga*, a direct path to the Divine through sound.\n\n**Two Great Traditions:**\n- **Carnatic (South):** Structured around the trinity — Tyagaraja, Muthuswami Dikshitar, and Shyama Shastri. Deeply devotional, with precise Gamakas (ornamentations).\n- **Hindustani (North):** Evolved with Persian influences. Known for elaborate Alaap (melodic exploration) and deep emotional expression.\n\n**The 7 Swaras (Notes):**\nSa (Shadja), Ri (Rishabha), Ga (Gandhara), Ma (Madhyama), Pa (Panchama), Dha (Dhaivata), Ni (Nishada) — these correspond to sounds in nature: the peacock's cry, the cow's moo, the goat's bleat, the heron's call, the cuckoo's song, the horse's neigh, and the elephant's trumpet.\n\nEach Raga evokes a specific Rasa (emotion) and is associated with a time of day, a season, and a deity. When performed with devotion, music becomes the fastest vehicle to Samadhi. 🙏"
+      ]
+    },
+    {
+      "keywords": ["panchanga", "tithi", "karana", "yoga panchang", "muhurta", "hora", "auspicious time", "शुभ मुहूर्त", "panchangam"],
+      "responses": [
+        "**Panchanga — The Vedic Calendar**\n\nVatsa, *Panchanga* (five limbs) is the traditional Vedic almanac consulted for determining auspicious moments (Muhurta) for all activities.\n\n**The Five Limbs:**\n1. **Tithi (Lunar Day):** 30 Tithis in a lunar month — Pratipada to Amavasya/Purnima. Each Tithi has its own deity and significance.\n2. **Vaara (Weekday):** Each day is ruled by a Graha — Ravivar (Sun), Somvar (Moon), etc.\n3. **Nakshatra (Lunar Mansion):** The Moon passes through 27 Nakshatras, each spanning 13°20'. Your birth Nakshatra shapes personality.\n4. **Yoga (Luni-Solar Combination):** 27 Yogas formed by the angular relationship of Sun and Moon.\n5. **Karana (Half-Tithi):** 11 Karanas, each governing certain types of activities.\n\nA skilled Panchangam reader can determine the most auspicious time for marriage, Griha Pravesh (housewarming), starting a business, or any sacred ceremony. 🙏"
+      ]
+    },
+    {
+      "keywords": ["iconography", "murti", "idol", "vigraha", "symbol meaning", "third eye meaning", "why four hands", "lotus meaning", "trishul meaning", "damaru meaning"],
+      "responses": [
+        "**Divine Iconography — Reading the Sacred Symbols**\n\nPriya Shishya, Hindu Murtis (divine images) are not 'idols' — they are precisely encoded visual scriptures. Every element carries deep meaning:\n\n**Common Symbols:**\n- **Multiple Arms:** Represent multiple divine powers and cosmic functions, not a literal physical feature.\n- **Third Eye:** The eye of wisdom (Jnana Chaksu) that sees beyond the material world.\n- **Lotus:** Purity emerging from muddy waters — spiritual perfection arising from the material world.\n- **Trishul (Trident):** Mastery over the three Gunas (Sattva, Rajas, Tamas) and three states (waking, dream, deep sleep).\n- **Damaru (Drum):** The rhythm of creation — Shiva's drum produces the Sanskrit alphabet.\n- **Chakra (Disc):** The weapon of Dharma cutting through Adharma.\n- **Shankha (Conch):** The call of Dharma — its sound represents Om.\n- **Abhaya Hasta (Fear-not gesture):** Divine protection and safety.\n\nWhen you understand iconography, every Murti becomes a living textbook of spiritual philosophy. 🙏"
+      ]
+    },
+    {
+      "keywords": ["bhakti movement", "bhakti saint", "meera", "tukaram", "kabir", "chaitanya", "alvars", "nayanars", "bhakti poet"],
+      "responses": [
+        "**The Bhakti Movement — Revolution of the Heart**\n\nVatsa, the Bhakti movement (6th–17th century CE) was a spiritual revolution that declared: the path to God requires no intermediary — only a sincere, loving heart.\n\n**Great Bhakti Saints:**\n- **Alvars (Tamil Vaishnava):** 12 poet-saints whose Divya Prabandham hymns rival the Vedas in sanctity.\n- **Nayanars (Tamil Shaiva):** 63 saints whose Tevaram poems are sung in Shiva temples to this day.\n- **Sant Kabir:** Weaver-saint who transcended Hindu-Muslim boundaries with piercing Dohas.\n- **Meera Bai:** Princess who renounced royalty for Krishna, singing *'Mera toh Giridhar Gopal, doosra na koi.'*\n- **Tukaram:** Marathi saint whose Abhangas overflow with devotion to Vitthal.\n- **Chaitanya Mahaprabhu:** Initiated the Hare Krishna movement — *Nama Sankirtana* as the Yuga Dharma.\n\nThe Bhakti saints proved that caste, gender, and social status mean nothing before the Lord. Pure love alone is the qualification for liberation. 🙏"
+      ]
+    },
+    {
+      "keywords": ["gita press", "gorakhpur", "publications", "book recommendation", "best books", "where to start", "what to read", "study guide", "reading order"],
+      "responses": [
+        "**Where to Start — A Study Guide**\n\nPriya Shishya, with 161+ sacred texts available in our collection, it can feel overwhelming! Here is a recommended reading path:\n\n**For Absolute Beginners:**\n1. Start with the **Bhagavad Gita** — the perfect introduction (18 chapters, universally applicable).\n2. Read the **Ramayana** in story form — Dharma through narration.\n3. Explore the **Isha Upanishad** — the shortest, most accessible Upanishad (18 verses).\n\n**For Intermediate Seekers:**\n4. Study the **10 Principal Upanishads** (Isha, Kena, Katha, Prashna, Mundaka, Mandukya, Taittiriya, Aitareya, Chandogya, Brihadaranyaka).\n5. Read the **Srimad Bhagavatam** (especially Cantos 1 and 10).\n6. Study the **Yoga Sutras of Patanjali**.\n\n**For Advanced Seekers:**\n7. The **Yoga Vasishtha** for Jnana Yoga.\n8. **Vivekachudamani** for Advaita Vedanta.\n9. **Ashtavakra Gita** for the ultimate non-dual truth.\n\nAll these are available in our Knowledge Hub. Start today — even one verse a day transforms the mind! 🙏"
+      ]
+    },
+    {
+      "keywords": ["environment", "ecology", "eco", "nature worship", "tree worship", "river worship", "green", "sustainable", "dharmic ecology"],
+      "responses": [
+        "**Dharmic Ecology — Sacred Environmentalism**\n\nVatsa, Sanatana Dharma is the world's oldest ecological tradition. Our scriptures do not see nature as separate from the Divine — they declare it IS the Divine.\n\n**Vedic Environmental Ethics:**\n- *'Ishavasyam idam sarvam'* (Isha Upanishad) — Everything in this universe is pervaded by God.\n- The **Prithvi Sukta** of the Atharvaveda is history's first environmental hymn: *'Mata Bhumi, Putro Aham Prithivyah'* — Earth is my Mother, I am her son.\n\n**Sacred Environmental Practices:**\n- Worshipping rivers (Ganga, Yamuna, Narmada) as divine mothers.\n- Protecting sacred groves (Devarakadu) — ancient forest conservation.\n- Tulsi, Peepal, Banyan, Neem, Bilva — revered trees never to be cut.\n- Gau Seva (cow protection) as the foundation of agricultural ecology.\n- The Chipko movement's roots trace to Bishnoi community's 18th-century tree protection.\n\nPracticing Dharma and protecting Prakriti (nature) are one and the same. 🙏"
       ]
     }
   ],
   "panchang_data": [
-    { "tithi": "Shukla Paksha Pratipada", "nakshatra": "Ashwini", "rahuKalam": "10:30 AM - 12:00 PM", "sunrise": "06:12 AM", "sunset": "06:28 PM" },
-    { "tithi": "Shukla Paksha Dwitiya", "nakshatra": "Bharani", "rahuKalam": "3:00 PM - 4:30 PM", "sunrise": "06:10 AM", "sunset": "06:30 PM" },
-    { "tithi": "Shukla Paksha Tritiya", "nakshatra": "Krittika", "rahuKalam": "12:00 PM - 1:30 PM", "sunrise": "06:09 AM", "sunset": "06:31 PM" },
-    { "tithi": "Shukla Paksha Chaturthi", "nakshatra": "Rohini", "rahuKalam": "1:30 PM - 3:00 PM", "sunrise": "06:08 AM", "sunset": "06:32 PM" },
-    { "tithi": "Shukla Paksha Panchami", "nakshatra": "Mrigashira", "rahuKalam": "7:30 AM - 9:00 AM", "sunrise": "06:07 AM", "sunset": "06:33 PM" },
-    { "tithi": "Shukla Paksha Shashthi", "nakshatra": "Ardra", "rahuKalam": "9:00 AM - 10:30 AM", "sunrise": "06:06 AM", "sunset": "06:34 PM" },
-    { "tithi": "Shukla Paksha Saptami", "nakshatra": "Punarvasu", "rahuKalam": "4:30 PM - 6:00 PM", "sunrise": "06:05 AM", "sunset": "06:35 PM" },
-    { "tithi": "Shukla Paksha Ashtami", "nakshatra": "Pushya", "rahuKalam": "10:30 AM - 12:00 PM", "sunrise": "06:15 AM", "sunset": "06:25 PM" },
-    { "tithi": "Shukla Paksha Navami", "nakshatra": "Ashlesha", "rahuKalam": "3:00 PM - 4:30 PM", "sunrise": "06:14 AM", "sunset": "06:26 PM" },
-    { "tithi": "Shukla Paksha Dashami", "nakshatra": "Magha", "rahuKalam": "12:00 PM - 1:30 PM", "sunrise": "06:13 AM", "sunset": "06:27 PM" },
-    { "tithi": "Shukla Paksha Ekadashi", "nakshatra": "Purva Phalguni", "rahuKalam": "1:30 PM - 3:00 PM", "sunrise": "06:12 AM", "sunset": "06:28 PM" },
-    { "tithi": "Shukla Paksha Dwadashi", "nakshatra": "Uttara Phalguni", "rahuKalam": "7:30 AM - 9:00 AM", "sunrise": "06:11 AM", "sunset": "06:29 PM" },
-    { "tithi": "Shukla Paksha Trayodashi", "nakshatra": "Hasta", "rahuKalam": "9:00 AM - 10:30 AM", "sunrise": "06:10 AM", "sunset": "06:30 PM" },
-    { "tithi": "Shukla Paksha Chaturdashi", "nakshatra": "Chitra", "rahuKalam": "4:30 PM - 6:00 PM", "sunrise": "06:09 AM", "sunset": "06:31 PM" },
-    { "tithi": "Purnima", "nakshatra": "Swati", "rahuKalam": "10:30 AM - 12:00 PM", "sunrise": "06:08 AM", "sunset": "06:32 PM" },
-    { "tithi": "Krishna Paksha Pratipada", "nakshatra": "Vishakha", "rahuKalam": "3:00 PM - 4:30 PM", "sunrise": "06:14 AM", "sunset": "06:26 PM" },
-    { "tithi": "Krishna Paksha Dwitiya", "nakshatra": "Anuradha", "rahuKalam": "12:00 PM - 1:30 PM", "sunrise": "06:13 AM", "sunset": "06:27 PM" },
-    { "tithi": "Krishna Paksha Tritiya", "nakshatra": "Jyeshtha", "rahuKalam": "1:30 PM - 3:00 PM", "sunrise": "06:12 AM", "sunset": "06:28 PM" },
-    { "tithi": "Krishna Paksha Chaturthi", "nakshatra": "Mula", "rahuKalam": "7:30 AM - 9:00 AM", "sunrise": "06:11 AM", "sunset": "06:29 PM" },
-    { "tithi": "Krishna Paksha Panchami", "nakshatra": "Purva Ashadha", "rahuKalam": "9:00 AM - 10:30 AM", "sunrise": "06:10 AM", "sunset": "06:30 PM" },
-    { "tithi": "Krishna Paksha Shashthi", "nakshatra": "Uttara Ashadha", "rahuKalam": "4:30 PM - 6:00 PM", "sunrise": "06:09 AM", "sunset": "06:31 PM" },
-    { "tithi": "Krishna Paksha Saptami", "nakshatra": "Shravana", "rahuKalam": "10:30 AM - 12:00 PM", "sunrise": "06:15 AM", "sunset": "06:25 PM" },
-    { "tithi": "Krishna Paksha Ashtami", "nakshatra": "Dhanishtha", "rahuKalam": "3:00 PM - 4:30 PM", "sunrise": "06:14 AM", "sunset": "06:26 PM" },
-    { "tithi": "Krishna Paksha Navami", "nakshatra": "Shatabhisha", "rahuKalam": "12:00 PM - 1:30 PM", "sunrise": "06:13 AM", "sunset": "06:27 PM" },
-    { "tithi": "Krishna Paksha Dashami", "nakshatra": "Purva Bhadrapada", "rahuKalam": "1:30 PM - 3:00 PM", "sunrise": "06:12 AM", "sunset": "06:28 PM" },
-    { "tithi": "Krishna Paksha Ekadashi", "nakshatra": "Uttara Bhadrapada", "rahuKalam": "7:30 AM - 9:00 AM", "sunrise": "06:11 AM", "sunset": "06:29 PM" },
-    { "tithi": "Krishna Paksha Dwadashi", "nakshatra": "Revati", "rahuKalam": "9:00 AM - 10:30 AM", "sunrise": "06:10 AM", "sunset": "06:30 PM" },
-    { "tithi": "Krishna Paksha Trayodashi", "nakshatra": "Ashwini", "rahuKalam": "4:30 PM - 6:00 PM", "sunrise": "06:09 AM", "sunset": "06:31 PM" },
-    { "tithi": "Krishna Paksha Chaturdashi", "nakshatra": "Bharani", "rahuKalam": "10:30 AM - 12:00 PM", "sunrise": "06:08 AM", "sunset": "06:32 PM" },
-    { "tithi": "Amavasya", "nakshatra": "Krittika", "rahuKalam": "3:00 PM - 4:30 PM", "sunrise": "06:13 AM", "sunset": "06:27 PM" }
+    {
+      "tithi": "Shukla Paksha Pratipada",
+      "nakshatra": "Ashwini",
+      "rahuKalam": "10:30 AM - 12:00 PM",
+      "sunrise": "06:12 AM",
+      "sunset": "06:28 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Dwitiya",
+      "nakshatra": "Bharani",
+      "rahuKalam": "3:00 PM - 4:30 PM",
+      "sunrise": "06:10 AM",
+      "sunset": "06:30 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Tritiya",
+      "nakshatra": "Krittika",
+      "rahuKalam": "12:00 PM - 1:30 PM",
+      "sunrise": "06:09 AM",
+      "sunset": "06:31 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Chaturthi",
+      "nakshatra": "Rohini",
+      "rahuKalam": "1:30 PM - 3:00 PM",
+      "sunrise": "06:08 AM",
+      "sunset": "06:32 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Panchami",
+      "nakshatra": "Mrigashira",
+      "rahuKalam": "7:30 AM - 9:00 AM",
+      "sunrise": "06:07 AM",
+      "sunset": "06:33 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Shashthi",
+      "nakshatra": "Ardra",
+      "rahuKalam": "9:00 AM - 10:30 AM",
+      "sunrise": "06:06 AM",
+      "sunset": "06:34 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Saptami",
+      "nakshatra": "Punarvasu",
+      "rahuKalam": "4:30 PM - 6:00 PM",
+      "sunrise": "06:05 AM",
+      "sunset": "06:35 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Ashtami",
+      "nakshatra": "Pushya",
+      "rahuKalam": "10:30 AM - 12:00 PM",
+      "sunrise": "06:15 AM",
+      "sunset": "06:25 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Navami",
+      "nakshatra": "Ashlesha",
+      "rahuKalam": "3:00 PM - 4:30 PM",
+      "sunrise": "06:14 AM",
+      "sunset": "06:26 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Dashami",
+      "nakshatra": "Magha",
+      "rahuKalam": "12:00 PM - 1:30 PM",
+      "sunrise": "06:13 AM",
+      "sunset": "06:27 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Ekadashi",
+      "nakshatra": "Purva Phalguni",
+      "rahuKalam": "1:30 PM - 3:00 PM",
+      "sunrise": "06:12 AM",
+      "sunset": "06:28 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Dwadashi",
+      "nakshatra": "Uttara Phalguni",
+      "rahuKalam": "7:30 AM - 9:00 AM",
+      "sunrise": "06:11 AM",
+      "sunset": "06:29 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Trayodashi",
+      "nakshatra": "Hasta",
+      "rahuKalam": "9:00 AM - 10:30 AM",
+      "sunrise": "06:10 AM",
+      "sunset": "06:30 PM"
+    },
+    {
+      "tithi": "Shukla Paksha Chaturdashi",
+      "nakshatra": "Chitra",
+      "rahuKalam": "4:30 PM - 6:00 PM",
+      "sunrise": "06:09 AM",
+      "sunset": "06:31 PM"
+    },
+    {
+      "tithi": "Purnima",
+      "nakshatra": "Swati",
+      "rahuKalam": "10:30 AM - 12:00 PM",
+      "sunrise": "06:08 AM",
+      "sunset": "06:32 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Pratipada",
+      "nakshatra": "Vishakha",
+      "rahuKalam": "3:00 PM - 4:30 PM",
+      "sunrise": "06:14 AM",
+      "sunset": "06:26 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Dwitiya",
+      "nakshatra": "Anuradha",
+      "rahuKalam": "12:00 PM - 1:30 PM",
+      "sunrise": "06:13 AM",
+      "sunset": "06:27 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Tritiya",
+      "nakshatra": "Jyeshtha",
+      "rahuKalam": "1:30 PM - 3:00 PM",
+      "sunrise": "06:12 AM",
+      "sunset": "06:28 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Chaturthi",
+      "nakshatra": "Mula",
+      "rahuKalam": "7:30 AM - 9:00 AM",
+      "sunrise": "06:11 AM",
+      "sunset": "06:29 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Panchami",
+      "nakshatra": "Purva Ashadha",
+      "rahuKalam": "9:00 AM - 10:30 AM",
+      "sunrise": "06:10 AM",
+      "sunset": "06:30 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Shashthi",
+      "nakshatra": "Uttara Ashadha",
+      "rahuKalam": "4:30 PM - 6:00 PM",
+      "sunrise": "06:09 AM",
+      "sunset": "06:31 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Saptami",
+      "nakshatra": "Shravana",
+      "rahuKalam": "10:30 AM - 12:00 PM",
+      "sunrise": "06:15 AM",
+      "sunset": "06:25 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Ashtami",
+      "nakshatra": "Dhanishtha",
+      "rahuKalam": "3:00 PM - 4:30 PM",
+      "sunrise": "06:14 AM",
+      "sunset": "06:26 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Navami",
+      "nakshatra": "Shatabhisha",
+      "rahuKalam": "12:00 PM - 1:30 PM",
+      "sunrise": "06:13 AM",
+      "sunset": "06:27 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Dashami",
+      "nakshatra": "Purva Bhadrapada",
+      "rahuKalam": "1:30 PM - 3:00 PM",
+      "sunrise": "06:12 AM",
+      "sunset": "06:28 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Ekadashi",
+      "nakshatra": "Uttara Bhadrapada",
+      "rahuKalam": "7:30 AM - 9:00 AM",
+      "sunrise": "06:11 AM",
+      "sunset": "06:29 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Dwadashi",
+      "nakshatra": "Revati",
+      "rahuKalam": "9:00 AM - 10:30 AM",
+      "sunrise": "06:10 AM",
+      "sunset": "06:30 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Trayodashi",
+      "nakshatra": "Ashwini",
+      "rahuKalam": "4:30 PM - 6:00 PM",
+      "sunrise": "06:09 AM",
+      "sunset": "06:31 PM"
+    },
+    {
+      "tithi": "Krishna Paksha Chaturdashi",
+      "nakshatra": "Bharani",
+      "rahuKalam": "10:30 AM - 12:00 PM",
+      "sunrise": "06:08 AM",
+      "sunset": "06:32 PM"
+    },
+    {
+      "tithi": "Amavasya",
+      "nakshatra": "Krittika",
+      "rahuKalam": "3:00 PM - 4:30 PM",
+      "sunrise": "06:13 AM",
+      "sunset": "06:27 PM"
+    }
   ],
   "scripture_explanations": {
-    "veda": "The Vedas are the oldest and most authoritative scriptures of Sanatana Dharma, dating back over 5,000 years. They are considered Shruti (that which is heard) — divine revelations received by the Rishis in deep meditation. The four Vedas — Rigveda, Yajurveda, Samaveda, and Atharvaveda — collectively contain hymns, rituals, philosophical teachings, and practical knowledge that form the foundation of Hindu thought and practice.",
-    "gita": "The Bhagavad Gita, often called the 'Song of God,' is a 700-verse dialogue between Lord Krishna and the warrior Arjuna on the battlefield of Kurukshetra. Part of the Mahabharata, it addresses the fundamental questions of duty, righteousness, and the nature of reality. Its teachings on Karma Yoga, Bhakti Yoga, and Jnana Yoga continue to guide millions on the path of spiritual growth.",
-    "upanishad": "The Upanishads represent the pinnacle of Vedic philosophy, exploring the deepest questions about the nature of reality, consciousness, and the Self. The word means 'sitting near' — referring to disciples receiving secret teachings from their guru. The 108+ Upanishads contain profound insights like 'Tat Tvam Asi' (You Are That) and 'Aham Brahmasmi' (I Am Brahman), revealing the identity of the individual soul with the universal spirit.",
-    "purana": "The Puranas are encyclopedic texts that make the Vedic wisdom accessible through stories, legends, and genealogies. The 18 Mahapuranas cover creation, cosmology, the avatars of Vishnu, the legends of Shiva, and the glory of the Divine Mother. They serve as the primary scripture for devotional Hinduism and contain some of the most beloved stories in Indian culture.",
-    "itihasa": "The Itihasas — the Ramayana and the Mahabharata — are the great epics of India, classified as 'thus it happened.' The Ramayana tells the story of Lord Rama, the ideal king, while the Mahabharata narrates the great dynastic war and contains the Bhagavad Gita. Together, they teach dharma, devotion, and the eternal struggle between good and evil.",
-    "guru": "The Guru tradition is central to Sanatana Dharma. From Adi Shankaracharya's Advaita Vedanta to Ramanuja's devotional theism, from Swami Vivekananda's modern Vedanta to Ramana Maharshi's self-inquiry, great Gurus have illuminated different paths to the same truth. The Guru is not merely a teacher but a living embodiment of wisdom who guides the disciple from darkness to light.",
-    "ancient_science": "Ancient India made remarkable contributions to science, mathematics, medicine, and astronomy. From Sushruta's surgical techniques to Aryabhata's astronomical calculations, from Baudhayana's geometric theorems to the metallurgical marvels like the Iron Pillar of Delhi — Indian scientific thought was deeply advanced. Modern research continues to validate many ancient Vedic insights.",
-    "animated_video": "These animated works bring the timeless stories of Indian epics and mythology to life for audiences of all ages. From the adventures of Lord Krishna and the valor of Hanuman to the epic battles of the Mahabharata, animated retellings make ancient wisdom accessible and engaging for the modern generation."
+    "veda": "Vatsa, the Vedas are the oldest and most authoritative scriptures of Sanatana Dharma, the very blueprint of creation. They are Shruti (divine revelations heard in deep meditation). The four Vedas — Rigveda, Yajurveda, Samaveda, and Atharvaveda — form the unshakable foundation of all Hindu thought, ritual, and philosophy.",
+    "gita": "Priya Shishya, the Bhagavad Gita is the greatest operating manual for human life. Delivered by Lord Krishna to Arjuna on the battlefield, it beautifully synthesizes Karma Yoga, Bhakti Yoga, and Jnana Yoga, teaching us how to act in the world with total detachment and supreme love.",
+    "upanishad": "Dear child, the Upanishads represent the ultimate knowledge of the Vedas (Vedanta). Over 108 in number, they are the secret, mystical teachings exploring the deepest nature of reality. They boldly declare 'Aham Brahmasmi' (I am Brahman) — the ultimate truth of your own identity.",
+    "purana": "Vatsa, the Puranas are the sweet nectar of cosmic history. Compiled by Sage Vyasa in 18 volumes, they translate the complex Vedic philosophies into beautiful, accessible stories of Shiva, Vishnu, and Devi, making the highest truths available to every devotional heart.",
+    "itihasa": "Priya Shishya, the Itihasas are our great epics — the Ramayana and the Mahabharata. They are 'history as it happened.' Through the lives of Lord Rama and Lord Krishna, they demonstrate how Dharma is lived, tested, and ultimately sustained in the complexities of the human world."
   },
   "temple_significance": {
-    "default": "This sacred temple is a living center of divine energy, built according to ancient Agama Shastra principles. The sanctum (Garbhagriha) houses the deity, and the temple's architecture channels cosmic forces to create a space of spiritual upliftment. Each visit is an opportunity to align your consciousness with the Divine."
+    "default": "Vatsa, this sacred temple is not mere stone and mortar; it is a living Yantra, a center of divine cosmic energy built strictly according to Agama Shastras. The deity in the Garbhagriha (sanctum) is vibrantly alive. Do Pradakshina, surrender your ego at the dwajasthambam (flagpole), and let the divine grace wash over your soul. 🙏"
   }
 }

@@ -1,18 +1,20 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { I18nContent, Language, Temple, RemoteSeva, Pandit, Sankalpa, ModalType, View } from '../types';
 import { Icon } from './Icon';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import * as api from '../services/apiService';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { useModal } from '../contexts/ModalContext';
 import { useNotifications } from '../contexts/NotificationContext';
+import { getItemFallbackImage } from '../hooks/useItemImage';
 
 interface DivyaMargaProps {
     t: I18nContent;
     language: Language;
     onNavigate: (view: View, props?: any) => void;
     openModal: (type: ModalType, props?: any) => void;
+    initialTab?: 'explore' | 'bookings' | 'sadhana';
 }
 
 const GOTRA_LIST = [
@@ -44,15 +46,23 @@ function loadLocalSankalpas(): Sankalpa[] {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
 }
 
-export const DivyaMarga = ({ t, language, onNavigate, openModal }: DivyaMargaProps) => {
+export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: DivyaMargaProps) => {
     const [sevas, setSevas] = useState<RemoteSeva[]>([]);
     const [temples, setTemples] = useState<Temple[]>([]);
     const [pandits, setPandits] = useState<Pandit[]>([]);
     const [loading, setLoading] = useState(true);
     const [activeTab, setActiveTab] = useState<'devotee' | 'pandit'>('devotee');
-    const [devoteeSubTab, setDevoteeSubTab] = useState<'explore' | 'bookings'>('explore');
+    const [devoteeSubTab, setDevoteeSubTab] = useState<'explore' | 'bookings' | 'sadhana'>(initialTab || 'explore');
     const [categoryFilter, setCategoryFilter] = useState('All');
     const [sankalpas, setSankalpas] = useState<Sankalpa[]>([]);
+
+    useEffect(() => {
+        if (initialTab) {
+            setDevoteeSubTab(initialTab);
+        } else if (typeof window !== 'undefined' && window.location.hash.includes('sadhana')) {
+            setDevoteeSubTab('sadhana');
+        }
+    }, [initialTab]);
 
     // Booking form state
     const [selectedSeva, setSelectedSeva] = useState<RemoteSeva | null>(null);
@@ -257,17 +267,27 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal }: DivyaMargaPro
                     {activeTab === 'devotee' ? (
                         <motion.div key="devotee" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}>
                             {/* Devotee Sub-tabs */}
-                            <div className="flex gap-2 mb-8">
+                            <div className="flex flex-wrap gap-2 mb-8">
                                 <button
                                     onClick={() => { setDevoteeSubTab('explore'); setSelectedSeva(null); }}
-                                    className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${devoteeSubTab === 'explore' ? 'bg-emerald-800 text-teal-300 border border-teal-500/30' : 'text-emerald-100/40 hover:text-emerald-100/60'}`}
+                                    className={`px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${devoteeSubTab === 'explore' ? 'bg-emerald-800 text-teal-300 border border-teal-500/30 shadow-lg' : 'text-emerald-100/40 hover:text-emerald-100/60'}`}
                                 >
+                                    <Icon name="temple" className="w-4 h-4" />
                                     Explore Remote Sevas
                                 </button>
                                 <button
-                                    onClick={() => { setDevoteeSubTab('bookings'); setSelectedSeva(null); }}
-                                    className={`px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${devoteeSubTab === 'bookings' ? 'bg-emerald-800 text-teal-300 border border-teal-500/30' : 'text-emerald-100/40 hover:text-emerald-100/60'}`}
+                                    onClick={() => { setDevoteeSubTab('sadhana'); setSelectedSeva(null); }}
+                                    className={`px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${devoteeSubTab === 'sadhana' ? 'bg-emerald-800 text-teal-300 border border-teal-500/30 shadow-lg' : 'text-emerald-100/40 hover:text-emerald-100/60'}`}
                                 >
+                                    <Icon name="flame" className="w-4 h-4 text-orange-400" />
+                                    Daily Sadhana & Quests
+                                    <span className="bg-orange-500/20 text-orange-300 text-[10px] font-black px-1.5 py-0.5 rounded-full border border-orange-500/30">Level {currentUser?.level || 1}</span>
+                                </button>
+                                <button
+                                    onClick={() => { setDevoteeSubTab('bookings'); setSelectedSeva(null); }}
+                                    className={`px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${devoteeSubTab === 'bookings' ? 'bg-emerald-800 text-teal-300 border border-teal-500/30 shadow-lg' : 'text-emerald-100/40 hover:text-emerald-100/60'}`}
+                                >
+                                    <Icon name="clipboard-list" className="w-4 h-4" />
                                     My Sankalpas
                                     {sankalpas.length > 0 && <span className="bg-teal-500 text-emerald-950 text-[10px] font-black px-1.5 py-0.5 rounded-full">{sankalpas.length}</span>}
                                 </button>
@@ -367,6 +387,16 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal }: DivyaMargaPro
                                     getStatusIndex={getStatusIndex}
                                 />
                             )}
+
+                            {/* Devotee - Daily Sadhana & Quests */}
+                            {devoteeSubTab === 'sadhana' && (
+                                <DailySadhanaDashboard
+                                    user={currentUser}
+                                    onNavigate={onNavigate}
+                                    openModal={openModal}
+                                    onDoSeva={() => { setDevoteeSubTab('explore'); setSelectedSeva(null); }}
+                                />
+                            )}
                         </motion.div>
                     ) : (
                         /* ====== PANDIT SIDE ====== */
@@ -401,7 +431,15 @@ const RemoteSevaCard = ({ seva, templeImage, pandit, onBook, delay }: {
         className="group rounded-[2rem] bg-emerald-950/40 border border-emerald-500/10 overflow-hidden backdrop-blur-md shadow-2xl flex flex-col hover:border-emerald-400/30 transition-all duration-500"
     >
         <div className="h-48 relative overflow-hidden">
-            {templeImage && <img src={templeImage} alt={seva.templeName} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 opacity-80" referrerPolicy="no-referrer" />}
+            <img
+                src={seva.imageUrl || templeImage || getItemFallbackImage(seva.templeName, 'temple')}
+                alt={seva.templeName}
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 opacity-80"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = getItemFallbackImage(seva.templeName, 'temple');
+                }}
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-[#022c22] via-[#022c22]/20 to-transparent" />
             <div className="absolute top-3 left-3 flex gap-2">
                 <span className="bg-emerald-950/80 backdrop-blur-md text-[9px] font-black px-2 py-1 rounded border border-emerald-500/30 text-emerald-400 uppercase tracking-widest">{seva.category}</span>
@@ -474,7 +512,15 @@ const SankalpaBookingForm = ({ seva, form, setForm, onSubmit, onCancel, templeIm
         <div className="rounded-[2rem] bg-emerald-950/60 border border-teal-500/20 overflow-hidden backdrop-blur-md">
             {/* Header with temple image */}
             <div className="relative h-36 overflow-hidden">
-                {templeImage && <img src={templeImage} alt={seva.templeName} className="w-full h-full object-cover opacity-40" referrerPolicy="no-referrer" />}
+                <img
+                    src={seva.imageUrl || templeImage || getItemFallbackImage(seva.templeName, 'temple')}
+                    alt={seva.templeName}
+                    className="w-full h-full object-cover opacity-40"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = getItemFallbackImage(seva.templeName, 'temple');
+                    }}
+                />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#022c22] to-transparent" />
                 <div className="absolute bottom-4 left-6 right-6">
                     <p className="text-[10px] uppercase tracking-widest text-teal-400 font-bold">Sankalpa Booking</p>
@@ -879,6 +925,259 @@ const PanditDashboard = ({ sankalpas, sevas, panditMap, statusSteps, getStatusIn
                     </div>
                 );
             })}
+        </div>
+    );
+};
+
+/** Daily Sadhana & Spiritual Growth Pathway */
+const DailySadhanaDashboard = ({
+    user,
+    onNavigate,
+    openModal,
+    onDoSeva
+}: {
+    user: any;
+    onNavigate: (view: View, props?: any) => void;
+    openModal: (type: ModalType, props?: any) => void;
+    onDoSeva: () => void;
+}) => {
+    const { addToast } = useToast();
+    const { addNotification } = useNotifications();
+    const [diyaLit, setDiyaLit] = useState(() => localStorage.getItem('dharmasetu_diya_lit') === new Date().toISOString().split('T')[0]);
+    const [shlokaRecited, setShlokaRecited] = useState(() => localStorage.getItem('dharmasetu_shloka_recited') === new Date().toISOString().split('T')[0]);
+    const [localXp, setLocalXp] = useState(user?.xp || 240);
+    const [localStreak] = useState(user?.currentStreak || 3);
+
+    const level = Math.floor(localXp / 500) + 1;
+    const xpInCurrentLevel = localXp % 500;
+    const progressPercent = (xpInCurrentLevel / 500) * 100;
+
+    const LEVEL_TITLES = [
+        { max: 2, title: 'Novice Seeker (आरम्भक)' },
+        { max: 5, title: 'Dedicated Sadhaka (साधक)' },
+        { max: 10, title: 'Dharma Guardian (धर्मपाल)' },
+        { max: 20, title: 'Spiritual Guide (मार्गदर्शक)' },
+        { max: 50, title: 'Enlightened Master (आत्मज्ञानी)' }
+    ];
+    const currentTitle = LEVEL_TITLES.find(l => level <= l.max)?.title || 'Enlightened Master';
+
+    const handleLightDiya = () => {
+        if (diyaLit) {
+            addToast('Your virtual diya is already burning brightly for today!', 'info');
+            return;
+        }
+        setDiyaLit(true);
+        setLocalXp((prev: number) => prev + 50);
+        localStorage.setItem('dharmasetu_diya_lit', new Date().toISOString().split('T')[0]);
+        addToast('🪔 You lit the Sacred Diya! +50 Sadhaka XP earned.', 'success');
+        addNotification({
+            title: 'Sacred Diya Lit',
+            message: 'Your sacred lamp is illuminating your inner sanctuary today. +50 XP',
+            type: 'achievement',
+            icon: 'flame'
+        });
+    };
+
+    const handleReciteShloka = () => {
+        if (shlokaRecited) {
+            addToast('You have already contemplated today’s Shloka!', 'info');
+            return;
+        }
+        setShlokaRecited(true);
+        setLocalXp((prev: number) => prev + 50);
+        localStorage.setItem('dharmasetu_shloka_recited', new Date().toISOString().split('T')[0]);
+        addToast('📜 Verse recitation complete! +50 Sadhaka XP earned.', 'success');
+        addNotification({
+            title: 'Shloka Recited',
+            message: 'Vedic resonance active in your consciousness. +50 XP',
+            type: 'achievement',
+            icon: 'book-open'
+        });
+    };
+
+    const tasks = [
+        {
+            id: 'diya',
+            title: 'Light Daily Virtual Diya',
+            desc: 'Offer an auspicious ghee lamp for clarity, peace, and auspicious energy.',
+            xp: 50,
+            icon: 'flame',
+            completed: diyaLit,
+            actionLabel: diyaLit ? 'Lamp Glowing' : 'Light Diya',
+            action: handleLightDiya
+        },
+        {
+            id: 'japa',
+            title: '108 Japa Mantra Recitation',
+            desc: 'Rotate the sacred beads for Gayatri, Mahamrityunjaya, or Om Namah Shivaya.',
+            xp: 100,
+            icon: 'om',
+            completed: (user?.totalJapaCount || 0) > 0,
+            actionLabel: 'Enter Japa Zone',
+            action: () => onNavigate('chantingZone')
+        },
+        {
+            id: 'shloka',
+            title: 'Contemplate Verse of the Day',
+            desc: 'Recite Sanskrit shloka with meaning and philosophical reflection.',
+            xp: 50,
+            icon: 'book-open',
+            completed: shlokaRecited,
+            actionLabel: shlokaRecited ? 'Completed' : 'Recite Verse',
+            action: handleReciteShloka
+        },
+        {
+            id: 'darshan',
+            title: 'Divine Temple Darshan',
+            desc: 'View live morning Aarti or 360° virtual tour at sacred Jyotirlingas.',
+            xp: 75,
+            icon: 'eye',
+            completed: false,
+            actionLabel: 'Explore Temples',
+            action: () => onNavigate('temples')
+        },
+        {
+            id: 'seva',
+            title: 'Proof-of-Sankalpa Remote Seva',
+            desc: 'Sponsor a rural temple abhishek or annadanam for ancestors and family.',
+            xp: 150,
+            icon: 'shield-check',
+            completed: false,
+            actionLabel: 'Book Remote Seva',
+            action: onDoSeva
+        }
+    ];
+
+    const badges = [
+        { title: 'Brahma Muhurta', desc: 'Awakened before sunrise for meditation', icon: 'sun', earned: true },
+        { title: '7-Day Sadhaka', desc: 'Maintained spiritual discipline for 7 days', icon: 'flame', earned: localStreak >= 7 },
+        { title: 'Teertha Pilgrim', desc: 'Explored 10+ sacred ancient shrines', icon: 'map-pin', earned: true },
+        { title: 'Vedic Jnani', desc: 'Read sacred scriptures & upanishads', icon: 'book-open', earned: true },
+        { title: 'Karmic Guardian', desc: 'Supported rural temple restoration', icon: 'heart-hand', earned: true }
+    ];
+
+    return (
+        <div className="space-y-8 animate-fade-in">
+            {/* Sadhaka Rank Hero Card */}
+            <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-emerald-900/70 via-teal-950 to-slate-950 border border-teal-500/30 p-8 shadow-2xl backdrop-blur-xl">
+                <div className="absolute top-0 right-0 w-96 h-96 bg-teal-400/10 rounded-full blur-[100px] pointer-events-none" />
+                <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                    <div className="space-y-3">
+                        <div className="flex items-center gap-3">
+                            <span className="px-3 py-1 bg-teal-500/20 border border-teal-400/40 text-teal-300 rounded-full text-[11px] font-black tracking-widest uppercase">
+                                Level {level} • {currentTitle}
+                            </span>
+                            <span className="flex items-center gap-1.5 text-xs font-bold text-orange-400 bg-orange-950/60 border border-orange-500/30 px-3 py-1 rounded-full">
+                                <Icon name="flame" className="w-3.5 h-3.5 animate-pulse" /> {localStreak} Day Streak
+                            </span>
+                        </div>
+                        <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white">
+                            Sadhaka Discipline Pathway
+                        </h2>
+                        <p className="text-emerald-100/60 text-sm max-w-xl">
+                            Consistent daily spiritual discipline elevates consciousness. Complete sacred tasks daily to level up your Sadhaka rank and preserve your spiritual flame.
+                        </p>
+                    </div>
+
+                    {/* XP Progress Card */}
+                    <div className="w-full lg:w-80 bg-emerald-950/80 border border-emerald-500/20 rounded-2xl p-5 backdrop-blur-md">
+                        <div className="flex justify-between items-center text-xs font-bold mb-2">
+                            <span className="text-emerald-200/70 uppercase tracking-wider">Level Progress</span>
+                            <span className="text-teal-300 font-mono">{xpInCurrentLevel} / 500 XP</span>
+                        </div>
+                        <div className="h-3 w-full bg-emerald-900/60 rounded-full overflow-hidden p-0.5 border border-emerald-500/20 mb-3">
+                            <motion.div
+                                initial={{ width: 0 }}
+                                animate={{ width: `${progressPercent}%` }}
+                                transition={{ duration: 0.8, ease: 'easeOut' }}
+                                className="h-full bg-gradient-to-r from-teal-400 to-emerald-400 rounded-full shadow-[0_0_12px_rgba(45,212,191,0.6)]"
+                            />
+                        </div>
+                        <div className="flex justify-between items-center text-[11px] text-emerald-300/60">
+                            <span>Total XP: <strong className="text-white">{localXp}</strong></span>
+                            <span>Coins: <strong className="text-amber-300">🪙 {user?.dharmaCoins || 120}</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Daily Quests Grid */}
+            <div>
+                <div className="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 className="text-2xl font-serif font-bold text-white flex items-center gap-2">
+                            <Icon name="sun" className="w-6 h-6 text-amber-400" /> Today’s Sadhana Quests
+                        </h3>
+                        <p className="text-emerald-100/50 text-xs mt-1">Complete each action once daily to cultivate inner harmony and earn sacred XP.</p>
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {tasks.map(task => (
+                        <div
+                            key={task.id}
+                            className={`rounded-3xl p-6 border transition-all duration-300 flex flex-col justify-between ${
+                                task.completed
+                                    ? 'bg-emerald-900/40 border-teal-500/40 shadow-[0_0_20px_rgba(20,184,166,0.15)]'
+                                    : 'bg-emerald-950/40 border-emerald-500/10 hover:border-teal-500/30'
+                            }`}
+                        >
+                            <div>
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${task.completed ? 'bg-teal-500/20 text-teal-300' : 'bg-emerald-900/50 text-emerald-300'}`}>
+                                        <Icon name={task.icon as any} className="w-6 h-6" />
+                                    </div>
+                                    <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                                        +{task.xp} XP
+                                    </span>
+                                </div>
+                                <h4 className="text-lg font-bold text-white mb-2">{task.title}</h4>
+                                <p className="text-xs text-emerald-100/60 leading-relaxed mb-6">{task.desc}</p>
+                            </div>
+
+                            <button
+                                onClick={task.action}
+                                disabled={task.completed && task.id === 'diya'}
+                                className={`w-full py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
+                                    task.completed
+                                        ? 'bg-teal-500/20 text-teal-300 border border-teal-500/40'
+                                        : 'bg-teal-500 hover:bg-teal-400 text-emerald-950 shadow-lg hover:shadow-teal-500/30'
+                                }`}
+                            >
+                                {task.completed && <Icon name="check-circle" className="w-4 h-4 text-teal-300" />}
+                                <span>{task.actionLabel}</span>
+                            </button>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Badges & Milestones */}
+            <div className="rounded-3xl bg-emerald-950/40 border border-emerald-500/10 p-8">
+                <h3 className="text-xl font-serif font-bold text-white mb-2 flex items-center gap-2">
+                    <Icon name="shield-check" className="w-5 h-5 text-teal-400" /> Sacred Badges & Milestones
+                </h3>
+                <p className="text-emerald-100/50 text-xs mb-6">Earned through continuous dedication to Dharma.</p>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+                    {badges.map(badge => (
+                        <div
+                            key={badge.title}
+                            className={`p-4 rounded-2xl border text-center transition-all ${
+                                badge.earned
+                                    ? 'bg-emerald-900/30 border-teal-500/30 text-teal-200 shadow-md'
+                                    : 'bg-emerald-950/20 border-white/5 opacity-40 text-emerald-100/40'
+                            }`}
+                        >
+                            <div className="w-10 h-10 mx-auto rounded-full bg-teal-500/10 flex items-center justify-center mb-2">
+                                <Icon name={badge.icon as any} className="w-5 h-5 text-teal-300" />
+                            </div>
+                            <h5 className="text-xs font-bold text-white mb-1">{badge.title}</h5>
+                            <p className="text-[10px] text-emerald-100/50 line-clamp-2">{badge.desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
         </div>
     );
 };

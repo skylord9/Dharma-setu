@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { User, I18nContent, Language, Task, Category } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
@@ -9,19 +9,13 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { useModal } from '../contexts/ModalContext';
 import { ImageUpload } from './ImageUpload';
 
+import { useSpiritualJourney } from '../contexts/SpiritualJourneyContext';
+
 interface SettingsViewProps {
     user: User;
     t: I18nContent;
     currentLang: Language;
     setLang: (lang: Language) => void;
-    tasks: Task[];
-    deleteTask: (id: number) => void;
-    categories: Category[];
-    addCategory: (category: Omit<Category, 'id'>) => void;
-    updateCategory: (category: Category) => void;
-    deleteCategory: (id: number) => void;
-    notificationPermission: 'granted' | 'denied' | 'default';
-    requestNotificationPermission: () => void;
 }
 
 const SettingsCard = ({ title, icon, children, actionButton }: { title: string, icon: React.ReactNode, children: React.ReactNode, actionButton?: React.ReactNode }) => (
@@ -38,7 +32,11 @@ const SettingsCard = ({ title, icon, children, actionButton }: { title: string, 
     </div>
 );
 
-export const SettingsView = ({ user, t, currentLang, setLang, tasks, deleteTask, categories, addCategory, updateCategory, deleteCategory, notificationPermission, requestNotificationPermission }: SettingsViewProps) => {
+export const SettingsView = ({ user, t, currentLang, setLang }: SettingsViewProps) => {
+    const { 
+        tasks, deleteTask, categories, addCategory, updateCategory, deleteCategory, 
+        notificationPermission, requestNotificationPermission 
+    } = useSpiritualJourney();
     const { updateUser, logout, deleteAccount, isLoading } = useAuth();
     const { addToast } = useToast();
     const { theme, setTheme } = useTheme();
@@ -146,6 +144,24 @@ export const SettingsView = ({ user, t, currentLang, setLang, tasks, deleteTask,
                         <SettingsCard title={t.languageSettings} icon={<Icon name="om" className="w-7 h-7 text-primary" />}>
                            <LanguageSwitcher currentLang={currentLang} setLang={setLang} />
                         </SettingsCard>
+
+                        <SettingsCard title="Brand Assets" icon={<Icon name="download" className="w-7 h-7 text-primary" />}>
+                            <p className="text-sm text-text-muted mb-4">Get the official Dharma Setu premium logo for your personal use.</p>
+                            <div className="relative group rounded-xl overflow-hidden mb-4 border border-stone-200">
+                                <img src="/logo-premium.jpg" alt="Logo Preview" className="w-full h-32 object-cover" />
+                                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <Icon name="eye" className="w-8 h-8 text-white" />
+                                </div>
+                            </div>
+                            <a 
+                                href="/logo-premium.jpg" 
+                                download="DharmaSetu_Premium_Logo.jpg"
+                                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-secondary text-white font-bold py-2 px-4 rounded-full hover:shadow-lg transition-all transform active:scale-95"
+                            >
+                                <Icon name="download" className="w-5 h-5" />
+                                Download Logo
+                            </a>
+                        </SettingsCard>
                         
                         <SettingsCard title="Danger Zone" icon={<Icon name="alert-triangle" className="w-7 h-7 text-red-600" />}>
                            <p className="text-sm text-text-muted">Once you delete your account, there is no going back. Please be certain.</p>
@@ -186,7 +202,43 @@ export const SettingsView = ({ user, t, currentLang, setLang, tasks, deleteTask,
                                 )) : <p className="text-text-muted text-center text-sm py-2">{t.noCategories}</p>}
                             </div>
                         </SettingsCard>
+
+                        <SettingsCard title="Privacy & Data Ethics" icon={<Icon name="shield-check" className="w-7 h-7 text-primary" />}>
+                            <p className="text-xs text-text-muted">Your spiritual profile, gotra, and ritual history are strictly confidential under DPDP Act 2023 guidelines.</p>
+                            <div className="space-y-2 pt-2">
+                                <button 
+                                    onClick={() => {
+                                        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({
+                                            profile: { id: user.id, name: user.name, email: user.email, role: user.role },
+                                            theme: theme.name,
+                                            categories,
+                                            tasks,
+                                            exportedAt: new Date().toISOString()
+                                        }, null, 2));
+                                        const downloadAnchor = document.createElement('a');
+                                        downloadAnchor.setAttribute("href", dataStr);
+                                        downloadAnchor.setAttribute("download", `dharmasetu_user_data_${user.id || 'export'}.json`);
+                                        document.body.appendChild(downloadAnchor);
+                                        downloadAnchor.click();
+                                        downloadAnchor.remove();
+                                        addToast("Personal data archive downloaded.", 'success');
+                                    }}
+                                    className="w-full flex items-center justify-center gap-2 bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold py-2.5 px-4 rounded-full transition-colors"
+                                >
+                                    <Icon name="download" className="w-4 h-4 text-primary" />
+                                    Export My Data (JSON)
+                                </button>
+                                <a 
+                                    href="#/privacy"
+                                    className="w-full flex items-center justify-center gap-2 border border-primary/30 text-primary text-xs font-bold py-2.5 px-4 rounded-full hover:bg-primary/5 transition-colors"
+                                >
+                                    <Icon name="shield-check" className="w-4 h-4" />
+                                    Read Full Privacy Policy
+                                </a>
+                            </div>
+                        </SettingsCard>
                     </div>
+
                     
                     {/* Column 3 */}
                     <div className="md:col-span-2 lg:col-span-1">

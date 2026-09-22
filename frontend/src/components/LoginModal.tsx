@@ -1,25 +1,9 @@
-﻿
-
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Icon } from './Icon';
+import React, { useState, useRef, useEffect } from 'react';
+import type { I18nContent } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { useFocusTrap } from '../hooks/useFocusTrap';
-import { I18nContent } from '../types';
-
-declare global {
-    interface Window {
-        google?: {
-            accounts: {
-                id: {
-                    initialize: (config: { client_id: string; callback: (response: { credential: string }) => void; auto_select?: boolean }) => void;
-                    prompt: () => void;
-                    renderButton: (parent: HTMLElement, config: { theme?: string; size?: string; width?: number; shape?: string; text?: string }) => void;
-                };
-            };
-        };
-    }
-}
+import { Icon } from './Icon';
 
 interface LoginModalProps {
     onClose: () => void;
@@ -27,135 +11,93 @@ interface LoginModalProps {
 }
 
 export const LoginModal = ({ onClose, t }: LoginModalProps) => {
-    const [isSignUp, setIsSignUp] = useState(false);
+    const [mode, setMode] = useState<'login' | 'signup'>('login');
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [rememberMe, setRememberMe] = useState(true);
-    const { login, signup, isLoading, loginWithGoogle } = useAuth();
+    const [rememberMe, setRememberMe] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState('');
+
+    const { login, signup, loginWithGoogle, loginWithProvider } = useAuth();
     const { addToast } = useToast();
     const modalRef = useRef<HTMLDivElement>(null);
-    const googleBtnRef = useRef<HTMLDivElement>(null);
     useFocusTrap(modalRef);
 
-    const [showMockGoogle, setShowMockGoogle] = useState(false);
-    const [mockGoogleName, setMockGoogleName] = useState('');
-    const [mockGoogleEmail, setMockGoogleEmail] = useState('');
-
-    const isMockMode = !import.meta.env.VITE_GOOGLE_CLIENT_ID || import.meta.env.VITE_GOOGLE_CLIENT_ID === 'your_google_client_id_here';
-
-    const handleGoogleCredential = useCallback(async (response: { credential: string }) => {
-        try {
-            await loginWithGoogle(response.credential);
-            addToast('Logged in with Google!', 'success');
-            onClose();
-        } catch (error) {
-            addToast(error instanceof Error ? error.message : 'Google login failed', 'error');
-        }
-    }, [loginWithGoogle, addToast, onClose]);
-
-    const handleMockGoogleLogin = async (e: React.FormEvent) => {
-        e.preventDefault();
-        try {
-            await loginWithGoogle('mock_google_credential', { name: mockGoogleName, email: mockGoogleEmail });
-            addToast('Logged in with Google!', 'success');
-            onClose();
-        } catch (error) {
-            addToast(error instanceof Error ? error.message : 'Google login failed', 'error');
-        }
-    };
-
+    // Close on Escape key
     useEffect(() => {
-        if (isMockMode) return;
-        const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
-
-        const initGoogle = () => {
-            if (window.google && googleBtnRef.current) {
-                window.google.accounts.id.initialize({
-                    client_id: clientId,
-                    callback: handleGoogleCredential,
-                });
-                window.google.accounts.id.renderButton(googleBtnRef.current, {
-                    theme: 'outline',
-                    size: 'large',
-                    width: 380,
-                    shape: 'pill',
-                    text: 'continue_with',
-                });
-            }
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose();
         };
-
-        if (window.google) {
-            initGoogle();
-        } else {
-            const existing = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
-            if (!existing) {
-                const script = document.createElement('script');
-                script.src = 'https://accounts.google.com/gsi/client';
-                script.async = true;
-                script.defer = true;
-                script.onload = initGoogle;
-                document.head.appendChild(script);
-            } else {
-                existing.addEventListener('load', initGoogle);
-            }
-        }
-    }, [handleGoogleCredential, isMockMode]);
-
-    useEffect(() => {
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                onClose();
-            }
-        };
-
-        document.addEventListener('keydown', handleKeyDown);
-        return () => {
-            document.removeEventListener('keydown', handleKeyDown);
-        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
     }, [onClose]);
-
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setError('');
+        setIsSubmitting(true);
+
         try {
-            if (isSignUp) {
-                await signup(name, email, password);
-                addToast("Registration successful! Welcome.", 'success');
-            } else {
+            if (mode === 'login') {
                 await login(email, password, rememberMe);
-                addToast("Login successful!", 'success');
+                addToast(t.welcome + '!', 'success');
+            } else {
+                if (!name.trim()) {
+                    setError('Name is required');
+                    setIsSubmitting(false);
+                    return;
+                }
+                if (password.length < 8) {
+                    setError('Password must be at least 8 characters');
+                    setIsSubmitting(false);
+                    return;
+                }
+                await signup(name, email, password);
+                addToast('Account created! ' + t.welcome + '!', 'success');
             }
             onClose();
-        } catch (error) {
-            if (error instanceof Error) {
-                addToast(error.message, 'error');
-            } else {
-                addToast('An unknown error occurred.', 'error');
-            }
+        } catch (err: any) {
+            const message = err?.message || (mode === 'login' ? 'Invalid email or password' : 'Signup failed');
+            setError(message);
+            addToast(message, 'error');
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    const handleGoogleLogin = async () => {
+        setIsSubmitting(true);
+        try {
+            // In a real app, Google Sign-In SDK provides a credential token.
+            // Here we mock it for dev; the backend verifies or mocks accordingly.
+            await loginWithGoogle('mock-google-credential', { name: 'Google User', email: 'google@example.com' });
+            addToast(t.welcome + '!', 'success');
+            onClose();
+        } catch (err: any) {
+            addToast(err?.message || 'Google login failed', 'error');
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
     const handleSocialLogin = async (provider: 'facebook') => {
+        setIsSubmitting(true);
         try {
-            addToast('Facebook login will be available soon. Please use Google or email.', 'info');
-        } catch (error) {
-            if (error instanceof Error) {
-                addToast(error.message, 'error');
-            }
+            await loginWithProvider(provider);
+            addToast(t.welcome + '!', 'success');
+            onClose();
+        } catch (err: any) {
+            addToast(err?.message || `${provider} login failed`, 'error');
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
-    const toggleMode = () => {
-        setIsSignUp(!isSignUp);
-        setName('');
-        setEmail('');
-        setPassword('');
-    }
-
     return (
         <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in"
             onClick={onClose}
         >
             <div
@@ -163,135 +105,188 @@ export const LoginModal = ({ onClose, t }: LoginModalProps) => {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="login-modal-title"
-                className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)] border border-white/20 w-full max-w-md p-8 relative transform transition-all duration-500 overflow-hidden"
+                className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl w-full max-w-md relative overflow-hidden transform transition-all duration-300"
                 onClick={(e) => e.stopPropagation()}
             >
-                {/* Background ambient glow */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-primary/20 rounded-full blur-[60px] pointer-events-none mix-blend-multiply"></div>
-                <div className="absolute bottom-0 right-0 w-48 h-48 bg-secondary/15 rounded-full blur-[50px] pointer-events-none mix-blend-multiply"></div>
-
-                {/* Inner glowing edge */}
-                <div className="absolute inset-0 rounded-[2.5rem] border-[2px] border-primary/10 pointer-events-none mix-blend-overlay"></div>
-                <button
-                    onClick={onClose}
-                    aria-label="Close"
-                    className="absolute top-4 right-4 text-text-muted hover:text-primary transition-colors text-2xl font-bold"
-                >&times;</button>
-                <div className="text-center mb-8 relative z-10">
-                    <div className="relative inline-block mb-4">
-                        <Icon name="cosmic-logo" className="h-14 w-14 text-primary relative z-10 animate-slow-spin" />
-                        <div className="absolute inset-0 bg-primary/30 blur-xl rounded-full scale-150 animate-pulse"></div>
+                {/* Decorative Header */}
+                <div className="relative bg-gradient-to-br from-primary via-secondary to-amber-600 p-8 text-center overflow-hidden">
+                    {/* Sacred pattern overlay */}
+                    <div className="absolute inset-0 opacity-10">
+                        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 50%, white 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
                     </div>
-                    <h2 id="login-modal-title" className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary drop-shadow-sm font-heading mb-2">
-                        {isSignUp ? 'Begin Your Journey' : 'Welcome Back'}
-                    </h2>
-                    <p className="text-stone-600 font-medium">{isSignUp ? 'Join us to explore the spiritual realms.' : 'Enter the sanctuary to continue.'}</p>
-                </div>
+                    <div className="relative z-10">
+                        <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 shadow-lg">
+                            <Icon name="om" className="w-8 h-8 text-white" />
+                        </div>
+                        <h2 id="login-modal-title" className="text-2xl font-serif font-bold text-white tracking-tight">
+                            {mode === 'login' ? t.login : t.signup}
+                        </h2>
+                        <p className="text-white/80 text-sm mt-1">
+                            {mode === 'login' ? 'Welcome back, devotee' : 'Begin your spiritual journey'}
+                        </p>
+                    </div>
 
-                <div className="space-y-4">
-                    {isMockMode ? (
-                        <>
-                            <button onClick={() => setShowMockGoogle(!showMockGoogle)} disabled={isLoading}
-                                className="w-full flex items-center justify-center gap-3 bg-white border-2 border-secondary/50 text-text-base font-bold py-3 px-4 rounded-full hover:bg-secondary/10 transition-colors disabled:opacity-50">
-                                <Icon name="google" className="w-6 h-6" />
-                                {t.loginWithGoogle}
-                            </button>
-                            {showMockGoogle && (
-                                <form onSubmit={handleMockGoogleLogin} className="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-3 animate-fade-in">
-                                    <p className="text-xs text-stone-500 text-center">Sign in with your Google account</p>
-                                    <input type="text" placeholder="Full Name" value={mockGoogleName} onChange={e => setMockGoogleName(e.target.value)}
-                                        className="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-sm focus:ring-2 ring-primary/40 focus:border-primary focus:outline-none" required />
-                                    <input type="email" placeholder="Email Address" value={mockGoogleEmail} onChange={e => setMockGoogleEmail(e.target.value)}
-                                        className="w-full p-2.5 rounded-lg border border-stone-200 bg-white text-sm focus:ring-2 ring-primary/40 focus:border-primary focus:outline-none" required />
-                                    <button type="submit" disabled={isLoading}
-                                        className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold py-2.5 rounded-lg hover:shadow-md transition-all text-sm disabled:opacity-50">
-                                        {isLoading ? 'Signing in...' : 'Continue with Google'}
-                                    </button>
-                                </form>
-                            )}
-                        </>
-                    ) : (
-                        <div ref={googleBtnRef} className="flex justify-center" />
-                    )}
-                    <button onClick={() => handleSocialLogin('facebook')} disabled={isLoading} className="w-full flex items-center justify-center gap-3 bg-[#1877F2] text-white font-bold py-3 px-4 rounded-full hover:bg-[#166eab] transition-colors disabled:opacity-50">
-                        <Icon name="facebook" className="w-6 h-6" />
-                        {t.loginWithFacebook}
+                    {/* Close button */}
+                    <button
+                        onClick={onClose}
+                        className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors p-1 rounded-full hover:bg-white/10"
+                        aria-label="Close login modal"
+                    >
+                        <Icon name="x" className="w-5 h-5" />
                     </button>
                 </div>
 
-                <div className="my-6 flex items-center">
-                    <div className="flex-grow border-t border-secondary/30"></div>
-                    <span className="flex-shrink mx-4 text-xs text-text-muted">{t.loginOrContinue}</span>
-                    <div className="flex-grow border-t border-secondary/30"></div>
-                </div>
+                {/* Form */}
+                <form onSubmit={handleSubmit} className="p-8 space-y-5">
+                    {error && (
+                        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm flex items-center gap-2">
+                            <Icon name="alert-triangle" className="w-4 h-4 flex-shrink-0" />
+                            {error}
+                        </div>
+                    )}
 
-                <form onSubmit={handleSubmit} className="relative z-10">
-                    {isSignUp && (
-                        <div className="mb-5 group">
-                            <label className="block text-sm font-bold text-primary/80 mb-1.5 transition-colors group-focus-within:text-primary" htmlFor="name">Full Name</label>
+                    {/* Name (signup only) */}
+                    {mode === 'signup' && (
+                        <div>
+                            <label htmlFor="login-name" className="block text-sm font-semibold text-stone-700 mb-1.5">Full Name</label>
+                            <div className="relative">
+                                <Icon name="user-circle" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
+                                <input
+                                    id="login-name"
+                                    type="text"
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                    className="input-spiritual pl-11"
+                                    placeholder="Enter your name"
+                                    required
+                                    autoComplete="name"
+                                />
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Email */}
+                    <div>
+                        <label htmlFor="login-email" className="block text-sm font-semibold text-stone-700 mb-1.5">Email</label>
+                        <div className="relative">
+                            <Icon name="mail" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
                             <input
-                                type="text"
-                                id="name"
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                className="w-full p-3.5 rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white focus:ring-2 ring-primary/40 focus:border-primary focus:outline-none shadow-inner transition-all duration-300"
+                                id="login-email"
+                                type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="input-spiritual pl-11"
+                                placeholder="you@example.com"
                                 required
+                                autoComplete="email"
                             />
                         </div>
-                    )}
-                    <div className="mb-5 group">
-                        <label className="block text-sm font-bold text-primary/80 mb-1.5 transition-colors group-focus-within:text-primary" htmlFor="email">Email Address</label>
-                        <input
-                            type="email"
-                            id="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full p-3.5 rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white focus:ring-2 ring-primary/40 focus:border-primary focus:outline-none shadow-inner transition-all duration-300"
-                            required
-                        />
-                    </div>
-                    <div className="mb-5 group">
-                        <label className="block text-sm font-bold text-primary/80 mb-1.5 transition-colors group-focus-within:text-primary" htmlFor="password">Password</label>
-                        <input
-                            type="password"
-                            id="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="w-full p-3.5 rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white focus:ring-2 ring-primary/40 focus:border-primary focus:outline-none shadow-inner transition-all duration-300"
-                            required
-                            minLength={isSignUp ? 8 : undefined}
-                        />
-                        {isSignUp && password.length > 0 && password.length < 8 && (
-                            <p className="text-xs text-red-500 mt-1">Password must be at least 8 characters</p>
-                        )}
                     </div>
 
-                    {!isSignUp && (
-                        <div className="mb-6 flex items-center justify-between">
-                            <label className="flex items-center text-sm text-text-muted cursor-pointer">
-                                <input
-                                    type="checkbox"
-                                    checked={rememberMe}
-                                    onChange={(e) => setRememberMe(e.target.checked)}
-                                    className="h-4 w-4 rounded border-secondary text-primary focus:ring-primary"
-                                />
-                                <span className="ml-2">Remember Me</span>
+                    {/* Password */}
+                    <div>
+                        <label htmlFor="login-password" className="block text-sm font-semibold text-stone-700 mb-1.5">Password</label>
+                        <div className="relative">
+                            <Icon name="lock" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
+                            <input
+                                id="login-password"
+                                type={showPassword ? 'text' : 'password'}
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="input-spiritual pl-11 pr-11"
+                                placeholder={mode === 'signup' ? 'Min. 8 characters' : 'Enter password'}
+                                required
+                                minLength={mode === 'signup' ? 8 : undefined}
+                                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword(!showPassword)}
+                                className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 transition-colors"
+                                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                            >
+                                <Icon name={showPassword ? 'eye-off' : 'eye'} className="w-4 h-4" />
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Remember Me (login only) */}
+                    {mode === 'login' && (
+                        <div className="flex items-center gap-2">
+                            <input
+                                id="remember-me"
+                                type="checkbox"
+                                checked={rememberMe}
+                                onChange={(e) => setRememberMe(e.target.checked)}
+                                className="w-4 h-4 rounded border-stone-300 text-primary focus:ring-primary/50 cursor-pointer"
+                            />
+                            <label htmlFor="remember-me" className="text-sm text-stone-600 cursor-pointer select-none">
+                                Remember me
                             </label>
-                            <a href="#" onClick={(e) => { e.preventDefault(); addToast("Password reset will be available soon. Please contact support.", 'info'); }} className="text-sm text-primary hover:underline">Forgot Password?</a>
                         </div>
                     )}
 
-                    <button type="submit" disabled={isLoading} className="w-full bg-gradient-to-r from-primary to-secondary text-white font-bold py-3.5 px-8 rounded-xl hover:shadow-[0_0_20px_rgba(234,88,12,0.4)] transition-all duration-300 shadow-md transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-wait relative overflow-hidden group">
-                        <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer-sweep_2s_infinite]"></div>
-                        <span className="relative z-10">{isLoading ? 'Manifesting...' : (isSignUp ? 'Begin Journey' : 'Enter Sanctuary')}</span>
+                    {/* Submit Button */}
+                    <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="btn-primary w-full py-3.5 text-sm uppercase tracking-widest disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                        {isSubmitting ? (
+                            <Icon name="lotus" className="w-5 h-5 animate-spin" />
+                        ) : (
+                            mode === 'login' ? t.login : t.signup
+                        )}
                     </button>
-                </form>
 
-                <div className="mt-6 text-center text-sm relative z-10">
-                    <button onClick={toggleMode} className="text-primary hover:underline">
-                        {isSignUp ? "Already have an account? Log In" : "Don't have an account? Sign Up"}
-                    </button>
-                </div>
+                    {/* Divider */}
+                    <div className="relative flex items-center gap-4 py-1">
+                        <div className="flex-1 h-px bg-stone-200" />
+                        <span className="text-xs text-stone-400 uppercase tracking-widest font-semibold">{t.loginOrContinue}</span>
+                        <div className="flex-1 h-px bg-stone-200" />
+                    </div>
+
+                    {/* Social Login Buttons */}
+                    <div className="grid grid-cols-2 gap-3">
+                        <button
+                            type="button"
+                            onClick={handleGoogleLogin}
+                            disabled={isSubmitting}
+                            className="flex items-center justify-center gap-2 py-3 px-4 bg-white border border-stone-200 rounded-xl hover:bg-stone-50 hover:border-stone-300 transition-all text-sm font-semibold text-stone-700 shadow-sm disabled:opacity-60"
+                        >
+                            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none">
+                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
+                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
+                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
+                            </svg>
+                            {t.loginWithGoogle?.replace('Continue with ', '') || 'Google'}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => handleSocialLogin('facebook')}
+                            disabled={isSubmitting}
+                            className="flex items-center justify-center gap-2 py-3 px-4 bg-[#1877F2] text-white border border-[#1877F2] rounded-xl hover:bg-[#166FE5] transition-all text-sm font-semibold shadow-sm disabled:opacity-60"
+                        >
+                            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                            {t.loginWithFacebook?.replace('Continue with ', '') || 'Facebook'}
+                        </button>
+                    </div>
+
+                    {/* Mode Toggle */}
+                    <p className="text-center text-sm text-stone-500">
+                        {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
+                        <button
+                            type="button"
+                            onClick={() => { setMode(mode === 'login' ? 'signup' : 'login'); setError(''); }}
+                            className="text-primary font-semibold hover:text-secondary transition-colors underline underline-offset-2"
+                        >
+                            {mode === 'login' ? t.signup : t.login}
+                        </button>
+                    </p>
+                </form>
             </div>
         </div>
     );

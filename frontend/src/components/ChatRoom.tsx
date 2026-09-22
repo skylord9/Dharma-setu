@@ -1,4 +1,4 @@
-﻿
+
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { I18nContent, ChatMessage, ChatRoom as ChatRoomType } from '../types';
 import * as api from '../services/apiService';
@@ -217,7 +217,7 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <button onClick={onBack} className="p-2 hover:bg-white/[0.06] rounded-xl transition-colors">
-                            <Icon name="chevron-left" className="w-5 h-5 text-stone-400" />
+                            <Icon name="chevron-left" className="w-5 h-5 text-stone-500" />
                         </button>
                         <div className="w-10 h-10 bg-primary/15 rounded-xl flex items-center justify-center border border-primary/20">
                             <Icon name={room.icon} className="w-5 h-5 text-primary" />
@@ -255,7 +255,7 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
                                     className="flex items-center gap-1.5 px-2 py-1 bg-white/[0.04] rounded-lg border border-white/[0.06]"
                                 >
                                     <img src={u.avatarUrl || PLACEHOLDER_IMAGE_URL} alt={u.name} className="w-5 h-5 rounded-full object-cover" />
-                                    <span className="text-xs text-stone-400">{u.name}</span>
+                                    <span className="text-xs text-stone-500">{u.name}</span>
                                 </div>
                             ))}
                         </div>

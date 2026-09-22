@@ -1,4 +1,4 @@
-﻿import { Pandit, Booking } from '../types';
+import { Pandit, Booking } from '../types';
 
 export interface AvailabilityStatus {
     available: boolean;

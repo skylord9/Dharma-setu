@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { I18nContent, User, Post } from '../types';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useAuth } from '../contexts/AuthContext';
@@ -117,7 +117,7 @@ export const UserProfileModal = ({ user: initialUser, t, onClose }: UserProfileM
             >
                 {/* Header Background */}
                 <div className="h-32 bg-gradient-to-r from-orange-400 via-amber-500 to-yellow-500 relative">
-                    <div className="absolute inset-0 bg-[url('/path/to/pattern.svg')] opacity-10 mix-blend-overlay"></div>
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.35)_0,rgba(255,255,255,0)_60%)] opacity-10 mix-blend-overlay"></div>
                     <button
                         onClick={onClose}
                         className="absolute top-4 right-4 w-8 h-8 bg-black/20 hover:bg-black/40 rounded-full flex items-center justify-center text-white transition-colors"
@@ -181,7 +181,7 @@ export const UserProfileModal = ({ user: initialUser, t, onClose }: UserProfileM
                                 <div className="flex justify-between items-end mb-2">
                                     <div>
                                         <h4 className="font-bold text-stone-800">Experience</h4>
-                                        <p className="text-xs text-stone-500">{user.xp || 0} / {xpForNextLevel} XP to Level {window.Number(user.level || 1) + 1}</p>
+                                        <p className="text-xs text-stone-500">{user.xp || 0} / {xpForNextLevel} XP to Level {Number(user.level || 1) + 1}</p>
                                     </div>
                                     <div className="text-right">
                                         <span className="text-sm font-bold text-primary">{Math.round(xpProgress)}%</span>
@@ -228,7 +228,7 @@ export const UserProfileModal = ({ user: initialUser, t, onClose }: UserProfileM
                                                 key={badge.id}
                                                 className={`p-3 rounded-xl border flex flex-col items-center text-center transition-all ${isEarned ? 'bg-white border-amber-200 shadow-sm' : 'bg-stone-50 border-stone-200 opacity-60 grayscale'}`}
                                             >
-                                                <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-2 ${isEarned ? 'bg-amber-100 text-amber-600' : 'bg-stone-200 text-stone-400'}`}>
+                                                <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-2 ${isEarned ? 'bg-amber-100 text-amber-600' : 'bg-stone-200 text-stone-500'}`}>
                                                     <Icon name={badge.icon as any} className="w-6 h-6" />
                                                 </div>
                                                 <h4 className="text-xs font-bold text-stone-800 line-clamp-1">{badge.name}</h4>

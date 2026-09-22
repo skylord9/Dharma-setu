@@ -1,4 +1,4 @@
-﻿
+
 import React, { useState, useEffect, useRef } from 'react';
 import { I18nContent, Temple, Pooja } from '../types';
 import * as aiService from '../services/aiService';
@@ -102,7 +102,7 @@ export const CrowdAlertModal = ({
                                 <div key={pooja.id} className="min-w-[140px] bg-white border border-stone-200 rounded-xl p-3 snap-start shadow-sm flex flex-col justify-between">
                                     <div>
                                         <p className="text-xs font-bold text-stone-800 line-clamp-2">{pooja.name}</p>
-                                        <p className="text-[10px] text-orange-600 font-bold mt-1">₹{pooja.cost}</p>
+                                        <p className="text-[10px] text-orange-600 font-bold mt-1">?{pooja.cost}</p>
                                     </div>
                                     <button
                                         onClick={() => onBookPooja(pooja)}

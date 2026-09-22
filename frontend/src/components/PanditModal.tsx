@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Icon } from './Icon';
 import { useToast } from '../contexts/ToastContext';
 import { I18nContent, MajorEvent, Pandit } from '../types';
@@ -128,7 +128,7 @@ export const PanditModal = ({ onClose, onSubmit, initialData, event, events, t }
                         <input type="number" name="experience" value={formData.experience} onChange={handleChange} placeholder="Experience (years)" className="w-full p-3 rounded-lg border-2 border-orange-200" required />
                         <input type="number" name="rating" value={formData.rating} step="0.1" min="1" max="5" onChange={handleChange} placeholder="Rating (1.0-5.0)" className="w-full p-3 rounded-lg border-2 border-orange-200" required />
                     </div>
-                    <input type="number" name="cost" value={formData.cost} onChange={handleChange} placeholder="Cost (₹)" className="w-full p-3 rounded-lg border-2 border-orange-200" required />
+                    <input type="number" name="cost" value={formData.cost} onChange={handleChange} placeholder="Cost (?)" className="w-full p-3 rounded-lg border-2 border-orange-200" required />
 
                     {events && events.length > 0 ? (
                         <div>

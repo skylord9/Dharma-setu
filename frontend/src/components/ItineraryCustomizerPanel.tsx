@@ -1,4 +1,4 @@
-﻿
+
 
 import React, { useState, useMemo } from 'react';
 import { Temple, I18nContent, FamilyMember, YatraPlanSettings, YatraPlanItem } from '../types';
@@ -97,7 +97,7 @@ export const ItineraryCustomizerPanel = ({ allTemples, itinerary, setItinerary, 
                 {/* Search & Itinerary */}
                 <div className="relative">
                     <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} onFocus={() => setIsSearchActive(true)} onBlur={() => setTimeout(() => setIsSearchActive(false), 200)} placeholder="Search to add a temple..." className="w-full p-2 pl-8 rounded-lg border-2 border-orange-200 bg-white" />
-                    <Icon name="search" className="w-5 h-5 text-stone-400 absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                    <Icon name="search" className="w-5 h-5 text-stone-500 absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none"/>
                     {isSearchActive && searchResults.length > 0 && (
                         <div className="absolute z-10 w-full mt-1 bg-white border border-stone-300 rounded-lg shadow-lg max-h-48 overflow-y-auto">
                             {searchResults.map(temple => (
@@ -145,17 +145,17 @@ export const ItineraryCustomizerPanel = ({ allTemples, itinerary, setItinerary, 
             <footer className="p-4 border-t border-stone-200 space-y-4 mt-auto flex-shrink-0">
                 <div className="bg-amber-50 p-3 rounded-lg border border-amber-200">
                     <div>
-                        <label htmlFor="budget" className="block text-sm font-bold text-primary mb-1">My Budget (₹)</label>
+                        <label htmlFor="budget" className="block text-sm font-bold text-primary mb-1">My Budget (?)</label>
                         <input id="budget" type="number" value={settings.budget || ''} onChange={e => handleSettingChange('budget', Number(e.target.value))} placeholder="e.g., 50000" className="w-full p-2 rounded-lg border-2 border-orange-200 bg-white" />
                     </div>
                     <div className="mt-2 text-xs space-y-1">
-                        <div className="flex justify-between"><span>Temple Entries:</span><span>₹{templeEntryCost.toLocaleString()}</span></div>
-                        <div className="flex justify-between"><span>Accommodation ({totalDays} days):</span><span>₹{accommodationCost.toLocaleString()}</span></div>
-                        <div className="flex justify-between"><span>Transport:</span><span>₹{transportCost.toLocaleString()}</span></div>
+                        <div className="flex justify-between"><span>Temple Entries:</span><span>?{templeEntryCost.toLocaleString()}</span></div>
+                        <div className="flex justify-between"><span>Accommodation ({totalDays} days):</span><span>?{accommodationCost.toLocaleString()}</span></div>
+                        <div className="flex justify-between"><span>Transport:</span><span>?{transportCost.toLocaleString()}</span></div>
                     </div>
                     <div className="mt-2 pt-2 border-t border-dashed border-amber-300 flex justify-between items-center">
                         <span className="font-bold">Estimated Cost:</span>
-                        <span className="font-bold text-2xl text-primary">₹{totalCost.toLocaleString('en-IN')}</span>
+                        <span className="font-bold text-2xl text-primary">?{totalCost.toLocaleString('en-IN')}</span>
                     </div>
                 </div>
                 <button onClick={onGetQuotes} disabled={itinerary.length === 0} className="w-full bg-primary text-white font-bold py-3 px-8 rounded-full hover:bg-secondary transition-colors disabled:bg-stone-400">

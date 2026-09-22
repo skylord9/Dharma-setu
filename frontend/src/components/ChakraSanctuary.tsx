@@ -1,16 +1,17 @@
-﻿
+
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { User, I18nContent, SpiritualGrowthData, LifetimeStats, TaskType, ChakraTheme } from '../types';
+import { User, I18nContent, SpiritualGrowthData, LifetimeStats, TaskType, ChakraTheme, Language } from '../types';
 import * as api from '../services/apiService';
 import { useToast } from '../contexts/ToastContext';
 import { DailyTasks } from './DailyTasks';
 import { StatCard } from './StatCard';
 import { Icon } from './Icon';
-import { ACHIEVEMENTS_DATA, CHAKRA_DATA, CHAKRA_MEDITATION_DATA, CHAKRA_FREQUENCIES } from '../constants';
+import { ACHIEVEMENTS_DATA, CHAKRA_DATA, getChakraMeditationData, CHAKRA_FREQUENCIES, getChakraVoiceovers } from '../constants';
 import { AchievementCard } from './AchievementCard';
 import { useTheme } from '../contexts/ThemeContext';
 import { MeditationZone } from './MeditationZone';
 import { ChakraName } from '../types';
+import { useTTS } from '../hooks/useTTS';
 
 interface ChakraSanctuaryProps {
     user: User | null;
@@ -132,8 +133,12 @@ class ChakraAudioEngine {
                     this.gainNode.gain.linearRampToValueAtTime(0, this.ctx.currentTime + 1);
                 }
                 setTimeout(() => {
-                    try { this.oscillator?.stop(); } catch {}
-                    try { this.ctx?.close(); } catch {}
+                    try { this.oscillator?.stop(); } catch (e) {
+                        console.debug('Error stopping chakra oscillator:', e);
+                    }
+                    try { this.ctx?.close(); } catch (e) {
+                        console.debug('Error closing chakra audio context:', e);
+                    }
                     this.oscillator = null;
                     this.ctx = null;
                     this.gainNode = null;
@@ -148,6 +153,7 @@ class ChakraAudioEngine {
 }
 
 export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
+    const currentLang = t.navHome === "होम" ? Language.HI : t.navHome === "హోమ్" ? Language.TE : Language.EN;
     const [growthData, setGrowthData] = useState<SpiritualGrowthData | null>(null);
     const [lifetimeStats, setLifetimeStats] = useState<LifetimeStats | null>(null);
     const [isLoading, setIsLoading] = useState(true);
@@ -159,6 +165,8 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
     const [isMuted, setIsMuted] = useState(false); // Start unmuted for immersion
     const [activeTab, setActiveTab] = useState<'chakra' | 'meditation'>('chakra');
 
+    const chakraMeditationData = React.useMemo(() => getChakraMeditationData(currentLang), [currentLang]);
+
     // New narration state — line-by-line voiceover
     const [currentMantra, setCurrentMantra] = useState<string | null>(null);
     const [sanskritMantra, setSanskritMantra] = useState<string | null>(null);
@@ -169,7 +177,7 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
     const { setTheme } = useTheme();
 
     const audioEngineRef = useRef<ChakraAudioEngine>(new ChakraAudioEngine());
-    const synthRef = useRef(window.speechSynthesis);
+    const { speak, stop: stopTTS } = useTTS();
     const guidedModeTimer = useRef<number | null>(null);
     const countdownTimer = useRef<number | null>(null);
     const voiceoverTimers = useRef<number[]>([]);
@@ -187,8 +195,7 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
         setTimeLeft(null);
 
         audioEngineRef.current.stop();
-
-        if (synthRef.current.speaking) synthRef.current.cancel();
+        stopTTS();
 
         if (guidedModeTimer.current) { clearTimeout(guidedModeTimer.current); guidedModeTimer.current = null; }
         if (countdownTimer.current) { clearInterval(countdownTimer.current); countdownTimer.current = null; }
@@ -207,29 +214,12 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
         return () => { stopAll(); };
     }, [stopAll]);
 
-    // --- Select the sweetest available voice ---
-    const getBhaktiVoice = useCallback(() => {
-        const voices = synthRef.current.getVoices();
-        // Prefer Indian English female voice for bhakti sweetness
-        return voices.find(v => v.lang === 'en-IN' && v.name.toLowerCase().includes('female'))
-            || voices.find(v => v.lang === 'en-IN')
-            || voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes('female'))
-            || voices.find(v => v.lang.startsWith('en-GB'))
-            || voices.find(v => v.lang.startsWith('en-US'))
-            || null;
-    }, []);
-
     // --- Speak a single line with sweet bhakti settings ---
     const speakLine = useCallback((text: string, onEnd?: () => void) => {
         if (isMuted) { onEnd?.(); return; }
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.voice = getBhaktiVoice();
-        utterance.rate = 0.72;   // Slow, contemplative pace
-        utterance.pitch = 0.92;  // Slightly deeper — warm and soothing
-        utterance.volume = 1.0;
-        if (onEnd) utterance.onend = onEnd;
-        synthRef.current.speak(utterance);
-    }, [isMuted, getBhaktiVoice]);
+        const langCode = currentLang === Language.HI ? 'hi-IN' : currentLang === Language.TE ? 'te-IN' : 'en-IN';
+        speak(text, { lang: langCode, rate: 0.72, pitch: 0.92, onEnd });
+    }, [isMuted, speak, currentLang]);
 
     // --- Breathing cycle ---
     const startBreathingCycle = useCallback(() => {
@@ -249,13 +239,13 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
 
     // --- Play Chakra Sequence (core meditation engine) ---
     const playChakraSequence = useCallback((chakraId: number) => {
-        const chakra = CHAKRA_MEDITATION_DATA.find(c => c.id === chakraId);
+        const chakra = chakraMeditationData.find(c => c.id === chakraId);
         if (!chakra) return;
 
         // Clear previous voiceover timers
         voiceoverTimers.current.forEach(t => clearTimeout(t));
         voiceoverTimers.current = [];
-        if (synthRef.current.speaking) synthRef.current.cancel();
+        stopTTS();
 
         setTheme(chakra.themeName);
         setActiveChakraId(chakra.id);
@@ -274,7 +264,7 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
         startBreathingCycle();
 
         // Line-by-line voiceover with timed delays
-        const lines = chakra.voiceoverLines;
+        const lines = getChakraVoiceovers(currentLang)[chakra.name as ChakraName];
         const lineDelay = (GUIDED_SECONDS_PER_CHAKRA * 1000) / (lines.length + 1);
 
         lines.forEach((line, i) => {
@@ -300,7 +290,7 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
     };
 
     useEffect(() => {
-        if (isGuidedMode && guidedIndex > 0 && guidedIndex <= CHAKRA_MEDITATION_DATA.length) {
+        if (isGuidedMode && guidedIndex > 0 && guidedIndex <= chakraMeditationData.length) {
             playChakraSequence(guidedIndex);
 
             if (countdownTimer.current) clearInterval(countdownTimer.current);
@@ -316,7 +306,7 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
                 if (guidedModeTimer.current) clearTimeout(guidedModeTimer.current);
                 if (countdownTimer.current) clearInterval(countdownTimer.current);
             };
-        } else if (isGuidedMode && guidedIndex > CHAKRA_MEDITATION_DATA.length) {
+        } else if (isGuidedMode && guidedIndex > chakraMeditationData.length) {
             stopAll();
             addToast('Om Shanti! Your chakra ascension is complete. Namaste. 🙏', 'success');
         }
@@ -361,7 +351,7 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
     const unlockedChakra = growthData ? getChakraForLevel(growthData.level) : null;
     const unlockedChakraId = unlockedChakra ? unlockedChakra.id : 0;
 
-    const activeChakraColor = activeChakraId ? CHAKRA_MEDITATION_DATA.find(c => c.id === activeChakraId)?.color : 'white';
+    const activeChakraColor = activeChakraId ? chakraMeditationData.find(c => c.id === activeChakraId)?.color : 'white';
 
     return (
         <div className="relative h-full w-full bg-slate-950 flex flex-col items-center text-white overflow-hidden font-sans selection:bg-fuchsia-500/30">
@@ -445,7 +435,7 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
                             }}
                         />
 
-                        {CHAKRA_MEDITATION_DATA.map(chakra => {
+                        {chakraMeditationData.map(chakra => {
                             const isActive = activeChakraId === chakra.id;
                             const isUnlocked = unlockedChakraId >= chakra.id || !user;
 
@@ -530,7 +520,7 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
                                         {/* Frequency badge */}
                                         <span className="text-[10px] tracking-[0.15em] uppercase font-mono text-white/30 flex items-center gap-1.5">
                                             <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: activeChakraColor || '#fff' }}></span>
-                                            {activeChakraId ? `${CHAKRA_FREQUENCIES[CHAKRA_MEDITATION_DATA.find(c => c.id === activeChakraId)?.name as ChakraName || 'Muladhara']} Hz Solfeggio` : ''}
+                                            {activeChakraId ? `${CHAKRA_FREQUENCIES[chakraMeditationData.find(c => c.id === activeChakraId)?.name as ChakraName || 'Muladhara']} Hz Solfeggio` : ''}
                                         </span>
 
                                         {/* Breathing Guide */}
@@ -562,10 +552,20 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
                                     )}
                                 </div>
                             ) : (
-                                <div className="text-center flex flex-col items-center opacity-60 py-6">
-                                    <Icon name="meditate" className="w-8 h-8 mb-3 text-slate-400" />
-                                    <p className="text-xs tracking-[0.2em] font-medium uppercase text-slate-400">Select a Chakra or begin Guided Ascent</p>
-                                    <p className="text-[10px] text-slate-500 mt-1 tracking-wide">Real Solfeggio frequencies + Bhakti voice guidance</p>
+                                <div className="text-center flex flex-col items-center py-6 px-4 animate-fade-in">
+                                    <div className="relative w-16 h-16 rounded-full bg-indigo-900/20 border border-indigo-500/30 flex items-center justify-center mb-4 overflow-hidden group/empty">
+                                        <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 to-purple-500/20 mix-blend-overlay group-hover/empty:animate-[spin_4s_linear_infinite]"></div>
+                                        <Icon name="meditate" className="w-8 h-8 text-indigo-300 drop-shadow-[0_0_8px_rgba(165,180,252,0.6)]" />
+                                    </div>
+                                    <h3 className="text-lg md:text-xl font-serif text-white mb-2 drop-shadow-md">Awaken Your Inner Universe</h3>
+                                    <p className="text-sm tracking-[0.1em] text-slate-300 font-light max-w-sm mb-4 leading-relaxed">
+                                        Select a Chakra below to begin healing with authentic Solfeggio frequencies, ancient Bija mantras, and guided breathwork.
+                                    </p>
+                                    <div className="flex items-center gap-4 text-[10px] text-slate-400 font-mono tracking-widest uppercase bg-white/5 px-4 py-2 rounded-full border border-white/10">
+                                        <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> Frequencies</span>
+                                        <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-purple-400"></span> Mantras</span>
+                                        <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-sky-400"></span> Breath</span>
+                                    </div>
                                 </div>
                             )}
                         </div>

@@ -657,10 +657,29 @@ const generateLocalResponse = async (
     const [kb, poojaCatalog] = await Promise.all([loadKnowledgeBase(), loadPoojaCatalog()]);
     const responseLocale = context?.language || detectResponseLocale(query);
 
+    // Guruji Persona Wrapper
+    const wrapWithGuruji = (text: string, locale: ResponseLocale) => {
+        const greetings = {
+            en: ['My dear Vatsa, ', 'Dear Shishya, ', 'Blessings, my child. '],
+            te: ['నా ప్రియమైన వత్స, ', 'ప్రియమైన శిష్యుడా, ', 'ఆశీస్సులు, నా బిడ్డా. '],
+            hi: ['मेरे प्रिय वत्स, ', 'प्रिय शिष्य, ', 'आशीर्वाद, मेरे बच्चे। '],
+        };
+        const closings = {
+            en: '\n\nMay your path be illuminated with divine wisdom. 🙏',
+            te: '\n\nమీ మార్గం దైవిక జ్ఞానంతో ప్రకాశించుగాక. 🙏',
+            hi: '\n\nआपका मार्ग दिव्य ज्ञान से आलोकित हो। 🙏',
+        };
+        
+        const greeting = pickRandom(greetings[locale] || greetings.en);
+        const closing = closings[locale] || closings.en;
+        
+        return `${greeting}\n\n${text}${closing}`;
+    };
+
     // Contextual responses
-    if (context?.temple) return buildTempleResponse(context.temple);
-    if (context?.book) return buildBookResponse(context.book);
-    if (context?.pooja) return buildPoojaResponse(context.pooja);
+    if (context?.temple) return wrapWithGuruji(buildTempleResponse(context.temple), responseLocale);
+    if (context?.book) return wrapWithGuruji(buildBookResponse(context.book), responseLocale);
+    if (context?.pooja) return wrapWithGuruji(buildPoojaResponse(context.pooja), responseLocale);
 
     // Greeting
     if (isGreeting(query)) {
@@ -669,12 +688,12 @@ const generateLocalResponse = async (
 
     // Off-topic guard
     if (query.length > 5 && !isDharmaRelated(query) && !isGreeting(query)) {
-        return kb.off_topic_response;
+        return wrapWithGuruji(kb.off_topic_response, responseLocale);
     }
 
     // Ritual catalog and detailed pooja/homa/yajna matching from local data
     if (isRitualCatalogQuery(query) && poojaCatalog.length > 0) {
-        return buildRitualCatalogResponse(poojaCatalog, responseLocale);
+        return wrapWithGuruji(buildRitualCatalogResponse(poojaCatalog, responseLocale), responseLocale);
     }
 
     if (isRitualQuery(query) && poojaCatalog.length > 0) {
@@ -683,12 +702,12 @@ const generateLocalResponse = async (
             const relatedMatches = findTopPoojaMatches(query, poojaCatalog, 5)
                 .map(item => item.pooja)
                 .filter(p => p.id !== ritualMatch.pooja.id);
-            return buildDetailedPoojaAnswer(ritualMatch.pooja, responseLocale, ritualMatch.score, relatedMatches);
+            return wrapWithGuruji(buildDetailedPoojaAnswer(ritualMatch.pooja, responseLocale, ritualMatch.score, relatedMatches), responseLocale);
         }
 
         const suggestions = findTopPoojaMatches(query, poojaCatalog, 3);
         if (suggestions.length > 0) {
-            return buildRitualClarificationResponse(query, suggestions, responseLocale);
+            return wrapWithGuruji(buildRitualClarificationResponse(query, suggestions, responseLocale), responseLocale);
         }
     }
 
@@ -696,36 +715,36 @@ const generateLocalResponse = async (
     if (isTaskPlannerQuery(query)) {
         const hasMinutes = extractMeditationMinutes(query) !== null;
         if (!hasMinutes) {
-            return buildTaskIntakeResponse(responseLocale);
+            return wrapWithGuruji(buildTaskIntakeResponse(responseLocale), responseLocale);
         }
-        return buildPersonalTaskPlan(query, responseLocale);
+        return wrapWithGuruji(buildPersonalTaskPlan(query, responseLocale), responseLocale);
     }
 
     // Spelling/pronunciation coach for spiritual terms
     if (isSpellingHelpQuery(query)) {
-        return buildSpellingCoachResponse(query, responseLocale);
+        return wrapWithGuruji(buildSpellingCoachResponse(query, responseLocale), responseLocale);
     }
 
     // Topic match (upgraded to multi-topic matching)
     const matchedTopics = findTopTopicsMatch(query, kb.topics);
     if (matchedTopics.length > 0) {
         if (matchedTopics.length === 1) {
-            return pickRandom(matchedTopics[0].responses);
+            return wrapWithGuruji(pickRandom(matchedTopics[0].responses), responseLocale);
         } else {
             // Combine wisdom from 2 topics
             const resp1 = pickRandom(matchedTopics[0].responses);
             const resp2 = pickRandom(matchedTopics[1].responses).replace(/^\*\*[^*]+\*\*\n*/, ''); // Strip title from second
-            return `${resp1}\n\nFurthermore, consider this related wisdom:\n\n${resp2}`;
+            return wrapWithGuruji(`${resp1}\n\nFurthermore, consider this related wisdom:\n\n${resp2}`, responseLocale);
         }
     }
 
     // Pillar context
     if (context?.pillar) {
-        return `**${context.pillar.title}**\n\n${context.pillar.description}\n\n${context.pillar.details || ''}\n\nThis is one of the pillars of the Dharma Setu platform, designed to serve your spiritual journey. Explore it further in the app! 🙏`;
+        return wrapWithGuruji(`**${context.pillar.title}**\n\n${context.pillar.description}\n\n${context.pillar.details || ''}\n\nThis is one of the pillars of the Dharma Setu platform, designed to serve your spiritual journey. Explore it further in the app! 🙏`, responseLocale);
     }
 
     // Generic spiritual response when no specific match
-    return "Namaste! 🙏 That's a wonderful question on your spiritual journey. While I may not have a specific answer in my knowledge base for this exact topic, I encourage you to explore our **Knowledge Hub** which contains 161 sacred texts — from the Vedas and Upanishads to the Bhagavad Gita and Puranas. You can also browse the **Spiritual Gurus** section to learn from the great masters.\n\nRemember what the Isha Upanishad teaches: *\"The wise one who sees all beings in the Self, and the Self in all beings, never turns away from it.\"*\n\nMay your path be illuminated with divine wisdom. 🙏";
+    return wrapWithGuruji("Namaste! 🙏 That's a wonderful question on your spiritual journey. While I may not have a specific answer in my knowledge base for this exact topic, I encourage you to explore our **Knowledge Hub** which contains 161 sacred texts — from the Vedas and Upanishads to the Bhagavad Gita and Puranas. You can also browse the **Spiritual Gurus** section to learn from the great masters.\n\nRemember what the Isha Upanishad teaches: *\"The wise one who sees all beings in the Self, and the Self in all beings, never turns away from it.\"*\n\nMay your path be illuminated with divine wisdom. 🙏", responseLocale);
 };
 
 // Global history for chat

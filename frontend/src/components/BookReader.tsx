@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Book, I18nContent, BookContent, BookVerse, Language } from '../types';
 import * as api from '../services/apiService';
 import { useToast } from '../contexts/ToastContext';
@@ -90,7 +90,7 @@ export const BookReader = ({ bookId, t, language }: BookReaderProps) => {
                     </div>
                     <div>
                         <h2 className="text-2xl font-bold text-white mb-2">Scripture Not Found</h2>
-                        <p className="text-stone-400 text-sm leading-relaxed">{error || 'This scripture could not be loaded. It may not have content available yet.'}</p>
+                        <p className="text-stone-500 text-sm leading-relaxed">{error || 'This scripture could not be loaded. It may not have content available yet.'}</p>
                     </div>
                     <div className="flex flex-col sm:flex-row gap-3">
                         <button onClick={onBack} className="flex-1 py-3 rounded-2xl font-bold bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all">
@@ -186,7 +186,7 @@ export const BookReader = ({ bookId, t, language }: BookReaderProps) => {
 
             <div className="container mx-auto px-4 relative z-10 pt-8">
                 <div className="max-w-5xl mx-auto">
-                    <button onClick={onBack} className="mb-8 group flex items-center text-stone-400 hover:text-amber-400 transition-colors font-bold tracking-widest uppercase text-xs">
+                    <button onClick={onBack} className="mb-8 group flex items-center text-stone-500 hover:text-amber-400 transition-colors font-bold tracking-widest uppercase text-xs">
                         <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center mr-3 group-hover:bg-amber-500/20 transition-all">
                             <Icon name="chevron-left" className="h-4 w-4" />
                         </div>
@@ -201,7 +201,7 @@ export const BookReader = ({ bookId, t, language }: BookReaderProps) => {
                             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-yellow-500 mb-4 tracking-tight">
                                 {book.name}
                             </h1>
-                            <p className="text-stone-400 text-lg font-light leading-relaxed max-w-2xl">{book.description}</p>
+                            <p className="text-stone-500 text-lg font-light leading-relaxed max-w-2xl">{book.description}</p>
                         </div>
                     </div>
 
@@ -210,13 +210,13 @@ export const BookReader = ({ bookId, t, language }: BookReaderProps) => {
                             <div className="flex items-center bg-[#161b33]/80 backdrop-blur-2xl rounded-full p-1.5 border border-white/10 shadow-2xl">
                                 <button
                                     onClick={() => setActiveTab('sanskrit')}
-                                    className={`py-2.5 px-8 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 ${activeTab === 'sanskrit' ? 'bg-primary text-white shadow-[0_0_15px_rgba(234,88,12,0.4)]' : 'text-stone-400 hover:text-white'}`}
+                                    className={`py-2.5 px-8 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 ${activeTab === 'sanskrit' ? 'bg-primary text-white shadow-[0_0_15px_rgba(234,88,12,0.4)]' : 'text-stone-500 hover:text-white'}`}
                                 >
                                     Sanskrit
                                 </button>
                                 <button
                                     onClick={() => setActiveTab('english')}
-                                    className={`py-2.5 px-8 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 ${activeTab === 'english' ? 'bg-primary text-white shadow-[0_0_15px_rgba(234,88,12,0.4)]' : 'text-stone-400 hover:text-white'}`}
+                                    className={`py-2.5 px-8 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 ${activeTab === 'english' ? 'bg-primary text-white shadow-[0_0_15px_rgba(234,88,12,0.4)]' : 'text-stone-500 hover:text-white'}`}
                                 >
                                     Translation
                                 </button>

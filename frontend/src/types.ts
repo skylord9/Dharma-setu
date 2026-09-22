@@ -4,6 +4,18 @@ export enum Language {
     TE = 'te'
 }
 
+export interface Product {
+    id: number;
+    name: string;
+    price: number;
+    originalPrice?: number;
+    desc: string;
+    type: string;
+    imageUrl: string;
+    tag?: string | null;
+    featured?: boolean;
+}
+
 export type Role = 'devotee' | 'admin';
 export type CrowdLevel = 'Low' | 'Medium' | 'High' | 'Very High';
 
@@ -69,6 +81,8 @@ export interface Temple {
     name: string;
     location: string;
     history: string;
+    sthalaPurana?: string;
+    historicalAttacks?: string[];
     imageUrl: string;
     lat: number;
     lng: number;
@@ -91,6 +105,12 @@ export interface Temple {
     restorationBricks?: number;
     costPerBrick?: number;
     sevaCategories?: string[]; // e.g., ["Gau Seva", "Annadhanam", "Remote"]
+    // ── Trust Layer: Verification Fields ──
+    verificationStatus?: 'verified' | 'pending' | 'community';
+    verifiedDate?: string; // ISO date string
+    authorizingBody?: string; // e.g., "TTD", "Kedarnath Temple Committee"
+    certificateRef?: string; // Reference ID for the authorization certificate
+    totalVerifiedBookings?: number; // Social proof: number of completed verified bookings
 }
 
 export interface AdminTemple extends Temple {
@@ -300,7 +320,7 @@ export interface DonationOption {
 
 export interface Booking {
     id: number;
-    type: 'pooja' | 'darshan' | 'pandit' | 'donation' | 'yatra' | 'custom_yatra';
+    type: 'pooja' | 'darshan' | 'pandit' | 'donation' | 'yatra' | 'custom_yatra' | 'mart';
     userId: number;
     itemId: number | string; // pooja.id, temple.id, pandit.id or donation purpose id
     itemName: string; // pooja.name, temple.name, pandit.name, or donation purpose title
@@ -318,6 +338,7 @@ export interface Booking {
     cancelledAt?: string;
     cancelReason?: string;
     rescheduledAt?: string;
+    details?: Record<string, any>;
 }
 
 export interface Category {
@@ -336,7 +357,7 @@ export interface Task {
     categoryId?: number;
 }
 
-export type View = 'home' | 'dashboard' | 'templeDetail' | 'temples' | 'poojas' | 'yatras' | 'knowledge' | 'events' | 'eventDetail' | 'profile' | 'bookReader' | 'search' | 'chantingZone' | 'settings' | 'chakraSanctuary' | 'yatraPlanner' | 'satsang' | 'savedInsights' | 'stateSanctuary' | 'restorationSanctuary' | 'restorationSubmission' | 'divyaMarga' | 'meditationZone' | 'library' | 'sevaDIP';
+export type View = 'home' | 'dashboard' | 'templeDetail' | 'temples' | 'poojas' | 'yatras' | 'knowledge' | 'events' | 'eventDetail' | 'profile' | 'bookReader' | 'search' | 'chantingZone' | 'settings' | 'chakraSanctuary' | 'yatraPlanner' | 'satsang' | 'savedInsights' | 'stateSanctuary' | 'restorationSanctuary' | 'restorationSubmission' | 'divyaMarga' | 'meditationZone' | 'library' | 'sevaDIP' | 'mart' | 'cosmos' | 'explore' | 'nearby' | 'docs';
 
 export interface RemoteSeva {
     id: number;
@@ -375,8 +396,8 @@ export interface Sankalpa {
     trackingId?: string;
     panditNotes?: string;
 }
-export type ContentType = 'temples' | 'poojas' | 'yatras' | 'events';
-export type ModalType = 'login' | 'uploadTemple' | 'yatraDetail' | 'liveDarshan' | 'vrDarshan' | 'darshanBooking' | 'poojaBooking' | 'panditBooking' | 'donation' | 'crowdAlert' | 'panditAdmin' | 'confirmation' | 'bookAdmin' | 'eventAdmin' | 'festivalAdmin' | 'imageDetail' | 'poojaAdmin' | 'yatraAdmin' | 'userAdmin' | 'manageTemplePoojas' | 'meditation' | 'yatraBooking' | 'bookingConfirmation' | 'aiGuruChat' | 'yatraQuote' | 'userProfile' | 'yatraPlan' | 'postCreation' | 'panditRegistration' | 'task' | 'category' | 'aiShopper' | 'satvikTrace' | 'ecoInnovation' | 'panchang' | 'commandPalette';
+export type ContentType = 'temples' | 'poojas' | 'yatras' | 'events' | 'products';
+export type ModalType = 'login' | 'uploadTemple' | 'yatraDetail' | 'liveDarshan' | 'vrDarshan' | 'darshanBooking' | 'poojaBooking' | 'panditBooking' | 'donation' | 'crowdAlert' | 'panditAdmin' | 'confirmation' | 'bookAdmin' | 'eventAdmin' | 'festivalAdmin' | 'imageDetail' | 'poojaAdmin' | 'yatraAdmin' | 'userAdmin' | 'manageTemplePoojas' | 'meditation' | 'yatraBooking' | 'bookingConfirmation' | 'aiGuruChat' | 'yatraQuote' | 'userProfile' | 'yatraPlan' | 'postCreation' | 'panditRegistration' | 'task' | 'category' | 'aiShopper' | 'satvikTrace' | 'ecoInnovation' | 'panchang' | 'commandPalette' | 'productAdmin';
 
 export type TaskType = 'meditate' | 'seva' | 'shloka' | 'darshan' | 'chant';
 
@@ -545,15 +566,18 @@ export type IconName =
     | 'alert-triangle' | 'bell' | 'book-open' | 'camera' | 'video' | 'arrow-left'
     | 'calendar' | 'chakra' | 'check-circle' | 'chevron-left' | 'chevron-right' | 'circle' | 'clipboard-list'
     | 'clock' | 'compass' | 'conch' | 'cosmic-logo' | 'animated-cosmic-logo'
-    | 'diya' | 'edit' | 'facebook' | 'flame' | 'flower' | 'gada' | 'google' | 'gopuram'
+    | 'download' | 'diya' | 'edit' | 'eye' | 'facebook' | 'flame' | 'flower' | 'gada' | 'google' | 'gopuram'
     | 'heart-hand' | 'home' | 'image' | 'info' | 'leaf' | 'lotus' | 'map-pin'
     | 'meditate' | 'menu' | 'microphone' | 'om' | 'pause' | 'play'
     | 'plus' | 'receipt' | 'rupee' | 'search' | 'settings' | 'shield-check' | 'shopping-bag' | 'speaker' | 'star'
     | 'stop-circle' | 'sudarshana-chakra' | 'swasthika' | 'temple' | 'trash' | 'trishul' | 'truck' | 'upload' | 'user-circle'
-    | 'user-edit' | 'users' | 'users-group' | 'volume-off' | 'volume-on' | 'wifi' | 'wifi-off' | 'x' | 'zoom-in' | 'cow' | 'check' | 'package' | 'shield' | 'box' | 'zap' | 'globe' | 'sun' | 'moon' | 'droplet' | 'heart' | 'heart-filled' | 'copy' | 'chat' | 'lock' | 'info-circle' | 'alert-circle' | 'bookmark' | 'refresh-cw';
+    | 'user-edit' | 'users' | 'users-group' | 'volume-off' | 'volume-on' | 'wifi' | 'wifi-off' | 'x' | 'zoom-in' | 'cow' | 'check' | 'package' | 'shield' | 'box' | 'zap' | 'globe' | 'sun' | 'moon' | 'droplet' | 'heart' | 'heart-filled' | 'copy' | 'chat' | 'lock' | 'info-circle' | 'alert-circle' | 'bookmark' | 'refresh-cw' | 'qr-code' | 'arrow-right' | 'minus' | 'sparkles' | 'layout-dashboard' | 'chevrons-left-right'
+    | 'mail' | 'eye-off' | 'log-out' | 'share';
 
 export interface I18nContent {
     navHome: string;
+    panditsView?: any;
+    dharmaGurukulDesc?: string;
     navTemples: string;
     navDarshan: string;
     navPoojaServices: string;
@@ -562,6 +586,8 @@ export interface I18nContent {
     navEvents: string;
     navDashboard: string;
     navSeva: string;
+    navMart: string;
+    navCosmos: string;
     navSettings: string;
     bookingHistory: string;
     noBookings: string;
@@ -846,6 +872,15 @@ export interface I18nContent {
     // Chakra
     navChakraSanctuary: string;
     chakraSanctuaryTitle: string;
+
+    // Sanctuaries & Divya Marga
+    navStateSanctuary: string;
+    stateSanctuaryTitle: string;
+    navRestorationSanctuary: string;
+    restorationSanctuaryTitle: string;
+    navDivyaMarga: string;
+    divyaMargaTitle: string;
+
     chakraSahasrara: string;
     chakraSahasraraDesc: string;
     chakraSahasraraInfo: string;
@@ -939,4 +974,41 @@ export interface I18nContent {
     satsang_gau_seva_desc: string;
     satsang_temple_rebuilding_name: string;
     satsang_temple_rebuilding_desc: string;
+
+    // Dharma Mart
+    martSubTitle: string;
+    martSearchPlaceholder: string;
+    martCuratedCollections: string;
+    martSacredItemsAvailable: string;
+    martFeatured: string;
+    martAddToCart: string;
+    martNoArtifactsFound: string;
+    martTryAdjustingFilters: string;
+    martSacredCollection: string;
+    martItemsForPath: string;
+    martYourCollectionEmpty: string;
+    martBeginJourney: string;
+    martSubtotal: string;
+    martSacredDelivery: string;
+    martFree: string;
+    martTotalOffering: string;
+    martInvokeCheckout: string;
+    martFulfillmentGuaranteed: string;
+    martAddedToCollection: string;
+    martAddedAnother: string;
+    martOrderSuccess: string;
+    divineMarketplace: string;
+    exploreCollection: string;
+    unveilingOfferings: string;
+    loginRequired?: string;
+    loginToViewInsights?: string;
+    savedInsights?: string;
+    savedInsightsDesc?: string;
+    savedCount?: string;
+    noInsightsSaved?: string;
+    noInsightsSavedDesc?: string;
+    copyWisdom?: string;
+    insightRemoved?: string;
+    failedToRemoveInsight?: string;
+    copiedToClipboard?: string;
 }

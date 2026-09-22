@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { ModalType, I18nContent, Temple, Language, View } from '../types';
 import { Icon } from './Icon';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { getTemples } from '../services/apiService';
 import { useToast } from '../contexts/ToastContext';
 
@@ -145,11 +145,11 @@ const RestorationCard = ({ temple, onDonate }: { temple: Temple; onDonate: () =>
                         <div className="grid grid-cols-2 gap-3 pb-2">
                             <div className="p-3 rounded-2xl bg-amber-500/5 border border-amber-500/10">
                                 <p className="text-[10px] text-slate-500 font-bold uppercase">Heritage Goal</p>
-                                <p className="text-lg font-bold text-amber-200">?{temple.restorationGoal?.toLocaleString()}</p>
+                                <p className="text-lg font-bold text-amber-200">₹{temple.restorationGoal?.toLocaleString()}</p>
                             </div>
                             <div className="p-3 rounded-2xl bg-indigo-500/5 border border-indigo-500/10">
                                 <p className="text-[10px] text-slate-500 font-bold uppercase">Raised So Far</p>
-                                <p className="text-lg font-bold text-indigo-300">?{temple.restorationReceived?.toLocaleString()}</p>
+                                <p className="text-lg font-bold text-indigo-300">₹{temple.restorationReceived?.toLocaleString()}</p>
                             </div>
                         </div>
 
@@ -165,7 +165,7 @@ const RestorationCard = ({ temple, onDonate }: { temple: Temple; onDonate: () =>
                                 className="flex-1 py-4 bg-slate-800 border border-slate-700 hover:border-amber-500/50 text-amber-400 font-bold rounded-2xl transition-all flex items-center justify-center gap-2 group"
                             >
                                 <Icon name="plus" className="w-4 h-4 group-hover:scale-125 transition-transform" />
-                                Adopt a Brick (?{brickCost})
+                                Adopt a Brick (₹{brickCost})
                             </button>
                         </div>
                     </div>

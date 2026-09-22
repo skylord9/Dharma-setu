@@ -72,7 +72,7 @@ export const NotificationBell: React.FC<{ className?: string }> = ({ className =
                                 </button>
                             )}
                             {notifications.length > 0 && (
-                                <button onClick={clearAll} className="text-xs text-stone-400 hover:text-red-500 font-semibold">
+                                <button onClick={clearAll} className="text-xs text-stone-500 hover:text-red-500 font-semibold">
                                     Clear
                                 </button>
                             )}
@@ -82,7 +82,7 @@ export const NotificationBell: React.FC<{ className?: string }> = ({ className =
                     {/* Notification List */}
                     <div className="overflow-y-auto flex-1">
                         {notifications.length === 0 ? (
-                            <div className="flex flex-col items-center justify-center py-12 text-stone-400">
+                            <div className="flex flex-col items-center justify-center py-12 text-stone-500">
                                 <Icon name="bell" className="w-10 h-10 mb-2 opacity-30" />
                                 <p className="text-sm font-medium">No notifications yet</p>
                                 <p className="text-xs mt-1">We'll notify you about bookings & updates</p>
@@ -102,7 +102,7 @@ export const NotificationBell: React.FC<{ className?: string }> = ({ className =
                                             {notif.title}
                                         </p>
                                         <p className="text-xs text-stone-500 mt-0.5 line-clamp-2">{notif.message}</p>
-                                        <p className="text-[10px] text-stone-400 mt-1">{timeAgo(notif.timestamp)}</p>
+                                        <p className="text-[10px] text-stone-500 mt-1">{timeAgo(notif.timestamp)}</p>
                                     </div>
                                     {!notif.read && (
                                         <div className="w-2 h-2 bg-primary rounded-full mt-1.5 flex-shrink-0" />

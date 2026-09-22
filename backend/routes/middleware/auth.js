@@ -1,10 +1,19 @@
-﻿import jwt from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
+import { errorResponse } from '../../middleware/responseHandler.js';
+import {
+    ROLE_HIERARCHY,
+    hasMinimumRole,
+    checkPermission,
+    requirePermission,
+    requireOwnerOrRole,
+    abacPolicies,
+} from '../../services/authorizationService.js';
 
 const authenticate = (req, res, next) => {
     const token = req.headers.authorization?.split(' ')[1];
 
     if (!token) {
-        return res.status(401).json({ error: 'Access token required' });
+        return errorResponse(res, 401, 'Access token required');
     }
 
     try {
@@ -15,22 +24,53 @@ const authenticate = (req, res, next) => {
         req.user = decoded;
         next();
     } catch (error) {
-        return res.status(401).json({ error: 'Invalid or expired token' });
+        return errorResponse(res, 401, 'Invalid or expired token');
     }
 };
 
+/**
+ * Backward-compatible authorize middleware.
+ * Now uses the role hierarchy: if a user's role level >= any of the
+ * required roles' levels, access is granted.
+ *
+ * Usage (unchanged): authorize(['admin']), authorize(['pandit', 'admin'])
+ */
 const authorize = (roles = []) => {
+    // Normalize: accept a single string or an array
+    const roleList = Array.isArray(roles) ? roles : [roles];
+
     return (req, res, next) => {
         if (!req.user) {
-            return res.status(401).json({ error: 'Not authenticated' });
+            return errorResponse(res, 401, 'Not authenticated');
         }
 
-        if (roles.length && !roles.includes(req.user.role)) {
-            return res.status(403).json({ error: 'Forbidden: You do not have the required permissions' });
+        // If no specific roles required, just being authenticated is enough
+        if (!roleList.length) {
+            return next();
+        }
+
+        const userRole = (req.user.role || 'guest').toLowerCase();
+
+        // Check if user's role is at or above any of the listed roles
+        const hasAccess = roleList.some(requiredRole =>
+            hasMinimumRole(userRole, requiredRole.toLowerCase())
+        );
+
+        if (!hasAccess) {
+            return errorResponse(res, 403, 'Forbidden: You do not have the required permissions');
         }
 
         next();
     };
 };
 
-export { authenticate, authorize };
+export {
+    authenticate,
+    authorize,
+    requirePermission,
+    requireOwnerOrRole,
+    checkPermission,
+    hasMinimumRole,
+    abacPolicies,
+    ROLE_HIERARCHY,
+};

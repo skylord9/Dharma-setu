@@ -1,4 +1,4 @@
-﻿
+
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { I18nContent, Temple, DarshanTier, CrowdLevel, DarshanBookingDetails } from '../types';
 import { Icon } from './Icon';
@@ -126,7 +126,7 @@ export const DarshanBookingModal = ({ temple, onClose, onConfirm, t }: DarshanBo
                         onClick={() => handleDateSelect(day)}
                         disabled={isPast}
                         className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isPast
-                            ? 'text-stone-400 cursor-not-allowed'
+                            ? 'text-stone-500 cursor-not-allowed'
                             : 'text-stone-800 hover:bg-secondary/30 focus:bg-secondary/50'
                             } ${new Date(year, month, day).getTime() === today.getTime() ? 'font-bold ring-2 ring-primary' : ''}`}
                     >
@@ -181,7 +181,7 @@ export const DarshanBookingModal = ({ temple, onClose, onConfirm, t }: DarshanBo
                             <div className="ml-3 flex-grow">
                                 <span className="font-bold text-text-base">{tier.name}</span>
                             </div>
-                            <span className="font-bold text-primary">₹{tier.cost}</span>
+                            <span className="font-bold text-primary">?{tier.cost}</span>
                         </label>
                     </div>
                 ))}
@@ -198,7 +198,7 @@ export const DarshanBookingModal = ({ temple, onClose, onConfirm, t }: DarshanBo
                 <p><strong>Date:</strong> {selectedDate?.toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
                 <p><strong>Time Slot:</strong> {selectedTime}</p>
                 <p><strong>Tier:</strong> {selectedTier.name}</p>
-                <p className="text-xl font-bold text-primary mt-2"><strong>Total:</strong> ₹{selectedTier.cost}</p>
+                <p className="text-xl font-bold text-primary mt-2"><strong>Total:</strong> ?{selectedTier.cost}</p>
             </div>
         </div>
     );
@@ -231,7 +231,7 @@ export const DarshanBookingModal = ({ temple, onClose, onConfirm, t }: DarshanBo
                             </>
                         ) : (
                             <>
-                                <span>{t.confirmBooking} (₹{selectedTier.cost})</span>
+                                <span>{t.confirmBooking} (?{selectedTier.cost})</span>
                                 <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 pointer-events-none rounded-full"></div>
                             </>
                         )}

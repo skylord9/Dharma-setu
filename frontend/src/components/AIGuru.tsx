@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 // FIX: Import Language enum for typed API calls.
 import { I18nContent, Temple, Book, Pooja, ShoppingRecommendation, Language } from '../types';
 import { streamDevaGptResponse } from '../services/aiService';
@@ -18,6 +18,7 @@ interface AIGuruProps {
     // FIX: Add optional onBookPooja prop to handle booking from within a modal context.
     onBookPooja?: (pooja: Pooja) => void;
     onBuyItem?: () => void;
+    language?: Language;
 }
 
 interface Message {
@@ -27,26 +28,29 @@ interface Message {
 
 const CHAT_HISTORY_KEY = 'dharma-setu-chat-history';
 
-export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem }: AIGuruProps) => {
+export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem, language }: AIGuruProps) => {
     const { currentUser } = useAuth();
     const { addToast } = useToast();
     const { openModal } = useModal();
 
     const getGreeting = () => {
         const name = currentUser?.name.split(' ')[0] || 'Bhakta';
+        const greetingPrefix = language === Language.TE ? '🙏 స్వాగతం!' : language === Language.HI ? '🙏 स्वागतम!' : '🙏 Swagatam!';
+        const sevakText = language === Language.TE ? 'నేను మీ డిజిటల్ సేవకుడిని, దేవా-జిపిటి.' : language === Language.HI ? 'मैं आपका डिजिटल सेवक, देवा-जीपीटी हूँ।' : 'I am Deva-GPT, your digital sevak.';
+        
         if (pillar) {
-            return `🙏 Swagatam! I can assist you with ${pillar.title}. ${pillar.details}`;
+            return `${greetingPrefix} I can assist you with ${pillar.title}. ${pillar.details}`;
         }
         if (temple) {
-            return `🙏 Swagatam! I am Deva-GPT, your digital sevak. Ask me anything about ${temple.name}.`;
+            return `${greetingPrefix} ${sevakText} Ask me anything about ${temple.name}.`;
         }
         if (book) {
-            return `🙏 Swagatam, ${name}ji! I am Deva-GPT. How may I assist you with your reading of ${book.name}?`;
+            return `${greetingPrefix} ${name}ji! ${sevakText} How may I assist you with your reading of ${book.name}?`;
         }
         if (pooja) {
             return `🙏 Pranam! I can provide more details about the ${pooja.name} ritual. What would you like to know?`;
         }
-        return `🙏 Swagatam! I am Deva-GPT, your digital sevak.\n\nI can also set your **Spiritual Task Plan** in this app.\nTell me:\n1) How many minutes you want to meditate daily\n2) Whether you want to learn slokas/padyas\n3) Morning or evening preference\n\nI will generate your personalized routine.`;
+        return `${greetingPrefix} ${sevakText}\n\nI can also set your **Spiritual Task Plan** in this app.\nTell me:\n1) How many minutes you want to meditate daily\n2) Whether you want to learn slokas/padyas\n3) Morning or evening preference\n\nI will generate your personalized routine.`;
     };
 
     const [messages, setMessages] = useState<Message[]>([]);
@@ -184,7 +188,7 @@ export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem 
             await streamDevaGptResponse(
                 queryString,
                 historyForApi,
-                { temple, book, pooja, pillar, user: currentUser, userBookings },
+                { temple, book, pooja, pillar, user: currentUser, userBookings, language },
                 onChunk,
                 onComplete
             );
@@ -213,53 +217,76 @@ export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem 
     };
 
     return (
-        <div className="flex flex-col h-full">
-            <div ref={chatContainerRef} className="flex-grow overflow-y-auto mb-4 pr-2 -mr-2">
+        <div className="flex flex-col h-full bg-[#0a0b10] relative overflow-hidden font-sans rounded-2xl">
+            {/* Subtle ambient glows for cinematic effect */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-indigo-500/5 rounded-full blur-[80px] pointer-events-none" />
+
+            <div ref={chatContainerRef} className="flex-grow overflow-y-auto mb-4 pr-2 pl-2 relative z-10 custom-scrollbar">
                 {messages.map((msg, index) => (
-                    <div key={index} className={`flex items-start gap-3 my-4 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                        {msg.role === 'guru' && <Icon name="cosmic-logo" className="w-8 h-8 text-primary flex-shrink-0 mt-1" />}
-                        <div className={`max-w-md ${msg.role === 'user' ? 'order-2' : ''} group`}>
-                            <div className={`p-3 rounded-2xl shadow-sm animate-fade-in relative ${msg.role === 'user' ? 'ai-guru-chat-bubble-user rounded-br-none' : 'ai-guru-chat-bubble-guru rounded-bl-none'}`}>
-                                <p className="whitespace-pre-wrap text-base">
+                    <div key={index} className={`flex items-start gap-3 my-4 animate-fade-in ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                        {msg.role === 'guru' && (
+                            <div className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center flex-shrink-0 mt-1 shadow-[0_0_15px_rgba(255,255,255,0.05)]">
+                                <Icon name="cosmic-logo" className="w-5 h-5 text-primary" />
+                            </div>
+                        )}
+                        <div className={`max-w-[85%] sm:max-w-md ${msg.role === 'user' ? 'order-2' : ''} group relative`}>
+                            <div className={`p-4 shadow-sm backdrop-blur-md relative leading-relaxed ${
+                                msg.role === 'user' 
+                                ? 'bg-gradient-to-br from-primary to-primary/80 text-white rounded-[20px] rounded-br-sm shadow-[0_4px_15px_rgba(234,88,12,0.2)] border border-primary/20' 
+                                : 'bg-white/[0.03] text-stone-200 rounded-[20px] rounded-bl-sm border border-white/[0.06] font-serif'
+                            }`}>
+                                <p className="whitespace-pre-wrap text-[15px]">
                                     {msg.text}
-                                    {isLoading && msg.role === 'guru' && index === messages.length - 1 && <span className="blinking-cursor">▍</span>}
+                                    {isLoading && msg.role === 'guru' && index === messages.length - 1 && <span className="inline-block w-1.5 h-4 ml-1 bg-primary animate-pulse"></span>}
                                 </p>
                                 {msg.role === 'guru' && !isLoading && (
                                     <button
                                         onClick={() => handleBookmark(msg.text)}
-                                        className="absolute -right-2 -bottom-2 p-1.5 bg-white rounded-full shadow-md border border-orange-200 text-orange-500 opacity-0 group-hover:opacity-100 transition-opacity hover:scale-110 active:scale-95"
-                                        title="Save this insight"
+                                        className="absolute -right-3 -bottom-3 p-2 bg-[#12131a] rounded-full shadow-lg border border-white/[0.06] text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 active:scale-95 hover:bg-white/[0.05]"
+                                        title="Save this divine insight"
                                     >
-                                        <Icon name={bookmarks.some(b => b.text === msg.text) ? "heart-filled" : "heart"} className="w-4 h-4" />
+                                        <Icon name={(bookmarks || []).some(b => b.text === msg.text) ? "heart-filled" : "heart"} className="w-4 h-4" />
                                     </button>
                                 )}
                             </div>
                         </div>
-                        {msg.role === 'user' && <Icon name="user-circle" className="w-8 h-8 text-primary flex-shrink-0" />}
+                        {msg.role === 'user' && (
+                            <div className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center flex-shrink-0 mt-1">
+                                <Icon name="user-circle" className="w-5 h-5 text-stone-400" />
+                            </div>
+                        )}
                     </div>
                 ))}
-                {isLoading && messages[messages.length - 1].role === 'user' && (
-                    <div className="flex justify-start">
-                        <div className="max-w-sm p-3 rounded-lg mb-2 bg-white text-orange-900 border border-orange-200">
-                            <Icon name="lotus" className="w-6 h-6 animate-spin text-primary" />
+                {isLoading && messages[messages.length - 1]?.role === 'user' && (
+                    <div className="flex justify-start animate-fade-in">
+                        <div className="max-w-sm p-4 rounded-[20px] rounded-bl-sm mb-2 bg-white/[0.02] border border-white/[0.04]">
+                            <div className="flex gap-2">
+                                <div className="w-2 h-2 rounded-full bg-primary/50 animate-bounce" style={{ animationDelay: '0ms' }} />
+                                <div className="w-2 h-2 rounded-full bg-primary/50 animate-bounce" style={{ animationDelay: '150ms' }} />
+                                <div className="w-2 h-2 rounded-full bg-primary/50 animate-bounce" style={{ animationDelay: '300ms' }} />
+                            </div>
                         </div>
                     </div>
                 )}
-                {error && <div className="text-center text-red-600 p-2 bg-red-100 rounded-lg">{error}</div>}
+                {error && (
+                    <div className="text-center text-red-400 p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-sm font-mono tracking-wide mt-2">
+                        {error}
+                    </div>
+                )}
                 <div ref={messagesEndRef} />
             </div>
 
             {recommendations.length > 0 && (
-                <div className="flex-shrink-0 mt-4 border-t pt-4">
-                    <h4 className="font-bold text-lg mb-2 text-primary">Recommendations for you:</h4>
-                    <div className="flex overflow-x-auto space-x-4 pb-2">
+                <div className="flex-shrink-0 mt-4 border-t border-white/[0.06] pt-4 relative z-10 px-2">
+                    <h4 className="font-serif text-sm tracking-widest uppercase mb-3 text-primary/80">Divine Recommendations</h4>
+                    <div className="flex overflow-x-auto space-x-4 pb-2 custom-scrollbar">
                         {recommendations.map((rec, index) => (
                             <ProductRecommendationCard
                                 key={index}
                                 recommendation={rec}
                                 allPoojas={allPoojas}
                                 t={t}
-                                // FIX: Use the passed handler if available, otherwise use the local one.
                                 onBookPooja={onBookPooja || localHandlePoojaBooking}
                                 onViewImage={() => openModal('imageDetail', { imageUrl: rec.imageUrl, altText: rec.itemName })}
                                 onBuyItem={onBuyItem || (() => openModal('aiShopper'))}
@@ -269,27 +296,28 @@ export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem 
                 </div>
             )}
 
-
-            <form onSubmit={handleFormSubmit} className="flex items-center gap-2 flex-shrink-0 pt-4">
-                <div className="relative flex-grow">
-                    <input
-                        type="text"
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                        placeholder={t.aiGuruPlaceholder}
-                        className="w-full p-3 pl-4 pr-12 rounded-full border-2 ai-guru-input focus:ring-2 focus:outline-none"
-                        disabled={isLoading}
-                    />
-                </div>
-                <button
-                    id="ai-guru-submit"
-                    type="submit"
-                    disabled={isLoading || !query.trim()}
-                    className="ai-guru-submit-button text-white font-bold py-3 px-6 rounded-full transition-colors duration-300 shadow-md"
-                >
-                    {t.askGuru}
-                </button>
-            </form>
+            <div className="flex-shrink-0 relative z-10 p-4 border-t border-white/[0.06] bg-white/[0.01] backdrop-blur-xl">
+                <form onSubmit={handleFormSubmit} className="flex items-center gap-3">
+                    <div className="relative flex-grow">
+                        <input
+                            type="text"
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            placeholder={t.aiGuruPlaceholder}
+                            className="w-full py-3.5 px-5 bg-white/[0.03] border border-white/[0.08] rounded-2xl focus:ring-1 focus:ring-primary/30 focus:border-primary/40 focus:bg-white/[0.05] outline-none transition-all text-white placeholder:text-stone-600 text-sm font-sans"
+                            disabled={isLoading}
+                        />
+                    </div>
+                    <button
+                        id="ai-guru-submit"
+                        type="submit"
+                        disabled={isLoading || !query.trim()}
+                        className="flex-shrink-0 bg-gradient-to-br from-primary to-secondary text-white w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(234,88,12,0.3)] hover:-translate-y-0.5 disabled:opacity-30 disabled:hover:shadow-none disabled:hover:translate-y-0 active:scale-95 border border-white/10"
+                    >
+                        <Icon name="play" className="w-5 h-5 rotate-90 ml-0.5" />
+                    </button>
+                </form>
+            </div>
         </div>
     );
 };

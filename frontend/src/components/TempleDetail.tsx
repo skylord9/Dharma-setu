@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import DOMPurify from 'dompurify';
 import { Temple, I18nContent, Pooja, Language, Pandit } from '../types';
 import * as api from '../services/apiService';
@@ -18,18 +18,19 @@ import { Icon } from './Icon';
 import { calculateDistance } from '../utils/geolocation';
 import { TempleCardSkeleton } from './TempleCardSkeleton';
 import { TempleCard } from './TempleCard';
+import { VerifiedBadge } from './VerifiedBadge';
+
+import { useYatraPlanner } from '../contexts/YatraPlannerContext';
 
 interface TempleDetailProps {
     templeId: string;
     t: I18nContent;
     language: Language;
     onDarshanClick: (temple: Temple) => void;
-    yatraPlan: Temple[];
-    isInYatraPlan: (templeId: number) => boolean;
-    onToggleYatraPlan: (temple: Temple) => void;
 }
 
-export const TempleDetail = ({ templeId, t, language, onDarshanClick, yatraPlan, isInYatraPlan, onToggleYatraPlan }: TempleDetailProps) => {
+export const TempleDetail = ({ templeId, t, language, onDarshanClick }: TempleDetailProps) => {
+    const { isInYatraPlan, toggleInYatraPlan: onToggleYatraPlan } = useYatraPlanner();
     const [temple, setTemple] = useState<Temple | null>(null);
     const [poojas, setPoojas] = useState<Pooja[]>([]);
     const [allPandits, setAllPandits] = useState<Pandit[]>([]);
@@ -245,11 +246,39 @@ export const TempleDetail = ({ templeId, t, language, onDarshanClick, yatraPlan,
                             </button>
                         )}
                     </div>
-                    <h1 className="text-4xl md:text-6xl font-bold font-heading mb-2">{temple.name}</h1>
+                    <div className="flex flex-col md:flex-row md:items-center gap-3 mb-2">
+                        <h1 className="text-4xl md:text-6xl font-bold font-heading">{temple.name}</h1>
+                        {temple.verificationStatus && (
+                            <div className="self-start md:self-auto">
+                                <VerifiedBadge status={temple.verificationStatus} />
+                            </div>
+                        )}
+                    </div>
                     <div className="flex flex-wrap gap-x-6 gap-y-2 text-lg text-text-muted mb-6">
                         <p className="flex items-center"><Icon name="map-pin" className="w-5 h-5 mr-2 text-primary" /> {temple.location}</p>
                         <p className="flex items-center"><Icon name="clock" className="w-5 h-5 mr-2 text-primary" /> {temple.darshanTimings}</p>
                     </div>
+
+                    {/* Trust/Verification Details Container */}
+                    {temple.verificationStatus === 'verified' && (
+                        <div className="mb-6 p-4 rounded-xl bg-emerald-50/50 border border-emerald-500/25 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <div className="flex items-center gap-2">
+                                    <span className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--color-verified-green)] animate-pulse" />
+                                    <span className="font-bold text-stone-800 text-sm">Official Temple Partner</span>
+                                </div>
+                                <p className="text-xs text-stone-500 mt-1">
+                                    Authorized by <span className="font-medium text-stone-700">{temple.authorizingBody || 'Temple Trust'}</span>. 
+                                    {temple.certificateRef && <> Certificate Ref: <span className="font-mono text-stone-600 bg-stone-100 px-1 rounded">{temple.certificateRef}</span></>}
+                                </p>
+                            </div>
+                            {temple.totalVerifiedBookings && (
+                                <div className="text-xs text-stone-500 font-medium md:text-right bg-emerald-100/40 px-3 py-1.5 rounded-lg border border-emerald-500/10 self-start md:self-auto">
+                                    🙏 <span className="text-[var(--color-verified-green)] font-bold">{temple.totalVerifiedBookings.toLocaleString('en-IN')}</span> bookings completed securely
+                                </div>
+                            )}
+                        </div>
+                    )}
 
                     <div className="flex flex-col sm:flex-row gap-4 mb-8">
                         <CrowdLevelIndicator level={temple.crowdLevel} size="large" />
@@ -273,6 +302,38 @@ export const TempleDetail = ({ templeId, t, language, onDarshanClick, yatraPlan,
                     </div>
 
                     <div className="prose prose-lg max-w-none text-text-base" dangerouslySetInnerHTML={{ __html: cleanHistory }} />
+
+                    {/* Authentic Temple Data additions */}
+                    {temple.sthalaPurana && (
+                        <div className="mt-8 pt-8 border-t border-primary/20">
+                            <h3 className="text-2xl font-serif font-bold text-primary mb-4 flex items-center gap-2">
+                                <Icon name="lotus" className="w-6 h-6" />
+                                Sthala Purana (Divine Legend)
+                            </h3>
+                            <p className="text-lg text-text-base leading-relaxed italic border-l-4 border-amber-400 pl-6 py-2 bg-amber-50/50 rounded-r-xl">
+                                {temple.sthalaPurana}
+                            </p>
+                        </div>
+                    )}
+
+                    {temple.historicalAttacks && temple.historicalAttacks.length > 0 && (
+                        <div className="mt-8 pt-8 border-t border-primary/20">
+                            <h3 className="text-2xl font-serif font-bold text-red-800 mb-4 flex items-center gap-2">
+                                <Icon name="alert-triangle" className="w-6 h-6" />
+                                Historical Resilience
+                            </h3>
+                            <div className="bg-red-50/50 rounded-xl p-6 border border-red-100">
+                                <ul className="space-y-4">
+                                    {temple.historicalAttacks.map((attack, index) => (
+                                        <li key={index} className="flex gap-4">
+                                            <div className="w-2 h-2 rounded-full bg-red-600 mt-2 shrink-0"></div>
+                                            <p className="text-text-base leading-relaxed">{attack}</p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
 

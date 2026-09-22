@@ -1,4 +1,4 @@
-﻿import { Temple, Pooja, Yatra, User, AdminTemple, Book, NearbyTemple, Testimonial, ActivityLogItem, Booking, DarshanTier, MajorEvent, Pandit, DonationOption, BookContent, CrowdLevel, Festival, TempleSubmissionData, SearchResults, Role, DarshanBookingDetails, PoojaBookingDetails, SpiritualGrowthData, LifetimeStats, DailyTask, TaskType, FeedItem, UserPreferences, YatraTier, YatraBookingDetails, Language, CustomYatraBookingDetails, YatraQuoteRequest, ChatRoom, ChatMessage, SearchFilters, Post, RemoteSeva, Sankalpa } from '../types';
+import { Temple, Pooja, Yatra, User, AdminTemple, Book, NearbyTemple, Testimonial, ActivityLogItem, Booking, DarshanTier, MajorEvent, Pandit, DonationOption, BookContent, CrowdLevel, Festival, TempleSubmissionData, SearchResults, Role, DarshanBookingDetails, PoojaBookingDetails, SpiritualGrowthData, LifetimeStats, DailyTask, TaskType, FeedItem, UserPreferences, YatraTier, YatraBookingDetails, Language, CustomYatraBookingDetails, YatraQuoteRequest, ChatRoom, ChatMessage, SearchFilters, Post, RemoteSeva, Sankalpa, Product } from '../types';
 import { TESTIMONIALS_DATA } from '../constants';
 import { calculateDistance, fuzzySearch } from '../utils/geolocation';
 import { dataCache, DATA_UPDATED_EVENT } from './dataCache';
@@ -317,11 +317,18 @@ export const searchAll = async (
     return { temples: templeResults, books: filteredBooks, events: filteredEvents };
 };
 
-export const findClosestAlternative = (userCoords: { latitude: number; longitude: number }, currentTempleId: number, allTemples: Temple[]): Temple | null => {
+export const findClosestAlternative = (
+    userCoords: { latitude?: number; longitude?: number; lat?: number; lng?: number } | null,
+    currentTempleId: number,
+    allTemples: Temple[]
+): Temple | null => {
+    const lat = userCoords?.latitude ?? userCoords?.lat;
+    const lng = userCoords?.longitude ?? userCoords?.lng;
+
     const alternatives = allTemples
         .filter(t => t.id !== currentTempleId)
         .map(t => {
-            const distance = calculateDistance(userCoords.latitude, userCoords.longitude, t.lat, t.lng);
+            const distance = (lat !== undefined && lng !== undefined) ? calculateDistance(lat, lng, t.lat, t.lng) : 50;
             // Crowd Penalty: Low (0), Medium (5km), High (20km), Very High (Infinity)
             const crowdPenalty = t.crowdLevel === 'Low' ? 0 : t.crowdLevel === 'Medium' ? 5 : t.crowdLevel === 'High' ? 20 : 1000;
             return { ...t, effectiveDistance: distance + crowdPenalty };
@@ -854,6 +861,12 @@ export const deleteEvent = async (id: number, token: string) => {
     return { message: result.message || 'Event deleted successfully.' };
 };
 
+// Product CRUD (Dharma Mart)
+export const getProducts = (language: Language): Promise<Product[]> => fetchAndMerge<Product>('products', language);
+export const addProduct = (data: Partial<Product>, token: string) => genericApiAdd('products', data, token);
+export const updateProduct = (data: Partial<Product> & { id: number }, token: string) => genericApiUpdate('products', data, token);
+export const deleteProduct = (id: number, token: string) => genericApiDelete('products', id, token);
+
 // Pandit CRUD
 export const addPandit = (data: Partial<Pandit>, token: string) => genericApiAdd('pandits', data, token);
 export const updatePandit = (data: Partial<Pandit> & { id: number }, token: string) => genericApiUpdate('pandits', data, token);
@@ -1135,4 +1148,29 @@ export const rejectPandit = async (panditId: number, token: string): Promise<{ m
 
 export const explainScripture = (topic: string): Promise<string> => {
     return explainScriptureAI(topic);
+};
+
+export const haversineKm = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+};
+
+export const getNearbyTemplesWithCrowd = (
+    userCoords: { lat: number; lng: number },
+    allTemples: Temple[],
+    maxDistanceKm: number = 500
+): Array<Temple & { distanceKm: number }> => {
+    if (!userCoords || !userCoords.lat || !userCoords.lng) return [];
+
+    return allTemples
+        .filter(t => t.lat && t.lng)
+        .map(t => ({
+            ...t,
+            distanceKm: haversineKm(userCoords.lat, userCoords.lng, t.lat, t.lng)
+        }))
+        .filter(t => t.distanceKm <= maxDistanceKm)
+        .sort((a, b) => a.distanceKm - b.distanceKm);
 };

@@ -1,4 +1,4 @@
-﻿
+
 
 
 import React, { useRef } from 'react';
@@ -63,7 +63,7 @@ export const YatraDetailModal = ({ yatra, onClose, onBook, t }: YatraDetailModal
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 text-center">
                     <div className="bg-white/80 p-3 rounded-lg shadow-sm">
                         <Icon name="rupee" className="w-6 h-6 mx-auto text-orange-700 mb-1" />
-                        <p className="font-bold text-lg text-orange-900">{startingPrice !== null ? `₹${startingPrice.toLocaleString('en-IN')}` : 'N/A'}</p>
+                        <p className="font-bold text-lg text-orange-900">{startingPrice !== null ? `?${startingPrice.toLocaleString('en-IN')}` : 'N/A'}</p>
                         <p className="text-xs text-stone-600">{startingPrice !== null ? 'Starts from' : 'per person'}</p>
                     </div>
                     <div className="bg-white/80 p-3 rounded-lg shadow-sm">
@@ -93,7 +93,7 @@ export const YatraDetailModal = ({ yatra, onClose, onBook, t }: YatraDetailModal
                                         <h4 className="font-bold text-lg text-stone-800">{tier.name}</h4>
                                         <p className="text-sm text-stone-600">{tier.description}</p>
                                     </div>
-                                    <p className="font-bold text-xl text-orange-800 whitespace-nowrap ml-4">₹{tier.cost.toLocaleString('en-IN')}</p>
+                                    <p className="font-bold text-xl text-orange-800 whitespace-nowrap ml-4">?{tier.cost.toLocaleString('en-IN')}</p>
                                 </div>
                             </div>
                         ))}

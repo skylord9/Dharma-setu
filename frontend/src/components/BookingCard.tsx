@@ -1,4 +1,4 @@
-﻿
+
 
 import React from 'react';
 import { Booking, I18nContent } from '../types';
@@ -19,6 +19,7 @@ const getBookingIcon = (type: Booking['type']) => {
         'donation': <Icon name="heart-hand" className={commonClass} />,
         'yatra': <Icon name="compass" className={commonClass} />,
         'custom_yatra': <Icon name="compass" className={commonClass} />,
+        'mart': <Icon name="shopping-bag" className={commonClass} />,
     };
     return iconNameMap[type] || <Icon name="receipt" className={commonClass} />;
 };

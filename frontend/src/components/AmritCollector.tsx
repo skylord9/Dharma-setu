@@ -1,5 +1,5 @@
-﻿import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Icon } from './Icon';
 import { useToast } from '../contexts/ToastContext';
 
@@ -90,7 +90,7 @@ export const AmritCollector = () => {
                 {/* Icon mapping */}
                 <Icon
                     name="droplet"
-                    className={`w-8 h-8 relative z-20 transition-all ${isFull ? 'text-amber-600 animate-bounce' : 'text-stone-400 grayscale'}`}
+                    className={`w-8 h-8 relative z-20 transition-all ${isFull ? 'text-amber-600 animate-bounce' : 'text-stone-500 grayscale'}`}
                 />
 
                 {showRewardParticles && (

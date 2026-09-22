@@ -1,4 +1,4 @@
-﻿
+
 import React, { useState, useRef, useEffect } from 'react';
 import { I18nContent, Book } from '../types';
 import * as aiService from '../services/aiService';
@@ -137,7 +137,7 @@ export const ScriptureQueryModal = ({ book, t, onClose }: ScriptureQueryModalPro
                                 <div className={`p-3 rounded-2xl shadow-sm animate-fade-in ${msg.role === 'user' ? 'ai-guru-chat-bubble-user rounded-br-none' : 'ai-guru-chat-bubble-guru rounded-bl-none'}`}>
                                     <p className="whitespace-pre-wrap text-base">
                                         {msg.text}
-                                        {isLoading && msg.role === 'guru' && index === messages.length - 1 && <span className="blinking-cursor">▍</span>}
+                                        {isLoading && msg.role === 'guru' && index === messages.length - 1 && <span className="blinking-cursor">?</span>}
                                     </p>
                                 </div>
                             </div>

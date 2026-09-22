@@ -1,11 +1,13 @@
-﻿import express from 'express';
+import express from 'express';
 import joi from 'joi';
-import db from '../db.js';
+import { userService } from '../services/userService.js';
 import { authenticate } from './middleware/auth.js';
-import { standardResponse, errorResponse } from '../middleware/responseHandler.js';
+import { standardResponse } from '../middleware/responseHandler.js';
 import { validateRequest } from '../middleware/validator.js';
 
 const router = express.Router();
+
+// --- Validation Schemas ---
 
 const submitTempleSchema = joi.object({
     name: joi.string().required(),
@@ -29,133 +31,90 @@ const yatraQuoteSchema = joi.object({
     message: joi.string().allow('', null),
 }).unknown(true);
 
+const updateProfileSchema = joi.object({
+    name: joi.string().trim().min(1).max(100),
+    phone: joi.string().allow('', null),
+    avatarUrl: joi.string().max(800000).custom((value, helpers) => {
+        if (!value || value === '') return value;
+        if (value.startsWith('http://') || value.startsWith('https://')) return value;
+        if (value.startsWith('data:image/')) return value;
+        return helpers.error('string.uri');
+    }).allow('', null),
+    bio: joi.string().max(500).allow('', null),
+}).unknown(true);
+
+const activitySchema = joi.object({
+    type: joi.string().trim().max(50).allow('', null),
+    message: joi.string().trim().min(1).max(500).required(),
+});
+
+const targetUserSchema = joi.object({ targetId: joi.number().integer().required() });
+const userPrefsParamsSchema = joi.object({ userId: joi.number().integer().required() });
+const userIdParamsSchema = joi.object({ userId: joi.number().integer().required() });
+const updatePreferencesSchema = joi.object({
+    chantId: joi.number().integer().optional(),
+    imageData: joi.string().max(800000).allow('', null).optional()
+}).unknown(true);
+
+// --- Routes ---
+
 // Update user profile
-router.put('/profile', authenticate, async (req, res, next) => {
-    const updates = req.body;
+router.put('/profile', authenticate, validateRequest(updateProfileSchema), async (req, res, next) => {
     try {
-        const { role, passwordHash, password, id, ...safeUpdates } = updates;
-        const updatedUser = await db.update('users.json', req.user.id, safeUpdates);
-
-        if (!updatedUser) return errorResponse(res, 404, 'User not found');
-
-        const { passwordHash: _ph, password: _pw, ...userWithoutPass } = updatedUser;
-        return standardResponse(res, 200, { user: userWithoutPass }, 'Profile updated successfully');
+        const user = await userService.updateProfile(req.user.id, req.body);
+        return standardResponse(res, 200, { user }, 'Profile updated successfully');
     } catch (error) {
         next(error);
     }
 });
 
 // Toggle follow user
-router.post('/follow/:targetId', authenticate, async (req, res, next) => {
-    const targetId = parseInt(req.params.targetId);
-    if (req.user.id === targetId) return errorResponse(res, 400, 'Cannot follow yourself');
-
+router.post('/follow/:targetId', authenticate, validateRequest(targetUserSchema, 'params'), async (req, res, next) => {
     try {
-        const users = await db.read('users.json');
-        const currentUserIndex = users.findIndex(u => u.id === req.user.id);
-        const targetUserIndex = users.findIndex(u => u.id === targetId);
-
-        if (currentUserIndex === -1 || targetUserIndex === -1) return errorResponse(res, 404, 'User not found');
-
-        const currentUser = users[currentUserIndex];
-        const targetUser = users[targetUserIndex];
-
-        if (!currentUser.following) currentUser.following = [];
-        if (!targetUser.followers) targetUser.followers = [];
-
-        const isFollowing = currentUser.following.includes(targetId);
-        if (isFollowing) {
-            currentUser.following = currentUser.following.filter(id => id !== targetId);
-            targetUser.followers = targetUser.followers.filter(id => id !== req.user.id);
-        } else {
-            currentUser.following.push(targetId);
-            targetUser.followers.push(req.user.id);
-        }
-
-        await db.write('users.json', users);
-        return standardResponse(res, 200, null, isFollowing ? 'Unfollowed' : 'Followed');
+        const targetId = Number(req.params.targetId);
+        const result = await userService.toggleFollow(req.user.id, targetId);
+        return standardResponse(res, 200, null, result.isFollowing ? 'Followed' : 'Unfollowed');
     } catch (error) {
         next(error);
     }
 });
-
-// --- User Preferences ---
 
 // GET user preferences
-router.get('/preferences/:userId', authenticate, async (req, res, next) => {
-    const userId = parseInt(req.params.userId);
-    if (req.user.id !== userId && req.user.role !== 'admin') {
-        return errorResponse(res, 403, 'Access denied');
-    }
-
+router.get('/preferences/:userId', authenticate, validateRequest(userPrefsParamsSchema, 'params'), async (req, res, next) => {
     try {
-        const allPrefs = await db.read('user_preferences.json');
-        const userPrefs = allPrefs.find(p => p.userId === userId);
-        return standardResponse(res, 200, userPrefs ? userPrefs.preferences : {});
+        const userId = Number(req.params.userId);
+        const prefs = await userService.getPreferences(userId, req.user);
+        return standardResponse(res, 200, prefs);
     } catch (error) {
         next(error);
     }
 });
 
-// PUT update user preferences (e.g., chant images)
-router.put('/preferences', authenticate, async (req, res, next) => {
-    const { chantId, imageData } = req.body;
-
+// PUT update user preferences
+router.put('/preferences', authenticate, validateRequest(updatePreferencesSchema), async (req, res, next) => {
     try {
-        const allPrefs = await db.read('user_preferences.json');
-        let userPrefs = allPrefs.find(p => p.userId === req.user.id);
-
-        if (!userPrefs) {
-            userPrefs = { id: Date.now(), userId: req.user.id, preferences: {} };
-            allPrefs.push(userPrefs);
-        }
-
-        if (chantId !== undefined && imageData !== undefined) {
-            if (!userPrefs.preferences.chantImages) {
-                userPrefs.preferences.chantImages = {};
-            }
-            userPrefs.preferences.chantImages[chantId] = imageData;
-        } else {
-            // Generic preferences update
-            const { chantId: _c, imageData: _i, ...otherPrefs } = req.body;
-            userPrefs.preferences = { ...userPrefs.preferences, ...otherPrefs };
-        }
-
-        await db.write('user_preferences.json', allPrefs);
-        return standardResponse(res, 200, userPrefs, 'Preferences updated successfully');
+        const result = await userService.updatePreferences(req.user.id, req.body);
+        return standardResponse(res, 200, result, 'Preferences updated successfully');
     } catch (error) {
         next(error);
     }
 });
 
-// --- Submissions ---
+// DELETE own account (or admin can delete any account)
+router.delete('/:userId', authenticate, validateRequest(userIdParamsSchema, 'params'), async (req, res, next) => {
+    try {
+        const userId = Number(req.params.userId);
+        await userService.deleteAccount(userId, req.user);
+        return standardResponse(res, 200, null, 'Account deleted successfully');
+    } catch (error) {
+        next(error);
+    }
+});
 
 // POST submit a temple for review
 router.post('/submit-temple', authenticate, validateRequest(submitTempleSchema), async (req, res, next) => {
     try {
-        const newSubmission = {
-            ...req.body,
-            id: Date.now(),
-            lat: 0,
-            lng: 0,
-            crowdLevel: 'Medium',
-            deity: req.body.deity || 'Unknown',
-            submittedBy: req.user.email,
-            status: 'pending',
-            estimatedCost: 0,
-            estimatedDays: 0,
-        };
-        await db.insert('pending_temples.json', newSubmission);
-
-        await db.insert('activity_log.json', {
-            id: Date.now() + 1,
-            type: 'submission',
-            message: `Submitted new temple for review: ${req.body.name}.`,
-            userId: req.user.id,
-            userName: req.user.name,
-            timestamp: new Date().toISOString()
-        });
-
+        await userService.submitTemple(req.body, req.user);
         return standardResponse(res, 201, null, 'Temple submitted for review. Thank you for your contribution!');
     } catch (error) {
         next(error);
@@ -165,23 +124,7 @@ router.post('/submit-temple', authenticate, validateRequest(submitTempleSchema),
 // POST submit pandit registration
 router.post('/submit-pandit', authenticate, validateRequest(submitPanditSchema), async (req, res, next) => {
     try {
-        const newSubmission = {
-            ...req.body,
-            id: Date.now(),
-            status: 'pending',
-            rating: 0,
-        };
-        await db.insert('pending_pandits.json', newSubmission);
-
-        await db.insert('activity_log.json', {
-            id: Date.now() + 1,
-            type: 'submission',
-            message: `New pandit registration from ${req.body.name}.`,
-            userId: req.user.id,
-            userName: req.user.name,
-            timestamp: new Date().toISOString()
-        });
-
+        await userService.submitPandit(req.body, req.user);
         return standardResponse(res, 201, null, 'Your application has been submitted for review. We will contact you shortly.');
     } catch (error) {
         next(error);
@@ -191,18 +134,7 @@ router.post('/submit-pandit', authenticate, validateRequest(submitPanditSchema),
 // POST submit yatra quote request
 router.post('/yatra-quote', authenticate, validateRequest(yatraQuoteSchema), async (req, res, next) => {
     try {
-        const quote = { ...req.body, id: Date.now(), userId: req.user.id, timestamp: new Date().toISOString() };
-        await db.insert('yatra_quotes.json', quote);
-
-        await db.insert('activity_log.json', {
-            id: Date.now() + 1,
-            type: 'submission',
-            message: 'Submitted a custom yatra quote request.',
-            userId: req.user.id,
-            userName: req.user.name,
-            timestamp: new Date().toISOString()
-        });
-
+        await userService.submitYatraQuote(req.body, req.user);
         return standardResponse(res, 201, null, 'Your custom yatra plan has been submitted! Our partners will contact you shortly.');
     } catch (error) {
         next(error);
@@ -210,17 +142,10 @@ router.post('/yatra-quote', authenticate, validateRequest(yatraQuoteSchema), asy
 });
 
 // POST log activity
-router.post('/activity', authenticate, async (req, res, next) => {
-    const { type, message } = req.body;
+router.post('/activity', authenticate, validateRequest(activitySchema), async (req, res, next) => {
     try {
-        await db.insert('activity_log.json', {
-            id: Date.now(),
-            type: type || 'general',
-            message,
-            userId: req.user.id,
-            userName: req.user.name,
-            timestamp: new Date().toISOString()
-        });
+        const { type, message } = req.body;
+        await userService.logActivity(req.user, type, message);
         return standardResponse(res, 201, null, 'Activity logged');
     } catch (error) {
         next(error);

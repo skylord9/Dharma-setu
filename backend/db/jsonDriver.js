@@ -6,7 +6,7 @@ import logger from '../logger.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const dataDir = path.join(__dirname, '../../frontend/public/data');
+const dataDir = path.join(__dirname, '../data');
 
 /**
  * JSON-file driver. Preserves the legacy collection API used across the

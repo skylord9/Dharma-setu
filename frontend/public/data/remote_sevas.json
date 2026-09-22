@@ -11,9 +11,17 @@
     "duration": "90 min",
     "poojaId": 1,
     "isRuralTemple": true,
-    "deliverables": ["Prasad Box", "Sacred Thread (Mauli)", "Bhasma (Ash)", "Geotagged Video"],
-    "panditIds": [102, 204],
-    "imageUrl": ""
+    "deliverables": [
+      "Prasad Box",
+      "Sacred Thread (Mauli)",
+      "Bhasma (Ash)",
+      "Geotagged Video"
+    ],
+    "panditIds": [
+      102,
+      204
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Kashi_Vishwanath_Temple_Banaras.jpg"
   },
   {
     "id": 2,
@@ -27,9 +35,15 @@
     "duration": "60 min",
     "poojaId": 1,
     "isRuralTemple": true,
-    "deliverables": ["Prasad Box", "Sacred Ash", "Geotagged Video"],
-    "panditIds": [208],
-    "imageUrl": ""
+    "deliverables": [
+      "Prasad Box",
+      "Sacred Ash",
+      "Geotagged Video"
+    ],
+    "panditIds": [
+      208
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Somnath_temple_2024-1.jpg"
   },
   {
     "id": 3,
@@ -43,9 +57,17 @@
     "duration": "120 min",
     "poojaId": 2,
     "isRuralTemple": true,
-    "deliverables": ["Homa Bhasma", "Prasad Box", "Sacred Thread", "Rudraksha Bead", "Geotagged Video"],
-    "panditIds": [209],
-    "imageUrl": ""
+    "deliverables": [
+      "Homa Bhasma",
+      "Prasad Box",
+      "Sacred Thread",
+      "Rudraksha Bead",
+      "Geotagged Video"
+    ],
+    "panditIds": [
+      209
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Srisailam_temple_view.jpg"
   },
   {
     "id": 4,
@@ -59,9 +81,17 @@
     "duration": "90 min",
     "poojaId": 7,
     "isRuralTemple": true,
-    "deliverables": ["Navagraha Yantra", "Prasad Box", "Sacred Thread", "Geotagged Video"],
-    "panditIds": [101, 212],
-    "imageUrl": ""
+    "deliverables": [
+      "Navagraha Yantra",
+      "Prasad Box",
+      "Sacred Thread",
+      "Geotagged Video"
+    ],
+    "panditIds": [
+      101,
+      212
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Omkareshwar.jpg"
   },
   {
     "id": 5,
@@ -75,9 +105,17 @@
     "duration": "120 min",
     "poojaId": 1,
     "isRuralTemple": true,
-    "deliverables": ["Prasad Box", "Sacred Thread", "Kedarnath Bhasma", "Holy Water", "Geotagged Video"],
-    "panditIds": [201],
-    "imageUrl": ""
+    "deliverables": [
+      "Prasad Box",
+      "Sacred Thread",
+      "Kedarnath Bhasma",
+      "Holy Water",
+      "Geotagged Video"
+    ],
+    "panditIds": [
+      201
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Kedarnath_Temple_-_October_2022.jpg"
   },
   {
     "id": 6,
@@ -91,9 +129,16 @@
     "duration": "90 min",
     "poojaId": 3,
     "isRuralTemple": true,
-    "deliverables": ["Prasad Box", "Badrinath Tulsi Mala", "Sacred Thread", "Geotagged Video"],
-    "panditIds": [201],
-    "imageUrl": ""
+    "deliverables": [
+      "Prasad Box",
+      "Badrinath Tulsi Mala",
+      "Sacred Thread",
+      "Geotagged Video"
+    ],
+    "panditIds": [
+      201
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Badrinath_Temple,_Uttarakhand.jpg"
   },
   {
     "id": 7,
@@ -107,9 +152,17 @@
     "duration": "90 min",
     "poojaId": 10,
     "isRuralTemple": true,
-    "deliverables": ["Nag Yantra", "Prasad Box", "Sacred Thread", "Geotagged Video"],
-    "panditIds": [208, 203],
-    "imageUrl": ""
+    "deliverables": [
+      "Nag Yantra",
+      "Prasad Box",
+      "Sacred Thread",
+      "Geotagged Video"
+    ],
+    "panditIds": [
+      208,
+      203
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Nageshwar_Jyotirlinga_temple.jpg"
   },
   {
     "id": 8,
@@ -123,9 +176,17 @@
     "duration": "180 min",
     "poojaId": 10,
     "isRuralTemple": true,
-    "deliverables": ["Kaal Sarp Yantra", "Prasad Box", "Sacred Thread", "Bhasma", "Geotagged Video"],
-    "panditIds": [206],
-    "imageUrl": ""
+    "deliverables": [
+      "Kaal Sarp Yantra",
+      "Prasad Box",
+      "Sacred Thread",
+      "Bhasma",
+      "Geotagged Video"
+    ],
+    "panditIds": [
+      206
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Trimbakeshwar_Shiva_Temple,_Trimbak.jpg"
   },
   {
     "id": 9,
@@ -139,9 +200,16 @@
     "duration": "120 min",
     "poojaId": 8,
     "isRuralTemple": true,
-    "deliverables": ["Kamakhya Sindoor", "Prasad Box", "Red Thread", "Geotagged Video"],
-    "panditIds": [207],
-    "imageUrl": ""
+    "deliverables": [
+      "Kamakhya Sindoor",
+      "Prasad Box",
+      "Red Thread",
+      "Geotagged Video"
+    ],
+    "panditIds": [
+      207
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Kamakhya_Temple.jpg"
   },
   {
     "id": 10,
@@ -155,9 +223,16 @@
     "duration": "45 min",
     "poojaId": 3,
     "isRuralTemple": true,
-    "deliverables": ["Mahaprasad Box (Dry)", "Jagannath Sticker", "Sacred Thread", "Geotagged Video"],
-    "panditIds": [210],
-    "imageUrl": ""
+    "deliverables": [
+      "Mahaprasad Box (Dry)",
+      "Jagannath Sticker",
+      "Sacred Thread",
+      "Geotagged Video"
+    ],
+    "panditIds": [
+      210
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Puri_Jagannath_Temple_front_view.jpg"
   },
   {
     "id": 11,
@@ -171,9 +246,17 @@
     "duration": "150 min",
     "poojaId": 1,
     "isRuralTemple": true,
-    "deliverables": ["Prasad Box", "Sacred Thread", "Theertham Water", "Vibhuti", "Geotagged Video"],
-    "panditIds": [205],
-    "imageUrl": ""
+    "deliverables": [
+      "Prasad Box",
+      "Sacred Thread",
+      "Theertham Water",
+      "Vibhuti",
+      "Geotagged Video"
+    ],
+    "panditIds": [
+      205
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Rameswaram_Temple.jpg"
   },
   {
     "id": 12,
@@ -187,8 +270,15 @@
     "duration": "60 min",
     "poojaId": 1,
     "isRuralTemple": true,
-    "deliverables": ["Mahakal Bhasma", "Prasad Box", "Sacred Thread", "Geotagged Video"],
-    "panditIds": [101],
-    "imageUrl": ""
+    "deliverables": [
+      "Mahakal Bhasma",
+      "Prasad Box",
+      "Sacred Thread",
+      "Geotagged Video"
+    ],
+    "panditIds": [
+      101
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Mahakaleshwar_Temple_Ujjain.jpg"
   }
 ]

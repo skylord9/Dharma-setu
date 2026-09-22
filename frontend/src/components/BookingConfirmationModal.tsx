@@ -1,9 +1,10 @@
-﻿import React, { useRef, useMemo } from 'react';
+import React, { useRef, useMemo } from 'react';
 import { I18nContent, Temple, DarshanBookingDetails, PoojaBookingDetails, YatraBookingDetails, Sloka, CustomYatraBookingDetails } from '../types';
 import { Icon } from './Icon';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useToast } from '../contexts/ToastContext';
 import { SLOKA_DATA } from '../constants';
+import { useTTS } from '../hooks/useTTS';
 
 type BookingDetails = DarshanBookingDetails | PoojaBookingDetails | YatraBookingDetails | CustomYatraBookingDetails;
 
@@ -22,6 +23,7 @@ export const BookingConfirmationModal = ({ type, itemName, details, temple, t, o
     const modalRef = useRef<HTMLDivElement>(null);
     useFocusTrap(modalRef);
     const { addToast } = useToast();
+    const { speak } = useTTS();
     
     const deityChant = useMemo<Sloka | null>(() => {
         const deityName = temple?.deity?.toLowerCase();
@@ -39,9 +41,7 @@ export const BookingConfirmationModal = ({ type, itemName, details, temple, t, o
 
     const playChant = () => {
         if (!deityChant) return;
-        const utterance = new SpeechSynthesisUtterance(deityChant.text);
-        utterance.lang = 'hi-IN';
-        window.speechSynthesis.speak(utterance);
+        speak(deityChant.text, { lang: 'hi-IN', rate: 0.8 });
     };
 
     const handleShare = () => {

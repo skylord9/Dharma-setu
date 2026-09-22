@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { I18nContent, Pooja, Temple, Language } from '../types';
 import * as api from '../services/apiService';
 import { useFocusTrap } from '../hooks/useFocusTrap';

@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Post, User, I18nContent } from '../types';
 import { useImageWithFallback } from '../hooks/useImageWithFallback';
 import { PLACEHOLDER_IMAGE_URL } from '../constants';
@@ -83,7 +83,7 @@ export const PostCard = React.memo(({ post, author, currentUser, onToggleLike, o
                     </div>
                 )}
 
-                <p className="text-xs text-stone-400 uppercase mt-2">{timeAgo(post.timestamp)} ago</p>
+                <p className="text-xs text-stone-500 uppercase mt-2">{timeAgo(post.timestamp)} ago</p>
             </footer>
         </div>
     );

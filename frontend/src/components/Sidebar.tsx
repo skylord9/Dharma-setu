@@ -1,270 +1,489 @@
-﻿
-
-
-
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { LanguageSwitcher } from './LanguageSwitcher';
-import { Language, type I18nContent, type User, type View, type IconName, type Temple } from '../types';
+import React, { useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import type { User, I18nContent, View, Language, IconName } from '../types';
 import { Icon } from './Icon';
-import * as api from '../services/apiService';
-import { fuzzySearch } from '../utils/geolocation';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { NotificationBell } from './NotificationBell';
+import { useTheme } from '../contexts/ThemeContext';
 
+import { useModal } from '../contexts/ModalContext';
 
 interface SidebarProps {
     currentLang: Language;
     setLang: (lang: Language) => void;
     t: I18nContent;
-    onLoginClick: () => void;
-    onSetView: (view: View, id?: string | number) => void;
-    onSevaClick: () => void;
-    currentView: View;
     currentUser: User | null;
+    currentView: View;
+    onSetView: (view: any, id?: string | number) => void;
+    onLoginClick: () => void;
+    onSevaClick: () => void;
     logout: () => void;
     isOpen: boolean;
-    setIsOpen: (isOpen: boolean) => void;
+    setIsOpen: (open: boolean) => void;
 }
 
-const NavLink = React.memo(({
-    icon,
-    label,
-    isActive,
-    onClick
-}: {
-    icon: React.ReactNode;
+interface NavItem {
+    id: string;
     label: string;
-    isActive: boolean;
-    onClick: () => void;
-}) => (
-    <button
-        onClick={onClick}
-        aria-current={isActive ? 'page' : undefined}
-        aria-label={label}
-        className={`w-full flex items-center space-x-4 px-5 py-3 rounded-2xl text-base transition-all duration-300 group relative ${isActive
-            ? 'text-primary font-semibold'
-            : 'text-stone-500 hover:text-stone-900 hover:bg-stone-100/50'
-            }`}
-    >
-        {isActive && (
-            <motion.div
-                layoutId="activeNav"
-                className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent rounded-2xl border-l-4 border-primary shadow-[-5px_0_15px_rgba(234,88,12,0.3)]"
-                transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-            />
-        )}
-        <span className={`relative z-10 transition-transform duration-300 group-hover:scale-110 ${isActive ? 'text-primary' : ''}`}>
-            {icon}
-        </span>
-        <span className="relative z-10">{label}</span>
-    </button>
-));
-NavLink.displayName = 'NavLink';
+    icon: IconName;
+    adminOnly?: boolean;
+    isModal?: boolean;
+    modalType?: string;
+}
 
-const SearchInput = ({ t, onSearch }: { t: I18nContent; onSearch: (query: string) => void }) => {
-    const [query, setQuery] = useState('');
-    const [suggestions, setSuggestions] = useState<Temple[]>([]);
-    const [allTemples, setAllTemples] = useState<Temple[]>([]);
-    const [isFocused, setIsFocused] = useState(false);
+const staggerParent = {
+    hidden: {},
+    show: {
+        transition: {
+            staggerChildren: 0.055,
+            delayChildren: 0.1,
+        },
+    },
+};
+
+const navItemVariant = {
+    hidden: { opacity: 0, x: -18 },
+    show: { opacity: 1, x: 0, transition: { type: 'spring' as const, stiffness: 400, damping: 28 } },
+};
+
+const sidebarVariant = {
+    hidden: { x: '-100%', opacity: 0.6 },
+    show: {
+        x: 0,
+        opacity: 1,
+        transition: { type: 'spring' as const, stiffness: 320, damping: 32, mass: 0.8 },
+    },
+    exit: {
+        x: '-100%',
+        opacity: 0,
+        transition: { type: 'spring' as const, stiffness: 400, damping: 38, mass: 0.6 },
+    },
+};
+
+export const Sidebar = ({
+    currentLang,
+    setLang,
+    t,
+    currentUser,
+    currentView,
+    onSetView,
+    onLoginClick,
+    onSevaClick,
+    logout,
+    isOpen,
+    setIsOpen,
+}: SidebarProps) => {
+    const { theme } = useTheme();
+    const { openModal } = useModal();
 
     useEffect(() => {
-        api.getTemples(Language.EN).then(setAllTemples);
-    }, []);
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape' && isOpen) setIsOpen(false);
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [isOpen, setIsOpen]);
 
-    const handleQueryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const newQuery = e.target.value;
-        setQuery(newQuery);
+    const navItems: NavItem[] = [
+        { id: 'home', label: t.navHome, icon: 'home' },
+        { id: 'temples', label: 'Divya Darshan', icon: 'temple' },
+        { id: 'poojas', label: 'Pooja Services', icon: 'diya' },
+        { id: 'divyaMarga', label: 'Remote Seva', icon: 'shield-check' },
+        { id: 'divyaMarga/sadhana', label: 'Daily Sadhana', icon: 'flame' },
+        { id: 'knowledge', label: 'Dharma Gurukul', icon: 'book-open' },
+        { id: 'mart', label: 'Dharma Mart', icon: 'shopping-bag' },
+        { id: 'library', label: 'Vedic Scriptures', icon: 'om' },
+        { id: 'panchang', label: 'Panchang & Muhurat', icon: 'sun', isModal: true, modalType: 'panchang' },
+        { id: 'stateSanctuary', label: 'State Sanctuary', icon: 'map-pin' },
+        { id: 'cosmos', label: 'Cosmic Alignment', icon: 'compass' },
+        { id: 'restorationSanctuary', label: 'Temple Restoration', icon: 'heart-hand' },
+        { id: 'ecoInnovation', label: 'Eco-Dharma Hub', icon: 'leaf', isModal: true, modalType: 'ecoInnovation' },
+        { id: 'meditationZone', label: 'Meditation Zone', icon: 'lotus' },
+        { id: 'chakraSanctuary', label: 'Chakra Sanctuary', icon: 'chakra' },
+        { id: 'satsang', label: 'Satsang Community', icon: 'users-group' },
+        { id: 'yatraPlanner', label: 'Yatra Planner', icon: 'compass' },
+        { id: 'docs', label: 'Docs & Architecture', icon: 'book-open' },
+        { id: 'settings', label: t.navSettings, icon: 'settings' },
+        { id: 'dashboard', label: t.navDashboard, icon: 'layout-dashboard', adminOnly: true },
+    ];
 
-        if (newQuery.length > 2) {
-            const maxDistance = newQuery.length < 5 ? 1 : 2;
-            const results = fuzzySearch(allTemples, newQuery.toLowerCase(), ['name', 'location'], maxDistance);
-            setSuggestions(results.map(r => r.item as Temple).slice(0, 5));
+    const handleNavClick = (item: NavItem) => {
+        if (item.isModal && item.modalType) {
+            openModal(item.modalType as any);
         } else {
-            setSuggestions([]);
+            const route = item.id === 'home' ? '' : item.id;
+            onSetView(route);
         }
+        setIsOpen(false);
     };
 
-    const handleSuggestionClick = (templeName: string) => {
-        setQuery(templeName);
-        setSuggestions([]);
-        onSearch(templeName);
+    const isActive = (id: string) => {
+        if (id === 'home') return currentView === 'home' || currentView === '' as any;
+        return currentView === id;
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (query.trim()) {
-            onSearch(query.trim());
-            setSuggestions([]);
-            (document.activeElement as HTMLElement)?.blur();
-        }
-    };
+    const filteredItems = navItems.filter(item => !item.adminOnly || currentUser?.role === 'admin');
 
     return (
-        <form onSubmit={handleSubmit} className="relative mb-4">
-            <input
-                type="search"
-                value={query}
-                onChange={handleQueryChange}
-                onFocus={() => setIsFocused(true)}
-                onBlur={() => setTimeout(() => setIsFocused(false), 200)}
-                placeholder={t.heroSearchPlaceholder}
-                className="w-full pl-10 pr-4 py-2 rounded-full bg-[rgba(0,0,0,0.2)] text-white border-2 border-[rgba(255,255,255,0.2)] focus:border-primary focus:ring-primary focus:outline-none"
-                autoComplete="off"
-            />
-            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                <Icon name="search" className="w-5 h-5 text-sidebar" />
-            </div>
-            {isFocused && suggestions.length > 0 && (
-                <ul className="absolute z-50 w-full mt-1 bg-white text-stone-800 rounded-md shadow-lg overflow-hidden animate-fade-in">
-                    {suggestions.map(temple => (
-                        <li key={temple.id}>
-                            <button
-                                type="button"
-                                onMouseDown={() => handleSuggestionClick(temple.name)}
-                                className="w-full text-left px-4 py-2 hover:bg-stone-100"
-                            >
-                                {temple.name}
-                            </button>
-                        </li>
-                    ))}
-                </ul>
-            )}
-        </form>
+        <>
+            {/* ── Desktop Sidebar ── always visible on md+ */}
+            <aside
+                role="navigation"
+                aria-label="Main navigation"
+                className="hidden md:flex fixed md:sticky top-0 left-0 z-40 h-screen w-72 text-gray-200 flex-col overflow-hidden sacred-grid-bg"
+                style={{
+                    background: 'linear-gradient(180deg, rgba(10,10,20,0.98), rgba(8,8,16,0.99))',
+                    borderRight: '1px solid rgba(245,158,11,0.06)',
+                    boxShadow: '4px 0 32px rgba(0,0,0,0.5)',
+                }}
+            >
+                <SidebarInner
+                    currentLang={currentLang}
+                    setLang={setLang}
+                    t={t}
+                    currentUser={currentUser}
+                    filteredItems={filteredItems}
+                    isActive={isActive}
+                    handleNavClick={handleNavClick}
+                    onLoginClick={onLoginClick}
+                    onSevaClick={onSevaClick}
+                    logout={logout}
+                    setIsOpen={setIsOpen}
+                    onSetView={onSetView}
+                    animateItems={true}
+                />
+            </aside>
+
+            {/* ── Mobile Sidebar ── slide-in drawer */}
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.aside
+                        role="navigation"
+                        aria-label="Main navigation"
+                        variants={sidebarVariant}
+                        initial="hidden"
+                        animate="show"
+                        exit="exit"
+                        className="md:hidden fixed top-0 left-0 z-40 h-screen w-72 text-gray-200 flex flex-col overflow-hidden sacred-grid-bg"
+                        style={{
+                            background: 'linear-gradient(180deg, rgba(10,10,20,0.98), rgba(8,8,16,0.99))',
+                            borderRight: '1px solid rgba(245,158,11,0.06)',
+                            boxShadow: '4px 0 40px rgba(0,0,0,0.6)',
+                        }}
+                    >
+                        <SidebarInner
+                            currentLang={currentLang}
+                            setLang={setLang}
+                            t={t}
+                            currentUser={currentUser}
+                            filteredItems={filteredItems}
+                            isActive={isActive}
+                            handleNavClick={handleNavClick}
+                            onLoginClick={onLoginClick}
+                            onSevaClick={onSevaClick}
+                            logout={logout}
+                            setIsOpen={setIsOpen}
+                            onSetView={onSetView}
+                            animateItems={true}
+                            showClose
+                        />
+                    </motion.aside>
+                )}
+            </AnimatePresence>
+        </>
     );
 };
 
+/* ─── Shared inner content ─────────────────────────────────────────────── */
 
-export const Sidebar = ({ currentLang, setLang, t, onLoginClick, onSetView, currentView, currentUser, logout, onSevaClick, isOpen, setIsOpen }: SidebarProps) => {
+interface InnerProps {
+    currentLang: Language;
+    setLang: (lang: Language) => void;
+    t: I18nContent;
+    currentUser: User | null;
+    filteredItems: NavItem[];
+    isActive: (id: string) => boolean;
+    handleNavClick: (item: NavItem) => void;
+    onLoginClick: () => void;
+    onSevaClick: () => void;
+    logout: () => void;
+    setIsOpen: (open: boolean) => void;
+    onSetView: (view: string) => void;
+    animateItems?: boolean;
+    showClose?: boolean;
+}
 
-    const handleLinkClick = (view: View, id?: string | number) => {
-        onSetView(view, id);
-        setIsOpen(false); // Close sidebar on navigation
-    };
-
-    const mainNavLinks: { view: View; label: string; icon: IconName }[] = [
-        { view: 'home', label: t.navHome, icon: 'home' },
-        { view: 'chakraSanctuary', label: t.navChakraSanctuary, icon: 'chakra' },
-        { view: 'temples', label: t.navTemples, icon: 'temple' },
-        { view: 'stateSanctuary', label: 'Local Sanctuary', icon: 'map-pin' },
-        { view: 'events', label: t.navEvents, icon: 'users-group' },
-        { view: 'poojas', label: t.navPoojaServices, icon: 'bell' },
-        { view: 'yatraPlanner', label: t.navYatras, icon: 'compass' },
-        { view: 'knowledge', label: t.navKnowledge, icon: 'book-open' },
-        { view: 'chantingZone', label: t.navChantingZone, icon: 'om' },
-        { view: 'restorationSanctuary', label: 'Dharma Uddhar', icon: 'heart-hand' },
-        { view: 'divyaMarga', label: 'Divya Marga', icon: 'video' },
-        { view: 'satsang', label: t.navSatsang, icon: 'users' },
-    ];
-
+const SidebarInner = ({
+    currentLang, setLang, t, currentUser, filteredItems,
+    isActive, handleNavClick, onLoginClick, onSevaClick,
+    logout, setIsOpen, onSetView, animateItems, showClose,
+}: InnerProps) => {
     return (
-        <aside role="navigation" aria-label="Main navigation" className={`fixed inset-y-0 left-0 z-40 w-72 bg-paper/95 backdrop-blur-2xl border-r border-stone-200/50 flex flex-col p-6 h-full overflow-y-auto transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] md:relative md:translate-x-0 shadow-[10px_0_30px_-15px_rgba(0,0,0,0.1)] ${isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'}`}>
-            <div className="flex items-center justify-between mb-8 relative">
-                {/* Subtle cosmic glow behind logo */}
-                <div className="absolute top-1/2 left-4 -translate-y-1/2 w-16 h-16 bg-primary/20 blur-xl rounded-full pointer-events-none"></div>
-                <button onClick={() => handleLinkClick('home')} className="flex items-center space-x-3 text-left group relative z-10">
-                    <div className="p-2 bg-gradient-to-br from-primary/10 to-transparent rounded-xl group-hover:from-primary/20 group-hover:scale-110 transition-all duration-300 shadow-inner">
-                        <Icon name="cosmic-logo" className="h-8 w-8 text-primary group-hover:animate-slow-spin" />
-                    </div>
-                    <span className="text-2xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary drop-shadow-sm tracking-tight">{t.heroTitle}</span>
-                </button>
-                <button onClick={() => setIsOpen(false)} className="md:hidden p-2 text-stone-400 hover:text-stone-900" aria-label="Close menu">
-                    <Icon name="x" className="w-6 h-6" />
-                </button>
+        <>
+            {/* Logo Area */}
+            <div className="p-6 flex items-center gap-3 flex-shrink-0" style={{ borderBottom: '1px solid rgba(245,158,11,0.06)' }}>
+                <motion.div
+                    className="relative w-10 h-10 rounded-xl overflow-hidden flex-shrink-0"
+                    whileHover={{ scale: 1.08, rotate: 3 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                    style={{
+                        boxShadow: '0 0 20px rgba(245,158,11,0.25), 0 0 0 1px rgba(245,158,11,0.15)',
+                    }}
+                >
+                    <img src="/logo-premium.jpg" alt="" className="w-full h-full object-cover" />
+                    {/* Flame shimmer overlay */}
+                    <motion.div
+                        className="absolute inset-0 bg-gradient-to-br from-amber-400/20 to-transparent"
+                        animate={{ opacity: [0.3, 0.7, 0.3] }}
+                        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                    />
+                </motion.div>
+
+                <div className="min-w-0 flex-1">
+                    <h1 className="text-sm font-bold tracking-tight leading-tight"
+                        style={{
+                            fontFamily: "'Orbitron', 'Inter', sans-serif",
+                            background: 'linear-gradient(135deg, #fef3c7, #fbbf24, #d97706)',
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent',
+                        }}
+                    >
+                        {t.heroTitle}
+                    </h1>
+                    <p className="text-[10px] text-stone-600 uppercase tracking-[0.25em] truncate mt-0.5" style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>Bridge to Dharma</p>
+                </div>
+
+                {showClose && (
+                    <motion.button
+                        onClick={() => setIsOpen(false)}
+                        className="p-2 text-stone-500 hover:text-white rounded-lg hover:bg-white/5 transition-colors flex-shrink-0"
+                        whileTap={{ scale: 0.88, rotate: 90 }}
+                        transition={{ type: 'spring', stiffness: 500, damping: 25 }}
+                        aria-label="Close sidebar"
+                    >
+                        <Icon name="x" className="w-5 h-5" />
+                    </motion.button>
+                )}
             </div>
 
-            <SearchInput t={t} onSearch={(query) => handleLinkClick('search', query)} />
-
-            <nav className="flex-grow space-y-1 mt-6">
-                {mainNavLinks.map(link => (
-                    <NavLink
-                        key={link.view}
-                        onClick={() => handleLinkClick(link.view)}
-                        isActive={currentView === link.view}
-                        label={link.label}
-                        icon={<Icon name={link.icon} className="w-6 h-6" />}
-                    />
-                ))}
-
-                <NavLink
-                    key="seva"
-                    onClick={() => {
-                        onSevaClick();
-                        setIsOpen(false);
-                    }}
-                    isActive={false} // Seva is an action, not a view
-                    label={t.navSeva}
-                    icon={<Icon name="heart-hand" className="w-6 h-6" />}
-                />
-
-                {currentUser?.role === 'admin' && (
-                    <NavLink
-                        onClick={() => handleLinkClick('dashboard')}
-                        isActive={currentView === 'dashboard'}
-                        label={t.navDashboard}
-                        icon={<Icon name="clipboard-list" className="w-6 h-6" />}
-                    />
-                )}
-                {currentUser && (
-                    <NavLink
-                        onClick={() => handleLinkClick('savedInsights')}
-                        isActive={currentView === 'savedInsights'}
-                        label="Saved Insights"
-                        icon={<Icon name="heart" className="w-6 h-6" />}
-                    />
-                )}
+            {/* Navigation */}
+            <nav className="flex-1 overflow-y-auto py-3 px-3 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+                <motion.div
+                    className="space-y-0.5"
+                    variants={staggerParent}
+                    initial="hidden"
+                    animate="show"
+                >
+                    {filteredItems.map((item) => {
+                        const active = isActive(item.id);
+                        return (
+                            <motion.div key={item.id} variants={navItemVariant}>
+                                <NavButton
+                                    item={item}
+                                    active={active}
+                                    onClick={() => handleNavClick(item)}
+                                />
+                            </motion.div>
+                        );
+                    })}
+                </motion.div>
             </nav>
 
-            <div className="mt-auto flex-shrink-0 space-y-4 pt-6 border-t border-stone-100">
-                <div className="flex items-center justify-between">
+            {/* Bottom Section */}
+            <motion.div
+                className="flex-shrink-0 p-4 space-y-3"
+                style={{ borderTop: '1px solid rgba(245,158,11,0.06)' }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35, duration: 0.4 }}
+            >
+                {/* Seva Button */}
+                <motion.button
+                    onClick={onSevaClick}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold relative overflow-hidden"
+                    style={{
+                        background: 'linear-gradient(135deg, rgba(200,89,10,0.15), rgba(212,168,83,0.1))',
+                        border: '1px solid rgba(200,89,10,0.25)',
+                        color: 'rgb(251 191 36)',
+                    }}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                >
+                    {/* Shimmer sweep */}
+                    <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 pointer-events-none"
+                        animate={{ x: ['-150%', '250%'] }}
+                        transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 1.5, ease: 'easeInOut' }}
+                    />
+                    <Icon name="heart-hand" className="w-4 h-4 relative z-10" />
+                    <span className="relative z-10">{t.navSeva}</span>
+                </motion.button>
+
+                {/* Language & Notifications */}
+                <div className="flex items-center justify-between px-1">
                     <LanguageSwitcher currentLang={currentLang} setLang={setLang} />
                     {currentUser && <NotificationBell />}
                 </div>
-                {currentUser ? (
-                    <div className="space-y-3">
-                        <button
-                            onClick={() => {
-                                onSetView('home'); // or just open user modal directly, but the logic flows through App
-                                // we will just open user setting, wait, in App 'settings' is user profile
-                                handleLinkClick('settings');
+
+                {/* User Section */}
+                <AnimatePresence mode="wait">
+                    {currentUser ? (
+                        <motion.div
+                            key="user"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+                            className="rounded-xl p-3"
+                            style={{
+                                background: 'rgba(255,255,255,0.03)',
+                                border: '1px solid rgba(255,255,255,0.05)',
                             }}
-                            className={`w-full flex items-center gap-3 text-left p-3 rounded-2xl transition-all ${currentView === 'settings' ? 'bg-primary/5 border border-primary/10' : 'hover:bg-stone-100/50'}`}
                         >
-                            <div className="relative">
-                                <img
-                                    src={currentUser.avatarUrl || `https://ui-avatars.com/api/?name=${currentUser.name}&background=random`}
-                                    alt="Profile"
-                                    className="w-10 h-10 rounded-full border-2 border-primary flex-shrink-0 object-cover"
+                            <div className="flex items-center gap-3 mb-3">
+                                <motion.img
+                                    src={currentUser.avatarUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=random`}
+                                    alt={currentUser.name}
+                                    className="w-9 h-9 rounded-full object-cover flex-shrink-0"
+                                    style={{ border: '2px solid rgba(200,89,10,0.4)' }}
+                                    whileHover={{ scale: 1.08 }}
+                                    transition={{ type: 'spring', stiffness: 400 }}
                                 />
-                                <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
-                            </div>
-                            <div className="overflow-hidden flex-1">
-                                <p className="font-semibold text-sm truncate text-ink">{currentUser.name}</p>
-                                <div className="flex items-center gap-2 text-xs text-stone-500 mt-0.5">
-                                    <span className="flex items-center gap-1"><Icon name="star" className="w-3 h-3 text-amber-500" /> Lvl {currentUser.level || 1}</span>
-                                    <span className="flex items-center gap-1"><Icon name="flame" className="w-3 h-3 text-orange-500" /> {currentUser.currentStreak || 0}</span>
+                                <div className="min-w-0 flex-1">
+                                    <p className="text-sm font-semibold text-white truncate">{currentUser.name}</p>
+                                    <p className="text-[11px] text-stone-500 truncate">{currentUser.email}</p>
                                 </div>
                             </div>
-                        </button>
-                        <button
-                            onClick={() => {
-                                logout();
-                                setIsOpen(false);
+                            <div className="flex gap-2">
+                                <motion.button
+                                    onClick={() => { onSetView('settings'); setIsOpen(false); }}
+                                    className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs text-stone-400 hover:text-white rounded-lg transition-colors"
+                                    style={{ background: 'rgba(255,255,255,0.03)' }}
+                                    whileHover={{ scale: 1.03, background: 'rgba(255,255,255,0.07)' }}
+                                    whileTap={{ scale: 0.96 }}
+                                >
+                                    <Icon name="settings" className="w-3.5 h-3.5" />
+                                    <span>{t.navSettings}</span>
+                                </motion.button>
+                                <motion.button
+                                    onClick={logout}
+                                    className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs text-red-400 hover:text-red-300 rounded-lg transition-colors"
+                                    style={{ background: 'rgba(255,255,255,0.03)' }}
+                                    whileHover={{ scale: 1.03, background: 'rgba(239,68,68,0.08)' }}
+                                    whileTap={{ scale: 0.96 }}
+                                >
+                                    <Icon name="log-out" className="w-3.5 h-3.5" />
+                                    <span>{t.logout}</span>
+                                </motion.button>
+                            </div>
+                        </motion.div>
+                    ) : (
+                        <motion.button
+                            key="login"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            onClick={onLoginClick}
+                            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold text-white relative overflow-hidden"
+                            style={{
+                                background: 'rgba(255,255,255,0.05)',
+                                border: '1px solid rgba(255,255,255,0.08)',
                             }}
-                            className="w-full bg-stone-100 text-stone-600 font-medium px-4 py-2.5 rounded-xl text-sm hover:bg-red-50 hover:text-red-600 transition-all border border-transparent hover:border-red-100"
+                            whileHover={{ scale: 1.02, borderColor: 'rgba(200,89,10,0.5)' }}
+                            whileTap={{ scale: 0.97 }}
+                            transition={{ type: 'spring', stiffness: 400, damping: 22 }}
                         >
-                            {t.logout}
-                        </button>
-                    </div>
-                ) : (
-                    <div className="flex flex-col space-y-3">
-                        <button onClick={() => { onLoginClick(); setIsOpen(false); }} className="w-full bg-gradient-to-r from-primary to-secondary text-white font-bold px-4 py-3 rounded-xl text-sm hover:shadow-[0_0_15px_rgba(234,88,12,0.4)] hover:scale-[1.02] transition-all duration-300 shadow-sm relative overflow-hidden group">
-                            <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer-sweep_2s_infinite]"></div>
-                            <span className="relative z-10">{t.login}</span>
-                        </button>
-                        <button onClick={() => { onLoginClick(); setIsOpen(false); }} className="w-full bg-white/50 backdrop-blur-sm text-stone-700 font-bold px-4 py-3 rounded-xl text-sm border border-stone-200 hover:bg-white hover:shadow-md hover:scale-[1.02] transition-all duration-300">{t.signup}</button>
-                    </div>
+                            <Icon name="user-circle" className="w-4 h-4" />
+                            <span>{t.login}</span>
+                        </motion.button>
+                    )}
+                </AnimatePresence>
+            </motion.div>
+        </>
+    );
+};
+
+/* ─── Individual Nav Button ─────────────────────────────────────────────── */
+
+const NavButton = ({
+    item,
+    active,
+    onClick,
+}: { item: NavItem; active: boolean; onClick: () => void }) => {
+    return (
+        <motion.button
+            onClick={onClick}
+            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium relative overflow-hidden group"
+            style={{
+                background: active ? 'rgba(245,158,11,0.06)' : 'transparent',
+                color: active ? 'rgb(251 191 36)' : 'rgb(156 148 139)',
+                border: active ? '1px solid rgba(245,158,11,0.1)' : '1px solid transparent',
+            }}
+            whileHover={active ? {} : { x: 3 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+            aria-current={active ? 'page' : undefined}
+        >
+            {/* Hover fill */}
+            {!active && (
+                <motion.div
+                    className="absolute inset-0 rounded-xl bg-white/[0.03] pointer-events-none"
+                    initial={{ opacity: 0 }}
+                    whileHover={{ opacity: 1 }}
+                    transition={{ duration: 0.15 }}
+                />
+            )}
+
+            {/* Active left accent bar */}
+            <AnimatePresence>
+                {active && (
+                    <motion.div
+                        layoutId="sidebar-active-bar"
+                        className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-r-full"
+                        style={{
+                            height: '55%',
+                            background: 'linear-gradient(180deg, #fbbf24, #8b5cf6)',
+                            boxShadow: '0 0 12px rgba(245,158,11,0.5), 0 0 4px rgba(139,92,246,0.3)',
+                        }}
+                        initial={{ scaleY: 0, opacity: 0 }}
+                        animate={{ scaleY: 1, opacity: 1 }}
+                        exit={{ scaleY: 0, opacity: 0 }}
+                        transition={{ type: 'spring', stiffness: 500, damping: 28 }}
+                    />
                 )}
-            </div>
-        </aside>
+            </AnimatePresence>
+
+            {/* Shimmer for active items */}
+            {active && (
+                <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-400/5 to-transparent pointer-events-none"
+                    animate={{ x: ['-100%', '200%'] }}
+                    transition={{ duration: 3, repeat: Infinity, repeatDelay: 2, ease: 'easeInOut' }}
+                />
+            )}
+
+            <motion.div
+                animate={{
+                    scale: active ? 1.12 : 1,
+                    color: active ? 'rgb(251 191 36)' : 'rgb(120 113 108)',
+                }}
+                transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+                className="flex-shrink-0"
+            >
+                <Icon
+                    name={item.icon}
+                    className="w-[18px] h-[18px]"
+                />
+            </motion.div>
+
+            <span className="truncate relative z-10">{item.label}</span>
+
+            {item.adminOnly && (
+                <span className="ml-auto text-[9px] bg-amber-500/15 text-amber-400 px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                    Admin
+                </span>
+            )}
+        </motion.button>
     );
 };

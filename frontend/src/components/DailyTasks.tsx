@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { DailyTask, I18nContent, TaskType } from '../types';
 import { useModal } from '../contexts/ModalContext';
 import { useToast } from '../contexts/ToastContext';
@@ -52,7 +52,7 @@ export const DailyTasks = ({ tasks, onToggleTask, t }: DailyTasksProps) => {
                     } disabled:cursor-not-allowed`}
                 >
                     <div className="flex-shrink-0 mr-3">
-                        {task.isCompleted ? <Icon name="check-circle" className="w-7 h-7 text-green-500" /> : <Icon name="circle" className="w-7 h-7 text-stone-400" />}
+                        {task.isCompleted ? <Icon name="check-circle" className="w-7 h-7 text-green-500" /> : <Icon name="circle" className="w-7 h-7 text-stone-500" />}
                     </div>
                     <div className="flex-grow flex items-center gap-3">
                          {taskConfig[task.type].icon}

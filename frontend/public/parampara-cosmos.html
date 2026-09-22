@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanatana Dharma Parampara Cosmos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep: #03030c;
+  --gold: #DAA520;
+  --ms: #f4e4c1;
+  --glass: rgba(10, 10, 30, 0.75);
+  --glass-border: rgba(218, 165, 32, 0.25);
+  --text: #e8dcc8;
+  --text-dim: #8a8a9a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--deep);
+  color: var(--text);
+  font-family: 'Cinzel', serif;
+  overflow: hidden;
+  width: 100vw; height: 100vh;
+}
+canvas { display: block; }
+#three-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+
+/* Loading Screen */
+#loading-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: radial-gradient(ellipse at center, #0a0a1a 0%, #03030c 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 1s ease;
+}
+#loading-screen.fade-out { opacity: 0; pointer-events: none; }
+#loading-om {
+  font-size: 96px; color: var(--gold);
+  font-family: 'Noto Serif Devanagari', serif;
+  animation: pulse-om 2s ease-in-out infinite;
+  text-shadow: 0 0 40px rgba(218,165,32,0.5);
+}
+@keyframes pulse-om {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+#loading-title {
+  font-size: 22px; color: var(--gold); margin-top: 24px;
+  letter-spacing: 6px; text-transform: uppercase;
+}
+#loading-sub {
+  font-size: 13px; color: var(--text-dim); margin-top: 10px;
+  font-family: 'Noto Serif Devanagari', serif;
+}
+#progress-bar {
+  width: 240px; height: 3px; background: rgba(218,165,32,0.15);
+  margin-top: 32px; border-radius: 2px; overflow: hidden;
+}
+#progress-fill {
+  width: 0%; height: 100%; background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+/* Header */
+#header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  text-align: center; padding: 14px 20px 10px;
+  background: linear-gradient(to bottom, rgba(3,3,12,0.9), transparent);
+  pointer-events: none;
+}
+#header-om {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 28px; color: var(--gold); display: inline-block;
+  animation: spin-om 12s linear infinite;
+  text-shadow: 0 0 15px rgba(218,165,32,0.4);
+}
+@keyframes spin-om { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+#header h1 {
+  font-size: 16px; color: var(--gold); letter-spacing: 5px;
+  text-transform: uppercase; margin-top: 2px;
+}
+#header p {
+  font-size: 10px; color: var(--text-dim); letter-spacing: 3px; margin-top: 2px;
+}
+
+/* Glass Panel Mixin */
+.glass-panel {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 14px;
+  pointer-events: auto;
+}
+
+/* Stats Panel */
+#stats-panel {
+  position: fixed; top: 80px; left: 16px; z-index: 100;
+  min-width: 150px;
+}
+.stat-row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 11px; }
+.stat-label { color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; }
+.stat-value { color: var(--gold); font-weight: 700; }
+
+/* Legend */
+#legend-panel {
+  position: fixed; bottom: 80px; left: 16px; z-index: 100;
+  max-height: 340px; overflow-y: auto;
+}
+#legend-panel h3 {
+  font-size: 11px; color: var(--gold); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; padding: 3px 0; cursor: pointer;
+  transition: opacity 0.3s;
+}
+.legend-item:hover { opacity: 1 !important; }
+.legend-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  flex-shrink: 0; box-shadow: 0 0 6px currentColor;
+}
+.legend-item span { color: var(--text); }
+
+/* Search */
+#search-panel {
+  position: fixed; top: 80px; right: 16px; z-index: 100; width: 220px;
+}
+#search-input {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--glass-border);
+  background: rgba(0,0,0,0.4); color: var(--text); border-radius: 6px;
+  font-family: 'Cinzel', serif; font-size: 12px; outline: none;
+}
+#search-input::placeholder { color: var(--text-dim); }
+#search-results {
+  max-height: 240px; overflow-y: auto; margin-top: 6px;
+}
+.search-item {
+  padding: 6px 8px; cursor: pointer; font-size: 11px;
+  border-bottom: 1px solid rgba(218,165,32,0.08);
+  transition: background 0.2s;
+}
+.search-item:hover { background: rgba(218,165,32,0.12); }
+.search-item .skt { font-family: 'Noto Serif Devanagari', serif; color: var(--text-dim); font-size: 10px; }
+
+/* Filter Panel */
+#filter-panel {
+  position: fixed; top: 170px; right: 16px; z-index: 100; width: 220px;
+}
+#filter-panel label {
+  font-size: 10px; color: var(--text-dim); letter-spacing: 1px;
+  text-transform: uppercase; display: block; margin-bottom: 4px; margin-top: 8px;
+}
+#filter-panel select {
+  width: 100%; padding: 6px 8px; border: 1px solid var(--glass-border);
+  background: rgba(0,0,0,0.5); color: var(--text); border-radius: 6px;
+  font-family: 'Cinzel', serif; font-size: 11px; outline: none;
+}
+
+/* Nav Buttons */
+#nav-bar {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+  z-index: 100; display: flex; gap: 6px;
+}
+.nav-btn {
+  padding: 8px 16px; font-family: 'Cinzel', serif; font-size: 11px;
+  border: 1px solid var(--glass-border); background: var(--glass);
+  color: var(--text); border-radius: 20px; cursor: pointer;
+  transition: all 0.3s; letter-spacing: 1px;
+  backdrop-filter: blur(10px);
+}
+.nav-btn:hover, .nav-btn.active {
+  background: rgba(218,165,32,0.2); border-color: var(--gold); color: var(--gold);
+}
+
+/* Timeline Bar */
+#timeline-bar {
+  position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%);
+  z-index: 100; display: flex; gap: 2px; align-items: center;
+}
+.timeline-era {
+  padding: 3px 10px; font-size: 9px; color: var(--text-dim);
+  border-radius: 10px; letter-spacing: 1px;
+  background: rgba(10,10,30,0.5); border: 1px solid rgba(218,165,32,0.1);
+}
+
+/* Tooltip */
+#tooltip {
+  position: fixed; z-index: 200; pointer-events: none;
+  padding: 8px 14px; border-radius: 8px;
+  background: rgba(5,5,20,0.92); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px); display: none;
+  max-width: 250px;
+}
+#tooltip .tt-name { font-size: 13px; color: var(--gold); }
+#tooltip .tt-skt { font-family: 'Noto Serif Devanagari', serif; font-size: 11px; color: var(--text-dim); }
+#tooltip .tt-desc { font-size: 10px; color: var(--text); margin-top: 4px; }
+
+/* Detail Modal */
+#detail-modal {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(3,3,12,0.85);
+  display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(6px);
+}
+#detail-modal.show { display: flex; }
+#modal-content {
+  background: linear-gradient(135deg, rgba(10,10,30,0.95), rgba(3,3,12,0.98));
+  border: 1px solid var(--glass-border); border-radius: 16px;
+  padding: 32px; max-width: 520px; width: 90%;
+  max-height: 80vh; overflow-y: auto;
+  position: relative;
+}
+#modal-close {
+  position: absolute; top: 12px; right: 16px;
+  background: none; border: none; color: var(--gold);
+  font-size: 22px; cursor: pointer;
+}
+#modal-content h2 { color: var(--gold); font-size: 22px; margin-bottom: 2px; }
+#modal-content .modal-skt {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 16px; color: var(--text-dim); margin-bottom: 10px;
+}
+.modal-badge {
+  display: inline-block; padding: 3px 12px; border-radius: 12px;
+  font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.modal-section { margin-top: 14px; }
+.modal-section h4 {
+  font-size: 11px; color: var(--gold); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.modal-section p, .modal-section li {
+  font-size: 12px; color: var(--text); line-height: 1.6;
+}
+.modal-section ul { list-style: none; padding: 0; }
+.modal-section li::before { content: "• "; color: var(--gold); }
+.modal-disciple {
+  cursor: pointer; color: #90CAF9; text-decoration: underline;
+}
+.modal-disciple:hover { color: var(--gold); }
+
+/* Lineage Browser */
+#lineage-panel {
+  position: fixed; top: 80px; left: 16px; z-index: 100;
+  width: 220px; max-height: calc(100vh - 200px);
+  overflow-y: auto; display: none;
+}
+#lineage-panel.show { display: block; }
+#lineage-panel h3 {
+  font-size: 11px; color: var(--gold); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.lineage-group { margin-bottom: 10px; }
+.lineage-group-title {
+  font-size: 10px; color: var(--text-dim); cursor: pointer;
+  letter-spacing: 1px; text-transform: uppercase; padding: 4px 0;
+}
+.lineage-group-items { padding-left: 10px; display: none; }
+.lineage-group.open .lineage-group-items { display: block; }
+.lineage-guru {
+  font-size: 11px; padding: 2px 0; cursor: pointer;
+  transition: color 0.2s;
+}
+.lineage-guru:hover { color: var(--gold); }
+
+/* Toggle buttons */
+#toggle-lineage {
+  position: fixed; top: 80px; left: 16px; z-index: 101;
+  display: none;
+}
+.toggle-btn {
+  padding: 6px 12px; font-family: 'Cinzel', serif; font-size: 10px;
+  border: 1px solid var(--glass-border); background: var(--glass);
+  color: var(--text); border-radius: 6px; cursor: pointer;
+  backdrop-filter: blur(10px); letter-spacing: 1px;
+}
+
+/* Sanskrit Particles */
+.skt-particle {
+  position: fixed; z-index: 50; pointer-events: none;
+  font-family: 'Noto Serif Devanagari', serif;
+  color: rgba(218,165,32,0.08); font-size: 24px;
+  animation: float-up linear forwards;
+}
+@keyframes float-up {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(30deg); opacity: 0; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(218,165,32,0.3); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div id="loading-om">ॐ</div>
+  <div id="loading-title">Sanatana Dharma</div>
+  <div id="loading-sub">परम्परा विश्वदर्शनम् — Parampara Cosmos</div>
+  <div id="progress-bar"><div id="progress-fill"></div></div>
+</div>
+
+<!-- Header -->
+<div id="header">
+  <div id="header-om">ॐ</div>
+  <h1>Sanatana Dharma Parampara Cosmos</h1>
+  <p>The Eternal Lineages of Wisdom</p>
+</div>
+
+<!-- Three.js Canvas -->
+<canvas id="three-canvas"></canvas>
+
+<!-- Stats Panel -->
+<div id="stats-panel" class="glass-panel">
+  <div class="stat-row"><span class="stat-label">Gurus</span><span class="stat-value" id="stat-gurus">0</span></div>
+  <div class="stat-row"><span class="stat-label">Sampradayas</span><span class="stat-value" id="stat-samp">0</span></div>
+  <div class="stat-row"><span class="stat-label">Links</span><span class="stat-value" id="stat-links">0</span></div>
+</div>
+
+<!-- Legend -->
+<div id="legend-panel" class="glass-panel">
+  <h3>Sampradayas</h3>
+  <div id="legend-items"></div>
+</div>
+
+<!-- Search -->
+<div id="search-panel" class="glass-panel">
+  <input type="text" id="search-input" placeholder="Search gurus...">
+  <div id="search-results"></div>
+</div>
+
+<!-- Filter -->
+<div id="filter-panel" class="glass-panel">
+  <label>Sampradaya</label>
+  <select id="filter-samp"><option value="all">All Sampradayas</option></select>
+  <label>Era</label>
+  <select id="filter-era"><option value="all">All Eras</option></select>
+</div>
+
+<!-- Nav Bar -->
+<div id="nav-bar">
+  <button class="nav-btn active" data-mode="cosmos">Cosmos View</button>
+  <button class="nav-btn" data-mode="zones">Sectarian Zones</button>
+  <button class="nav-btn" data-mode="timeline">Timeline Flow</button>
+  <button class="nav-btn" data-mode="tree">Lineage Tree</button>
+</div>
+
+<!-- Timeline Bar -->
+<div id="timeline-bar">
+  <div class="timeline-era">Primordial</div>
+  <div class="timeline-era">Vedic</div>
+  <div class="timeline-era">Classical</div>
+  <div class="timeline-era">Medieval</div>
+  <div class="timeline-era">Modern</div>
+</div>
+
+<!-- Tooltip -->
+<div id="tooltip">
+  <div class="tt-name"></div>
+  <div class="tt-skt"></div>
+  <div class="tt-desc"></div>
+</div>
+
+<!-- Detail Modal -->
+<div id="detail-modal">
+  <div id="modal-content">
+    <button id="modal-close">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Lineage Panel -->
+<div id="lineage-panel" class="glass-panel">
+  <h3>Lineage Browser</h3>
+  <div id="lineage-tree-container"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>
+// ====================== GURU DATABASE ======================
+const SAMPRADAYAS = {
+  other:           { col: 0x8A9BAA, angle: 0,   label: 'Primordial / Other' },
+  shaiva:          { col: 0xFF5722, angle: 36,   label: 'Shaiva Siddhanta' },
+  kashmir:         { col: 0xE91E63, angle: 72,   label: 'Kashmir Shaivism' },
+  nath:            { col: 0x9C27B0, angle: 108,  label: 'Nath Sampradaya' },
+  advaita:         { col: 0xFFD700, angle: 144,  label: 'Advaita Vedanta' },
+  vishishtadvaita: { col: 0x4CAF50, angle: 180,  label: 'Vishishtadvaita' },
+  dvaita:          { col: 0x2196F3, angle: 216,  label: 'Dvaita Vedanta' },
+  bhakti:          { col: 0xF44336, angle: 252,  label: 'Bhakti Movement' },
+  gaudiya:         { col: 0xFF9800, angle: 288,  label: 'Gaudiya Vaishnavism' },
+  shakta:          { col: 0xCDDC39, angle: 324,  label: 'Shakta Tradition' }
+};
+
+const GURUS = [
+  // TIER 0 — Primordial
+  { id: 'brahma', name: 'Brahma', skt: 'ब्रह्मा', samp: 'other', era: 'Primordial', tier: 0,
+    period: 'Timeless', place: 'Satyaloka', guru: null,
+    disciples: ['shiva','vishnu','saraswati'],
+    works: ['Creation of the Vedas'], phi: 'The Creator, first of the Trimurti, who manifested the Vedas and initiated the chain of knowledge transmission.',
+    mathas: [] },
+
+  // TIER 1
+  { id: 'shiva', name: 'Shiva', skt: 'शिव', samp: 'shaiva', era: 'Primordial', tier: 1,
+    period: 'Timeless', place: 'Kailasa', guru: 'brahma',
+    disciples: ['nandi','dakshinamurthy','matsyendranath','vasugupta','tirumular'],
+    works: ['Shiva Sutras','Vijnana Bhairava Tantra'],
+    phi: 'Adiyogi, the first Yogi and supreme guru. The Destroyer and Transformer who is also Dakshinamurthy — the south-facing silent teacher.',
+    mathas: [] },
+  { id: 'vishnu', name: 'Vishnu', skt: 'विष्णु', samp: 'vishishtadvaita', era: 'Primordial', tier: 1,
+    period: 'Timeless', place: 'Vaikuntha', guru: 'brahma',
+    disciples: ['narada','vishvaksena'],
+    works: ['Vishnu Sahasranama'],
+    phi: 'The Preserver, who incarnates to restore Dharma. Source of the Sri Vaishnava parampara.',
+    mathas: [] },
+  { id: 'saraswati', name: 'Saraswati', skt: 'सरस्वती', samp: 'other', era: 'Primordial', tier: 1,
+    period: 'Timeless', place: 'Satyaloka', guru: 'brahma',
+    disciples: [],
+    works: ['Patroness of Vedas, Arts and Learning'],
+    phi: 'Goddess of knowledge, music, and all creative arts. The flowing one who inspires all learning.',
+    mathas: [] },
+
+  // TIER 2
+  { id: 'nandi', name: 'Nandi', skt: 'नन्दी', samp: 'shaiva', era: 'Primordial', tier: 2,
+    period: 'Timeless', place: 'Kailasa', guru: 'shiva',
+    disciples: ['tirumular'],
+    works: ['Nandikeshvara Kashika'],
+    phi: 'The eternal gatekeeper and foremost devotee of Shiva, who transmitted Shaiva wisdom to the Siddha lineage.',
+    mathas: [] },
+  { id: 'dakshinamurthy', name: 'Dakshinamurthy', skt: 'दक्षिणामूर्ति', samp: 'advaita', era: 'Primordial', tier: 2,
+    period: 'Timeless', place: 'Kailasa', guru: 'shiva',
+    disciples: [],
+    works: ['Silent Teaching — Chin Mudra'],
+    phi: 'Shiva as the supreme guru who teaches through silence. Patron deity of the Advaita tradition and the Shankaracharya mathas.',
+    mathas: [] },
+  { id: 'narada', name: 'Narada', skt: 'नारद', samp: 'bhakti', era: 'Primordial', tier: 2,
+    period: 'Timeless', place: 'Wandering', guru: 'vishnu',
+    disciples: ['vyasa','valmiki'],
+    works: ['Narada Bhakti Sutras','Narada Smriti'],
+    phi: 'The divine sage and celestial musician who wanders the three worlds spreading devotion (bhakti) and divine stories.',
+    mathas: [] },
+  { id: 'vishvaksena', name: 'Vishvaksena', skt: 'विश्वक्सेन', samp: 'vishishtadvaita', era: 'Primordial', tier: 2,
+    period: 'Timeless', place: 'Vaikuntha', guru: 'vishnu',
+    disciples: ['nammalvar'],
+    works: ['Commander of Vishnu\'s hosts'],
+    phi: 'The divine commander and seneschal of Vishnu, through whom the Sri Vaishnava parampara descends.',
+    mathas: [] },
+  { id: 'matsyendranath', name: 'Matsyendranath', skt: 'मत्स्येन्द्रनाथ', samp: 'nath', era: 'Vedic', tier: 2,
+    period: 'c. 9th century', place: 'Assam / Nepal', guru: 'shiva',
+    disciples: ['gorakshanath'],
+    works: ['Kaulajnananirnaya','Matsyendra Samhita'],
+    phi: 'The fish-lord, who overheard Shiva teaching Parvati the secrets of Yoga while in the belly of a fish. Founder of the Nath tradition.',
+    mathas: [] },
+  { id: 'vasugupta', name: 'Vasugupta', skt: 'वसुगुप्त', samp: 'kashmir', era: 'Classical', tier: 2,
+    period: 'c. 860–925 CE', place: 'Kashmir', guru: 'shiva',
+    disciples: ['somananda'],
+    works: ['Shiva Sutras','Spanda Karikas'],
+    phi: 'Received the Shiva Sutras inscribed on a rock in a dream revelation from Shiva himself. Founder of Kashmir Shaivism\'s Spanda school.',
+    mathas: [] },
+  { id: 'valmiki', name: 'Valmiki', skt: 'वाल्मीकि', samp: 'bhakti', era: 'Vedic', tier: 3,
+    period: 'Treta Yuga', place: 'North India', guru: 'narada',
+    disciples: [],
+    works: ['Ramayana','Yoga Vasistha'],
+    phi: 'The Adikavi (first poet), who composed the Ramayana in 24,000 verses after receiving wisdom from Narada.',
+    mathas: [] },
+
+  // TIER 3
+  { id: 'vyasa', name: 'Vyasa', skt: 'व्यास', samp: 'other', era: 'Vedic', tier: 3,
+    period: 'Dvapara Yuga', place: 'Badarikashrama', guru: 'narada',
+    disciples: ['shukadeva'],
+    works: ['Mahabharata','Brahma Sutras','18 Puranas','Vedic Division'],
+    phi: 'Krishna Dvaipayana Vyasa — the compiler who divided the Vedas, composed the Mahabharata and Brahma Sutras. The guru of gurus.',
+    mathas: [] },
+  { id: 'tirumular', name: 'Tirumular', skt: 'तिरुमूलर्', samp: 'shaiva', era: 'Classical', tier: 3,
+    period: 'c. 7th century', place: 'Chidambaram, Tamil Nadu', guru: 'nandi',
+    disciples: [],
+    works: ['Tirumantiram (3000 verses)'],
+    phi: 'A Shaiva Siddhar who composed the Tirumantiram, foundational text of Shaiva Siddhanta synthesizing yoga, tantra and devotion.',
+    mathas: [] },
+  { id: 'gorakshanath', name: 'Gorakshanath', skt: 'गोरक्षनाथ', samp: 'nath', era: 'Medieval', tier: 3,
+    period: 'c. 11th century', place: 'Punjab / Nepal', guru: 'matsyendranath',
+    disciples: ['nivrittinath'],
+    works: ['Goraksha Samhita','Siddha Siddhanta Paddhati','Hatha Yoga Pradipika traditions'],
+    phi: 'The immortal yogi who systematized Hatha Yoga, established the Nath monastic order of the Kanphata yogis.',
+    mathas: ['Gorakhpur Math'] },
+
+  // TIER 4 — Great Acharyas
+  { id: 'shukadeva', name: 'Shukadeva', skt: 'शुकदेव', samp: 'advaita', era: 'Vedic', tier: 4,
+    period: 'Dvapara Yuga', place: 'Badarikashrama', guru: 'vyasa',
+    disciples: ['gaudapada'],
+    works: ['Narration of Bhagavata Purana'],
+    phi: 'Born self-realized, son of Vyasa, who narrated the Bhagavata Purana to King Parikshit. Embodiment of Vairagya.',
+    mathas: [] },
+  { id: 'nammalvar', name: 'Nammalvar', skt: 'नम्माळ्वार्', samp: 'vishishtadvaita', era: 'Classical', tier: 3,
+    period: 'c. 880 CE', place: 'Alvar Tirunagari, Tamil Nadu', guru: 'vishvaksena',
+    disciples: ['nathamuni'],
+    works: ['Tiruvaimozhi (1102 hymns)','Tiruviruttam'],
+    phi: 'The greatest of the twelve Alvars, whose Tiruvaimozhi is revered as the Tamil Veda in the Sri Vaishnava tradition.',
+    mathas: [] },
+  { id: 'nathamuni', name: 'Nathamuni', skt: 'नाथमुनि', samp: 'vishishtadvaita', era: 'Classical', tier: 4,
+    period: 'c. 824–924 CE', place: 'Viranarayanapuram, Tamil Nadu', guru: 'nammalvar',
+    disciples: ['yamunacharya'],
+    works: ['Nyaya Tattva','Yoga Rahasya'],
+    phi: 'Recovered the lost hymns of the Alvars through yogic vision. Systematized Sri Vaishnava temple worship and philosophy.',
+    mathas: ['Srirangam'] },
+  { id: 'somananda', name: 'Somananda', skt: 'सोमानन्द', samp: 'kashmir', era: 'Classical', tier: 3,
+    period: 'c. 900–950 CE', place: 'Kashmir', guru: 'vasugupta',
+    disciples: ['utpaladeva'],
+    works: ['Shivadrishti'],
+    phi: 'Founder of the Pratyabhijna (Recognition) school of Kashmir Shaivism. Taught that Shiva-recognition is the path to liberation.',
+    mathas: [] },
+  { id: 'utpaladeva', name: 'Utpaladeva', skt: 'उत्पलदेव', samp: 'kashmir', era: 'Classical', tier: 4,
+    period: 'c. 925–975 CE', place: 'Kashmir', guru: 'somananda',
+    disciples: ['lakshmanagupta'],
+    works: ['Ishvara Pratyabhijna Karika','Shivastotravali'],
+    phi: 'Refined the Pratyabhijna philosophy with rigorous logic, composing devotional hymns of extraordinary beauty.',
+    mathas: [] },
+  { id: 'nivrittinath', name: 'Nivrittinath', skt: 'निवृत्तिनाथ', samp: 'nath', era: 'Medieval', tier: 4,
+    period: 'c. 1273–1297 CE', place: 'Trimbak, Maharashtra', guru: 'gorakshanath',
+    disciples: ['jnaneshvar'],
+    works: ['Initiated Jnaneshvar into Nath parampara'],
+    phi: 'Elder brother and guru of Jnaneshvar, who received initiation from Gorakshanath at Trimbakeshwar.',
+    mathas: [] },
+
+  // TIER 5
+  { id: 'gaudapada', name: 'Gaudapada', skt: 'गौडपाद', samp: 'advaita', era: 'Classical', tier: 5,
+    period: 'c. 6th century CE', place: 'North India', guru: 'shukadeva',
+    disciples: ['govinda'],
+    works: ['Mandukya Karika (Agama Shastra)'],
+    phi: 'Grand-guru of Adi Shankara who composed the Mandukya Karika establishing Ajativada — the doctrine of non-origination.',
+    mathas: [] },
+  { id: 'yamunacharya', name: 'Yamunacharya', skt: 'यामुनाचार्य', samp: 'vishishtadvaita', era: 'Classical', tier: 5,
+    period: 'c. 916–1042 CE', place: 'Srirangam, Tamil Nadu', guru: 'nathamuni',
+    disciples: ['ramanuja'],
+    works: ['Siddhitraya','Agama Pramanya','Stotra Ratna'],
+    phi: 'Alavandar — grandson of Nathamuni who laid the philosophical groundwork for Ramanujacharya\'s Vishishtadvaita.',
+    mathas: ['Srirangam'] },
+  { id: 'lakshmanagupta', name: 'Lakshmanagupta', skt: 'लक्ष्मणगुप्त', samp: 'kashmir', era: 'Classical', tier: 5,
+    period: 'c. 950–1000 CE', place: 'Kashmir', guru: 'utpaladeva',
+    disciples: ['abhinavagupta'],
+    works: ['Commentaries on Pratyabhijna'],
+    phi: 'The crucial link between Utpaladeva and Abhinavagupta, transmitting the full depth of Kashmir Shaiva wisdom.',
+    mathas: [] },
+  { id: 'jnaneshvar', name: 'Jnaneshvar', skt: 'ज्ञानेश्वर', samp: 'nath', era: 'Medieval', tier: 5,
+    period: '1275–1296 CE', place: 'Alandi, Maharashtra', guru: 'nivrittinath',
+    disciples: [],
+    works: ['Jnaneshvari (Bhavartha Dipika)','Amritanubhava','Changdev Pasashti'],
+    phi: 'The boy-saint who composed the Jnaneshvari — a luminous Marathi commentary on the Bhagavad Gita — at age 15. Took samadhi at 21.',
+    mathas: ['Alandi Samadhi'] },
+
+  // TIER 6 — Shankaracharya & Ramanuja Era
+  { id: 'govinda', name: 'Govinda Bhagavatpada', skt: 'गोविन्दभगवत्पाद', samp: 'advaita', era: 'Classical', tier: 6,
+    period: 'c. 7th century CE', place: 'Narmada River banks', guru: 'gaudapada',
+    disciples: ['shankara'],
+    works: ['Oral teachings to Shankara'],
+    phi: 'The direct guru of Adi Shankaracharya, a yogi dwelling in a cave on the banks of the Narmada.',
+    mathas: [] },
+  { id: 'abhinavagupta', name: 'Abhinavagupta', skt: 'अभिनवगुप्त', samp: 'kashmir', era: 'Classical', tier: 6,
+    period: 'c. 950–1016 CE', place: 'Kashmir', guru: 'lakshmanagupta',
+    disciples: ['kshemaraja'],
+    works: ['Tantraloka','Paratrishika Vivarana','Abhinavabharati','Ishvara Pratyabhijna Vimarsini'],
+    phi: 'The polymath genius of Kashmir Shaivism who synthesized all tantric traditions into the grand Tantraloka. Also a master of aesthetics (Rasa theory).',
+    mathas: [] },
+
+  // TIER 7 — Adi Shankara
+  { id: 'shankara', name: 'Adi Shankaracharya', skt: 'आदि शङ्कराचार्य', samp: 'advaita', era: 'Classical', tier: 7,
+    period: '788–820 CE', place: 'Kaladi, Kerala', guru: 'govinda',
+    disciples: ['padmapada','sureshvara','totakacharya','hastamalaka'],
+    works: ['Brahma Sutra Bhashya','Vivekachudamani','Upadesa Sahasri','Atma Bodha','Soundarya Lahari','Bhaja Govindam'],
+    phi: 'The Jagadguru who revived Advaita Vedanta, established four mathas at the cardinal points, defeated all opponents in debate, and unified Hindu philosophy by age 32.',
+    mathas: ['Sringeri Sharada Peetham','Dwaraka Peetham','Puri Govardhan Math','Jyotir Math Badrinath'] },
+  { id: 'ramanuja', name: 'Ramanujacharya', skt: 'रामानुजाचार्य', samp: 'vishishtadvaita', era: 'Medieval', tier: 6,
+    period: '1017–1137 CE', place: 'Sriperumbudur, Tamil Nadu', guru: 'yamunacharya',
+    disciples: ['kuresha','embar'],
+    works: ['Sri Bhashya','Vedartha Sangraha','Gita Bhashya','Gadya Traya'],
+    phi: 'The great Acharya of Vishishtadvaita who argued for qualified non-dualism: the soul is real, distinct yet part of Brahman. Champion of devotional surrender (Prapatti).',
+    mathas: ['Srirangam','Melkote','Tirupati'] },
+  { id: 'kshemaraja', name: 'Kshemaraja', skt: 'क्षेमराज', samp: 'kashmir', era: 'Classical', tier: 7,
+    period: 'c. 1000–1050 CE', place: 'Kashmir', guru: 'abhinavagupta',
+    disciples: [],
+    works: ['Pratyabhijna Hridayam','Shiva Sutra Vimarsini','Spanda Sandoha'],
+    phi: 'Chief disciple of Abhinavagupta who made Kashmir Shaivism accessible through concise, brilliant summaries — especially the Pratyabhijna Hridayam.',
+    mathas: [] },
+
+  // TIER 8 — Shankara's disciples
+  { id: 'padmapada', name: 'Padmapada', skt: 'पद्मपाद', samp: 'advaita', era: 'Classical', tier: 8,
+    period: 'c. 8th century CE', place: 'South India', guru: 'shankara',
+    disciples: [],
+    works: ['Panchapadika'],
+    phi: 'Devoted disciple who walked on lotuses that appeared in a river. First head of the Dwaraka Peetham.',
+    mathas: ['Dwaraka Peetham'] },
+  { id: 'sureshvara', name: 'Sureshvara', skt: 'सुरेश्वर', samp: 'advaita', era: 'Classical', tier: 8,
+    period: 'c. 8th century CE', place: 'North India', guru: 'shankara',
+    disciples: ['sarvajnatman'],
+    works: ['Naishkarmya Siddhi','Taittiriya Upanishad Bhashya Vartika','Brihadaranyaka Bhashya Vartika'],
+    phi: 'Originally Mandana Mishra, the great Mimamsaka whom Shankara defeated in debate. Became first Shankaracharya of Sringeri.',
+    mathas: ['Sringeri Sharada Peetham'] },
+  { id: 'totakacharya', name: 'Totakacharya', skt: 'तोटकाचार्य', samp: 'advaita', era: 'Classical', tier: 8,
+    period: 'c. 8th century CE', place: 'South India', guru: 'shankara',
+    disciples: [],
+    works: ['Totakashtakam (8 verses to Shankara)'],
+    phi: 'The humble disciple whom others mocked, but who spontaneously composed the Totakashtakam in the difficult Totaka metre through Shankara\'s grace.',
+    mathas: ['Jyotir Math Badrinath'] },
+  { id: 'hastamalaka', name: 'Hastamalaka', skt: 'हस्तामलक', samp: 'advaita', era: 'Classical', tier: 8,
+    period: 'c. 8th century CE', place: 'Karnataka', guru: 'shankara',
+    disciples: [],
+    works: ['Hastamalaka Stotra'],
+    phi: 'A boy thought mute who, when asked "Who are you?" by Shankara, responded with 12 profound verses on the nature of the Self.',
+    mathas: ['Puri Govardhan Math'] },
+  { id: 'kuresha', name: 'Kuresha', skt: 'कूरेश', samp: 'vishishtadvaita', era: 'Medieval', tier: 7,
+    period: 'c. 1010–1116 CE', place: 'Kuram, Tamil Nadu', guru: 'ramanuja',
+    disciples: [],
+    works: ['Pancha Stava','Sri Vaikuntha Stava'],
+    phi: 'Ramanuja\'s closest disciple who sacrificed his eyes rather than deny his guru. Author of five great stotras.',
+    mathas: [] },
+  { id: 'embar', name: 'Embar', skt: 'एम्बार्', samp: 'vishishtadvaita', era: 'Medieval', tier: 7,
+    period: 'c. 11th century CE', place: 'Tamil Nadu', guru: 'ramanuja',
+    disciples: [],
+    works: ['Temple administration and teaching'],
+    phi: 'Ramanuja\'s cousin and devoted disciple, entrusted with key temple management at Srirangam.',
+    mathas: ['Srirangam'] },
+
+  // TIER 5-6 — Madhvacharya lineage
+  { id: 'madhva', name: 'Madhvacharya', skt: 'मध्वाचार्य', samp: 'dvaita', era: 'Medieval', tier: 6,
+    period: '1238–1317 CE', place: 'Pajaka, Karnataka', guru: null,
+    disciples: ['akshobhya'],
+    works: ['Brahma Sutra Bhashya','Anuvyakhyana','Tattvavada','Gita Bhashya','Mahabharata Tatparya Nirnaya'],
+    phi: 'Proponent of Dvaita (dualism) — the eternal real distinction between Atman and Brahman. Third great Vedantic Acharya.',
+    mathas: ['Udupi Ashta Mathas'] },
+  { id: 'akshobhya', name: 'Akshobhya Tirtha', skt: 'अक्षोभ्य तीर्थ', samp: 'dvaita', era: 'Medieval', tier: 7,
+    period: 'c. 14th century CE', place: 'Karnataka', guru: 'madhva',
+    disciples: ['jayatirtha'],
+    works: ['Commentaries on Madhva\'s works'],
+    phi: 'The first pontiff of the Dvaita tradition after Madhva, maintaining and propagating the Tattvavada school.',
+    mathas: ['Udupi'] },
+  { id: 'jayatirtha', name: 'Jayatirtha', skt: 'जयतीर्थ', samp: 'dvaita', era: 'Medieval', tier: 8,
+    period: '1365–1388 CE', place: 'Karnataka', guru: 'akshobhya',
+    disciples: ['vyasatirtha'],
+    works: ['Nyaya Sudha','Tattva Prakashika','Prameya Deepika'],
+    phi: 'Tikacharya — the commentator par excellence of Dvaita, whose Nyaya Sudha is considered the crown jewel of Dvaita literature.',
+    mathas: [] },
+  { id: 'vyasatirtha', name: 'Vyasatirtha', skt: 'व्यासतीर्थ', samp: 'dvaita', era: 'Medieval', tier: 9,
+    period: '1460–1539 CE', place: 'Karnataka', guru: 'jayatirtha',
+    disciples: ['purandaradasa'],
+    works: ['Nyayamrita','Tarkatandava','Chandrika'],
+    phi: 'The royal guru of Vijayanagara who defended Dvaita against Advaita with formidable logic. Patron of Carnatic music.',
+    mathas: [] },
+  { id: 'purandaradasa', name: 'Purandaradasa', skt: 'पुरन्दरदास', samp: 'dvaita', era: 'Medieval', tier: 10,
+    period: '1484–1564 CE', place: 'Hampi, Karnataka', guru: 'vyasatirtha',
+    disciples: [],
+    works: ['475,000+ compositions (Dasa Sahitya)','Carnatic music pedagogy system'],
+    phi: 'Pitamaha (grandfather) of Carnatic Music who systematized musical education with swaravalis and geetams. Renounced wealth for devotion.',
+    mathas: [] },
+
+  // Sarvajnatman
+  { id: 'sarvajnatman', name: 'Sarvajnatman', skt: 'सर्वज्ञात्मन्', samp: 'advaita', era: 'Classical', tier: 9,
+    period: 'c. 9th century CE', place: 'Sringeri', guru: 'sureshvara',
+    disciples: [],
+    works: ['Samksepa Sariraka'],
+    phi: 'Disciple of Sureshvara who composed the Samksepa Sariraka, a systematic metrical summary of Advaita Vedanta.',
+    mathas: ['Sringeri'] },
+
+  // Vidyaranya
+  { id: 'vidyaranya', name: 'Vidyaranya', skt: 'विद्यारण्य', samp: 'advaita', era: 'Medieval', tier: 9,
+    period: '1296–1386 CE', place: 'Sringeri / Hampi', guru: null,
+    disciples: [],
+    works: ['Panchadashi','Jivanmukti Viveka','Sarvadarshana Sangraha'],
+    phi: 'The Sringeri Shankaracharya and kingmaker of Vijayanagara who composed Panchadashi — the finest introduction to Advaita.',
+    mathas: ['Sringeri Sharada Peetham'] },
+
+  // Shaiva Saints
+  { id: 'appar', name: 'Thirunavukkarasar (Appar)', skt: 'तिरुनावुक्करसर्', samp: 'shaiva', era: 'Classical', tier: 5,
+    period: 'c. 7th century CE', place: 'Tamil Nadu', guru: null,
+    disciples: [],
+    works: ['Tevaram (4th–6th Thirumurai)'],
+    phi: 'One of the four great Nayanmars who converted from Jainism to Shaivism. His hymns express fierce devotion and the power of Shiva\'s name.',
+    mathas: [] },
+  { id: 'sambandar', name: 'Thirugnana Sambandar', skt: 'तिरुज्ञानसम्बन्दर्', samp: 'shaiva', era: 'Classical', tier: 5,
+    period: 'c. 7th century CE', place: 'Sirkali, Tamil Nadu', guru: null,
+    disciples: [],
+    works: ['Tevaram (1st–3rd Thirumurai)'],
+    phi: 'The child-saint who was fed milk by Goddess Parvati herself. His hymns are the opening books of the Shaiva Tamil canon.',
+    mathas: [] },
+  { id: 'manikkavasagar', name: 'Manikkavasagar', skt: 'माणिक्कवासगर्', samp: 'shaiva', era: 'Classical', tier: 5,
+    period: 'c. 9th century CE', place: 'Madurai, Tamil Nadu', guru: null,
+    disciples: [],
+    works: ['Tiruvachakam','Tirukkovaiyar'],
+    phi: 'The one whose words are rubies. His Tiruvachakam expresses the most intense mystical love for Shiva in all of Tamil literature.',
+    mathas: [] },
+  { id: 'meykanda', name: 'Meykanda Devar', skt: 'मेय्कण्ड देवर्', samp: 'shaiva', era: 'Medieval', tier: 6,
+    period: 'c. 13th century CE', place: 'Tamil Nadu', guru: null,
+    disciples: [],
+    works: ['Shivajnanabodham (12 sutras)'],
+    phi: 'Systematized Shaiva Siddhanta philosophy into 12 concise sutras, establishing its distinct metaphysics of pati-pashu-pasha.',
+    mathas: [] },
+
+  // Gaudiya Vaishnavism
+  { id: 'chaitanya', name: 'Chaitanya Mahaprabhu', skt: 'चैतन्य महाप्रभु', samp: 'gaudiya', era: 'Medieval', tier: 6,
+    period: '1486–1534 CE', place: 'Nabadwip, Bengal', guru: null,
+    disciples: ['rupa','sanatana_g'],
+    works: ['Shikshashtakam (8 verses)'],
+    phi: 'The golden avatar of divine love (Prema) who spread Harinama Sankirtan — congregational chanting of Krishna\'s names — across India. Founder of Gaudiya Vaishnavism.',
+    mathas: [] },
+  { id: 'rupa', name: 'Rupa Gosvami', skt: 'रूप गोस्वामी', samp: 'gaudiya', era: 'Medieval', tier: 7,
+    period: '1489–1564 CE', place: 'Vrindavan', guru: 'chaitanya',
+    disciples: ['baladeva'],
+    works: ['Bhakti Rasamrita Sindhu','Ujjvala Nilamani','Vidagdha Madhava','Lalita Madhava'],
+    phi: 'Chief theologian of Gaudiya Vaishnavism who systematized the Rasa theory of devotion — the ocean of devotional nectar.',
+    mathas: [] },
+  { id: 'sanatana_g', name: 'Sanatana Gosvami', skt: 'सनातन गोस्वामी', samp: 'gaudiya', era: 'Medieval', tier: 7,
+    period: '1488–1558 CE', place: 'Vrindavan', guru: 'chaitanya',
+    disciples: [],
+    works: ['Hari Bhakti Vilasa','Brihad Bhagavatamrita'],
+    phi: 'Elder brother of Rupa, who established the ritual and theological foundations of Gaudiya Vaishnavism in Vrindavan.',
+    mathas: [] },
+  { id: 'baladeva', name: 'Baladeva Vidyabhushana', skt: 'बलदेव विद्याभूषण', samp: 'gaudiya', era: 'Medieval', tier: 8,
+    period: 'c. 1700–1793 CE', place: 'Orissa / Jaipur', guru: 'rupa',
+    disciples: [],
+    works: ['Govinda Bhashya (on Brahma Sutras)','Prameya Ratnavali'],
+    phi: 'The great scholar who composed Govinda Bhashya, the Gaudiya Vaishnava commentary on the Brahma Sutras, saving the tradition\'s philosophical credibility.',
+    mathas: [] },
+
+  // Bhakti Movement Saints
+  { id: 'kabir', name: 'Kabir', skt: 'कबीर', samp: 'bhakti', era: 'Medieval', tier: 6,
+    period: '1398–1518 CE', place: 'Varanasi', guru: null,
+    disciples: [],
+    works: ['Bijak','Sakhi','Sabad','Ramaini'],
+    phi: 'The weaver-mystic who rejected all orthodoxy and sang of the formless One (Nirguna Brahman) beyond Hindu and Muslim divisions.',
+    mathas: ['Kabir Chaura, Varanasi'] },
+  { id: 'tulsidas', name: 'Tulsidas', skt: 'तुलसीदास', samp: 'bhakti', era: 'Medieval', tier: 7,
+    period: '1532–1623 CE', place: 'Varanasi / Ayodhya', guru: null,
+    disciples: [],
+    works: ['Ramcharitmanas','Hanuman Chalisa','Vinaya Patrika','Kavitavali'],
+    phi: 'The poet-saint who retold the Ramayana in Awadhi as the Ramcharitmanas — the most beloved devotional text in North India.',
+    mathas: ['Tulsi Ghat, Varanasi'] },
+  { id: 'mirabai', name: 'Mirabai', skt: 'मीराबाई', samp: 'bhakti', era: 'Medieval', tier: 7,
+    period: '1498–1546 CE', place: 'Merta, Rajasthan', guru: null,
+    disciples: [],
+    works: ['Meera Bhajans (1300+ songs)','Padavali'],
+    phi: 'The Rajput princess who abandoned palace life for Krishna-bhakti, singing of divine love in songs that still move millions.',
+    mathas: [] },
+  { id: 'surdas', name: 'Surdas', skt: 'सूरदास', samp: 'bhakti', era: 'Medieval', tier: 7,
+    period: '1478–1583 CE', place: 'Braj, Uttar Pradesh', guru: null,
+    disciples: [],
+    works: ['Sursagar','Sur Saravali','Sahitya Lahari'],
+    phi: 'The blind poet who saw Krishna with the inner eye. His Sursagar paints the childhood of Krishna in rapturous Braj Bhasha verse.',
+    mathas: [] },
+  { id: 'tukaram', name: 'Tukaram', skt: 'तुकाराम', samp: 'bhakti', era: 'Medieval', tier: 7,
+    period: '1608–1649 CE', place: 'Dehu, Maharashtra', guru: null,
+    disciples: [],
+    works: ['Tukaram Gatha (Abhanga poetry)'],
+    phi: 'The grocer-saint of the Varkari tradition whose Abhangas express raw, honest devotion to Vitthal (Krishna) at Pandharpur.',
+    mathas: [] },
+  { id: 'tyagaraja', name: 'Tyagaraja', skt: 'त्यागराज', samp: 'bhakti', era: 'Modern', tier: 8,
+    period: '1767–1847 CE', place: 'Tiruvaiyaru, Tamil Nadu', guru: null,
+    disciples: [],
+    works: ['24,000+ Carnatic compositions','Pancharatna Kritis'],
+    phi: 'The supreme composer of Carnatic music whose Rama-bhakti infuses every kriti. His Pancharatna Kritis are performed every year at his samadhi.',
+    mathas: [] },
+
+  // Modern — Ramakrishna Lineage
+  { id: 'totapuri', name: 'Totapuri', skt: 'तोतापुरी', samp: 'advaita', era: 'Modern', tier: 8,
+    period: 'c. 19th century', place: 'Wandering (Punjab origin)', guru: null,
+    disciples: ['ramakrishna'],
+    works: ['Oral Advaita teachings'],
+    phi: 'The Naga Sannyasi who initiated Ramakrishna into Nirvikalpa Samadhi — formless Advaita realization — in three days.',
+    mathas: [] },
+  { id: 'ramakrishna', name: 'Ramakrishna Paramahamsa', skt: 'रामकृष्ण परमहंस', samp: 'advaita', era: 'Modern', tier: 9,
+    period: '1836–1886 CE', place: 'Dakshineswar, Bengal', guru: 'totapuri',
+    disciples: ['vivekananda','sarada'],
+    works: ['The Gospel of Sri Ramakrishna (Kathamrita)'],
+    phi: 'The God-intoxicated saint of Dakshineswar who practiced and realized the truths of multiple spiritual paths — "Yato mat, tato path."',
+    mathas: ['Dakshineswar','Belur Math'] },
+  { id: 'vivekananda', name: 'Swami Vivekananda', skt: 'स्वामी विवेकानन्द', samp: 'advaita', era: 'Modern', tier: 10,
+    period: '1863–1902 CE', place: 'Kolkata / Chicago', guru: 'ramakrishna',
+    disciples: [],
+    works: ['Raja Yoga','Karma Yoga','Jnana Yoga','Bhakti Yoga','Chicago Addresses (1893)'],
+    phi: 'The lion of Vedanta who electrified the Parliament of Religions. "Arise, awake, and stop not till the goal is reached."',
+    mathas: ['Belur Math','Ramakrishna Mission'] },
+  { id: 'sarada', name: 'Sarada Devi', skt: 'शारदा देवी', samp: 'shakta', era: 'Modern', tier: 10,
+    period: '1853–1920 CE', place: 'Jayrambati, Bengal', guru: 'ramakrishna',
+    disciples: [],
+    works: ['Oral teachings and spiritual guidance'],
+    phi: 'The Holy Mother — the silent, compassionate spiritual power behind the Ramakrishna movement. "I am the mother of the wicked, as I am the mother of the virtuous."',
+    mathas: ['Sarada Math'] },
+  { id: 'ramana', name: 'Ramana Maharshi', skt: 'रमण महर्षि', samp: 'advaita', era: 'Modern', tier: 9,
+    period: '1879–1950 CE', place: 'Tiruvannamalai, Tamil Nadu', guru: null,
+    disciples: [],
+    works: ['Nan Yar (Who Am I?)','Upadesa Saram','Ulladu Narpadu','Forty Verses on Reality'],
+    phi: 'Self-realized at age 16 without a human guru. Taught Atma Vichara (Self-enquiry): "Who am I?" Sat silently at Arunachala radiating peace.',
+    mathas: ['Sri Ramanasramam, Tiruvannamalai'] }
+];
+
+// ====================== ENGINE ======================
+const canvas = document.getElementById('three-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setClearColor(0x03030c);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 2000);
+camera.position.set(0, 25, 80);
+camera.lookAt(0, 0, 0);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0x404060, 0.6);
+scene.add(ambientLight);
+const dirLight = new THREE.DirectionalLight(0xfff5e0, 0.8);
+dirLight.position.set(30, 50, 30);
+scene.add(dirLight);
+const pointLight = new THREE.PointLight(0xDAA520, 0.3, 200);
+pointLight.position.set(0, 0, 0);
+scene.add(pointLight);
+
+// ====================== STARFIELD ======================
+function createStars() {
+  const geo = new THREE.BufferGeometry();
+  const count = 2000;
+  const pos = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const r = 300 + Math.random() * 500;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    pos[i*3]   = r * Math.sin(phi) * Math.cos(theta);
+    pos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+    pos[i*3+2] = r * Math.cos(phi);
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.6, transparent: true, opacity: 0.7 });
+  scene.add(new THREE.Points(geo, mat));
+}
+createStars();
+
+// ====================== NODE POSITIONING ======================
+const guruMap = {};
+GURUS.forEach(g => { guruMap[g.id] = g; });
+
+function calcCosmosPos(g) {
+  if (g.tier === 0) return new THREE.Vector3(0, 0, 0);
+  const samp = SAMPRADAYAS[g.samp] || SAMPRADAYAS.other;
+  const radius = g.tier * 12 + 5;
+  const baseAngle = (samp.angle * Math.PI) / 180;
+  const jitter = (Math.random() - 0.5) * 0.5;
+  const theta = baseAngle + jitter;
+  const phiOff = (Math.random() - 0.5) * 1.2;
+  const x = radius * Math.sin(theta + Math.PI/2) * Math.cos(phiOff);
+  const y = radius * Math.sin(phiOff) * 0.6;
+  const z = radius * Math.cos(theta + Math.PI/2) * Math.cos(phiOff);
+  return new THREE.Vector3(x, y, z);
+}
+
+function calcZonesPos(g) {
+  if (g.tier === 0) return new THREE.Vector3(0, 0, 0);
+  const samp = SAMPRADAYAS[g.samp] || SAMPRADAYAS.other;
+  const radius = g.tier * 8 + 3;
+  const baseAngle = (samp.angle * Math.PI) / 180;
+  const jitter = (Math.random() - 0.5) * 0.25;
+  const theta = baseAngle + jitter;
+  const phiOff = (Math.random() - 0.5) * 0.6;
+  const x = radius * Math.sin(theta + Math.PI/2) * Math.cos(phiOff);
+  const y = radius * Math.sin(phiOff) * 0.4;
+  const z = radius * Math.cos(theta + Math.PI/2) * Math.cos(phiOff);
+  return new THREE.Vector3(x, y, z);
+}
+
+function calcTimelinePos(g) {
+  const sampKeys = Object.keys(SAMPRADAYAS);
+  const si = sampKeys.indexOf(g.samp);
+  const x = (g.tier - 5) * 14;
+  const y = (si - sampKeys.length/2) * 6;
+  const z = (Math.random() - 0.5) * 6;
+  return new THREE.Vector3(x, y, z);
+}
+
+function calcTreePos(g) {
+  if (g.tier === 0) return new THREE.Vector3(0, 40, 0);
+  const samp = SAMPRADAYAS[g.samp] || SAMPRADAYAS.other;
+  const baseAngle = (samp.angle * Math.PI) / 180;
+  const spread = 8 + g.tier * 3;
+  const jitter = (Math.random() - 0.5) * 0.4;
+  const x = spread * Math.sin(baseAngle + jitter);
+  const y = 40 - g.tier * 8;
+  const z = spread * Math.cos(baseAngle + jitter) + (Math.random()-0.5)*4;
+  return new THREE.Vector3(x, y, z);
+}
+
+// ====================== BUILD SCENE ======================
+const guruMeshes = [];
+const guruMeshMap = {};
+const connectionLines = [];
+let highlightedLines = [];
+
+function buildGurus() {
+  GURUS.forEach(g => {
+    const samp = SAMPRADAYAS[g.samp] || SAMPRADAYAS.other;
+    const col = new THREE.Color(samp.col);
+    // Main sphere
+    const geo = new THREE.SphereGeometry(0.8, 16, 16);
+    const mat = new THREE.MeshPhongMaterial({
+      color: col, emissive: col.clone().multiplyScalar(0.2),
+      shininess: 60, transparent: true, opacity: 0.92
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    // Halo
+    const haloGeo = new THREE.SphereGeometry(1.15, 16, 16);
+    const haloMat = new THREE.MeshBasicMaterial({
+      color: col, transparent: true, opacity: 0.08
+    });
+    const halo = new THREE.Mesh(haloGeo, haloMat);
+    mesh.add(halo);
+
+    const pos = calcCosmosPos(g);
+    mesh.position.copy(pos);
+    mesh.userData = { guruId: g.id, baseScale: 1, targetPos: pos.clone() };
+    scene.add(mesh);
+    guruMeshes.push(mesh);
+    guruMeshMap[g.id] = mesh;
+  });
+}
+
+function buildConnections() {
+  // Clear old
+  connectionLines.forEach(l => scene.remove(l));
+  connectionLines.length = 0;
+
+  GURUS.forEach(g => {
+    if (!g.disciples) return;
+    const parentMesh = guruMeshMap[g.id];
+    if (!parentMesh) return;
+    g.disciples.forEach(dId => {
+      const childMesh = guruMeshMap[dId];
+      if (!childMesh) return;
+      const start = parentMesh.position.clone();
+      const end = childMesh.position.clone();
+      const mid = start.clone().add(end).multiplyScalar(0.5);
+      mid.y += start.distanceTo(end) * 0.25;
+
+      const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+      const points = curve.getPoints(24);
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+
+      const parentSamp = SAMPRADAYAS[g.samp] || SAMPRADAYAS.other;
+      const childGuru = guruMap[dId];
+      const childSamp = SAMPRADAYAS[childGuru ? childGuru.samp : 'other'] || SAMPRADAYAS.other;
+      const blendCol = new THREE.Color(parentSamp.col).lerp(new THREE.Color(childSamp.col), 0.5);
+
+      const lineMat = new THREE.LineBasicMaterial({ color: blendCol, transparent: true, opacity: 0.15 });
+      const line = new THREE.Line(lineGeo, lineMat);
+      line.userData = { parentId: g.id, childId: dId, defaultOpacity: 0.15 };
+      scene.add(line);
+      connectionLines.push(line);
+    });
+  });
+}
+
+buildGurus();
+buildConnections();
+
+// ====================== GOLDEN THREAD ======================
+function clearHighlights() {
+  highlightedLines.forEach(l => scene.remove(l));
+  highlightedLines = [];
+  connectionLines.forEach(l => { l.material.opacity = l.userData.defaultOpacity; });
+  guruMeshes.forEach(m => {
+    m.material.emissive.copy(new THREE.Color(SAMPRADAYAS[guruMap[m.userData.guruId].samp]?.col || 0x8A9BAA).multiplyScalar(0.2));
+  });
+}
+
+function getAncestors(id) {
+  const res = [];
+  let cur = guruMap[id];
+  while (cur && cur.guru) {
+    res.push(cur.guru);
+    cur = guruMap[cur.guru];
+  }
+  return res;
+}
+
+function getDescendants(id) {
+  const res = [];
+  const q = [id];
+  while (q.length) {
+    const cid = q.shift();
+    const g = guruMap[cid];
+    if (g && g.disciples) {
+      g.disciples.forEach(d => { res.push(d); q.push(d); });
+    }
+  }
+  return res;
+}
+
+function highlightLineage(guruId) {
+  clearHighlights();
+  const ancestors = getAncestors(guruId);
+  const descendants = getDescendants(guruId);
+  const allIds = new Set([guruId, ...ancestors, ...descendants]);
+
+  // Dim unrelated lines
+  connectionLines.forEach(l => {
+    const pIn = allIds.has(l.userData.parentId);
+    const cIn = allIds.has(l.userData.childId);
+    if (pIn && cIn) {
+      l.material.opacity = 0.6;
+      l.material.color.set(0xFFD700);
+    } else {
+      l.material.opacity = 0.03;
+    }
+  });
+
+  // Highlight glow on meshes
+  guruMeshes.forEach(m => {
+    if (allIds.has(m.userData.guruId)) {
+      const isAncestor = ancestors.includes(m.userData.guruId);
+      const isTarget = m.userData.guruId === guruId;
+      if (isTarget) {
+        m.material.emissive.set(0xFFD700);
+      } else if (isAncestor) {
+        m.material.emissive.set(0xFFD700).multiplyScalar(0.5);
+      } else {
+        m.material.emissive.set(0xFFAA00).multiplyScalar(0.4);
+      }
+    } else {
+      m.material.emissive.set(0x000000);
+    }
+  });
+
+  // Draw golden ancestor chain
+  ancestors.forEach((aId, i) => {
+    const nextId = i === 0 ? guruId : ancestors[i-1];
+    const aMesh = guruMeshMap[aId];
+    const nMesh = guruMeshMap[nextId];
+    if (!aMesh || !nMesh) return;
+    const start = aMesh.position.clone();
+    const end = nMesh.position.clone();
+    const mid = start.clone().add(end).multiplyScalar(0.5);
+    mid.y += start.distanceTo(end) * 0.3;
+    const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+    const pts = curve.getPoints(32);
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineBasicMaterial({ color: 0xFFD700, transparent: true, opacity: 1.0, linewidth: 2 });
+    const line = new THREE.Line(geo, mat);
+    scene.add(line);
+    highlightedLines.push(line);
+  });
+}
+
+// ====================== CAMERA CONTROLS (Custom) ======================
+let camTheta = 0, camPhi = Math.PI / 6, camRadius = 90;
+let targetTheta = 0, targetPhi = Math.PI / 6, targetRadius = 90;
+let targetLookAt = new THREE.Vector3(0, 0, 0);
+let currentLookAt = new THREE.Vector3(0, 0, 0);
+let isDragging = false, prevMouse = { x: 0, y: 0 };
+let autoRotate = true, lastInteraction = Date.now();
+
+canvas.addEventListener('mousedown', e => {
+  isDragging = true;
+  prevMouse = { x: e.clientX, y: e.clientY };
+  autoRotate = false;
+  lastInteraction = Date.now();
+});
+canvas.addEventListener('mousemove', e => {
+  if (isDragging) {
+    const dx = e.clientX - prevMouse.x;
+    const dy = e.clientY - prevMouse.y;
+    targetTheta -= dx * 0.005;
+    targetPhi = Math.max(-Math.PI/2.5, Math.min(Math.PI/2.5, targetPhi + dy * 0.005));
+    prevMouse = { x: e.clientX, y: e.clientY };
+    lastInteraction = Date.now();
+  }
+});
+canvas.addEventListener('mouseup', () => { isDragging = false; });
+canvas.addEventListener('mouseleave', () => { isDragging = false; });
+canvas.addEventListener('wheel', e => {
+  targetRadius = Math.max(15, Math.min(250, targetRadius + e.deltaY * 0.08));
+  autoRotate = false;
+  lastInteraction = Date.now();
+});
+// Touch support
+canvas.addEventListener('touchstart', e => {
+  if (e.touches.length === 1) {
+    isDragging = true;
+    prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    autoRotate = false;
+    lastInteraction = Date.now();
+  }
+}, { passive: true });
+canvas.addEventListener('touchmove', e => {
+  if (isDragging && e.touches.length === 1) {
+    const dx = e.touches[0].clientX - prevMouse.x;
+    const dy = e.touches[0].clientY - prevMouse.y;
+    targetTheta -= dx * 0.005;
+    targetPhi = Math.max(-Math.PI/2.5, Math.min(Math.PI/2.5, targetPhi + dy * 0.005));
+    prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }
+}, { passive: true });
+canvas.addEventListener('touchend', () => { isDragging = false; });
+
+function updateCamera() {
+  if (!autoRotate && Date.now() - lastInteraction > 8000) autoRotate = true;
+  if (autoRotate) targetTheta += 0.0008;
+  camTheta += (targetTheta - camTheta) * 0.06;
+  camPhi += (targetPhi - camPhi) * 0.06;
+  camRadius += (targetRadius - camRadius) * 0.06;
+  currentLookAt.lerp(targetLookAt, 0.04);
+
+  camera.position.set(
+    currentLookAt.x + camRadius * Math.cos(camPhi) * Math.sin(camTheta),
+    currentLookAt.y + camRadius * Math.sin(camPhi),
+    currentLookAt.z + camRadius * Math.cos(camPhi) * Math.cos(camTheta)
+  );
+  camera.lookAt(currentLookAt);
+}
+
+// ====================== RAYCASTING / INTERACTION ======================
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let hoveredMesh = null;
+
+canvas.addEventListener('mousemove', onMouseMove);
+canvas.addEventListener('click', onMouseClick);
+
+function onMouseMove(e) {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObjects(guruMeshes, false);
+
+  const tooltip = document.getElementById('tooltip');
+  if (intersects.length > 0) {
+    const mesh = intersects[0].object;
+    if (mesh !== hoveredMesh) {
+      if (hoveredMesh) gsap.to(hoveredMesh.scale, { x:1, y:1, z:1, duration:0.3 });
+      hoveredMesh = mesh;
+      gsap.to(mesh.scale, { x:1.3, y:1.3, z:1.3, duration:0.3 });
+    }
+    const g = guruMap[mesh.userData.guruId];
+    if (g) {
+      tooltip.style.display = 'block';
+      tooltip.style.left = (e.clientX + 16) + 'px';
+      tooltip.style.top = (e.clientY - 10) + 'px';
+      tooltip.querySelector('.tt-name').textContent = g.name;
+      tooltip.querySelector('.tt-skt').textContent = g.skt;
+      tooltip.querySelector('.tt-desc').textContent = g.era + ' · ' + (SAMPRADAYAS[g.samp]?.label || g.samp);
+    }
+    canvas.style.cursor = 'pointer';
+  } else {
+    if (hoveredMesh) { gsap.to(hoveredMesh.scale, { x:1, y:1, z:1, duration:0.3 }); hoveredMesh = null; }
+    tooltip.style.display = 'none';
+    canvas.style.cursor = 'default';
+  }
+}
+
+function onMouseClick(e) {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObjects(guruMeshes, false);
+  if (intersects.length > 0) {
+    const g = guruMap[intersects[0].object.userData.guruId];
+    if (g) {
+      highlightLineage(g.id);
+      openDetailModal(g);
+    }
+  }
+}
+
+// ====================== DETAIL MODAL ======================
+function openDetailModal(g) {
+  const modal = document.getElementById('detail-modal');
+  const body = document.getElementById('modal-body');
+  const samp = SAMPRADAYAS[g.samp] || SAMPRADAYAS.other;
+  const colHex = '#' + samp.col.toString(16).padStart(6, '0');
+  const guruParent = g.guru ? guruMap[g.guru] : null;
+
+  let disciplesHtml = '';
+  if (g.disciples && g.disciples.length) {
+    disciplesHtml = g.disciples.map(dId => {
+      const d = guruMap[dId];
+      return d ? `<li><span class="modal-disciple" data-id="${dId}">${d.name}</span></li>` : '';
+    }).join('');
+  } else {
+    disciplesHtml = '<li style="color:var(--text-dim)">No recorded disciples in this database</li>';
+  }
+
+  body.innerHTML = `
+    <h2>${g.name}</h2>
+    <div class="modal-skt">${g.skt}</div>
+    <span class="modal-badge" style="background:${colHex}33;border:1px solid ${colHex};color:${colHex}">${samp.label}</span>
+    <div class="modal-section">
+      <h4>Period & Place</h4>
+      <p>${g.period} · ${g.place}</p>
+    </div>
+    ${guruParent ? `<div class="modal-section"><h4>Guru</h4><p><span class="modal-disciple" data-id="${g.guru}">${guruParent.name}</span> (${guruParent.skt})</p></div>` : '<div class="modal-section"><h4>Guru</h4><p style="color:var(--text-dim)">Self-realized / Primordial Source</p></div>'}
+    <div class="modal-section">
+      <h4>Philosophy</h4>
+      <p>${g.phi}</p>
+    </div>
+    <div class="modal-section">
+      <h4>Principal Works</h4>
+      <ul>${g.works.map(w => `<li>${w}</li>`).join('')}</ul>
+    </div>
+    <div class="modal-section">
+      <h4>Disciples</h4>
+      <ul>${disciplesHtml}</ul>
+    </div>
+    ${g.mathas && g.mathas.length ? `<div class="modal-section"><h4>Associated Mathas</h4><ul>${g.mathas.map(m => `<li>${m}</li>`).join('')}</ul></div>` : ''}
+  `;
+
+  modal.classList.add('show');
+
+  // Clickable disciples/guru in modal
+  body.querySelectorAll('.modal-disciple').forEach(el => {
+    el.addEventListener('click', () => {
+      const tg = guruMap[el.dataset.id];
+      if (tg) {
+        flyToGuru(tg.id);
+        openDetailModal(tg);
+        highlightLineage(tg.id);
+      }
+    });
+  });
+}
+
+document.getElementById('modal-close').addEventListener('click', () => {
+  document.getElementById('detail-modal').classList.remove('show');
+  clearHighlights();
+});
+document.getElementById('detail-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('detail-modal')) {
+    document.getElementById('detail-modal').classList.remove('show');
+    clearHighlights();
+  }
+});
+
+// ====================== FLY TO GURU ======================
+function flyToGuru(guruId) {
+  const mesh = guruMeshMap[guruId];
+  if (!mesh) return;
+  const pos = mesh.position;
+  targetLookAt.set(pos.x, pos.y, pos.z);
+  targetRadius = 25;
+  targetTheta = Math.atan2(pos.x, pos.z) + 0.3;
+  targetPhi = Math.asin(Math.min(1, Math.max(-1, pos.y / (pos.length() || 1))));
+  autoRotate = false;
+  lastInteraction = Date.now();
+}
+
+// ====================== VIEW MODES ======================
+let currentMode = 'cosmos';
+
+function switchMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+
+  // Precompute positions with stable randomness seeded per guru
+  const posCache = {};
+  // Reset random positions for consistency
+  let seedIdx = 0;
+  const seededRandom = () => {
+    seedIdx++;
+    const x = Math.sin(seedIdx * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+
+  GURUS.forEach((g, i) => {
+    seedIdx = i * 7;
+    let pos;
+    switch(mode) {
+      case 'cosmos': pos = calcCosmosPos(g); break;
+      case 'zones': pos = calcZonesPos(g); break;
+      case 'timeline': pos = calcTimelinePos(g); break;
+      case 'tree': pos = calcTreePos(g); break;
+      default: pos = calcCosmosPos(g);
+    }
+    const mesh = guruMeshMap[g.id];
+    if (mesh) {
+      mesh.userData.targetPos = pos;
+      gsap.to(mesh.position, {
+        x: pos.x, y: pos.y, z: pos.z,
+        duration: 1.8, ease: 'power2.inOut',
+        onUpdate: () => { rebuildConnectionsThrottled(); }
+      });
+    }
+  });
+
+  // Final rebuild
+  setTimeout(() => { rebuildConnections(); }, 2000);
+}
+
+let rebuildTimeout = null;
+function rebuildConnectionsThrottled() {
+  if (rebuildTimeout) return;
+  rebuildTimeout = setTimeout(() => { rebuildConnections(); rebuildTimeout = null; }, 200);
+}
+
+function rebuildConnections() {
+  connectionLines.forEach(l => scene.remove(l));
+  connectionLines.length = 0;
+  GURUS.forEach(g => {
+    if (!g.disciples) return;
+    const parentMesh = guruMeshMap[g.id];
+    if (!parentMesh) return;
+    g.disciples.forEach(dId => {
+      const childMesh = guruMeshMap[dId];
+      if (!childMesh) return;
+      const start = parentMesh.position.clone();
+      const end = childMesh.position.clone();
+      const mid = start.clone().add(end).multiplyScalar(0.5);
+      mid.y += start.distanceTo(end) * 0.2;
+      const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+      const points = curve.getPoints(24);
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+      const parentSamp = SAMPRADAYAS[g.samp] || SAMPRADAYAS.other;
+      const childGuru = guruMap[dId];
+      const childSamp = SAMPRADAYAS[childGuru ? childGuru.samp : 'other'] || SAMPRADAYAS.other;
+      const blendCol = new THREE.Color(parentSamp.col).lerp(new THREE.Color(childSamp.col), 0.5);
+      const lineMat = new THREE.LineBasicMaterial({ color: blendCol, transparent: true, opacity: 0.15 });
+      const line = new THREE.Line(lineGeo, lineMat);
+      line.userData = { parentId: g.id, childId: dId, defaultOpacity: 0.15 };
+      scene.add(line);
+      connectionLines.push(line);
+    });
+  });
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+});
+
+// ====================== SEARCH ======================
+const searchInput = document.getElementById('search-input');
+const searchResults = document.getElementById('search-results');
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  searchResults.innerHTML = '';
+  if (q.length < 1) return;
+  const matches = GURUS.filter(g =>
+    g.name.toLowerCase().includes(q) || g.skt.includes(q) || g.id.includes(q)
+  ).slice(0, 10);
+  matches.forEach(g => {
+    const div = document.createElement('div');
+    div.className = 'search-item';
+    div.innerHTML = `<div>${g.name}</div><div class="skt">${g.skt}</div>`;
+    div.addEventListener('click', () => {
+      flyToGuru(g.id);
+      highlightLineage(g.id);
+      searchResults.innerHTML = '';
+      searchInput.value = '';
+    });
+    searchResults.appendChild(div);
+  });
+});
+
+// ====================== FILTERS ======================
+const filterSamp = document.getElementById('filter-samp');
+const filterEra = document.getElementById('filter-era');
+
+// Populate
+Object.entries(SAMPRADAYAS).forEach(([k, v]) => {
+  const opt = document.createElement('option');
+  opt.value = k; opt.textContent = v.label;
+  filterSamp.appendChild(opt);
+});
+const eras = [...new Set(GURUS.map(g => g.era))];
+eras.forEach(e => {
+  const opt = document.createElement('option');
+  opt.value = e; opt.textContent = e;
+  filterEra.appendChild(opt);
+});
+
+function applyFilters() {
+  const s = filterSamp.value;
+  const e = filterEra.value;
+  guruMeshes.forEach(mesh => {
+    const g = guruMap[mesh.userData.guruId];
+    const show = (s === 'all' || g.samp === s) && (e === 'all' || g.era === e);
+    mesh.visible = show;
+    mesh.material.opacity = show ? 0.92 : 0;
+  });
+  connectionLines.forEach(line => {
+    const pVis = guruMeshMap[line.userData.parentId]?.visible;
+    const cVis = guruMeshMap[line.userData.childId]?.visible;
+    line.visible = pVis && cVis;
+  });
+}
+
+filterSamp.addEventListener('change', applyFilters);
+filterEra.addEventListener('change', applyFilters);
+
+// ====================== LEGEND ======================
+const legendItems = document.getElementById('legend-items');
+let activeFilters = new Set();
+
+Object.entries(SAMPRADAYAS).forEach(([key, samp]) => {
+  const div = document.createElement('div');
+  div.className = 'legend-item';
+  const colHex = '#' + samp.col.toString(16).padStart(6, '0');
+  div.innerHTML = `<div class="legend-dot" style="background:${colHex};color:${colHex}"></div><span>${samp.label}</span>`;
+  div.addEventListener('click', () => {
+    if (activeFilters.has(key)) {
+      activeFilters.delete(key);
+      div.style.opacity = '1';
+    } else {
+      activeFilters.add(key);
+      div.style.opacity = '0.4';
+    }
+    // Apply legend filter
+    guruMeshes.forEach(mesh => {
+      const g = guruMap[mesh.userData.guruId];
+      const hide = activeFilters.has(g.samp);
+      mesh.visible = !hide;
+    });
+    connectionLines.forEach(line => {
+      const pVis = guruMeshMap[line.userData.parentId]?.visible;
+      const cVis = guruMeshMap[line.userData.childId]?.visible;
+      line.visible = pVis && cVis;
+    });
+  });
+  legendItems.appendChild(div);
+});
+
+// ====================== STATS ANIMATION ======================
+function animateStats() {
+  const totalGurus = GURUS.length;
+  const totalSamp = Object.keys(SAMPRADAYAS).length;
+  let totalLinks = 0;
+  GURUS.forEach(g => { if (g.disciples) totalLinks += g.disciples.length; });
+
+  const statEls = { gurus: document.getElementById('stat-gurus'), samp: document.getElementById('stat-samp'), links: document.getElementById('stat-links') };
+  const targets = { gurus: totalGurus, samp: totalSamp, links: totalLinks };
+  const counters = { gurus: 0, samp: 0, links: 0 };
+
+  gsap.to(counters, {
+    gurus: targets.gurus, samp: targets.samp, links: targets.links,
+    duration: 2, ease: 'power2.out',
+    onUpdate: () => {
+      statEls.gurus.textContent = Math.round(counters.gurus);
+      statEls.samp.textContent = Math.round(counters.samp);
+      statEls.links.textContent = Math.round(counters.links);
+    }
+  });
+}
+
+// ====================== LINEAGE BROWSER ======================
+function buildLineageBrowser() {
+  const container = document.getElementById('lineage-tree-container');
+  container.innerHTML = '';
+  Object.entries(SAMPRADAYAS).forEach(([key, samp]) => {
+    const gurus = GURUS.filter(g => g.samp === key);
+    if (!gurus.length) return;
+    const group = document.createElement('div');
+    group.className = 'lineage-group';
+    const colHex = '#' + samp.col.toString(16).padStart(6, '0');
+    group.innerHTML = `<div class="lineage-group-title" style="color:${colHex}">${samp.label} (${gurus.length})</div><div class="lineage-group-items"></div>`;
+    const itemsCont = group.querySelector('.lineage-group-items');
+    gurus.forEach(g => {
+      const el = document.createElement('div');
+      el.className = 'lineage-guru';
+      el.textContent = g.name;
+      el.addEventListener('click', () => {
+        flyToGuru(g.id);
+        highlightLineage(g.id);
+      });
+      itemsCont.appendChild(el);
+    });
+    group.querySelector('.lineage-group-title').addEventListener('click', () => {
+      group.classList.toggle('open');
+    });
+    container.appendChild(group);
+  });
+}
+buildLineageBrowser();
+
+// Toggle lineage panel with stats panel
+let lineagePanelOpen = false;
+document.getElementById('stats-panel').addEventListener('click', () => {
+  lineagePanelOpen = !lineagePanelOpen;
+  const lp = document.getElementById('lineage-panel');
+  if (lineagePanelOpen) {
+    document.getElementById('stats-panel').style.display = 'none';
+    document.getElementById('legend-panel').style.display = 'none';
+    lp.classList.add('show');
+  } else {
+    document.getElementById('stats-panel').style.display = 'block';
+    document.getElementById('legend-panel').style.display = 'block';
+    lp.classList.remove('show');
+  }
+});
+document.getElementById('lineage-panel').addEventListener('dblclick', () => {
+  lineagePanelOpen = false;
+  document.getElementById('stats-panel').style.display = 'block';
+  document.getElementById('legend-panel').style.display = 'block';
+  document.getElementById('lineage-panel').classList.remove('show');
+});
+
+// ====================== FLOATING SANSKRIT PARTICLES ======================
+const sktChars = ['ॐ','अ','आ','इ','ई','उ','ऊ','ऋ','ए','ऐ','ओ','औ','क','ख','ग','घ','च','छ','ज','झ','ट','ठ','ड','ढ','त','थ','द','ध','न','प','फ','ब','भ','म','य','र','ल','व','श','ष','स','ह','श्री','नमः','धर्म','सत्य','अहिंसा','तप'];
+
+function spawnSktParticle() {
+  const el = document.createElement('div');
+  el.className = 'skt-particle';
+  el.textContent = sktChars[Math.floor(Math.random() * sktChars.length)];
+  el.style.left = (Math.random() * 100) + 'vw';
+  el.style.bottom = '-40px';
+  el.style.fontSize = (16 + Math.random() * 20) + 'px';
+  el.style.animationDuration = (12 + Math.random() * 18) + 's';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 30000);
+}
+setInterval(spawnSktParticle, 2500);
+
+// ====================== LOADING SCREEN ======================
+let loadProgress = 0;
+const progressFill = document.getElementById('progress-fill');
+const loadingInterval = setInterval(() => {
+  loadProgress += Math.random() * 25 + 5;
+  if (loadProgress >= 100) {
+    loadProgress = 100;
+    progressFill.style.width = '100%';
+    clearInterval(loadingInterval);
+    setTimeout(() => {
+      document.getElementById('loading-screen').classList.add('fade-out');
+      setTimeout(() => {
+        document.getElementById('loading-screen').style.display = 'none';
+        animateStats();
+      }, 1000);
+    }, 800);
+  } else {
+    progressFill.style.width = loadProgress + '%';
+  }
+}, 400);
+
+// ====================== WINDOW RESIZE ======================
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ====================== ANIMATION LOOP ======================
+function animate() {
+  requestAnimationFrame(animate);
+  updateCamera();
+
+  // Gentle pulsing on center (Brahma)
+  const brahmaMesh = guruMeshMap['brahma'];
+  if (brahmaMesh) {
+    const s = 1 + Math.sin(Date.now() * 0.002) * 0.08;
+    brahmaMesh.scale.set(s, s, s);
+  }
+
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

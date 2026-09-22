@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Icon } from './Icon';
 import * as api from '../services/apiService';
 import { SearchResults, Language } from '../types';
@@ -104,7 +104,7 @@ export const CommandPaletteModal = ({ onClose, language }: CommandPaletteModalPr
                             <div className="space-y-4 p-2">
                                 {results?.temples.length ? (
                                     <div>
-                                        <h3 className="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2 px-3">Temples & Spaces</h3>
+                                        <h3 className="text-xs font-bold text-stone-500 uppercase tracking-wider mb-2 px-3">Temples & Spaces</h3>
                                         <div className="space-y-1">
                                             {results.temples.slice(0, 4).map(t => (
                                                 <button
@@ -130,7 +130,7 @@ export const CommandPaletteModal = ({ onClose, language }: CommandPaletteModalPr
 
                                 {results?.books.length ? (
                                     <div>
-                                        <h3 className="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2 px-3 mt-4">Knowledge Hub</h3>
+                                        <h3 className="text-xs font-bold text-stone-500 uppercase tracking-wider mb-2 px-3 mt-4">Knowledge Hub</h3>
                                         <div className="space-y-1">
                                             {results.books.slice(0, 3).map(b => (
                                                 <button

@@ -1,4 +1,4 @@
-﻿
+
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import * as api from '../services/apiService';
 import { I18nContent, Temple, Pooja, Yatra, Book, MajorEvent, ContentType, ModalType, Language, Pandit } from '../types';
@@ -62,6 +62,7 @@ const typeToTitleMap: Record<ContentType, keyof I18nContent> = {
     poojas: 'navPoojaServices',
     yatras: 'navYatras',
     events: 'navEvents',
+    products: 'navMart',
 };
 
 const templeCategoryGroups = [
@@ -94,18 +95,17 @@ const templeCategoryGroups = [
 const CANONICAL_SORT_TAGS = new Set(['char dham', 'himalayan char dham', 'jyotirlinga', 'panchabhoota']);
 
 
+import { useYatraPlanner } from '../contexts/YatraPlannerContext';
+
 export interface GridViewProps {
     t: I18nContent;
     type: ContentType;
     language: Language;
     onDarshanClick: (temple: Temple) => void;
-    // Make these optional since they only apply to temples
-    yatraPlan?: Temple[];
-    isInYatraPlan?: (templeId: number) => boolean;
-    onToggleYatraPlan?: (temple: Temple) => void;
 }
 
-export const GridView = ({ t, type, language, onDarshanClick, yatraPlan, isInYatraPlan, onToggleYatraPlan }: GridViewProps) => {
+export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) => {
+    const { isInYatraPlan, toggleInYatraPlan: onToggleYatraPlan } = useYatraPlanner();
     const [allItems, setAllItems] = useState<any[]>([]);
     const [allPandits, setAllPandits] = useState<Pandit[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -162,6 +162,7 @@ export const GridView = ({ t, type, language, onDarshanClick, yatraPlan, isInYat
                 poojas: 'poojas',
                 yatras: 'yatras',
                 events: 'events',
+                products: 'products',
             };
             if (customEvent.detail?.key === keyMap[type] || (type === 'poojas' && customEvent.detail?.key === 'pandits')) {
                 fetchData();
@@ -373,7 +374,10 @@ export const GridView = ({ t, type, language, onDarshanClick, yatraPlan, isInYat
 
     const renderCard = (item: any) => {
         switch (type) {
-            case 'temples':
+            case 'temples': {
+                const altTemple = (item.crowdLevel === 'High' || item.crowdLevel === 'Very High')
+                    ? allItems.find((t: Temple) => t.id !== item.id && (t.crowdLevel === 'Low' || t.crowdLevel === 'Medium'))
+                    : null;
                 return (
                     <TempleCard
                         temple={item}
@@ -385,8 +389,11 @@ export const GridView = ({ t, type, language, onDarshanClick, yatraPlan, isInYat
                         onAskGuru={() => openModal('aiGuruChat', { temple: item })}
                         isInYatraPlan={isInYatraPlan ? isInYatraPlan(item.id) : false}
                         onToggleYatraPlan={onToggleYatraPlan!}
+                        alternativeTemple={altTemple}
+                        onSelectAlternative={(alt) => navigateTo(`/templeDetail/${alt.id}`)}
                     />
                 );
+            }
             case 'poojas': {
                 const panditCount = allPandits.filter(p => p.specialties.some(s => s.toLowerCase() === item.name.toLowerCase())).length;
                 return (
@@ -462,7 +469,7 @@ export const GridView = ({ t, type, language, onDarshanClick, yatraPlan, isInYat
             <div className="container mx-auto px-4">
                 <div className="flex justify-between items-start mb-4">
                     <div>
-                        <h1 className="text-4xl md:text-5xl font-bold font-heading">{title}</h1>
+                        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading">{title}</h1>
                         {type === 'poojas' && <p className="text-text-muted mt-1">Book experienced pandits for sacred rituals, homas, and ceremonies at your home or online.</p>}
                     </div>
                     <div className="flex flex-col items-end gap-2">
@@ -548,7 +555,7 @@ export const GridView = ({ t, type, language, onDarshanClick, yatraPlan, isInYat
                                 </div>
                                 {/* Search */}
                                 <div className="relative">
-                                    <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
+                                    <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-500" />
                                     <input
                                         type="text"
                                         placeholder="Search by name, location, or specialization..."
@@ -790,7 +797,7 @@ const PanditLocationCard = React.memo(({ pandit, t, onBook, userCity }: {
                             </>
                         ) : (
                             <>
-                                <p className="text-sm font-bold text-stone-400">—</p>
+                                <p className="text-sm font-bold text-stone-500">—</p>
                                 <p className="text-[10px] text-text-muted">Select city</p>
                             </>
                         )}

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Icon } from './Icon';
 import { useToast } from '../contexts/ToastContext';
 import { I18nContent, Yatra, YatraTier } from '../types';
@@ -165,7 +165,7 @@ export const YatraModal = ({ onClose, onSubmit, initialData, t }: YatraModalProp
                                     )}
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                         <input type="text" value={tier.name} onChange={(e) => handleTierChange(index, 'name', e.target.value)} placeholder="Tier Name (e.g., Standard)" className="w-full p-2 rounded-md border border-orange-300" required />
-                                        <input type="number" value={tier.cost} onChange={(e) => handleTierChange(index, 'cost', e.target.value)} placeholder="Cost (₹)" className="w-full p-2 rounded-md border border-orange-300" required />
+                                        <input type="number" value={tier.cost} onChange={(e) => handleTierChange(index, 'cost', e.target.value)} placeholder="Cost (?)" className="w-full p-2 rounded-md border border-orange-300" required />
                                     </div>
                                     <textarea value={tier.description} onChange={(e) => handleTierChange(index, 'description', e.target.value)} placeholder="Tier Description" className="w-full p-2 mt-2 rounded-md border border-orange-300" rows={2} required />
                                 </div>

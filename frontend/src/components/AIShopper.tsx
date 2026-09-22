@@ -1,10 +1,10 @@
-﻿import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { Icon } from './Icon';
 import { useToast } from '../contexts/ToastContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useModal } from '../contexts/ModalContext';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 
 interface Product {
     id: number;
@@ -22,17 +22,17 @@ interface Product {
 const PLACEHOLDER_IMAGE = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMWExMDA1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM4ODgiIGZvbnQtc2l6ZT0iMjAiPvCfqZQ8L3RleHQ+PC9zdmc+';
 
 const CATEGORIES = [
-    { id: 'all', label: 'All', emoji: '🪔', color: 'from-amber-500 to-orange-600' },
-    { id: 'kit', label: 'Puja Kits', emoji: '📿', color: 'from-purple-500 to-indigo-600' },
-    { id: 'essential', label: 'Essentials', emoji: '🌿', color: 'from-green-500 to-emerald-600' },
-    { id: 'accessory', label: 'Sacred Items', emoji: '⚱️', color: 'from-yellow-500 to-amber-600' },
-    { id: 'eco', label: 'Eco-Seva', emoji: '🌍', color: 'from-teal-500 to-cyan-600' },
+    { id: 'all', label: 'All', emoji: '??', color: 'from-amber-500 to-orange-600' },
+    { id: 'kit', label: 'Puja Kits', emoji: '??', color: 'from-purple-500 to-indigo-600' },
+    { id: 'essential', label: 'Essentials', emoji: '??', color: 'from-green-500 to-emerald-600' },
+    { id: 'accessory', label: 'Sacred Items', emoji: '??', color: 'from-yellow-500 to-amber-600' },
+    { id: 'eco', label: 'Eco-Seva', emoji: '??', color: 'from-teal-500 to-cyan-600' },
 ];
 
 const SORT_OPTIONS = [
-    { value: 'relevance', label: '⭐ Most Relevant' },
-    { value: 'price_asc', label: '↑ Price: Low to High' },
-    { value: 'price_desc', label: '↓ Price: High to Low' },
+    { value: 'relevance', label: '? Most Relevant' },
+    { value: 'price_asc', label: '? Price: Low to High' },
+    { value: 'price_desc', label: '? Price: High to Low' },
 ];
 
 const RARITY_LABELS: Record<number, { label: string; color: string }> = {
@@ -95,7 +95,7 @@ export const AIShopper = ({ onClose }: { onClose: () => void }) => {
         if (!currentUser) { openModal('login'); return; }
         setIsPurchasing(product.id);
         setTimeout(() => {
-            addToast(`🙏 ${product.name} ordered successfully! Delivery in 2-3 days.`, 'success');
+            addToast(`?? ${product.name} ordered successfully! Delivery in 2-3 days.`, 'success');
             setIsPurchasing(null);
             onClose();
         }, 1800);
@@ -149,7 +149,7 @@ export const AIShopper = ({ onClose }: { onClose: () => void }) => {
                         onClick={onClose}
                         className="absolute top-5 right-5 w-9 h-9 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white/60 hover:text-white transition-all text-lg font-bold z-10"
                     >
-                        ✕
+                        ?
                     </button>
                     <div className="flex items-center gap-5">
                         <div className="relative">
@@ -163,7 +163,7 @@ export const AIShopper = ({ onClose }: { onClose: () => void }) => {
                                 <h2 className="text-3xl font-bold text-white tracking-tight font-serif">Dharma Mart</h2>
                                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-widest uppercase" style={{ background: 'linear-gradient(90deg, #B45309, #D97706)', color: 'white' }}>PREMIUM</span>
                             </div>
-                            <p className="text-white/40 text-sm mt-0.5">Sacred goods • Pure & AI-curated • Delivered with devotion</p>
+                            <p className="text-white/40 text-sm mt-0.5">Sacred goods � Pure & AI-curated � Delivered with devotion</p>
                         </div>
                         {cartCount > 0 && (
                             <motion.div
@@ -172,7 +172,7 @@ export const AIShopper = ({ onClose }: { onClose: () => void }) => {
                                 className="ml-auto flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold text-white border border-orange-500/30"
                                 style={{ background: 'rgba(180,83,9,0.2)' }}
                             >
-                                🛒 {cartCount} item{cartCount > 1 ? 's' : ''}
+                                ?? {cartCount} item{cartCount > 1 ? 's' : ''}
                             </motion.div>
                         )}
                     </div>
@@ -264,7 +264,7 @@ export const AIShopper = ({ onClose }: { onClose: () => void }) => {
                                             <div className="absolute bottom-3 left-3 right-3">
                                                 {product.tag && (
                                                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 backdrop-blur-sm">
-                                                        ✦ {product.tag}
+                                                        ? {product.tag}
                                                     </span>
                                                 )}
                                             </div>
@@ -289,9 +289,9 @@ export const AIShopper = ({ onClose }: { onClose: () => void }) => {
 
                                             <div className="mt-auto flex items-center justify-between">
                                                 <div>
-                                                    <span className="text-white font-black text-lg">₹{product.price}</span>
+                                                    <span className="text-white font-black text-lg">?{product.price}</span>
                                                     {product.originalPrice > product.price && (
-                                                        <span className="text-white/30 text-xs ml-2 line-through">₹{product.originalPrice}</span>
+                                                        <span className="text-white/30 text-xs ml-2 line-through">?{product.originalPrice}</span>
                                                     )}
                                                 </div>
                                                 <div className="flex gap-1.5">
@@ -302,7 +302,7 @@ export const AIShopper = ({ onClose }: { onClose: () => void }) => {
                                                             : 'bg-white/5 text-white/50 border border-white/10 hover:border-orange-500/50 hover:text-orange-400'
                                                             }`}
                                                     >
-                                                        {inCart ? '✓' : '+'}
+                                                        {inCart ? '?' : '+'}
                                                     </button>
                                                     <button
                                                         onClick={() => handlePurchase(product)}
@@ -337,7 +337,7 @@ export const AIShopper = ({ onClose }: { onClose: () => void }) => {
 
                     {filteredProducts.length === 0 && (
                         <div className="flex flex-col items-center justify-center py-20 text-white/30">
-                            <div className="text-5xl mb-4">🙏</div>
+                            <div className="text-5xl mb-4">??</div>
                             <p className="text-lg font-semibold">No items in this category yet.</p>
                         </div>
                     )}
@@ -348,7 +348,7 @@ export const AIShopper = ({ onClose }: { onClose: () => void }) => {
                     <div className="flex items-center gap-4 text-white/30 text-xs">
                         <span>🔒 Secure Checkout</span>
                         <span>🚚 2-3 Day Delivery</span>
-                        <span>🔄 Easy Returns</span>
+                        <span>↩️ Easy Returns</span>
                     </div>
                     <div className="text-white/20 text-xs">All products are purity-certified</div>
                 </div>

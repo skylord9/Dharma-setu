@@ -1,0 +1,16 @@
+node_modules
+dist
+.git
+.github
+.env
+.env.*
+!.env.example
+*.log
+backend/database/*.json.bak
+backend/database/*.tmp
+build_output.txt
+components.txt
+project_docs
+.cursor
+.vscode
+**/.DS_Store

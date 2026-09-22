@@ -11,6 +11,11 @@
   "lang": "en",
   "icons": [
     {
+      "src": "/logo-premium.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg"
+    },
+    {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",

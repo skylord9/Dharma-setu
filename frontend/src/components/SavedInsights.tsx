@@ -1,5 +1,5 @@
-﻿import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import * as api from '../services/apiService';
@@ -31,23 +31,23 @@ export const SavedInsights = ({ t }: SavedInsightsProps) => {
         try {
             await api.deleteBookmark(id, currentUser.token);
             setBookmarks(prev => prev.filter(b => b.id !== id));
-            addToast('Insight removed.', 'success');
+            addToast(t.insightRemoved || 'Insight removed.', 'success');
         } catch (err) {
-            addToast('Failed to remove insight.', 'error');
+            addToast(t.failedToRemoveInsight || 'Failed to remove insight.', 'error');
         }
     };
 
     const copyToClipboard = (text: string) => {
         navigator.clipboard.writeText(text);
-        addToast('Copied to clipboard!', 'success');
+        addToast(t.copiedToClipboard || 'Copied to clipboard!', 'success');
     };
 
     if (!currentUser) {
         return (
             <div className="container mx-auto px-4 py-20 text-center">
                 <Icon name="lock" className="w-16 h-16 text-stone-300 mx-auto mb-4" />
-                <h2 className="text-2xl font-serif font-bold text-ink mb-2">Login Required</h2>
-                <p className="text-stone-500">Please login to view your saved insights.</p>
+                <h2 className="text-2xl font-serif font-bold text-ink mb-2">{t.loginRequired || 'Login Required'}</h2>
+                <p className="text-stone-500">{t.loginToViewInsights || 'Please login to view your saved insights.'}</p>
             </div>
         );
     }
@@ -56,12 +56,12 @@ export const SavedInsights = ({ t }: SavedInsightsProps) => {
         <div className="container mx-auto px-4 py-12 max-w-4xl">
             <header className="mb-12 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-4xl md:text-5xl font-serif font-bold text-ink mb-2">Saved Insights</h1>
-                    <p className="text-stone-500">Wisdom you've captured from the AI Guru.</p>
+                    <h1 className="text-4xl md:text-5xl font-serif font-bold text-ink mb-2">{t.savedInsights || 'Saved Insights'}</h1>
+                    <p className="text-stone-500">{t.savedInsightsDesc || "Wisdom you've captured from the AI Guru."}</p>
                 </div>
                 <div className="flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full border border-primary/20">
                     <Icon name="heart-filled" className="w-5 h-5 text-primary" />
-                    <span className="font-bold text-primary">{bookmarks.length} Saved</span>
+                    <span className="font-bold text-primary">{(t.savedCount || '{count} Saved').replace('{count}', String(bookmarks.length))}</span>
                 </div>
             </header>
 
@@ -72,8 +72,8 @@ export const SavedInsights = ({ t }: SavedInsightsProps) => {
             ) : bookmarks.length === 0 ? (
                 <div className="bg-white rounded-3xl p-12 text-center border-2 border-dashed border-stone-200">
                     <Icon name="chat" className="w-16 h-16 text-stone-200 mx-auto mb-4" />
-                    <h3 className="text-xl font-bold text-stone-400">No insights saved yet.</h3>
-                    <p className="text-stone-500 mb-6">Ask the AI Guru a question and tap the heart icon to save his wisdom.</p>
+                    <h3 className="text-xl font-bold text-stone-500">{t.noInsightsSaved || 'No insights saved yet.'}</h3>
+                    <p className="text-stone-500 mb-6">{t.noInsightsSavedDesc || 'Ask the AI Guru a question and tap the heart icon to save his wisdom.'}</p>
                 </div>
             ) : (
                 <div className="grid grid-cols-1 gap-6">
@@ -103,14 +103,14 @@ export const SavedInsights = ({ t }: SavedInsightsProps) => {
                                     "{bookmark.text}"
                                 </p>
 
-                                <div className="flex items-center justify-between text-xs text-stone-400">
+                                <div className="flex items-center justify-between text-xs text-stone-500">
                                     <span>{new Date(bookmark.timestamp).toLocaleDateString()}</span>
                                     <button
                                         onClick={() => copyToClipboard(bookmark.text)}
                                         className="flex items-center gap-1 hover:text-primary transition-colors font-bold uppercase tracking-tighter"
                                     >
                                         <Icon name="copy" className="w-3 h-3" />
-                                        Copy Wisdom
+                                        {t.copyWisdom || 'Copy Wisdom'}
                                     </button>
                                 </div>
                             </motion.div>

@@ -1,72 +1,47 @@
 import express from 'express';
-import db from '../db.js';
+import joi from 'joi';
+import { postService } from '../services/postService.js';
 import { authenticate } from './middleware/auth.js';
-import { standardResponse, errorResponse } from '../middleware/responseHandler.js';
+import { standardResponse } from '../middleware/responseHandler.js';
+import { validateRequest } from '../middleware/validator.js';
 
 const router = express.Router();
+
+const createPostSchema = joi.object({
+    caption: joi.string().trim().min(1).max(2000).required(),
+    imageUrl: joi.string().uri().allow('', null),
+});
+
+const postIdSchema = joi.object({
+    postId: joi.number().integer().required()
+});
 
 // GET all posts (sorted by newest first)
 router.get('/', async (req, res, next) => {
     try {
-        const posts = await db.read('posts.json');
-        const sorted = posts.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-        return standardResponse(res, 200, sorted);
+        const posts = await postService.getPosts();
+        return standardResponse(res, 200, posts);
     } catch (error) {
         next(error);
     }
 });
 
 // POST create a new post
-router.post('/', authenticate, async (req, res, next) => {
-    const { caption, imageUrl } = req.body;
-    if (!caption) return errorResponse(res, 400, 'Caption is required');
-
+router.post('/', authenticate, validateRequest(createPostSchema), async (req, res, next) => {
     try {
-        const newPost = {
-            id: Date.now(),
-            userId: req.user.id,
-            userName: req.user.name,
-            imageUrl: imageUrl || '',
-            caption,
-            timestamp: new Date().toISOString(),
-            likes: [],
-            comments: [],
-        };
-        await db.insert('posts.json', newPost);
-
-        await db.insert('activity_log.json', {
-            id: Date.now() + 1,
-            type: 'addition',
-            message: `User '${req.user.name}' created a new post.`,
-            userId: req.user.id,
-            userName: req.user.name,
-            timestamp: new Date().toISOString()
-        });
-
-        return standardResponse(res, 201, newPost, 'Post created successfully!');
+        const persisted = await postService.createPost(req.body, req.user);
+        return standardResponse(res, 201, persisted, 'Post created successfully!');
     } catch (error) {
         next(error);
     }
 });
 
 // POST toggle like on a post
-router.post('/:postId/like', authenticate, async (req, res, next) => {
-    const postId = parseInt(req.params.postId);
+router.post('/:postId/like', authenticate, validateRequest(postIdSchema, 'params'), async (req, res, next) => {
+    const postId = Number(req.params.postId);
     try {
-        const posts = await db.read('posts.json');
-        const postIndex = posts.findIndex(p => p.id === postId);
-        if (postIndex === -1) return errorResponse(res, 404, 'Post not found');
-
-        const userId = req.user.id;
-        const liked = posts[postIndex].likes.includes(userId);
-        if (liked) {
-            posts[postIndex].likes = posts[postIndex].likes.filter(id => id !== userId);
-        } else {
-            posts[postIndex].likes.push(userId);
-        }
-
-        await db.write('posts.json', posts);
-        return standardResponse(res, 200, null, liked ? 'Post unliked' : 'Post liked');
+        const result = await postService.likePost(postId, req.user.id);
+        return standardResponse(res, 200, null, result.liked ? 'Post liked' : 'Post unliked');
     } catch (error) {
         next(error);
     }
