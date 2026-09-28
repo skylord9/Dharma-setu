@@ -99,7 +99,7 @@ export const ImageDetailModal = ({ imageUrl, altText, onClose }: ImageDetailModa
 
     return (
         <div 
-            className="fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4 animate-fade-in"
+            className="fixed inset-0 bg-[#2D0B0E]/80 backdrop-blur-md z-[60] flex items-center justify-center p-4 animate-fade-in"
             onClick={onClose}
         >
             <div 
@@ -107,13 +107,13 @@ export const ImageDetailModal = ({ imageUrl, altText, onClose }: ImageDetailModa
                 role="dialog"
                 aria-modal="true"
                 aria-label={altText}
-                className="bg-stone-900 border-2 border-amber-400/50 rounded-2xl shadow-2xl w-full max-w-5xl h-[90vh] overflow-hidden p-2 relative flex flex-col"
+                className="bg-[#2D0B0E] border-2 border-[#D4AF37]/50 rounded-3xl shadow-2xl w-full max-w-5xl h-[90vh] overflow-hidden p-2 relative flex flex-col"
                 onClick={(e) => e.stopPropagation()}
             >
                 <button 
                     onClick={onClose} 
                     aria-label="Close"
-                    className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors text-3xl font-bold z-20"
+                    className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 text-white hover:bg-[#6B1717] transition-colors flex items-center justify-center text-2xl font-bold z-20 shadow-md"
                 >&times;</button>
                 <div 
                     ref={imageContainerRef}
@@ -122,7 +122,7 @@ export const ImageDetailModal = ({ imageUrl, altText, onClose }: ImageDetailModa
                 >
                     {status !== 'loaded' && (
                         <div className="absolute inset-0 flex items-center justify-center">
-                            {status === 'loading' && <Icon name="lotus" className="w-16 h-16 text-amber-400 animate-spin"/>}
+                            {status === 'loading' && <Icon name="lotus" className="w-16 h-16 text-[#D4AF37] animate-spin"/>}
                             {status === 'error' && <Icon name="alert-triangle" className="w-16 h-16 text-red-500"/>}
                         </div>
                     )}
@@ -132,15 +132,16 @@ export const ImageDetailModal = ({ imageUrl, altText, onClose }: ImageDetailModa
                         onLoad={onLoad}
                         onError={onError} 
                         className={`
-                            max-w-none max-h-none object-contain rounded-lg transition-all duration-300 ease-in-out pointer-events-none
+                            max-w-none max-h-none object-contain rounded-2xl transition-all duration-300 ease-in-out pointer-events-none shadow-2xl
                             ${status === 'loaded' ? 'opacity-100' : 'opacity-0'}
                             ${isZoomed ? 'scale-150' : 'max-w-full max-h-full'}
                         `}
                         draggable="false"
                     />
                 </div>
-                 <div className="p-2 text-center text-white/80 z-10 bg-stone-900/50">
-                    <p>{altText}</p>
+                 <div className="p-3 text-center text-[#FFFDF9] z-10 bg-[#3B0F0F]/80 rounded-b-2xl border-t border-[#D4AF37]/20 flex items-center justify-center gap-2">
+                    <span className="text-xs text-[#D4AF37]">ॐ</span>
+                    <p className="font-serif text-sm tracking-wide">{altText}</p>
                  </div>
             </div>
         </div>

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { eventBus } from '../events/eventBus.js';
-import { GeminiAdapter, GroqAdapter, ResilientAIProvider } from '../adapters/aiAdapter.js';
+import { GeminiAdapter, LocalDharmaFallbackAdapter, ResilientAIProvider } from '../adapters/aiAdapter.js';
 import { YatraPlanBuilder } from '../builders/yatraPlanBuilder.js';
 import { BookingPricingContext, VIPTierPricingStrategy, PremiumTierPricingStrategy } from '../strategies/pricingStrategy.js';
 import { CommandHandler, QueryHandler } from '../cqrs/commandQueryHandler.js';
@@ -24,13 +24,13 @@ test('Pattern 1 & 5: Observer & Singleton Pattern (EventBus)', () => {
     assert.equal(receivedPayload.msg, 'Om Namah Shivaya');
 });
 
-test('Pattern 4, 8 & 9: Adapter & Strategy Pattern (AI Adapters & Failover)', async () => {
+test('Pattern 4, 8 & 9: Adapter & Strategy Pattern (AI Adapters & Resilience)', async () => {
     const gemini = new GeminiAdapter('dummy-gemini-key');
-    const groq = new GroqAdapter('dummy-groq-key');
-    const resilient = new ResilientAIProvider(gemini, groq);
+    const fallback = new LocalDharmaFallbackAdapter();
+    const resilient = new ResilientAIProvider(gemini, fallback);
 
     assert.ok(gemini instanceof GeminiAdapter);
-    assert.ok(groq instanceof GroqAdapter);
+    assert.ok(fallback instanceof LocalDharmaFallbackAdapter);
     assert.ok(resilient);
 });
 

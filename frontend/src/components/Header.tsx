@@ -34,18 +34,16 @@ export const Header = ({ currentUser, t, currentLang, setLang, onMenuClick, onUs
     return (
         <header
             role="banner"
-            className="md:hidden flex items-center justify-between px-4 py-3 neo-glass scanner-line text-white sticky top-0 z-20 transition-all duration-500"
+            className="md:hidden flex items-center justify-between px-4 py-3 bg-[#FAF5ED]/95 backdrop-blur-md border-b border-[#E8DFC9] text-[#3B0F0F] sticky top-0 z-20 shadow-xs transition-all duration-300"
         >
-            <button onClick={onMenuClick} className="p-2 text-stone-400 hover:text-amber-400 transition-colors rounded-xl hover:bg-white/[0.05]" aria-label="Open menu">
+            <button onClick={onMenuClick} className="p-2 text-[#3B0F0F] hover:text-[#6B1717] transition-colors rounded-full hover:bg-[#F3EAD8] cursor-pointer" aria-label="Open menu">
                 <Icon name="menu" className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2">
-                <div className="relative z-10 w-7 h-7 rounded-lg overflow-hidden flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-violet-600/20 shadow-[0_0_15px_rgba(245,158,11,0.25)] border border-amber-500/30 text-amber-400">
-                    <Icon name="temple" className="w-4 h-4" />
-                    {/* Neon glow ring pulse */}
-                    <div className="absolute inset-[-2px] rounded-lg border border-amber-400/20 animate-pulse-ring opacity-40 pointer-events-none" />
+                <div className="relative z-10 w-7 h-7 rounded-full flex items-center justify-center bg-gradient-to-br from-[#801C1C] to-[#4A0E0E] shadow-sm border border-amber-400/40 text-amber-300 text-xs">
+                    🪷
                 </div>
-                <span className="font-bold text-base text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-500 tracking-tight" style={{ fontFamily: "'Orbitron', 'Inter', sans-serif", fontSize: '0.8rem' }}>{t.heroTitle}</span>
+                <span className="font-cormorant font-bold text-lg text-[#3B0F0F] tracking-tight">{t.heroTitle || 'Dharma Setu'}</span>
             </div>
             
             <div className="flex items-center gap-2">
@@ -53,18 +51,18 @@ export const Header = ({ currentUser, t, currentLang, setLang, onMenuClick, onUs
             {currentUser ? (
                 <div className="flex items-center gap-2">
                     <NotificationBell />
-                    <button onClick={onUserClick} className="p-0.5 relative group" aria-label="View profile">
+                    <button onClick={onUserClick} className="p-0.5 relative group cursor-pointer" aria-label="View profile">
                         <img
                             src={!avatarFallback && currentUser.avatarUrl ? currentUser.avatarUrl : `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=random`}
                             alt="Profile"
-                            className="w-8 h-8 rounded-full border-2 border-amber-500/40 object-cover shadow-[0_0_10px_rgba(245,158,11,0.2)]"
+                            className="w-8 h-8 rounded-full border-2 border-amber-400/60 object-cover shadow-xs"
                             onError={() => setAvatarFallback(true)}
                         />
-                        <div className="absolute bottom-0.5 right-0.5 w-2 h-2 bg-green-400 border-[1.5px] border-[#0a0a0a] rounded-full z-20 shadow-[0_0_5px_rgba(34,197,94,0.5)]"></div>
+                        <div className="absolute bottom-0.5 right-0.5 w-2 h-2 bg-emerald-500 border-[1.5px] border-white rounded-full z-20 shadow-xs"></div>
                     </button>
                 </div>
             ) : (
-                <button onClick={onLoginClick} className="text-xs font-semibold bg-white/[0.03] border border-white/[0.08] hover:border-amber-500/40 hover:bg-white/[0.06] px-4 py-2 rounded-xl text-white shadow-sm active:scale-95 transition-all duration-300">
+                <button onClick={onLoginClick} className="text-xs font-serif font-semibold bg-[#6B1717] hover:bg-[#801C1C] text-white px-4 py-1.5 rounded-full shadow-sm active:scale-95 transition-all duration-300 cursor-pointer">
                     <span>{t.login}</span>
                 </button>
             )}

@@ -354,29 +354,29 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
     const activeChakraColor = activeChakraId ? chakraMeditationData.find(c => c.id === activeChakraId)?.color : 'white';
 
     return (
-        <div className="relative h-full w-full bg-slate-950 flex flex-col items-center text-white overflow-hidden font-sans selection:bg-fuchsia-500/30">
+        <div className={`relative h-full w-full ${activeTab === 'chakra' ? 'bg-[#1F070A] text-white' : 'bg-[#FAF5ED] text-[#3B0F0F]'} flex flex-col items-center overflow-hidden font-serif selection:bg-amber-500/30 transition-colors duration-500`}>
 
             {/* === TAB TOGGLE === */}
             <div className="relative z-30 w-full flex justify-center pt-4 pb-2 px-4">
-                <div className="flex bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-1 shadow-lg">
+                <div className={`flex rounded-full p-1 shadow-md transition-all duration-300 ${activeTab === 'chakra' ? 'bg-[#FFFDF9]/10 backdrop-blur-xl border border-[#D4AF37]/30' : 'bg-[#FFFDF9] border border-[#E8DFC9]'}`}>
                     <button
                         onClick={() => { setActiveTab('chakra'); if (activeTab !== 'chakra') stopAll(); }}
-                        className={`px-6 py-2.5 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 flex items-center gap-2 ${activeTab === 'chakra'
-                            ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/30'
-                            : 'text-white/50 hover:text-white/80 hover:bg-white/5'
+                        className={`px-6 py-2 rounded-full text-xs font-serif font-bold tracking-wide transition-all duration-300 flex items-center gap-2 cursor-pointer ${activeTab === 'chakra'
+                            ? 'bg-[#6B1717] text-white shadow-md border border-[#D4AF37]/40'
+                            : 'text-[#5C3A21] hover:text-[#3B0F0F] hover:bg-[#FAF5ED]'
                             }`}
                     >
-                        <Icon name="chakra" className="w-4 h-4" />
+                        <Icon name="chakra" className="w-4 h-4 text-[#D4AF37]" />
                         Chakra Healing
                     </button>
                     <button
                         onClick={() => setActiveTab('meditation')}
-                        className={`px-6 py-2.5 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 flex items-center gap-2 ${activeTab === 'meditation'
-                            ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-lg shadow-amber-500/30'
-                            : 'text-white/50 hover:text-white/80 hover:bg-white/5'
+                        className={`px-6 py-2 rounded-full text-xs font-serif font-bold tracking-wide transition-all duration-300 flex items-center gap-2 cursor-pointer ${activeTab === 'meditation'
+                            ? 'bg-[#6B1717] text-white shadow-md border border-[#D4AF37]/40'
+                            : 'text-[#FAF5ED]/70 hover:text-white hover:bg-white/10'
                             }`}
                     >
-                        <Icon name="meditate" className="w-4 h-4" />
+                        <Icon name="meditate" className="w-4 h-4 text-[#D4AF37]" />
                         Meditation Zone
                     </button>
                 </div>
@@ -393,9 +393,9 @@ export const ChakraSanctuary = ({ user, t }: ChakraSanctuaryProps) => {
             {activeTab === 'chakra' && (
                 <>
 
-                    {/* Deep Ethereal Background */}
+                    {/* Deep Ethereal Sacred Temple Background */}
                     <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-                        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-indigo-900/40 via-slate-950 to-black"></div>
+                        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#3B0F0F]/60 via-[#1F070A] to-[#120305]"></div>
 
                         {/* Dynamic Ambient Glow tied to active chakra */}
                         <div

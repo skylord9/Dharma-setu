@@ -30,6 +30,13 @@ import { CustomYatraCard } from './CustomYatraCard';
 import { PanditCard } from './PanditCard';
 import { getDailySloka } from '../services/aiService';
 
+// Authentic Temple Experience Components matching reference design
+import { TempleHero } from './TempleHero';
+import { WhatWeOffer } from './WhatWeOffer';
+import { HowItWorks } from './HowItWorks';
+import { TriPillarShowcase } from './TriPillarShowcase';
+import { SacredShlokaBanner } from './SacredShlokaBanner';
+
 // Skeletons
 import { TempleCardSkeleton } from './TempleCardSkeleton';
 import { PoojaCardSkeleton } from './PoojaCardSkeleton';
@@ -39,13 +46,15 @@ import { EventCardSkeleton } from './EventCardSkeleton';
 export interface HomeProps {
     t: I18nContent;
     language: Language;
+    setLanguage?: (lang: Language) => void;
     onDarshanClick: (temple: Temple) => void;
     yatraPlan: Temple[];
     isInYatraPlan: (templeId: number) => boolean;
     onToggleYatraPlan: (temple: Temple) => void;
+    onMenuClick?: () => void;
 }
 
-export const Home = ({ t, language, onDarshanClick, yatraPlan, isInYatraPlan, onToggleYatraPlan }: HomeProps) => {
+export const Home = ({ t, language, setLanguage, onDarshanClick, yatraPlan, isInYatraPlan, onToggleYatraPlan, onMenuClick }: HomeProps) => {
     const { openModal } = useModal();
     const { currentUser } = useAuth();
     const { addToast } = useToast();
@@ -93,163 +102,47 @@ export const Home = ({ t, language, onDarshanClick, yatraPlan, isInYatraPlan, on
 
     return (
         <>
-            {/* Hero Section - CRAZY UI ENHANCEMENT */}
-            <section className="relative min-h-[105vh] flex items-center justify-center text-white overflow-hidden bg-ink pt-20">
-                {/* Deep Cosmic Background Layer */}
-                <div className="absolute inset-0 z-0">
-                    <div className="absolute inset-0 hero-bg-image bg-cover bg-center opacity-40 mix-blend-luminosity"></div>
-                    <div className="absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/60 to-ink z-10"></div>
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent opacity-60 z-10 animate-pulse"></div>
-                </div>
+            {/* Authentic Temple Hero matching reference image */}
+            <TempleHero
+                t={t}
+                currentLang={language}
+                setLang={setLanguage || ((lang: Language) => {
+                    localStorage.setItem('dharma_lang', lang);
+                    window.location.reload();
+                })}
+                currentUser={currentUser}
+                onNavigate={navigateTo}
+                openModal={openModal}
+                onLoginClick={() => openModal('login')}
+                onMenuClick={onMenuClick}
+            />
 
-                {/* Floating Orbs / Sacred Geometry */}
-                <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
-                    <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full mix-blend-screen filter blur-[100px] animate-orb-float opacity-70"></div>
-                    <div className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-secondary/20 rounded-full mix-blend-screen filter blur-[120px] animate-orb-float opacity-50" style={{ animationDelay: '-4s' }}></div>
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] opacity-10">
-                        <svg viewBox="0 0 100 100" className="w-full h-full text-primary/30 animate-slow-spin">
-                            <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="0.2" strokeDasharray="1 3" />
-                            <path d="M 50 2 V 98 M 2 50 H 98 M 15 15 L 85 85 M 15 85 L 85 15" fill="none" stroke="currentColor" strokeWidth="0.1" opacity="0.5" />
-                        </svg>
-                    </div>
-                </div>
+            {/* WHAT WE OFFER: 5 Circular Medallions matching reference image */}
+            <div id="what-we-offer">
+                <WhatWeOffer
+                    onNavigate={navigateTo}
+                    onOpenGuru={() => openModal('aiGuruChat')}
+                />
+            </div>
 
-                {/* Main Content Plate - Glassmorphism HUD */}
-                <div className="relative z-20 container mx-auto px-4 flex flex-col lg:flex-row items-center justify-between gap-12 mt-10">
+            {/* THREE PRIMARY PILLARS: Paroksha Seva, Dharma Mart, Knowledge */}
+            <TriPillarShowcase onNavigate={navigateTo} />
 
-                    <motion.div
-                        initial="hidden"
-                        animate="visible"
-                        variants={{
-                            hidden: { opacity: 0 },
-                            visible: {
-                                opacity: 1,
-                                transition: { staggerChildren: 0.1, delayChildren: 0.2 }
-                            }
-                        }}
-                        className="lg:w-1/2 text-center lg:text-left"
-                    >
-                        <motion.div
-                            variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full neo-glass border border-primary/30 mb-8"
-                        >
-                            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse shadow-[0_0_10px_#4ade80]"></span>
-                            <span className="text-xs font-mono tracking-widest text-primary font-bold uppercase">Silicon Valley meets Sanatana Dharma</span>
-                        </motion.div>
+            {/* HOW IT WORKS: 4-Step Journey matching reference image */}
+            <div id="how-it-works">
+                <HowItWorks
+                    onNavigate={navigateTo}
+                    onOpenAuth={() => openModal('login')}
+                />
+            </div>
 
-                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-[1.1]" style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>
-                            <span className="block drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
-                                {t.heroTitle.split(' ').map((word: string, i: number) => (
-                                    <motion.span
-                                        key={i}
-                                        className="inline-block mr-4"
-                                        variants={{
-                                            hidden: { opacity: 0, y: 30, filter: 'blur(10px)' },
-                                            visible: { opacity: 1, y: 0, filter: 'blur(0px)' }
-                                        }}
-                                        transition={{ duration: 0.8, ease: [0.2, 0.65, 0.3, 0.9] }}
-                                    >
-                                        {word}
-                                    </motion.span>
-                                ))}
-                            </span>
-                            <motion.span
-                                variants={{ hidden: { opacity: 0, scale: 0.9 }, visible: { opacity: 1, scale: 1 } }}
-                                transition={{ duration: 1, delay: 0.8 }}
-                                className="block text-transparent bg-clip-text bg-gradient-to-r from-primary via-yellow-400 to-secondary animate-neon-text mt-2 text-4xl md:text-6xl"
-                            >
-                                {t.appSlogan}
-                            </motion.span>
-                        </h1>
+            {/* Sacred Shloka Banner: "धर्मो रक्षति रक्षितः" matching reference image */}
+            <SacredShlokaBanner onNavigate={navigateTo} />
 
-                        <motion.p
-                            variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}
-                            transition={{ duration: 1, delay: 1 }}
-                            className="text-xl md:text-2xl text-stone-300 mb-10 font-light max-w-2xl mx-auto lg:mx-0 leading-relaxed border-l-4 border-primary/50 pl-6"
-                        >
-                            {t.heroSubtitle}
-                        </motion.p>
-
-                        <div className="flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start">
-                            <button
-                                onClick={() => navigateTo('/poojas')}
-                                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-primary to-orange-600 rounded-full font-bold text-white tracking-wider flex items-center justify-center gap-3 hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] transform hover:-translate-y-1 transition-all duration-300 animate-shimmer-sweep overflow-hidden border border-amber-400/30 holo-border"
-                            >
-                                <Icon name="lotus" className="w-5 h-5 relative z-10" />
-                                <span className="relative z-10">Begin Journey</span>
-                            </button>
-
-                            <button
-                                onClick={() => openModal('aiGuruChat')}
-                                className="w-full sm:w-auto px-8 py-4 neo-glass rounded-full font-bold text-white tracking-wider flex items-center justify-center gap-3 hover:bg-white/[0.08] hover:border-primary/50 transition-all duration-300 group"
-                            >
-                                <Icon name="cosmic-logo" className="w-5 h-5 text-primary group-hover:animate-om-pulse" />
-                                Ask AI Guru
-                            </button>
-                        </div>
-                        {/* HUD Quick Stats Bar */}
-                        <motion.div
-                            variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-                            transition={{ duration: 0.8, delay: 1.2 }}
-                            className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 neo-glass p-3 rounded-2xl border border-white/[0.08]"
-                        >
-                            {[
-                                { label: 'Verified Shrines', value: '500+', icon: 'temple' },
-                                { label: 'Sacred Texts', value: '10,000+', icon: 'book-open' },
-                                { label: 'Vedic Priests', value: '1,200+', icon: 'users' },
-                                { label: 'Purity Score', value: '99.9%', icon: 'shield-check' },
-                            ].map((stat, idx) => (
-                                <div key={idx} className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04] text-center flex flex-col items-center">
-                                    <div className="flex items-center gap-1 text-primary mb-0.5">
-                                        <Icon name={stat.icon as any} className="w-3.5 h-3.5" />
-                                        <span className="text-sm sm:text-base font-bold text-white font-mono">{stat.value}</span>
-                                    </div>
-                                    <span className="text-[10px] text-stone-400 font-medium uppercase tracking-wider">{stat.label}</span>
-                                </div>
-                            ))}
-                        </motion.div>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-                        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                        transition={{ duration: 1.5, ease: "easeOut", delay: 0.2 }}
-                        className="lg:w-1/2 flex justify-center lg:justify-end relative"
-                    >
-                        {/* Elaborate Mandala/Chakra visual */}
-                        <div className="relative w-[400px] h-[400px] md:w-[500px] md:h-[500px] flex items-center justify-center">
-                            <div className="absolute inset-0 bg-primary/20 blur-[80px] rounded-full animate-cyber-pulse"></div>
-
-                            {/* Rotating rings */}
-                            <div className="absolute inset-0 border-[1px] border-primary/30 rounded-full animate-slow-spin flex items-center justify-center">
-                                <div className="w-3 h-3 bg-primary rounded-full absolute -top-1.5 shadow-[0_0_15px_#ea580c]"></div>
-                            </div>
-                            <div className="absolute inset-4 border-[2px] border-dashed border-secondary/40 rounded-full animate-slow-spin" style={{ animationDirection: 'reverse', animationDuration: '25s' }}></div>
-                            <div className="absolute inset-12 border-[1px] border-white/20 rounded-full"></div>
-
-                            {/* Center Piece */}
-                            <div className="relative z-10 w-64 h-64 glass-hud rounded-full border border-primary/50 shadow-[0_0_50px_rgba(234,88,12,0.3)] flex items-center justify-center backdrop-blur-2xl overflow-hidden group">
-                                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent"></div>
-                                <Icon name="swasthika" className="w-24 h-24 text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.8)] filter transition-all duration-700 group-hover:scale-110 group-hover:drop-shadow-[0_0_40px_rgba(234,88,12,1)]" />
-
-                                {/* Inner scanning light */}
-                                <div className="absolute top-0 left-0 w-full h-[2px] bg-primary/80 shadow-[0_0_15px_#ea580c] animate-tech-scan"></div>
-                            </div>
-                        </div>
-                    </motion.div>
-                </div>
-
-                {/* Scroll Indicator */}
-                <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 opacity-50 animate-bounce">
-                    <span className="text-[10px] uppercase tracking-widest font-mono text-primary">Scroll</span>
-                    <Icon name="chevron-right" className="w-5 h-5 text-primary rotate-90" />
-                </div>
-            </section>
-
-            <div className="bg-paper relative">
+            <div className="bg-[#FAF5ED] relative pt-8 text-[#3B0F0F]">
                 {/* Daily Sloka Section */}
                 {dailySloka && (
-                    <div className="container mx-auto px-4 -mt-20 relative z-30 mb-8">
+                    <div className="container mx-auto px-4 relative z-30 mb-10">
                         <SlokaOfTheDay sloka={dailySloka} t={t} />
                     </div>
                 )}
@@ -257,38 +150,38 @@ export const Home = ({ t, language, onDarshanClick, yatraPlan, isInYatraPlan, on
                 {/* Daily Dharma Quest - Stickiness & Gamification */}
                 {currentUser && (
                     <div className="container mx-auto px-4 mb-12 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-                        <div className="cyber-card rounded-[2rem] p-6 lg:p-8 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative group">
-                            <div className="absolute -right-10 -top-10 w-48 h-48 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors duration-700"></div>
+                        <div className="bg-white/95 border border-[#E8DFC9] rounded-[2rem] p-6 lg:p-8 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative group shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:border-[#D4AF37]/50 transition-all">
+                            <div className="absolute -right-10 -top-10 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl group-hover:bg-amber-500/10 transition-colors duration-700"></div>
 
                             <div className="flex items-center gap-6 z-10">
-                                <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 flex items-center justify-center bg-white/[0.05] rounded-2xl border border-white/[0.1]">
+                                <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 flex items-center justify-center bg-amber-50 rounded-2xl border border-amber-200/60 shadow-sm">
                                     {/* Glowing spinning lotus for gamification */}
-                                    <div className="absolute inset-0 rounded-2xl border-2 border-dashed border-primary/30 animate-slow-spin"></div>
-                                    <Icon name="lotus" className="w-8 h-8 sm:w-10 sm:h-10 text-primary drop-shadow-[0_0_12px_rgba(245,158,11,0.5)] animate-deity-breathe" />
+                                    <div className="absolute inset-0 rounded-2xl border-2 border-dashed border-amber-400/40 animate-slow-spin"></div>
+                                    <Icon name="lotus" className="w-8 h-8 sm:w-10 sm:h-10 text-amber-700 drop-shadow-[0_0_8px_rgba(245,158,11,0.4)] animate-deity-breathe" />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2 mb-1">
-                                        <h3 className="text-xl sm:text-2xl font-bold text-ink" style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>Daily Dharma Quest</h3>
-                                        <span className="px-2 py-0.5 bg-green-500/15 text-green-400 text-[10px] uppercase tracking-widest font-bold rounded-full border border-green-500/20">Day {currentUser.currentStreak || 1}</span>
+                                        <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#3B0F0F]">Daily Dharma Quest</h3>
+                                        <span className="px-2.5 py-0.5 bg-emerald-50 text-emerald-800 text-[10px] uppercase tracking-widest font-bold rounded-full border border-emerald-300">Day {currentUser.currentStreak || 1}</span>
                                     </div>
-                                    <p className="text-text-muted text-sm">Light your virtual diya or chant 108 times to maintain your spiritual streak.</p>
+                                    <p className="text-[#6D4C41] text-sm">Light your virtual diya or chant 108 times to maintain your spiritual streak.</p>
                                 </div>
                             </div>
 
                             <div className="flex w-full md:w-auto gap-3 z-10">
                                 <button
                                     onClick={() => navigateTo('/chakraSanctuary')}
-                                    className="flex-1 md:flex-none px-6 py-3 bg-white/[0.05] text-primary border border-primary/20 hover:border-primary/40 font-bold rounded-xl hover:shadow-[0_0_15px_rgba(245,158,11,0.1)] transition-all active:scale-95 flex items-center justify-center gap-2 group/btn"
+                                    className="flex-1 md:flex-none px-6 py-3 bg-amber-50/80 text-[#8C6D35] border border-amber-300/50 hover:bg-amber-100/80 font-serif font-bold rounded-full shadow-sm hover:shadow transition-all active:scale-95 flex items-center justify-center gap-2 group/btn cursor-pointer"
                                 >
-                                    <Icon name="flame" className="w-5 h-5 text-primary group-hover/btn:animate-pulse" />
+                                    <Icon name="flame" className="w-5 h-5 text-amber-600 group-hover/btn:animate-pulse" />
                                     <span>Light Diya</span>
                                 </button>
                                 <button
                                     onClick={() => navigateTo('/chantingZone')}
-                                    className="flex-1 md:flex-none px-6 py-3 bg-gradient-to-r from-primary to-orange-600 text-white font-bold rounded-xl shadow-[0_0_15px_rgba(245,158,11,0.2)] hover:-translate-y-0.5 hover:shadow-[0_4px_20px_rgba(245,158,11,0.4)] transition-all active:scale-95 flex items-center justify-center gap-2"
+                                    className="flex-1 md:flex-none px-6 py-3 bg-[#6B1717] hover:bg-[#801C1C] text-white font-serif font-bold rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
                                 >
                                     <span>Start Japa</span>
-                                    <Icon name="chevron-right" className="w-4 h-4" />
+                                    <Icon name="chevron-right" className="w-4 h-4 text-amber-300" />
                                 </button>
                             </div>
                         </div>
@@ -299,29 +192,29 @@ export const Home = ({ t, language, onDarshanClick, yatraPlan, isInYatraPlan, on
                 {data.temples.length > 0 && (() => {
                     const featured = data.temples[0];
                     return (
-                <div className="container mx-auto px-4 py-12">
-                    <div className="neo-glass border border-white/[0.08] hover:border-primary/30 rounded-[2.5rem] p-8 md:p-12 overflow-hidden relative group shadow-[0_8px_32px_rgba(0,0,0,0.4)] transition-all duration-500">
+                <div className="container mx-auto px-4 py-8">
+                    <div className="bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 rounded-[2.5rem] p-8 md:p-12 overflow-hidden relative group shadow-[0_8px_30px_rgba(140,109,53,0.08)] transition-all duration-500">
                         <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                            <Icon name="temple" className="w-64 h-64 text-primary" />
+                            <Icon name="temple" className="w-64 h-64 text-[#8C6D35]" />
                         </div>
                         <div className="relative z-10 flex flex-col md:flex-row items-center gap-12">
                             <div className="flex-shrink-0 relative">
-                                <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full animate-pulse"></div>
+                                <div className="absolute inset-0 bg-amber-400/20 blur-3xl rounded-full"></div>
                                 <img
                                     src={featured.imageUrl}
                                     alt={featured.name}
-                                    className="w-48 h-48 object-cover rounded-2xl relative z-10 shadow-2xl border border-white/10"
+                                    className="w-48 h-48 object-cover rounded-2xl relative z-10 shadow-xl border border-amber-200/60"
                                 />
-                                <div className="absolute -bottom-2 -right-2 bg-green-500 w-6 h-6 rounded-full border-4 border-[#080810] animate-pulse shadow-[0_0_10px_#22c55e]" title="Active"></div>
+                                <div className="absolute -bottom-2 -right-2 bg-emerald-600 w-6 h-6 rounded-full border-4 border-white animate-pulse shadow-md" title="Active"></div>
                             </div>
                             <div className="flex-grow text-center md:text-left">
                                 <div className="flex items-center justify-center md:justify-start gap-3 mb-4">
-                                    <span className="px-3 py-1 bg-emerald-500/15 text-emerald-400 text-[10px] font-bold tracking-widest uppercase rounded-full border border-emerald-500/30 shadow-[0_0_10px_rgba(16,185,129,0.2)]">Featured Spotlight</span>
-                                    <span className="text-stone-400 text-xs font-medium">{featured.location}</span>
+                                    <span className="px-3 py-1 bg-amber-50 text-[#8C6D35] text-[10px] font-bold font-serif tracking-widest uppercase rounded-full border border-amber-300/50 shadow-xs">Featured Spotlight</span>
+                                    <span className="text-[#8D6E63] text-xs font-serif font-medium">{featured.location}</span>
                                 </div>
-                                <h2 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4">{featured.name}</h2>
-                                <p className="text-stone-400 text-sm mb-8 max-w-lg line-clamp-2 leading-relaxed">{featured.history}</p>
-                                <button onClick={() => navigateTo(`/templeDetail/${featured.id}`)} className="btn-primary w-full md:w-auto">
+                                <h2 className="text-3xl md:text-5xl font-cormorant font-bold text-[#3B0F0F] mb-4">{featured.name}</h2>
+                                <p className="text-[#6D4C41] text-sm md:text-base mb-8 max-w-lg line-clamp-2 leading-relaxed font-light">{featured.history}</p>
+                                <button onClick={() => navigateTo(`/templeDetail/${featured.id}`)} className="bg-[#6B1717] hover:bg-[#801C1C] text-white px-8 py-3.5 rounded-full font-serif font-bold shadow-md hover:shadow-xl transition-all w-full md:w-auto cursor-pointer">
                                     View Temple & Book Darshan
                                 </button>
                             </div>
@@ -332,17 +225,29 @@ export const Home = ({ t, language, onDarshanClick, yatraPlan, isInYatraPlan, on
                 })()}
 
                 {/* 9 Pillars Bento Grid */}
-                <section id="pillars" className="container mx-auto px-4 py-24">
-                    <div className="text-center mb-16">
+                <section id="pillars" className="container mx-auto px-4 py-20">
+                    <div className="text-center mb-16 max-w-3xl mx-auto">
                         {currentUser?.role === 'admin' ? (
                             <>
-                                <h2 className="text-4xl md:text-6xl font-serif font-bold text-ink mb-6">Partner Command Center</h2>
-                                <p className="text-stone-400 text-lg max-w-2xl mx-auto">Manage operations, track donations, and monitor the spiritual ecosystem.</p>
+                                <div className="flex items-center justify-center gap-3 mb-3">
+                                    <div className="w-12 h-px bg-[#B8860B]/50"></div>
+                                    <span className="text-xs font-semibold tracking-[0.25em] text-[#8C6D35] uppercase font-serif">COMMAND CENTER</span>
+                                    <div className="w-12 h-px bg-[#B8860B]/50"></div>
+                                </div>
+                                <h2 className="text-3xl md:text-5xl font-cormorant font-bold text-[#3B0F0F] mb-4">Partner Command Center</h2>
+                                <p className="text-[#6D4C41] text-base font-light">Manage operations, track donations, and monitor the spiritual ecosystem.</p>
                             </>
                         ) : (
                             <>
-                                <h2 className="text-4xl md:text-6xl font-serif font-bold text-ink mb-6">The 9-Pillar Infrastructure</h2>
-                                <p className="text-stone-400 text-lg max-w-2xl mx-auto">We do not just list temples. We manage the entire spiritual ecosystem.</p>
+                                <div className="flex items-center justify-center gap-3 mb-3">
+                                    <div className="w-12 h-px bg-[#B8860B]/50"></div>
+                                    <span className="text-xs font-semibold tracking-[0.25em] text-[#8C6D35] uppercase font-serif">OUR SACRED MISSION</span>
+                                    <div className="w-12 h-px bg-[#B8860B]/50"></div>
+                                </div>
+                                <h2 className="text-3xl md:text-5xl font-cormorant font-bold text-[#3B0F0F] mb-4">The 9-Pillar Sacred Ecosystem</h2>
+                                <p className="text-[#6D4C41] text-base md:text-lg font-light leading-relaxed">
+                                    Centering on our 3 core pillars — ancient temple poojas, direct farmer connect, and sacred youth wisdom — while serving the entire devotional lifecycle.
+                                </p>
                             </>
                         )}
                     </div>
@@ -350,52 +255,49 @@ export const Home = ({ t, language, onDarshanClick, yatraPlan, isInYatraPlan, on
                 </section>
 
                 {/* Featured Hooks Section */}
-                <section className="py-24 px-6 bg-white/[0.01] border-y border-white/[0.04]">
+                <section className="py-20 px-6 bg-[#FAF5ED] border-y border-[#E8DFC9]">
                     <div className="max-w-7xl mx-auto">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             <motion.div
-                                whileHover={{ scale: 1.03, y: -4 }}
-                                className="p-8 rounded-3xl neo-glass border border-white/[0.08] text-center shadow-lg hover:border-amber-500/40 transition-all duration-300 relative group overflow-hidden"
+                                whileHover={{ scale: 1.02, y: -4 }}
+                                className="p-8 rounded-3xl bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 text-center shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:shadow-xl transition-all duration-300 relative group overflow-hidden"
                             >
-                                <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent pointer-events-none" />
-                                <div className="w-16 h-16 bg-amber-500/10 rounded-2xl border border-amber-500/20 flex items-center justify-center mx-auto mb-6 shadow-[0_0_20px_rgba(245,158,11,0.15)] group-hover:scale-110 transition-transform">
-                                    <Icon name="microphone" className="w-8 h-8 text-amber-400" />
+                                <div className="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/25 flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                                    <Icon name="microphone" className="w-8 h-8 text-amber-700" />
                                 </div>
-                                <h3 className="text-2xl font-serif font-bold text-white mb-3" style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>Bal-Vihar</h3>
-                                <p className="text-stone-400 mb-6 text-sm leading-relaxed">"Duolingo for Shlokas." AI-powered pronunciation coach for the next generation.</p>
-                                <button onClick={() => navigateTo('/chantingZone')} className="text-amber-400 font-bold uppercase tracking-widest text-xs hover:text-amber-300 transition-colors flex items-center justify-center gap-1 mx-auto">
+                                <h3 className="text-2xl font-cormorant font-bold text-[#3B0F0F] mb-3">Bal-Vihar</h3>
+                                <p className="text-[#6D4C41] mb-6 text-sm leading-relaxed">&ldquo;Duolingo for Shlokas.&rdquo; AI-powered pronunciation coach for the next generation.</p>
+                                <button onClick={() => navigateTo('/chantingZone')} className="text-[#6B1717] hover:text-[#801C1C] font-serif font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-1.5 mx-auto cursor-pointer">
                                     <span>Try Kids Mode</span>
                                     <span>&rarr;</span>
                                 </button>
                             </motion.div>
 
                             <motion.div
-                                whileHover={{ scale: 1.03, y: -4 }}
-                                className="p-8 rounded-3xl neo-glass border border-white/[0.08] text-center shadow-lg hover:border-blue-500/40 transition-all duration-300 relative group overflow-hidden"
+                                whileHover={{ scale: 1.02, y: -4 }}
+                                className="p-8 rounded-3xl bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 text-center shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:shadow-xl transition-all duration-300 relative group overflow-hidden"
                             >
-                                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent pointer-events-none" />
-                                <div className="w-16 h-16 bg-blue-500/10 rounded-2xl border border-blue-500/20 flex items-center justify-center mx-auto mb-6 shadow-[0_0_20px_rgba(59,130,246,0.15)] group-hover:scale-110 transition-transform">
-                                    <Icon name="users-group" className="w-8 h-8 text-blue-400" />
+                                <div className="w-16 h-16 rounded-full bg-blue-500/10 border border-blue-500/25 flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                                    <Icon name="users-group" className="w-8 h-8 text-blue-700" />
                                 </div>
-                                <h3 className="text-2xl font-serif font-bold text-white mb-3" style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>Dharma Connect</h3>
-                                <p className="text-stone-400 mb-6 text-sm leading-relaxed">"Uber for Priests." Book verified Vedic pandits for any ritual at your doorstep.</p>
-                                <button onClick={() => navigateTo('/poojas')} className="text-blue-400 font-bold uppercase tracking-widest text-xs hover:text-blue-300 transition-colors flex items-center justify-center gap-1 mx-auto">
+                                <h3 className="text-2xl font-cormorant font-bold text-[#3B0F0F] mb-3">Dharma Connect</h3>
+                                <p className="text-[#6D4C41] mb-6 text-sm leading-relaxed">&ldquo;Uber for Priests.&rdquo; Book verified Vedic pandits for any ritual at your doorstep.</p>
+                                <button onClick={() => navigateTo('/poojas')} className="text-[#6B1717] hover:text-[#801C1C] font-serif font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-1.5 mx-auto cursor-pointer">
                                     <span>Book a Pandit</span>
                                     <span>&rarr;</span>
                                 </button>
                             </motion.div>
 
                             <motion.div
-                                whileHover={{ scale: 1.03, y: -4 }}
-                                className="p-8 rounded-3xl neo-glass border border-white/[0.08] text-center shadow-lg hover:border-emerald-500/40 transition-all duration-300 relative group overflow-hidden"
+                                whileHover={{ scale: 1.02, y: -4 }}
+                                className="p-8 rounded-3xl bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 text-center shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:shadow-xl transition-all duration-300 relative group overflow-hidden"
                             >
-                                <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent pointer-events-none" />
-                                <div className="w-16 h-16 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 flex items-center justify-center mx-auto mb-6 shadow-[0_0_20px_rgba(16,185,129,0.15)] group-hover:scale-110 transition-transform">
-                                    <Icon name="shield-check" className="w-8 h-8 text-emerald-400" />
+                                <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                                    <Icon name="shield-check" className="w-8 h-8 text-emerald-700" />
                                 </div>
-                                <h3 className="text-2xl font-serif font-bold text-white mb-3" style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>Satvik-Trace</h3>
-                                <p className="text-stone-400 mb-6 text-sm leading-relaxed">"The Purity Engine." QR-based verification for Prasad and Puja essentials.</p>
-                                <button onClick={() => openModal('satvikTrace')} className="text-emerald-400 font-bold uppercase tracking-widest text-xs hover:text-emerald-300 transition-colors flex items-center justify-center gap-1 mx-auto">
+                                <h3 className="text-2xl font-cormorant font-bold text-[#3B0F0F] mb-3">Satvik-Trace</h3>
+                                <p className="text-[#6D4C41] mb-6 text-sm leading-relaxed">&ldquo;The Purity Engine.&rdquo; QR-based verification for Prasad and Puja essentials.</p>
+                                <button onClick={() => openModal('satvikTrace')} className="text-[#6B1717] hover:text-[#801C1C] font-serif font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-1.5 mx-auto cursor-pointer">
                                     <span>Scan for Purity</span>
                                     <span>&rarr;</span>
                                 </button>
@@ -437,28 +339,22 @@ export const Home = ({ t, language, onDarshanClick, yatraPlan, isInYatraPlan, on
 
                 {/* Chanting Zone for Kids */}
                 <div className="container mx-auto px-4 my-8">
-                    <div className="relative rounded-3xl p-8 overflow-hidden flex flex-col justify-center border border-purple-500/30 shadow-[0_8px_32px_rgba(147,51,234,0.25)]"
-                         style={{
-                             background: 'linear-gradient(135deg, rgba(30,20,60,0.9), rgba(15,10,35,0.95))',
-                         }}
-                    >
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(168,85,247,0.25),transparent_70%)] pointer-events-none" />
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-                        <img src="https://www.freeiconspng.com/uploads/peace-lotus-flower-png-4.png" alt="" className="absolute -bottom-12 -right-12 w-64 h-64 opacity-15 transform rotate-12 pointer-events-none" />
-                        <div className="relative z-10 md:flex md:items-center md:gap-8 text-white text-center md:text-left">
-                            <div className="relative mx-auto md:mx-0 mb-4 md:mb-0 w-36 h-36 flex-shrink-0 flex items-center justify-center bg-purple-500/10 rounded-2xl border border-purple-400/20 shadow-[0_0_20px_rgba(168,85,247,0.2)]">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Ganesha_with_Modak.svg/512px-Ganesha_with_Modak.svg.png" alt="Smiling Ganesha" className="w-28 h-28 object-contain drop-shadow-[0_0_15px_rgba(168,85,247,0.4)]" />
+                    <div className="relative rounded-3xl p-8 md:p-10 overflow-hidden flex flex-col justify-center bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 shadow-[0_8px_30px_rgba(140,109,53,0.08)] transition-all duration-500">
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
+                        <div className="relative z-10 md:flex md:items-center md:gap-8 text-center md:text-left">
+                            <div className="relative mx-auto md:mx-0 mb-4 md:mb-0 w-36 h-36 flex-shrink-0 flex items-center justify-center bg-amber-50 rounded-2xl border border-amber-200/80 shadow-xs">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Ganesha_with_Modak.svg/512px-Ganesha_with_Modak.svg.png" alt="Smiling Ganesha" className="w-28 h-28 object-contain drop-shadow-[0_4px_12px_rgba(180,83,9,0.2)]" />
                             </div>
                             <div>
-                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-[10px] font-bold tracking-widest uppercase mb-3 border border-purple-400/30">
-                                    <Icon name="om" className="w-3 h-3" />
+                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-[#8C6D35] text-[10px] font-bold tracking-widest uppercase mb-3 border border-amber-300/50 shadow-xs">
+                                    <Icon name="om" className="w-3 h-3 text-amber-600" />
                                     <span>Bal-Vihar Interactive Portal</span>
                                 </div>
-                                <h3 className="text-3xl font-bold mb-2 text-white" style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>{t.chantingZoneForKids}</h3>
-                                <p className="mb-6 text-purple-200/80 text-sm leading-relaxed max-w-xl">{t.chantingZoneSubtitle}</p>
+                                <h3 className="text-2xl sm:text-3xl font-cormorant font-bold mb-2 text-[#3B0F0F]">{t.chantingZoneForKids}</h3>
+                                <p className="mb-6 text-[#6D4C41] text-sm leading-relaxed max-w-xl font-light">{t.chantingZoneSubtitle}</p>
                                 <button
                                     onClick={() => navigateTo('/chantingZone')}
-                                    className="btn-primary py-3 px-8 text-xs tracking-widest font-bold uppercase rounded-full shadow-[0_0_20px_rgba(245,158,11,0.4)]"
+                                    className="bg-[#6B1717] hover:bg-[#801C1C] text-white py-3.5 px-8 text-xs font-serif font-bold uppercase tracking-widest rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
                                 >
                                     {t.chantNow}
                                 </button>
@@ -550,41 +446,37 @@ export const Home = ({ t, language, onDarshanClick, yatraPlan, isInYatraPlan, on
                     <AIGuru t={t} />
                 </Section>
 
-                {/* Forgotten Temple */}
-                <section className="relative bg-ink text-paper py-20 overflow-hidden">
-                    <div
-                        className="absolute inset-0 bg-repeat"
-                        style={{
-                            backgroundImage: `url('https://www.transparenttextures.com/patterns/az-subtle.png')`,
-                            opacity: 0.05
-                        }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink to-ink/80"></div>
+                {/* Forgotten Temple (Jeernodharana) */}
+                <section className="relative bg-gradient-to-br from-[#3E1216] via-[#320B0F] to-[#25080A] text-[#FFF8E7] py-20 overflow-hidden border-y border-[#D4AF37]/30">
+                    <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
                     <div className="container mx-auto px-4 relative z-10">
                         <div className="grid md:grid-cols-2 gap-12 items-center">
                             <div className="text-center md:text-left">
-                                <h2 className="text-4xl font-bold font-heading mb-4 text-primary animate-fade-in-up" style={{ animationDelay: '0.2s' }}>{t.forgottenTempleTitle}</h2>
-                                <p className="text-lg text-paper/80 mb-8 max-w-lg animate-fade-in-up" style={{ animationDelay: '0.4s' }}>{t.forgottenTempleDesc}</p>
+                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-200 text-[10px] font-bold tracking-widest uppercase mb-3 border border-amber-300/30">
+                                    <Icon name="heart-hand" className="w-3 h-3 text-amber-300" />
+                                    <span>Jeernodharana • Sacred Revival</span>
+                                </div>
+                                <h2 className="text-3xl md:text-5xl font-bold font-cormorant mb-4 text-amber-100">{t.forgottenTempleTitle}</h2>
+                                <p className="text-base text-[#E8DFC9] mb-8 max-w-lg font-light leading-relaxed">{t.forgottenTempleDesc}</p>
                                 <button
                                     onClick={() => handleLoginOrAction(() => openModal('uploadTemple'))}
-                                    className="bg-primary text-white font-bold py-3 px-8 rounded-full hover:bg-secondary transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center gap-2 animate-fade-in-up mx-auto md:mx-0"
-                                    style={{ animationDelay: '0.6s' }}
+                                    className="bg-[#FAF5ED] text-[#6B1717] hover:bg-white font-serif font-bold py-3.5 px-8 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-95 flex items-center gap-2 mx-auto md:mx-0 text-xs uppercase tracking-widest cursor-pointer"
                                 >
-                                    <Icon name="upload" className="w-5 h-5" />
-                                    {t.uploadTemple}
+                                    <Icon name="upload" className="w-4 h-4 text-[#8C6D35]" />
+                                    <span>{t.uploadTemple}</span>
                                 </button>
                             </div>
-                            <div className="relative flex items-center justify-center animate-fade-in" style={{ animationDelay: '0.3s' }}>
-                                <div className="flex gap-2 p-2 bg-white/10 rounded-lg backdrop-blur-sm">
+                            <div className="relative flex items-center justify-center">
+                                <div className="flex gap-4 p-3 bg-black/30 rounded-3xl backdrop-blur-md border border-amber-400/30 shadow-2xl">
                                     {/* Ruined Temple */}
-                                    <div className="w-40 h-40 bg-cover bg-center rounded-md border-2 border-stone-500 relative" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1587895259837-2637b51e133e?q=80&w=800')` }}>
-                                        <div className="absolute inset-0 bg-black/50"></div>
-                                        <span className="absolute bottom-2 left-2 text-white font-bold text-sm bg-black/50 px-1 rounded">Before</span>
+                                    <div className="w-40 sm:w-44 h-40 sm:h-44 bg-cover bg-center rounded-2xl border border-stone-600 relative overflow-hidden shadow-md" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1587895259837-2637b51e133e?q=80&w=800')` }}>
+                                        <div className="absolute inset-0 bg-black/40"></div>
+                                        <span className="absolute bottom-2 left-2 text-white font-serif font-bold text-xs bg-black/70 px-2.5 py-0.5 rounded-full border border-white/20">Before</span>
                                     </div>
                                     {/* Restored Temple */}
-                                    <div className="w-40 h-40 bg-cover bg-center rounded-md border-2 border-primary relative" style={{ backgroundImage: `url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Somnath_Temple_At_Sunset_2.jpg/1280px-Somnath_Temple_At_Sunset_2.jpg')` }}>
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-                                        <span className="absolute bottom-2 left-2 text-white font-bold text-sm bg-black/50 px-1 rounded">After</span>
+                                    <div className="w-40 sm:w-44 h-40 sm:h-44 bg-cover bg-center rounded-2xl border-2 border-amber-400 relative overflow-hidden shadow-md" style={{ backgroundImage: `url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Somnath_Temple_At_Sunset_2.jpg/1280px-Somnath_Temple_At_Sunset_2.jpg')` }}>
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                                        <span className="absolute bottom-2 left-2 text-amber-200 font-serif font-bold text-xs bg-[#3E1212]/90 px-2.5 py-0.5 rounded-full border border-amber-400/50">Restored</span>
                                     </div>
                                 </div>
                             </div>

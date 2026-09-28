@@ -90,7 +90,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ t }) => {
                             <li><strong>Spiritual & Natal Parameters:</strong> Gotra, birth Nakshatra, Rashi, and Ishta Devata preferences (used solely for personalized KarmicPath™ astronavigational routing).</li>
                             <li><strong>Ritual & Booking Details:</strong> Temple darshan slots, online pooja selections, Prasad shipping addresses, and Sankalpa notes.</li>
                             <li><strong>Verification & Geolocation Data:</strong> High-accuracy GPS coordinates collected during Proof-of-Sankalpa™ execution to verify Garbhagriha proximity (&le; 50m radius).</li>
-                            <li><strong>AI Guidance Queries:</strong> Encrypted query logs processed via server-side Gemini/Groq LLM integration with output safety filters.</li>
+                            <li><strong>AI Guidance Queries:</strong> Encrypted query logs processed via server-side Gemini LLM integration with output safety filters.</li>
                         </ul>
                     </section>
 

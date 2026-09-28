@@ -14,30 +14,30 @@ export const FeaturedYatra = ({ t, onExplore }: FeaturedYatraProps) => {
     const { imgSrc, status, onLoad, onError } = useImageWithFallback(FEATURED_YATRA_IMAGE, PLACEHOLDER_IMAGE_URL);
 
     return (
-        <div className="relative rounded-3xl shadow-2xl overflow-hidden my-16 border border-amber-500/40 holo-border">
+        <div className="relative rounded-[2.5rem] shadow-xl overflow-hidden my-14 border border-[#E8DFC9] hover:border-[#D4AF37]/60 transition-all">
             <img 
                 src={imgSrc} 
                 alt="Amarnath Yatra" 
                 loading="lazy"
                 onLoad={onLoad}
                 onError={onError}
-                className={`absolute inset-0 w-full h-full object-cover opacity-40 transition-all duration-500 ${status === 'loaded' ? 'animate-kenburns' : ''}`}
+                className={`absolute inset-0 w-full h-full object-cover opacity-55 transition-all duration-500 ${status === 'loaded' ? 'animate-kenburns' : ''}`}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#080810] via-[#080810]/70 to-transparent"></div>
-            <div className="relative z-10 p-8 md:p-16 text-center text-white flex flex-col items-center">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold tracking-widest uppercase mb-4 border border-amber-500/30 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#320B0F] via-[#320B0F]/85 to-transparent"></div>
+            <div className="relative z-10 p-8 md:p-16 text-center text-[#FFF8E7] flex flex-col items-center">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF5ED]/20 text-amber-200 text-[10px] font-bold tracking-widest uppercase mb-4 border border-amber-300/30 backdrop-blur-xs">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
                     <span>Pilgrimage of the Month</span>
                 </div>
-                <h3 className="text-3xl md:text-5xl font-bold text-white mb-4 animate-fade-in-up" style={{ fontFamily: "'Orbitron', 'Inter', sans-serif", animationDelay: '0.2s' }}>
+                <h3 className="text-3xl md:text-5xl font-cormorant font-bold text-[#FFF8E7] mb-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
                     {t.pilgrimageOfMonthTitle}
                 </h3>
-                <p className="max-w-3xl text-base md:text-lg text-stone-300 mb-8 leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+                <p className="max-w-3xl text-base md:text-lg text-[#F5ECE0] mb-8 font-light leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
                     {t.pilgrimageOfMonthDesc}
                 </p>
                 <button 
                     onClick={onExplore}
-                    className="btn-primary py-3.5 px-10 text-xs uppercase tracking-widest font-bold shadow-[0_0_25px_rgba(245,158,11,0.4)] animate-fade-in-up"
+                    className="bg-[#FAF5ED] text-[#6B1717] hover:bg-white hover:shadow-xl py-3.5 px-10 text-xs font-serif font-bold uppercase tracking-widest rounded-full shadow-md transition-all active:scale-95 cursor-pointer animate-fade-in-up"
                     style={{ animationDelay: '0.6s' }}
                 >
                     {t.pilgrimageOfMonthCta}

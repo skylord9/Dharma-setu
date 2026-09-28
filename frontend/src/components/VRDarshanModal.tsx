@@ -66,7 +66,7 @@ export const VRDarshanModal = ({ onClose }: VRDarshanModalProps) => {
 
     return (
         <div 
-            className="fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4 animate-fade-in"
+            className="fixed inset-0 bg-[#2D0B0E]/75 backdrop-blur-md z-[60] flex items-center justify-center p-4 animate-fade-in"
             onClick={onClose}
         >
             <div 
@@ -74,19 +74,22 @@ export const VRDarshanModal = ({ onClose }: VRDarshanModalProps) => {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="vr-darshan-title"
-                className="bg-stone-900 border-2 border-amber-400/50 rounded-2xl shadow-2xl w-full max-w-5xl h-[60vh] overflow-hidden p-2 relative flex flex-col"
+                className="bg-[#2D0B0E] border-2 border-[#D4AF37]/50 rounded-3xl shadow-2xl w-full max-w-5xl h-[65vh] overflow-hidden p-2 relative flex flex-col"
                 onClick={(e) => e.stopPropagation()}
             >
-                 <div className="absolute top-2 right-4 z-20">
+                 <div className="absolute top-3 right-4 z-20">
                      <button 
                         onClick={onClose} 
                         aria-label="Close"
-                        className="text-white/70 hover:text-white transition-colors text-4xl font-bold drop-shadow-lg"
+                        className="w-9 h-9 rounded-full bg-black/40 text-white hover:bg-[#6B1717] transition-colors flex items-center justify-center text-xl font-bold shadow-md"
                      >&times;</button>
                 </div>
-                 <div className="absolute top-4 left-4 z-20 text-white">
-                    <h2 id="vr-darshan-title" className="text-xl font-bold drop-shadow-md">Ramanathaswamy Temple Corridor</h2>
-                    <p className="text-sm drop-shadow-sm">Drag to look around</p>
+                 <div className="absolute top-4 left-5 z-20 text-[#FFFDF9]">
+                    <div className="flex items-center gap-2">
+                        <h2 id="vr-darshan-title" className="text-xl font-serif font-bold drop-shadow-md">Ramanathaswamy Temple Corridor</h2>
+                        <span className="text-xs text-[#D4AF37]">ॐ</span>
+                    </div>
+                    <p className="text-xs font-serif text-[#E8DFC9] drop-shadow-xs">Drag to explore the sacred 1000-pillar sanctuary</p>
                  </div>
 
                 <div 

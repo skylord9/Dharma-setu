@@ -187,47 +187,47 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
 
     if (loading) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-screen gap-10 bg-[#020202]">
-                <div className="relative w-32 h-32 flex items-center justify-center">
-                    <div className="absolute inset-0 border-[0.5px] border-amber-500/10 rounded-full animate-ping"></div>
-                    <Icon name="om" className="w-12 h-12 text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.5)]" />
+            <div className="flex flex-col items-center justify-center min-h-screen gap-6 bg-[#FAF5ED]">
+                <div className="relative w-24 h-24 flex items-center justify-center">
+                    <div className="absolute inset-0 border border-[#D4AF37]/30 rounded-full animate-ping"></div>
+                    <Icon name="om" className="w-12 h-12 text-[#6B1717]" />
                 </div>
-                <div className="text-center space-y-4">
-                    <p className="font-serif text-amber-500/60 text-[10px] tracking-[1em] uppercase font-black">{t.unveilingOfferings}</p>
-                    <div className="w-48 h-[1px] bg-gradient-to-r from-transparent via-amber-500/20 to-transparent mx-auto"></div>
+                <div className="text-center space-y-2">
+                    <p className="font-serif text-[#6B1717] text-xs tracking-widest uppercase font-bold">{t.unveilingOfferings}</p>
+                    <div className="w-32 h-[1px] bg-[#E8DFC9] mx-auto"></div>
                 </div>
             </div>
         );
     }
 
     return (
-        <div className="relative min-h-screen bg-paper text-ink overflow-x-hidden selection:bg-primary/20 selection:text-ink">
+        <div className="relative min-h-screen bg-[#FAF5ED] text-[#3B0F0F] overflow-x-hidden selection:bg-[#6B1717]/20 selection:text-[#3B0F0F]">
             {/* --- LAYER 0: IMMERSIVE AMBIENCE --- */}
             <canvas id="particleCanvas" className="fixed inset-0 pointer-events-none z-0 opacity-20 will-change-transform mix-blend-multiply" />
             
             {/* Divine Aura (Ref-based for 0 re-renders) */}
             <div 
                 ref={auraRef}
-                className="fixed w-[600px] h-[600px] bg-amber-500/[0.05] rounded-full blur-[120px] pointer-events-none z-0 mix-blend-multiply will-change-transform"
+                className="fixed w-[600px] h-[600px] bg-[#D4AF37]/[0.05] rounded-full blur-[120px] pointer-events-none z-0 mix-blend-multiply will-change-transform"
                 style={{ top: 0, left: 0 }}
             />
 
             {/* --- LAYER 1: THE SANKALPA FEED (CSS Animation) --- */}
-            <div className="relative z-[60] bg-white/60 backdrop-blur-md border-b border-stone-200/50 py-3 overflow-hidden shadow-sm">
-                <div className="flex animate-marquee whitespace-nowrap gap-20 text-[10px] font-bold uppercase tracking-[0.3em] text-stone-500">
+            <div className="relative z-[60] bg-[#FFFDF9] backdrop-blur-md border-b border-[#E8DFC9] py-2.5 overflow-hidden shadow-xs">
+                <div className="flex animate-marquee whitespace-nowrap gap-20 text-[10px] font-bold uppercase tracking-[0.25em] text-[#7A6B58]">
                     {[1,2].map(i => (
                         <div key={i} className="flex items-center gap-20">
                             <span className="flex items-center gap-3">
-                                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                                <span className="text-ink">Recent Sankalpa:</span> Rahul S. from Pune just booked a <span className="text-primary font-black">Sudarshana Homa</span>
+                                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                                <span className="text-[#3B0F0F] font-semibold">Recent Sankalpa:</span> Rahul S. from Pune just booked a <span className="text-[#6B1717] font-bold">Sudarshana Homa</span>
                             </span>
                             <span className="flex items-center gap-3">
-                                <div className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                                <span className="text-ink">Inventory Update:</span> Only <span className="text-primary font-black">2 Vedic Brass Shankus</span> left
+                                <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                                <span className="text-[#3B0F0F] font-semibold">Inventory Update:</span> Only <span className="text-[#6B1717] font-bold">2 Vedic Brass Shankus</span> left
                             </span>
                             <span className="flex items-center gap-3">
-                                <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-                                <span className="text-ink">Community Impact:</span> <span className="text-primary font-black">12,400kg</span> of floral waste upcycled
+                                <div className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                                <span className="text-[#3B0F0F] font-semibold">Community Impact:</span> <span className="text-[#2D5A27] font-bold">12,400kg</span> of floral waste upcycled
                             </span>
                         </div>
                     ))}
@@ -253,21 +253,42 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
                         transition={{ duration: 1, ease: "easeOut" }}
                         className="space-y-8"
                     >
-                        <span className="inline-block px-6 py-2 rounded-full bg-primary/5 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-[0.4em] shadow-sm">
-                            {t.divineMarketplace}
-                        </span>
+                        {/* Farm to Faith Badge */}
+                        <div className="flex items-center justify-center gap-3 mb-2">
+                            <span className="farmer-badge">
+                                🌾 Direct from Farmers
+                            </span>
+                            <span className="inline-block px-6 py-2 rounded-full bg-primary/5 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-[0.4em] shadow-sm">
+                                {t.divineMarketplace}
+                            </span>
+                        </div>
                         <h1 className="text-5xl md:text-7xl lg:text-[9vw] font-serif font-bold leading-[0.9] tracking-tight text-ink drop-shadow-sm">
                             Dharma <br/>
-                            <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-primary via-orange-500 to-secondary relative">
+                            <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-[#00C853] via-[#2E7D32] to-primary relative">
                                 Setu Mart
-                                <span className="absolute -bottom-4 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent"></span>
+                                <span className="absolute -bottom-4 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#00C853]/50 to-transparent"></span>
                             </span>
                         </h1>
                         <p className="max-w-xl mx-auto text-stone-600 text-lg lg:text-xl font-medium leading-relaxed">
                             {t.martSubTitle}
                         </p>
                         
-                        <div className="flex flex-col md:flex-row items-center justify-center gap-10 pt-10">
+                        {/* Farmer Connect USP Strip */}
+                        <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+                            {[
+                                { icon: '🌾', label: 'Farmer Direct', color: '#00C853' },
+                                { icon: '🔬', label: 'Lab Tested', color: '#2E7D32' },
+                                { icon: '🧪', label: 'Satvik Certified', color: '#1B5E20' },
+                                { icon: '🚚', label: '₹0 Middleman', color: '#00C853' },
+                            ].map((usp, i) => (
+                                <div key={i} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/80 border border-stone-200/80 text-sm text-stone-700 shadow-sm">
+                                    <span>{usp.icon}</span>
+                                    <span className="font-semibold text-xs" style={{ color: usp.color }}>{usp.label}</span>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="flex flex-col md:flex-row items-center justify-center gap-10 pt-6">
                             <button 
                                 onClick={() => document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' })}
                                 className="btn-primary px-12 py-5 text-[10px] uppercase tracking-[0.3em] font-bold shadow-lg flex items-center gap-4 group"
@@ -284,7 +305,7 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
                                         </div>
                                     ))}
                                 </div>
-                                <span className="text-left">Trusted by <br/> 50k+ Devotees</span>
+                                <span className="text-left">850+ Verified<br/>Farmers & Artisans</span>
                             </div>
                         </div>
                     </motion.div>
@@ -292,14 +313,18 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
             </div>
 
             {/* --- LAYER 3: DIVINE REGISTRY --- */}
-            <div className="sticky top-0 z-[70] bg-white/80 backdrop-blur-xl border-b border-stone-200/60 py-4 shadow-sm">
+            <div className="sticky top-0 z-[70] bg-[#FFFDF9]/95 backdrop-blur-xl border-b border-[#E8DFC9] py-3.5 shadow-xs">
                 <div className="container mx-auto px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-6">
-                    <div className="flex-1 flex gap-2 overflow-x-auto hide-scrollbar w-full py-2">
+                    <div className="flex-1 flex gap-2 overflow-x-auto hide-scrollbar w-full py-1">
                         {categories.map(cat => (
                             <button 
                                 key={cat}
                                 onClick={() => setSelectedCategory(cat)}
-                                className={`group relative px-6 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 flex-shrink-0 ${selectedCategory === cat ? 'text-white bg-primary shadow-md' : 'text-stone-500 hover:text-primary hover:bg-primary/5'}`}
+                                className={`group relative px-5 py-2 rounded-full text-xs font-serif font-bold uppercase tracking-wider transition-all duration-300 flex-shrink-0 ${
+                                    selectedCategory === cat 
+                                        ? 'text-white bg-[#6B1717] shadow-sm' 
+                                        : 'text-[#3B0F0F] bg-[#FAF5ED] border border-[#E8DFC9] hover:bg-[#F3ECE0]'
+                                }`}
                             >
                                 <span className="relative z-10 flex items-center gap-2">
                                     {cat === 'All' ? t.filterAll : cat}
@@ -310,23 +335,23 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
 
                     <div className="flex items-center gap-4 w-full lg:w-auto">
                         <div className="relative flex-1 lg:w-72">
-                            <Icon name="search" className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
+                            <Icon name="search" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8C7A6B]" />
                             <input 
                                 type="text" 
                                 placeholder={t.martSearchPlaceholder}
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full pl-12 pr-6 py-3 rounded-full bg-stone-100 border border-stone-200 focus:border-primary/40 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all outline-none text-sm placeholder:text-stone-400"
+                                className="w-full pl-11 pr-5 py-2.5 rounded-full bg-[#FAF5ED] border border-[#E8DFC9] focus:border-[#6B1717] focus:bg-[#FFFDF9] outline-none transition-all text-xs font-serif text-[#3B0F0F] placeholder:text-[#8C7A6B]"
                             />
                         </div>
                         
                         <button 
                             onClick={() => setIsCartOpen(true)}
-                            className="relative bg-white border border-stone-200 text-primary p-3 rounded-full flex items-center justify-center hover:bg-stone-50 transition-all shadow-sm group"
+                            className="relative bg-[#FFFDF9] border border-[#E8DFC9] text-[#6B1717] p-2.5 rounded-full flex items-center justify-center hover:bg-[#FAF5ED] transition-all shadow-xs group"
                         >
-                            <Icon name="shopping-bag" className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                            <Icon name="shopping-bag" className="w-5 h-5 group-hover:scale-110 transition-transform" />
                             {cart.length > 0 && (
-                                <span className="absolute -top-1.5 -right-1.5 bg-primary text-white w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center shadow-sm">
+                                <span className="absolute -top-1.5 -right-1.5 bg-[#6B1717] text-white w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center shadow-xs">
                                     {cart.reduce((a, b) => a + b.quantity, 0)}
                                 </span>
                             )}
@@ -336,16 +361,16 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
             </div>
 
             {/* --- LAYER 4: SACRED STORY --- */}
-            <div className="py-24">
+            <div className="py-20">
                 <div className="container mx-auto px-6 lg:px-8 text-center">
                     <div className="max-w-3xl mx-auto">
-                        <Icon name="lotus" className="w-10 h-10 text-primary/40 mx-auto mb-6" />
-                        <span className="text-primary/80 text-[10px] font-bold uppercase tracking-[0.4em] mb-4 block">The Tradition of Craft</span>
-                        <h2 className="text-4xl lg:text-6xl font-serif font-bold mb-6 text-ink drop-shadow-sm">
-                            Every item is a <span className="italic text-primary">Sacred Story.</span>
+                        <Icon name="lotus" className="w-10 h-10 text-[#6B1717] mx-auto mb-4" />
+                        <span className="text-[#6B1717] text-xs font-serif font-bold uppercase tracking-widest mb-3 block">The Tradition of Sacred Craft</span>
+                        <h2 className="text-3xl lg:text-5xl font-serif font-bold mb-4 text-[#3B0F0F] drop-shadow-xs">
+                            Every item is a <span className="italic text-[#6B1717]">Sacred Story.</span>
                         </h2>
-                        <p className="text-stone-500 text-lg font-medium leading-relaxed">
-                            Our artisans don't just craft; they consecrate. Every element in the Dharma Setu Mart is chosen to elevate your spiritual presence.
+                        <p className="text-[#5D4037] text-base font-serif leading-relaxed">
+                            Our artisans and farmers don't just harvest; they consecrate. Every element in the Dharma Setu Mart is certified, lab-tested, and verified to elevate your spiritual home.
                         </p>
                     </div>
                 </div>
@@ -353,7 +378,7 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
 
             {/* --- LAYER 5: SANCTUARY GRID --- */}
             <main id="collection" className="container mx-auto px-6 lg:px-8 pb-32">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                     <AnimatePresence mode="popLayout">
                         {filteredProducts.map((product) => (
                             <motion.div 
@@ -363,9 +388,9 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
                                 exit={{ opacity: 0, scale: 0.95 }}
                                 transition={{ duration: 0.4 }}
                                 key={product.id}
-                                className="group relative bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl border border-stone-200/60 hover:border-primary/30 transition-all duration-500 flex flex-col h-full"
+                                className="group relative bg-[#FFFDF9] rounded-3xl overflow-hidden shadow-xs hover:shadow-md border border-[#E8DFC9] hover:border-[#6B1717]/40 transition-all duration-300 flex flex-col h-full"
                             >
-                                <div className="relative aspect-square overflow-hidden bg-stone-50">
+                                <div className="relative aspect-square overflow-hidden bg-[#FAF5ED]">
                                     <img 
                                         src={product.imageUrl} 
                                         alt={product.name} 
@@ -374,31 +399,31 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
                                     />
                                     
                                     {/* Badges */}
-                                    <div className="absolute top-4 left-4 flex flex-col gap-2">
+                                    <div className="absolute top-3 left-3 flex flex-col gap-1.5">
                                         {product.featured && (
-                                            <span className="px-3 py-1 bg-amber-100 text-amber-700 border border-amber-200 text-[9px] font-bold uppercase tracking-widest rounded-full shadow-sm flex items-center gap-1">
-                                                <Icon name="star" className="w-3 h-3" /> Featured
+                                            <span className="px-3 py-1 bg-[#D4AF37]/20 text-[#8B2500] border border-[#D4AF37]/40 text-[9px] font-bold uppercase tracking-wider rounded-full shadow-xs flex items-center gap-1 font-serif">
+                                                <Icon name="star" className="w-3 h-3 text-[#D4AF37]" /> Featured
                                             </span>
                                         )}
-                                        <span className="px-3 py-1 bg-white/90 backdrop-blur text-stone-600 text-[9px] font-bold uppercase tracking-widest rounded-full border border-stone-200 shadow-sm w-fit">
+                                        <span className="px-3 py-1 bg-[#FFFDF9]/95 backdrop-blur text-[#3B0F0F] text-[9px] font-bold uppercase tracking-wider rounded-full border border-[#E8DFC9] shadow-xs w-fit font-serif">
                                             {product.type}
                                         </span>
                                     </div>
                                     
-                                    <div className="absolute top-4 right-4">
-                                        <div className="bg-white/90 backdrop-blur-md border border-stone-200 px-3 py-1.5 rounded-xl text-primary font-bold shadow-sm flex items-center gap-1">
-                                            <span className="text-[10px] text-stone-500">₹</span>{product.price}
+                                    <div className="absolute top-3 right-3">
+                                        <div className="bg-[#FFFDF9]/95 backdrop-blur-md border border-[#E8DFC9] px-3 py-1 rounded-xl text-[#6B1717] font-serif font-bold shadow-xs flex items-center gap-1">
+                                            <span className="text-xs text-[#8C7A6B]">₹</span>{product.price}
                                         </div>
                                     </div>
                                 </div>
                                 
-                                <div className="p-6 flex flex-col flex-1">
-                                    <h3 className="text-lg font-serif font-bold text-ink mb-2 leading-tight">{product.name}</h3>
-                                    <p className="text-stone-500 text-xs mb-6 line-clamp-2 leading-relaxed flex-1">{product.desc}</p>
+                                <div className="p-5 flex flex-col flex-1">
+                                    <h3 className="text-base font-serif font-bold text-[#3B0F0F] mb-1.5 leading-tight">{product.name}</h3>
+                                    <p className="text-[#5D4037] text-xs mb-4 line-clamp-2 leading-relaxed flex-1">{product.desc}</p>
                                     
                                     <button 
                                         onClick={() => addToCart(product)}
-                                        className="w-full py-3 bg-stone-50 text-primary border border-primary/20 font-bold uppercase tracking-widest text-[10px] rounded-xl group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-sm"
+                                        className="w-full py-2.5 bg-[#FAF5ED] text-[#6B1717] border border-[#6B1717]/30 font-serif font-bold uppercase tracking-wider text-[10px] rounded-full group-hover:bg-[#6B1717] group-hover:text-white transition-all duration-300 shadow-xs"
                                     >
                                         {t.martAddToCart}
                                     </button>

@@ -108,21 +108,21 @@ export const TempleCard = React.memo(({
             role="button"
             tabIndex={0}
             aria-label={`View details for ${temple.name}`}
-            className={`card-spiritual group flex flex-col h-full relative overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/70 hover:shadow-[0_0_30px_rgba(234,88,12,0.2)] hover:-translate-y-2 transition-all duration-500 border border-transparent hover:border-primary/30 ${temple.verificationStatus === 'verified' ? 'card-verified' : ''}`}
+            className={`group flex flex-col h-full relative overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6B1717] hover:-translate-y-1.5 transition-all duration-300 rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] hover:border-[#D4AF37]/60 shadow-sm hover:shadow-md ${temple.verificationStatus === 'verified' ? 'card-verified' : ''}`}
         >
             {/* Admin Controls */}
             {isAdmin && (
                 <div className="absolute top-3 right-3 flex gap-2 z-10">
                     <button
                         onClick={handleEdit}
-                        className="bg-primary/80 text-white p-2 rounded-full hover:bg-primary transition-colors shadow-lg backdrop-blur-md"
+                        className="bg-[#6B1717]/90 text-white p-2 rounded-full hover:bg-[#6B1717] transition-colors shadow-lg backdrop-blur-md"
                         aria-label={`Edit ${temple.name}`}
                     >
                         <Icon name="edit" className="w-4 h-4" />
                     </button>
                     <button
                         onClick={handleDelete}
-                        className="bg-red-500/80 text-white p-2 rounded-full hover:bg-red-600 transition-colors shadow-lg backdrop-blur-md"
+                        className="bg-red-600/90 text-white p-2 rounded-full hover:bg-red-700 transition-colors shadow-lg backdrop-blur-md"
                         aria-label={`Delete ${temple.name}`}
                     >
                         <Icon name="trash" className="w-4 h-4" />
@@ -131,10 +131,10 @@ export const TempleCard = React.memo(({
             )}
 
             {/* Image Section */}
-            <div className="relative h-56 bg-stone-900 overflow-hidden">
+            <div className="relative h-52 bg-[#2D0B0E] overflow-hidden">
                 {status === 'loading' && (
                     <div className="absolute inset-0 flex items-center justify-center">
-                        <Icon name="lotus" className="w-8 h-8 text-primary/40 animate-spin" />
+                        <Icon name="lotus" className="w-8 h-8 text-[#D4AF37] animate-spin" />
                     </div>
                 )}
                 <img
@@ -143,10 +143,10 @@ export const TempleCard = React.memo(({
                     onLoad={onLoad}
                     onError={onError}
                     onClick={handleImageClick}
-                    className={`w-full h-full object-cover transition-all duration-700 group-hover:scale-110 cursor-pointer ${status === 'loading' ? 'opacity-0' : 'opacity-100'}`}
+                    className={`w-full h-full object-cover transition-all duration-700 group-hover:scale-105 cursor-pointer ${status === 'loading' ? 'opacity-0' : 'opacity-100'}`}
                     referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2D0B0E]/90 via-[#2D0B0E]/20 to-transparent pointer-events-none" />
 
                 {/* Crowd Level Badge */}
                 <div className="absolute top-3 left-3 z-[5]">
@@ -166,8 +166,8 @@ export const TempleCard = React.memo(({
                         onClick={handleToggleYatra}
                         className={`absolute top-3 right-3 z-[5] p-2 rounded-full backdrop-blur-md shadow-lg transition-all duration-300 ${
                             isInYatraPlan
-                                ? 'bg-primary text-white scale-110'
-                                : 'bg-black/40 text-white/80 hover:bg-black/60 hover:text-white'
+                                ? 'bg-[#6B1717] text-white scale-110 border border-[#D4AF37]'
+                                : 'bg-[#2D0B0E]/70 text-[#FFFDF9]/90 hover:bg-[#2D0B0E] hover:text-white border border-[#D4AF37]/30'
                         }`}
                         aria-label={isInYatraPlan ? `Remove ${temple.name} from Yatra Plan` : `Add ${temple.name} to Yatra Plan`}
                         title={isInYatraPlan ? 'Remove from Yatra Plan' : 'Add to Yatra Plan'}
@@ -177,32 +177,32 @@ export const TempleCard = React.memo(({
                 )}
 
                 {/* Temple Name Overlay */}
-                <div className="absolute bottom-4 left-4 right-4 text-white pointer-events-auto">
-                    <p className="text-[10px] uppercase tracking-widest font-bold opacity-70 mb-1 flex items-center gap-1.5">
-                        <Icon name="om" className="w-3 h-3 opacity-60" />
+                <div className="absolute bottom-4 left-4 right-4 text-[#FFFDF9] pointer-events-auto">
+                    <p className="text-[10px] uppercase tracking-widest font-bold text-[#F5E6C8] opacity-90 mb-1 flex items-center gap-1.5">
+                        <Icon name="om" className="w-3 h-3 text-[#D4AF37]" />
                         {temple.deity}
                     </p>
-                    <h3 className="text-xl font-serif font-bold leading-tight drop-shadow-lg">{temple.name}</h3>
+                    <h3 className="text-xl font-serif font-bold leading-tight drop-shadow-md text-[#FFFDF9]">{temple.name}</h3>
                 </div>
             </div>
 
             {/* Content Section */}
-            <div className="p-6 flex flex-col flex-grow bg-white/[0.04] backdrop-blur-md">
+            <div className="p-5 flex flex-col flex-grow bg-[#FFFDF9]">
                 {/* High Crowd Alternative Suggestion Banner */}
                 {isHighCrowd && alternativeTemple && (
-                    <div className="mb-3.5 p-2.5 rounded-xl bg-orange-500/10 border border-orange-500/30 text-xs">
-                        <div className="flex items-center gap-1.5 text-orange-400 font-bold mb-1">
-                            <Icon name="alert-triangle" className="w-3.5 h-3.5 text-orange-400 flex-shrink-0" />
+                    <div className="mb-3.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs">
+                        <div className="flex items-center gap-1.5 text-amber-900 font-bold mb-1">
+                            <Icon name="alert-triangle" className="w-3.5 h-3.5 text-amber-700 flex-shrink-0" />
                             <span>High Crowd — Alternative Nearby:</span>
                         </div>
                         <div className="flex items-center justify-between gap-2 mt-1">
-                            <span className="font-medium text-stone-300 truncate">{alternativeTemple.name}</span>
+                            <span className="font-medium text-[#3B0F0F] truncate">{alternativeTemple.name}</span>
                             <button
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     onSelectAlternative?.(alternativeTemple);
                                 }}
-                                className="text-[10px] font-bold px-2 py-1 rounded bg-orange-500 text-white hover:bg-orange-600 transition-colors flex-shrink-0"
+                                className="text-[10px] font-bold px-2 py-1 rounded bg-[#6B1717] text-white hover:bg-[#8B2500] transition-colors flex-shrink-0"
                             >
                                 Switch Shrine
                             </button>
@@ -212,17 +212,17 @@ export const TempleCard = React.memo(({
 
                 {/* Location, Timings & Distance */}
                 <div className="flex flex-col gap-2 mb-4">
-                    <div className="flex items-center gap-2 text-stone-400 text-sm">
-                        <Icon name="map-pin" className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+                    <div className="flex items-center gap-2 text-[#6D4C41] text-xs">
+                        <Icon name="map-pin" className="w-3.5 h-3.5 text-[#6B1717] flex-shrink-0" />
                         <span className="truncate">{temple.location}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-stone-400 text-sm">
-                        <Icon name="clock" className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+                    <div className="flex items-center gap-2 text-[#6D4C41] text-xs">
+                        <Icon name="clock" className="w-3.5 h-3.5 text-[#6B1717] flex-shrink-0" />
                         <span className="truncate">{temple.darshanTimings}</span>
                     </div>
                     {temple.distance !== undefined && temple.distance !== null && (
-                        <div className="flex items-center gap-2 text-amber-400 font-semibold text-xs bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20 w-fit">
-                            <Icon name="compass" className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
+                        <div className="flex items-center gap-2 text-[#8B2500] font-semibold text-xs bg-[#FAF5ED] px-2.5 py-1 rounded-lg border border-[#E8DFC9] w-fit">
+                            <Icon name="compass" className="w-3.5 h-3.5 text-[#8B2500] flex-shrink-0" />
                             <span>{temple.distance} km away from your location</span>
                         </div>
                     )}
@@ -232,7 +232,7 @@ export const TempleCard = React.memo(({
                 {temple.tags && temple.tags.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-4">
                         {temple.tags.slice(0, 3).map((tag, i) => (
-                            <span key={i} className="text-[10px] uppercase tracking-widest font-semibold text-primary/90 bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20">
+                            <span key={i} className="text-[10px] uppercase tracking-wider font-semibold text-[#6B1717] bg-[#FAF5ED] px-2.5 py-1 rounded-full border border-[#D4AF37]/30">
                                 {tag}
                             </span>
                         ))}
@@ -240,10 +240,10 @@ export const TempleCard = React.memo(({
                 )}
 
                 {/* Action Buttons */}
-                <div className="mt-auto space-y-3">
+                <div className="mt-auto space-y-2.5">
                     <button
                         onClick={handleBookDarshan}
-                        className="btn-primary w-full text-[10px] uppercase tracking-widest py-3 rounded-xl shadow-sm flex items-center justify-center gap-2"
+                        className="btn-primary w-full text-[10px] uppercase tracking-widest py-2.5 rounded-full shadow-sm flex items-center justify-center gap-2"
                     >
                         <Icon name="temple" className="w-3.5 h-3.5" />
                         {t.bookDarshan}
@@ -252,7 +252,7 @@ export const TempleCard = React.memo(({
                     <div className="grid grid-cols-3 gap-2">
                         <button
                             onClick={handleVirtualDarshan}
-                            className="bg-white/[0.05] text-primary font-bold text-[9px] uppercase tracking-widest py-2.5 rounded-xl hover:bg-white/[0.1] transition-all border border-primary/20 flex flex-col items-center justify-center gap-1 shadow-sm"
+                            className="bg-[#FAF5ED] text-[#6B1717] font-bold text-[9px] uppercase tracking-widest py-2 rounded-xl hover:bg-[#6B1717] hover:text-white transition-all border border-[#E8DFC9] hover:border-[#6B1717] flex flex-col items-center justify-center gap-1 shadow-xs"
                             aria-label={`Virtual Darshan of ${temple.name}`}
                             title="VR Darshan"
                         >
@@ -261,7 +261,7 @@ export const TempleCard = React.memo(({
                         </button>
                         <button
                             onClick={handleSetTask}
-                            className="bg-white/[0.05] text-primary font-bold text-[9px] uppercase tracking-widest py-2.5 rounded-xl hover:bg-white/[0.1] transition-all border border-primary/20 flex flex-col items-center justify-center gap-1 shadow-sm"
+                            className="bg-[#FAF5ED] text-[#6B1717] font-bold text-[9px] uppercase tracking-widest py-2 rounded-xl hover:bg-[#6B1717] hover:text-white transition-all border border-[#E8DFC9] hover:border-[#6B1717] flex flex-col items-center justify-center gap-1 shadow-xs"
                             title={t.setTask}
                         >
                             <Icon name="clock" className="w-3.5 h-3.5" />
@@ -269,7 +269,7 @@ export const TempleCard = React.memo(({
                         </button>
                         <button
                             onClick={handleAskGuru}
-                            className="bg-white/[0.05] text-primary font-bold text-[9px] uppercase tracking-widest py-2.5 rounded-xl hover:bg-white/[0.1] transition-all border border-primary/20 flex flex-col items-center justify-center gap-1 shadow-sm"
+                            className="bg-[#FAF5ED] text-[#6B1717] font-bold text-[9px] uppercase tracking-widest py-2 rounded-xl hover:bg-[#6B1717] hover:text-white transition-all border border-[#E8DFC9] hover:border-[#6B1717] flex flex-col items-center justify-center gap-1 shadow-xs"
                             aria-label={`Ask Guru about ${temple.name}`}
                             title="Ask Guru"
                         >

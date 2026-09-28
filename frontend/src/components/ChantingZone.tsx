@@ -12,19 +12,20 @@ interface ChantingZoneProps {
  */
 export const ChantingZone: React.FC<ChantingZoneProps> = ({ t }) => {
   return (
-    <div className="w-full min-h-screen bg-[#08090f] text-white">
+    <div className="w-full min-h-screen bg-[#FAF5ED] text-[#3B0F0F]">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-amber-950 via-stone-900 to-amber-950 border-b border-amber-500/20 py-8 px-4 text-center relative overflow-hidden">
+      <div className="bg-gradient-to-r from-[#2D0B0E] via-[#3B0F0F] to-[#2D0B0E] border-b border-[#D4AF37]/30 py-8 px-4 text-center relative overflow-hidden shadow-md">
         <div className="absolute inset-0 bg-repeat opacity-5 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/asanoha.png')]" />
         
         <div className="relative z-10 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-widest mb-3">
+          <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#FFFDF9] text-xs font-serif font-bold uppercase tracking-wider mb-3">
             <span>🪷</span> Sacred Mantra Sadhana & Learning
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 drop-shadow-md">
-            Divya Jaap Arena
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#FFFDF9] drop-shadow-sm flex items-center justify-center gap-3">
+            <span>Divya Jaap Arena</span>
+            <span className="text-2xl text-[#D4AF37]">ॐ</span>
           </h1>
-          <p className="mt-2 text-stone-400 text-xs sm:text-sm font-medium max-w-xl mx-auto">
+          <p className="mt-2 text-[#E8DFC9] text-xs sm:text-sm font-serif max-w-xl mx-auto">
             Gamified sacred chanting for kids and adults. Master ancient mantras, track 108 Japa Malas, build daily streaks, and earn Punya XP.
           </p>
         </div>

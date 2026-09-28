@@ -105,31 +105,37 @@ export const LoginModal = ({ onClose, t }: LoginModalProps) => {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="login-modal-title"
-                className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl w-full max-w-md relative overflow-hidden transform transition-all duration-300"
+                className="bg-[#FFFDF9] border border-[#E8DFC9] rounded-3xl shadow-2xl w-full max-w-md relative overflow-hidden transform transition-all duration-300"
                 onClick={(e) => e.stopPropagation()}
             >
-                {/* Decorative Header */}
-                <div className="relative bg-gradient-to-br from-primary via-secondary to-amber-600 p-8 text-center overflow-hidden">
+                {/* Decorative Header Matching Temple Theme */}
+                <div className="relative bg-gradient-to-br from-[#3B0F0F] via-[#4A1414] to-[#2D0B0E] p-8 text-center overflow-hidden border-b border-[#D4AF37]/30">
                     {/* Sacred pattern overlay */}
-                    <div className="absolute inset-0 opacity-10">
-                        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 50%, white 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+                    <div className="absolute inset-0 opacity-15">
+                        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, #D4AF37 1px, transparent 1px), radial-gradient(circle at 80% 50%, #D4AF37 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
                     </div>
                     <div className="relative z-10">
-                        <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 shadow-lg">
-                            <Icon name="om" className="w-8 h-8 text-white" />
+                        <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-[#FAF5ED]/10 backdrop-blur-md flex items-center justify-center border border-[#D4AF37]/40 shadow-lg">
+                            <span className="text-2xl text-[#E8C56A]">🪷</span>
                         </div>
-                        <h2 id="login-modal-title" className="text-2xl font-serif font-bold text-white tracking-tight">
+                        <h2 id="login-modal-title" className="text-2xl sm:text-3xl font-serif font-bold text-[#FFFDF9] tracking-tight">
                             {mode === 'login' ? t.login : t.signup}
                         </h2>
-                        <p className="text-white/80 text-sm mt-1">
-                            {mode === 'login' ? 'Welcome back, devotee' : 'Begin your spiritual journey'}
+                        {/* Golden Lotus Accent */}
+                        <div className="flex items-center justify-center gap-2 mt-1">
+                            <div className="w-6 h-px bg-[#D4AF37]/50"></div>
+                            <span className="text-[10px] text-[#D4AF37]">ॐ</span>
+                            <div className="w-6 h-px bg-[#D4AF37]/50"></div>
+                        </div>
+                        <p className="text-[#FAF5ED]/80 text-xs font-serif mt-2">
+                            {mode === 'login' ? 'Welcome back, devotee • Enter the sacred portal' : 'Begin your divine spiritual journey on Dharma Setu'}
                         </p>
                     </div>
 
                     {/* Close button */}
                     <button
                         onClick={onClose}
-                        className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors p-1 rounded-full hover:bg-white/10"
+                        className="absolute top-4 right-4 text-[#FAF5ED]/70 hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10"
                         aria-label="Close login modal"
                     >
                         <Icon name="x" className="w-5 h-5" />

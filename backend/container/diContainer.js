@@ -1,4 +1,4 @@
-import { GeminiAdapter, GroqAdapter, ResilientAIProvider } from '../adapters/aiAdapter.js';
+import { GeminiAdapter, ResilientAIProvider } from '../adapters/aiAdapter.js';
 import { BookingPricingContext } from '../strategies/pricingStrategy.js';
 import { YatraPlanBuilder } from '../builders/yatraPlanBuilder.js';
 import { eventBus } from '../events/eventBus.js';
@@ -20,11 +20,8 @@ class DIContainer {
     registerCoreServices() {
         // AI Provider Strategy / Adapter Injection
         const geminiApiKey = process.env.GEMINI_API_KEY || '';
-        const groqApiKey = process.env.GROQ_API_KEY || '';
-
         const geminiAdapter = new GeminiAdapter(geminiApiKey);
-        const groqAdapter = new GroqAdapter(groqApiKey);
-        const resilientAI = new ResilientAIProvider(geminiAdapter, groqAdapter);
+        const resilientAI = new ResilientAIProvider(geminiAdapter);
 
         this.services.set('aiProvider', resilientAI);
         this.services.set('eventBus', eventBus);

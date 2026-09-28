@@ -104,33 +104,33 @@ export const StateSanctuary = ({ t, language, onNavigate }: StateSanctuaryProps)
 
     if (loading) {
         return (
-            <div className="min-h-0 bg-[#0a1128] pt-20 pb-24 relative overflow-hidden">
+            <div className="min-h-0 bg-[#FAF5ED] pt-20 pb-24 relative overflow-hidden">
                 {/* Skeleton Header */}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
                     <div className="text-center pt-8 max-w-2xl mx-auto space-y-4">
-                        <div className="h-16 w-3/4 mx-auto bg-amber-500/10 rounded-2xl animate-pulse"></div>
-                        <div className="h-6 w-1/2 mx-auto bg-blue-300/10 rounded-full animate-pulse mt-4"></div>
-                        <div className="h-14 w-full bg-white/5 rounded-2xl border border-white/5 animate-pulse mt-8"></div>
+                        <div className="h-16 w-3/4 mx-auto bg-[#E8DFC9]/60 rounded-2xl animate-pulse"></div>
+                        <div className="h-6 w-1/2 mx-auto bg-[#E8DFC9]/40 rounded-full animate-pulse mt-4"></div>
+                        <div className="h-14 w-full bg-[#FFFDF9] rounded-2xl border border-[#E8DFC9] animate-pulse mt-8"></div>
                     </div>
 
                     {/* Skeleton Featured Temple Banner */}
-                    <div className="h-48 w-full bg-gradient-to-r from-amber-900/40 to-amber-700/20 rounded-[2rem] border border-amber-500/20 animate-pulse mt-12"></div>
+                    <div className="h-48 w-full bg-gradient-to-r from-[#2D0B0E]/20 to-[#6B1717]/10 rounded-[2rem] border border-[#E8DFC9] animate-pulse mt-12"></div>
 
                     {/* Skeleton Carousels */}
                     {Array.from({ length: 2 }).map((_, idx) => (
                         <div key={idx} className="space-y-6 mt-16">
                             <div className="flex justify-between items-center">
-                                <div className="h-8 w-48 bg-amber-500/10 rounded-lg animate-pulse"></div>
-                                <div className="h-6 w-24 bg-blue-300/10 rounded-full animate-pulse"></div>
+                                <div className="h-8 w-48 bg-[#E8DFC9]/60 rounded-lg animate-pulse"></div>
+                                <div className="h-6 w-24 bg-[#E8DFC9]/40 rounded-full animate-pulse"></div>
                             </div>
                             <div className="flex space-x-6 overflow-hidden">
                                 {Array.from({ length: 3 }).map((_, cardIdx) => (
-                                    <div key={cardIdx} className="flex-shrink-0 w-72 h-96 bg-white/5 border border-white/5 rounded-2xl animate-pulse">
-                                        <div className="h-48 bg-white/5 rounded-t-2xl"></div>
+                                    <div key={cardIdx} className="flex-shrink-0 w-72 h-96 bg-[#FFFDF9] border border-[#E8DFC9] rounded-2xl animate-pulse">
+                                        <div className="h-48 bg-[#FAF5ED] rounded-t-2xl"></div>
                                         <div className="p-6 space-y-4">
-                                            <div className="h-6 w-3/4 bg-white/10 rounded"></div>
-                                            <div className="h-4 w-1/2 bg-white/5 rounded"></div>
-                                            <div className="h-10 w-full bg-amber-500/10 rounded mt-4"></div>
+                                            <div className="h-6 w-3/4 bg-[#E8DFC9]/60 rounded"></div>
+                                            <div className="h-4 w-1/2 bg-[#E8DFC9]/40 rounded"></div>
+                                            <div className="h-10 w-full bg-[#6B1717]/20 rounded mt-4"></div>
                                         </div>
                                     </div>
                                 ))}
@@ -143,14 +143,14 @@ export const StateSanctuary = ({ t, language, onNavigate }: StateSanctuaryProps)
     }
 
     return (
-        <div className="min-h-0 bg-[#0a1128] text-white overflow-x-hidden pt-20 pb-24 relative font-sans">
-            {/* Ethereal Background */}
+        <div className="min-h-0 bg-[#FAF5ED] text-[#3B0F0F] overflow-x-hidden pt-12 pb-24 relative font-sans">
+            {/* Subtle sacred ambient warmth */}
             <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center opacity-30">
                 <div className="absolute w-[800px] h-[800px] bg-amber-500/10 rounded-full blur-[120px]" />
 
                 <motion.svg
                     viewBox="0 0 100 100"
-                    className="absolute w-[600px] h-[600px] text-amber-500/10"
+                    className="absolute w-[600px] h-[600px] text-[#D4AF37]/15"
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 0.4 }}
                     transition={{ duration: 2, ease: "easeOut" }}
@@ -161,12 +161,8 @@ export const StateSanctuary = ({ t, language, onNavigate }: StateSanctuaryProps)
                         stroke="currentColor"
                         strokeWidth="0.5"
                         className="animate-pulse"
-                        style={{ filter: 'drop-shadow(0 0 8px rgba(245, 158, 11, 0.5))' }}
                     />
                 </motion.svg>
-
-                <div className="w-[600px] h-[600px] border-[2px] border-amber-500/20 rounded-[30%] animate-[spin_60s_linear_infinite]" />
-                <div className="absolute w-[500px] h-[500px] border-[1px] border-amber-300/10 rounded-[40%] animate-[spin_40s_linear_infinite_reverse]" />
             </div>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
@@ -175,26 +171,30 @@ export const StateSanctuary = ({ t, language, onNavigate }: StateSanctuaryProps)
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-center pt-8"
+                    className="text-center pt-6"
                 >
-                    <h1 className="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 mb-4" style={{ fontFamily: '"Playfair Display", serif' }}>
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFDF9] border border-[#E8DFC9] text-[#6B1717] text-xs font-serif font-semibold uppercase tracking-wider mb-4 shadow-sm">
+                        <span>🪷</span>
+                        <span>Sacred Regional Sanctuary</span>
+                    </div>
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-[#3B0F0F] mb-3">
                         {displayCity} - {t.stateSanctuaryTitle}
                     </h1>
-                    <p className="text-xl md:text-2xl text-blue-200 font-light tracking-wide">
-                        {language === Language.TE ? `${displayCity} సమీపంలోని అతి పురాతన ఆలయాలు` : `Explore Temples Near ${displayCity}`}
+                    <p className="text-base sm:text-xl text-[#5C3A21] font-serif font-normal tracking-wide">
+                        {language === Language.TE ? `${displayCity} సమీపంలోని అతి పురాతన ఆలయాలు` : `Explore Ancient Shrines Near ${displayCity}`}
                     </p>
 
                     <div className="mt-8 max-w-2xl mx-auto">
                         <div className="relative group">
                             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                <Icon name="search" className="h-5 w-5 text-blue-300" />
+                                <Icon name="search" className="h-5 w-5 text-[#8C6D53]" />
                             </div>
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="block w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-blue-300/50 backdrop-blur-md focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-transparent transition-all shadow-[0_4px_30px_rgba(0,0,0,0.1)]"
-                                placeholder={language === Language.TE ? '?????????, ??????, ????????? ???????...' : `Search temples near ${displayCity}...`}
+                                className="block w-full pl-12 pr-4 py-3.5 rounded-full bg-[#FFFDF9] border border-[#E8DFC9] text-[#3B0F0F] placeholder-[#9E8E7A] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/30 focus:border-[#D4AF37] transition-all shadow-sm text-sm"
+                                placeholder={language === Language.TE ? 'ఆలయం, దేవుడు లేదా ప్రాంతం వెతకండి...' : `Search temples near ${displayCity}...`}
                             />
                         </div>
                     </div>
@@ -208,22 +208,23 @@ export const StateSanctuary = ({ t, language, onNavigate }: StateSanctuaryProps)
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: 0.1 }}
-                        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-600 to-red-700 shadow-[0_0_40px_rgba(234,88,12,0.3)] border border-orange-400/30 cursor-pointer"
+                        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#3B0F0F] via-[#5A1414] to-[#2D0B0E] shadow-xl border border-[#D4AF37]/40 cursor-pointer text-white"
                         onClick={() => onNavigate('templeDetail', { templeId: featured.id })}
                     >
-                        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-yellow-400/20 rounded-full blur-3xl opacity-50" />
+                        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-amber-400/10 rounded-full blur-3xl opacity-50" />
                         <div className="px-6 py-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
                             <div className="flex items-center gap-4">
-                                <div className="flex-shrink-0">
-                                    <Icon name="temple" className="h-10 w-10 text-yellow-300" />
+                                <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 flex-shrink-0">
+                                    <Icon name="temple" className="h-7 w-7 text-[#D4AF37]" />
                                 </div>
                                 <div>
-                                    <h3 className="text-2xl font-bold text-white">{featured.name}</h3>
-                                    <p className="text-orange-100 mt-1">{featured.location}</p>
+                                    <span className="text-[10px] uppercase font-serif tracking-widest text-[#E8C56A] font-bold block mb-1">Nearest Sacred Sanctuary</span>
+                                    <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white">{featured.name}</h3>
+                                    <p className="text-[#FAF5ED]/80 font-serif text-sm mt-1">{featured.location}</p>
                                 </div>
                             </div>
-                            <button className="whitespace-nowrap bg-yellow-400 hover:bg-yellow-300 text-orange-900 font-bold py-4 px-8 rounded-full shadow-xl hover:shadow-yellow-400/20 transform hover:-translate-y-1 transition-all duration-300">
-                                {t.bookNow}
+                            <button className="whitespace-nowrap bg-[#FAF5ED] hover:bg-white text-[#3B0F0F] font-serif font-bold py-3.5 px-8 rounded-full shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-300 cursor-pointer text-sm">
+                                {t.bookNow} →
                             </button>
                         </div>
                     </motion.div>
@@ -244,9 +245,9 @@ export const StateSanctuary = ({ t, language, onNavigate }: StateSanctuaryProps)
                                     <TempleCard key={temple.id} temple={temple} onClick={() => onNavigate('templeDetail', { templeId: temple.id })} />
                                 ))
                             ) : (
-                                <div className="col-span-full py-20 text-center text-blue-300/50">
-                                    <Icon name="info" className="mx-auto h-12 w-12 mb-4 opacity-20" />
-                                    <p className="text-xl">{t.noResultsFound}</p>
+                                <div className="col-span-full py-20 text-center bg-[#FFFDF9] rounded-2xl border border-[#E8DFC9] p-8">
+                                    <Icon name="info" className="mx-auto h-12 w-12 mb-3 text-[#8C6D53]" />
+                                    <p className="text-lg font-serif text-[#3B0F0F]">{t.noResultsFound}</p>
                                 </div>
                             )}
                         </motion.section>
@@ -255,27 +256,27 @@ export const StateSanctuary = ({ t, language, onNavigate }: StateSanctuaryProps)
                             {/* Closest Temples (Top 10 by proximity) */}
                             {topTemples.length > 0 && (
                             <section>
-                                <h2 className="text-3xl font-semibold mb-6 text-amber-100 flex items-center gap-3">
-                                    <Icon name="sun" className="text-amber-400" /> {language === Language.TE ? `${displayCity} ???? ??????????` : `Temples Near ${displayCity}`}
+                                <h2 className="text-2xl sm:text-3xl font-serif font-bold mb-6 text-[#3B0F0F] flex items-center gap-3">
+                                    <Icon name="sun" className="text-[#6B1717]" /> {language === Language.TE ? `${displayCity} సమీప దేవాలయాలు` : `Temples Near ${displayCity}`}
                                 </h2>
                                 <div className="flex overflow-x-auto pb-8 -mx-4 px-4 sm:mx-0 sm:px-0 gap-6 snap-x hide-scrollbar">
                                     {topTemples.map(temple => (
-                                        <div key={temple.id} onClick={() => onNavigate('templeDetail', { templeId: temple.id })} className="min-w-[300px] md:min-w-[400px] flex-shrink-0 snap-center rounded-2xl bg-white/5 border border-white/10 overflow-hidden backdrop-blur-sm hover:bg-white/10 transition-colors group cursor-pointer shadow-2xl">
-                                            <div className="h-48 bg-stone-800 relative overflow-hidden">
+                                        <div key={temple.id} onClick={() => onNavigate('templeDetail', { templeId: temple.id })} className="min-w-[300px] md:min-w-[380px] flex-shrink-0 snap-center rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] overflow-hidden shadow-sm hover:shadow-md hover:border-[#D4AF37]/60 transition-all group cursor-pointer">
+                                            <div className="h-48 bg-stone-100 relative overflow-hidden">
                                                 <img src={temple.imageUrl} alt={temple.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                                                 <div className="absolute bottom-4 left-4 flex items-center gap-2">
-                                                    <span className="bg-amber-500/80 backdrop-blur-md text-xs font-bold px-2 py-1 rounded text-white capitalize">{temple.tags?.[0] || 'Sanctum'}</span>
-                                                    <span className="bg-emerald-600/80 backdrop-blur-md text-xs font-bold px-2 py-1 rounded text-white">
+                                                    <span className="bg-[#FAF5ED]/90 backdrop-blur-md text-xs font-serif font-bold px-2.5 py-1 rounded text-[#3B0F0F] capitalize">{temple.tags?.[0] || 'Sanctum'}</span>
+                                                    <span className="bg-[#6B1717] text-xs font-serif font-bold px-2.5 py-1 rounded text-white shadow-sm">
                                                         {temple.distance < 10 ? 'Very Close' : `${Math.round(temple.distance)} km`}
                                                     </span>
                                                 </div>
                                             </div>
                                             <div className="p-6">
-                                                <h3 className="text-xl font-bold text-white">{temple.name}</h3>
-                                                <p className="text-blue-200 text-sm mt-1">{temple.deity}</p>
-                                                <div className="mt-4 flex items-center justify-between text-sm text-stone-500 border-t border-white/10 pt-4">
-                                                    <span className="flex items-center gap-1"><Icon name="map-pin" className="w-4 h-4" /> {temple.location.split(',')[0]}</span>
+                                                <h3 className="text-xl font-serif font-bold text-[#3B0F0F] group-hover:text-[#6B1717] transition-colors">{temple.name}</h3>
+                                                <p className="text-[#5C3A21] text-sm mt-1 font-serif">{temple.deity}</p>
+                                                <div className="mt-4 flex items-center justify-between text-sm text-[#7A5B43] border-t border-[#E8DFC9] pt-4 font-serif">
+                                                    <span className="flex items-center gap-1"><Icon name="map-pin" className="w-4 h-4 text-[#6B1717]" /> {temple.location.split(',')[0]}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -287,18 +288,18 @@ export const StateSanctuary = ({ t, language, onNavigate }: StateSanctuaryProps)
                             {/* Dynamic Deity Circuit */}
                             {deityCircuit.temples.length > 0 && (
                             <section>
-                                <h2 className="text-3xl font-semibold mb-6 text-amber-100 flex items-center gap-3">
-                                    <Icon name="moon" className="text-blue-300" /> {language === Language.TE ? `${deityCircuit.labelTe} ??????????` : `The ${deityCircuit.label} Circuit`}
+                                <h2 className="text-2xl sm:text-3xl font-serif font-bold mb-6 text-[#3B0F0F] flex items-center gap-3">
+                                    <Icon name="moon" className="text-[#6B1717]" /> {language === Language.TE ? `${deityCircuit.labelTe} దేవాలయాలు` : `The ${deityCircuit.label} Circuit`}
                                 </h2>
                                 <div className="flex overflow-x-auto pb-8 -mx-4 px-4 sm:mx-0 sm:px-0 gap-6 snap-x hide-scrollbar">
                                     {deityCircuit.temples.map(temple => (
-                                        <div key={temple.id} onClick={() => onNavigate('templeDetail', { templeId: temple.id })} className="min-w-[280px] md:min-w-[350px] flex-shrink-0 snap-center rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm hover:bg-white/10 transition-all cursor-pointer group shadow-xl">
-                                            <div className="h-40 bg-stone-800 rounded-xl mb-4 overflow-hidden">
-                                                <img src={temple.imageUrl} alt={temple.name} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
+                                        <div key={temple.id} onClick={() => onNavigate('templeDetail', { templeId: temple.id })} className="min-w-[280px] md:min-w-[340px] flex-shrink-0 snap-center rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] p-5 shadow-sm hover:shadow-md hover:border-[#D4AF37]/60 transition-all cursor-pointer group">
+                                            <div className="h-40 bg-stone-100 rounded-xl mb-4 overflow-hidden">
+                                                <img src={temple.imageUrl} alt={temple.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                                             </div>
-                                            <h3 className="text-lg font-bold text-white">{temple.name}</h3>
-                                            <p className="text-blue-200/70 text-sm mt-1 mb-3">{temple.location.split(',')[0]}</p>
-                                            <span className="inline-block bg-white/10 text-xs text-amber-200 px-3 py-1 rounded-full border border-amber-200/30">
+                                            <h3 className="text-lg font-serif font-bold text-[#3B0F0F] group-hover:text-[#6B1717] transition-colors">{temple.name}</h3>
+                                            <p className="text-[#5C3A21] text-sm mt-1 mb-3 font-serif">{temple.location.split(',')[0]}</p>
+                                            <span className="inline-block bg-[#FAF5ED] text-xs font-serif font-semibold text-[#6B1717] px-3 py-1 rounded-full border border-[#E8DFC9]">
                                                 {temple.tags?.includes('unesco') ? 'UNESCO Heritage' : temple.tags?.[0] || 'Sacred'}
                                             </span>
                                         </div>
@@ -309,31 +310,30 @@ export const StateSanctuary = ({ t, language, onNavigate }: StateSanctuaryProps)
 
                             {/* Nearby Gems (within 100km) */}
                             <section>
-                                <h2 className="text-3xl font-semibold mb-6 text-amber-100 flex items-center gap-3">
-                                    <Icon name="lotus" className="text-indigo-400" /> {language === Language.TE ? `${displayCity} ?????` : `${displayCity} Nearby Gems`}
+                                <h2 className="text-2xl sm:text-3xl font-serif font-bold mb-6 text-[#3B0F0F] flex items-center gap-3">
+                                    <Icon name="lotus" className="text-[#6B1717]" /> {language === Language.TE ? `${displayCity} రత్నాలు` : `${displayCity} Nearby Gems`}
                                 </h2>
 
                                 {nearestTemples.length === 0 ? (
-                                    <div className="bg-white/5 border border-white/10 rounded-2xl p-8 text-center backdrop-blur-sm">
-                                        <Icon name="map-pin" className="mx-auto h-12 w-12 text-blue-300 opacity-50 mb-3" />
-                                        <p className="text-blue-200 text-lg">No major Kshetras found within 100km of your location.</p>
-                                        <p className="text-stone-500 text-sm mt-2">Explore the nearest temples above or search to discover divine destinations.</p>
+                                    <div className="bg-[#FFFDF9] border border-[#E8DFC9] rounded-2xl p-8 text-center shadow-sm">
+                                        <Icon name="map-pin" className="mx-auto h-12 w-12 text-[#8C6D53] opacity-60 mb-3" />
+                                        <p className="text-[#3B0F0F] font-serif text-lg">No major Kshetras found within 100km of your location.</p>
+                                        <p className="text-[#5C3A21] text-sm mt-2 font-serif">Explore the nearest temples above or search to discover divine destinations.</p>
                                     </div>
                                 ) : (
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                         {nearestTemples.slice(0, 6).map(temple => (
-                                            <div key={temple.id} onClick={() => onNavigate('templeDetail', { templeId: temple.id })} className="rounded-2xl bg-gradient-to-br from-indigo-900/30 to-blue-900/20 border border-indigo-500/20 p-6 backdrop-blur-md relative overflow-hidden group hover:border-indigo-400/50 transition-colors cursor-pointer">
-                                                <div className="absolute right-0 top-0 w-24 h-24 bg-indigo-500/5 rounded-full blur-2xl group-hover:bg-indigo-500/10 transition-all" />
-                                                <h3 className="text-xl font-bold text-indigo-100">{temple.name}</h3>
-                                                <p className="text-indigo-200/60 mt-2 text-sm line-clamp-2">{temple.history}</p>
+                                            <div key={temple.id} onClick={() => onNavigate('templeDetail', { templeId: temple.id })} className="rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] p-6 shadow-sm hover:shadow-md hover:border-[#D4AF37]/60 transition-all cursor-pointer group">
+                                                <h3 className="text-xl font-serif font-bold text-[#3B0F0F] group-hover:text-[#6B1717] transition-colors">{temple.name}</h3>
+                                                <p className="text-[#5C3A21] mt-2 text-sm line-clamp-2 font-serif">{temple.history}</p>
                                                 <div className="mt-6 flex items-center justify-between">
                                                     <div className="flex flex-col gap-1">
-                                                        <span className="text-xs text-indigo-300/80 font-mono tracking-tighter uppercase">{temple.deity}</span>
-                                                        <span className="text-[10px] text-emerald-400 font-bold tracking-wider uppercase">
+                                                        <span className="text-xs text-[#6B1717] font-serif font-bold tracking-wide uppercase">{temple.deity}</span>
+                                                        <span className="text-[10px] text-emerald-700 font-bold tracking-wider uppercase">
                                                             {temple.distance < 10 ? 'Very Close' : `${Math.round(temple.distance)} km away`}
                                                         </span>
                                                     </div>
-                                                    <Icon name="chevron-right" className="w-4 h-4 text-indigo-400 group-hover:translate-x-1 transition-transform" />
+                                                    <Icon name="chevron-right" className="w-4 h-4 text-[#6B1717] group-hover:translate-x-1 transition-transform" />
                                                 </div>
                                             </div>
                                         ))}
@@ -343,31 +343,29 @@ export const StateSanctuary = ({ t, language, onNavigate }: StateSanctuaryProps)
 
                             {/* Curated Trails (Local to user) */}
                             <section>
-                                <h2 className="text-3xl font-semibold mb-6 text-amber-100 flex items-center gap-3 mt-12">
-                                    <Icon name="map-pin" className="text-emerald-400" /> {language === Language.TE ? `${displayCity} ?????????? ???????` : `Curated Trails from ${displayCity}`}
+                                <h2 className="text-2xl sm:text-3xl font-serif font-bold mb-6 text-[#3B0F0F] flex items-center gap-3 mt-12">
+                                    <Icon name="map-pin" className="text-[#6B1717]" /> {language === Language.TE ? `${displayCity} ప్రత్యేక మార్గాలు` : `Curated Trails from ${displayCity}`}
                                 </h2>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div className="rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur-sm shadow-xl relative overflow-hidden group">
-                                        <div className="absolute inset-0 bg-gradient-to-tr from-emerald-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                                        <h3 className="text-xl font-bold text-emerald-400 mb-2">Weekend Heritage Trail</h3>
-                                        <p className="text-stone-300 text-sm mb-4">A perfectly optimized 2-day journey covering the highest-energy kshetras closest to your current location.</p>
-                                        <div className="flex items-center gap-3 text-sm text-stone-500 font-mono bg-black/20 p-3 rounded-xl border border-white/5">
+                                    <div className="rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] p-6 shadow-sm hover:shadow-md transition-all">
+                                        <h3 className="text-xl font-serif font-bold text-[#3B0F0F] mb-2">Weekend Heritage Trail</h3>
+                                        <p className="text-[#5C3A21] text-sm mb-4 font-serif">A perfectly optimized 2-day journey covering the highest-energy kshetras closest to your current location.</p>
+                                        <div className="flex items-center gap-3 text-sm text-[#7A5B43] font-serif bg-[#FAF5ED] p-3 rounded-xl border border-[#E8DFC9]">
                                             <span>Starts at {displayCity}</span>
-                                            <Icon name="chevron-right" className="w-4 h-4" />
+                                            <Icon name="chevron-right" className="w-4 h-4 text-[#6B1717]" />
                                             <span>3 Temples</span>
-                                            <Icon name="chevron-right" className="w-4 h-4" />
+                                            <Icon name="chevron-right" className="w-4 h-4 text-[#6B1717]" />
                                             <span>~150km Total</span>
                                         </div>
                                     </div>
-                                    <div className="rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur-sm shadow-xl relative overflow-hidden group">
-                                        <div className="absolute inset-0 bg-gradient-to-tr from-amber-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                                        <h3 className="text-xl font-bold text-amber-400 mb-2">The Architecture Circuit</h3>
-                                        <p className="text-stone-300 text-sm mb-4">Explore the finest ancient temple architecture within driving distance of your city.</p>
-                                        <div className="flex items-center gap-3 text-sm text-stone-500 font-mono bg-black/20 p-3 rounded-xl border border-white/5">
+                                    <div className="rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] p-6 shadow-sm hover:shadow-md transition-all">
+                                        <h3 className="text-xl font-serif font-bold text-[#3B0F0F] mb-2">The Architecture Circuit</h3>
+                                        <p className="text-[#5C3A21] text-sm mb-4 font-serif">Explore the finest ancient temple architecture within driving distance of your city.</p>
+                                        <div className="flex items-center gap-3 text-sm text-[#7A5B43] font-serif bg-[#FAF5ED] p-3 rounded-xl border border-[#E8DFC9]">
                                             <span>Starts at {displayCity}</span>
-                                            <Icon name="chevron-right" className="w-4 h-4" />
+                                            <Icon name="chevron-right" className="w-4 h-4 text-[#6B1717]" />
                                             <span>2 Temples</span>
-                                            <Icon name="chevron-right" className="w-4 h-4" />
+                                            <Icon name="chevron-right" className="w-4 h-4 text-[#6B1717]" />
                                             <span>Architecture Focus</span>
                                         </div>
                                     </div>
@@ -380,19 +378,18 @@ export const StateSanctuary = ({ t, language, onNavigate }: StateSanctuaryProps)
                 {/* Dharma Uddhar Local CTA */}
                 <motion.div
                     whileHover={{ scale: 1.01 }}
-                    className="mt-16 rounded-3xl bg-white/5 border border-white/10 p-8 md:p-12 text-center relative overflow-hidden backdrop-blur-lg"
+                    className="mt-16 rounded-3xl bg-[#FFFDF9] border border-[#E8DFC9] p-8 md:p-12 text-center shadow-md relative overflow-hidden"
                 >
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-500/10 to-transparent animate-pulse" />
-                    <Icon name="heart" className="w-12 h-12 text-amber-500 mx-auto mb-4" />
-                    <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">{t.restorationSanctuaryTitle}: Restore Our Heritage</h2>
-                    <p className="text-stone-300 max-w-2xl mx-auto mb-8">
+                    <Icon name="heart" className="w-12 h-12 text-[#6B1717] mx-auto mb-4" />
+                    <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#3B0F0F] mb-3">{t.restorationSanctuaryTitle}: Restore Our Heritage</h2>
+                    <p className="text-[#5C3A21] max-w-2xl mx-auto mb-6 font-serif">
                         Join hands to help restore forgotten ancient shrines near {displayCity}. Your contribution breathes life back into our history.
                     </p>
                     <button
                         onClick={() => onNavigate('restorationSanctuary')}
-                        className="bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 px-8 rounded-full shadow-[0_0_20px_rgba(217,119,6,0.4)] transition-colors"
+                        className="bg-[#6B1717] hover:bg-[#851D1D] text-white font-serif font-semibold py-3 px-8 rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer"
                     >
-                        Adopt a Local Brick (?100)
+                        Adopt a Local Brick (₹100)
                     </button>
                 </motion.div>
 
@@ -409,15 +406,15 @@ const TempleCard = ({ temple, onClick }: { temple: Temple; onClick: () => void }
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.9 }}
         onClick={onClick}
-        className="rounded-2xl bg-white/5 border border-white/10 overflow-hidden backdrop-blur-sm hover:bg-white/10 transition-all group cursor-pointer"
+        className="rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] overflow-hidden shadow-sm hover:shadow-md hover:border-[#D4AF37]/60 transition-all group cursor-pointer"
     >
-        <div className="h-40 bg-stone-800 relative">
-            <img src={temple.imageUrl} alt={temple.name} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
+        <div className="h-44 bg-stone-100 relative">
+            <img src={temple.imageUrl} alt={temple.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         </div>
         <div className="p-5">
-            <h3 className="font-bold text-lg text-white group-hover:text-amber-300 transition-colors">{temple.name}</h3>
-            <p className="text-blue-200/70 text-sm mt-1">{temple.location.split(',')[0]}</p>
+            <h3 className="font-serif font-bold text-lg text-[#3B0F0F] group-hover:text-[#6B1717] transition-colors">{temple.name}</h3>
+            <p className="text-[#5C3A21] text-sm mt-1 font-serif">{temple.location.split(',')[0]}</p>
         </div>
     </motion.div>
 );

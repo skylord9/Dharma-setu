@@ -1,5 +1,4 @@
 import { GoogleGenAI } from '@google/genai';
-import Groq from 'groq-sdk';
 import db from '../db.js';
 import logger from '../logger.js';
 import { ValidationError, AppError } from '../middleware/responseHandler.js';
@@ -15,8 +14,6 @@ if (apiKey) {
 } else {
   logger.error('CRITICAL: No Gemini API key is configured. Set GEMINI_API_KEY or API_KEY.');
 }
-
-const groq = process.env.GROQ_API_KEY ? new Groq({ apiKey: process.env.GROQ_API_KEY }) : null;
 
 const ALLOWED_MODELS = ['gemini-2.5-flash'];
 const ALLOWED_CONFIG_KEYS = new Set([
@@ -92,32 +89,16 @@ export const aiService = {
       });
       textResult = aiSecurityService.filterOutput(response.text);
     } catch (geminiError) {
-      if (groq) {
-        provider = 'groq';
-        logger.warn({ err: geminiError.message }, 'Gemini failed, falling back to Groq');
-        let messages = [];
-        if (typeof safeContents === 'string') {
-            messages = [{ role: 'user', content: safeContents }];
-        } else if (Array.isArray(safeContents)) {
-            messages = safeContents.map(c => ({ role: c.role === 'model' ? 'assistant' : 'user', content: c.parts?.[0]?.text || String(c) }));
-        }
-        const groqResponse = await groq.chat.completions.create({
-            messages,
-            model: 'llama3-8b-8192',
-        });
-        textResult = aiSecurityService.filterOutput(groqResponse.choices[0]?.message?.content || '');
-      } else {
-        await logAiActivity({
-          type: 'ai_generate',
-          endpoint: '/api/ai/generate',
-          model: modelToUse,
-          requester,
-          success: false,
-          durationMs: Date.now() - startedAt,
-          error: geminiError.message,
-        });
-        throw geminiError;
-      }
+      await logAiActivity({
+        type: 'ai_generate',
+        endpoint: '/api/ai/generate',
+        model: modelToUse,
+        requester,
+        success: false,
+        durationMs: Date.now() - startedAt,
+        error: geminiError.message,
+      });
+      throw geminiError;
     }
 
     await logAiActivity({

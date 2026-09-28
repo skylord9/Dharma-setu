@@ -19,7 +19,7 @@ const MatrixRainColumn = ({ delay, left, speed }: { delay: number; left: number;
 
   return (
     <motion.div
-      className="absolute top-0 text-amber-500/20 font-mono text-xs leading-relaxed pointer-events-none select-none"
+      className="absolute top-0 text-[#D4A853]/20 font-mono text-xs leading-relaxed pointer-events-none select-none"
       style={{ left: `${left}%`, writingMode: 'vertical-rl' }}
       initial={{ y: '-100%', opacity: 0 }}
       animate={{ y: '100vh', opacity: [0, 0.4, 0.3, 0] }}
@@ -66,31 +66,31 @@ export const SplashScreen = ({ onFinished }: SplashScreenProps) => {
     <AnimatePresence>
       {phase === 1 && (
         <motion.div
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#050505] text-white select-none touch-none overflow-hidden"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#2D0B0E] text-[#FFFDF9] select-none touch-none overflow-hidden"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: EASE_OUT }}
+          transition={{ duration: 0.5, ease: EASE_OUT }}
         >
-          {/* Deep Sacred Ambient Radiance */}
+          {/* Deep Sacred Temple Ambient Radiance */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'radial-gradient(circle at 50% 50%, rgba(245,158,11,0.15) 0%, rgba(139,92,246,0.08) 30%, rgba(5,5,5,0.98) 70%)',
+                'radial-gradient(circle at 50% 50%, rgba(212,175,55,0.25) 0%, rgba(107,23,23,0.7) 45%, #1D0608 100%)',
             }}
           />
 
-          {/* Sacred Grid Overlay */}
+          {/* Sacred Golden Ring Overlay */}
           <div
             className="absolute inset-0 pointer-events-none opacity-20"
             style={{
               backgroundImage:
-                'linear-gradient(rgba(245,158,11,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.05) 1px, transparent 1px)',
-              backgroundSize: '40px 40px',
+                'radial-gradient(circle at center, rgba(212,175,55,0.15) 1px, transparent 1px)',
+              backgroundSize: '36px 36px',
             }}
           />
 
-          {/* Matrix Rain of Devanagari Characters */}
+          {/* Matrix Rain of Sacred Sanskrit Characters */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             {matrixColumns.map(col => (
               <MatrixRainColumn key={col.id} left={col.left} delay={col.delay} speed={col.speed} />
@@ -102,11 +102,11 @@ export const SplashScreen = ({ onFinished }: SplashScreenProps) => {
             {[0, 0.6, 1.2].map((delay, i) => (
               <motion.div
                 key={i}
-                className="absolute rounded-full border border-amber-500/20"
-                style={{ width: 200, height: 200 }}
-                initial={{ scale: 0.5, opacity: 0.5 }}
-                animate={{ scale: 3, opacity: 0 }}
-                transition={{ duration: 3, delay, repeat: Infinity, ease: 'easeOut' }}
+                className="absolute rounded-full border border-[#D4AF37]/30"
+                style={{ width: 220, height: 220 }}
+                initial={{ scale: 0.5, opacity: 0.6 }}
+                animate={{ scale: 3.2, opacity: 0 }}
+                transition={{ duration: 3.2, delay, repeat: Infinity, ease: 'easeOut' }}
               />
             ))}
           </div>
@@ -118,42 +118,36 @@ export const SplashScreen = ({ onFinished }: SplashScreenProps) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
           >
             {/* Dynamic Animated Swastik */}
-            <div className="mb-4 relative">
+            <div className="mb-5 relative">
               <AnimatedSwastik size={130} />
-              {/* Holographic glow ring behind swastik */}
+              {/* Golden aura ring behind swastik */}
               <motion.div
-                className="absolute inset-[-20px] rounded-full border border-amber-500/30"
-                animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.6, 0.3] }}
-                transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute inset-[-24px] rounded-full border border-[#D4AF37]/40 shadow-[0_0_30px_rgba(212,175,55,0.3)]"
+                animate={{ scale: [1, 1.08, 1], opacity: [0.4, 0.8, 0.4] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
               />
             </div>
 
-            {/* Brand Title with holographic effect */}
+            {/* Brand Title: Dharma Setu */}
             <div className="relative">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 tracking-[0.3em] drop-shadow-[0_0_20px_rgba(245,158,11,0.5)]"
-                  style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>
-                DHARMA SETU
+              <h1 className="font-cormorant text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#FFF5DC] via-[#D4AF37] to-[#E8C56A] drop-shadow-[0_2px_15px_rgba(212,175,55,0.4)]">
+                Dharma Setu
               </h1>
-              {/* Holographic scanline sweep */}
-              <motion.div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background: 'linear-gradient(90deg, transparent, rgba(245,158,11,0.3), transparent)',
-                  width: '40%',
-                }}
-                animate={{ x: ['-100%', '350%'] }}
-                transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1 }}
-              />
+              {/* Golden Lotus Ornament Under Logo */}
+              <div className="flex items-center justify-center gap-2 mt-1">
+                <div className="w-8 h-px bg-[#D4AF37]/60"></div>
+                <span className="text-sm text-[#D4AF37]">🪷</span>
+                <div className="w-8 h-px bg-[#D4AF37]/60"></div>
+              </div>
             </div>
 
             {/* Subtitle */}
-            <p className="mt-3 text-xs sm:text-sm font-medium tracking-[0.4em] text-amber-300/60 uppercase"
-               style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>
-              Shubha • Labha • Dharma
+            <p className="mt-4 font-serif text-xs sm:text-sm font-semibold tracking-[0.25em] text-[#E8C56A]/90 uppercase">
+              The Bridge Between Faith and Future
             </p>
 
             {/* Sacred Mantra Shloka */}
-            <p className="mt-6 text-sm sm:text-base font-serif italic text-stone-400/80 tracking-wide max-w-md">
+            <p className="mt-4 text-sm sm:text-base font-serif italic text-[#FAF5ED]/80 tracking-wide max-w-md">
               स्वस्ति न इन्द्रो वृद्धश्रवाः स्वस्ति नः पूषा विश्ववेदाः ।
             </p>
           </motion.div>
@@ -161,11 +155,10 @@ export const SplashScreen = ({ onFinished }: SplashScreenProps) => {
           {/* Skip Button */}
           <button
             onClick={handleSkip}
-            className="absolute bottom-8 right-8 z-20 text-xs text-stone-500 hover:text-amber-400 font-medium tracking-[0.2em] px-4 py-2 rounded-xl border border-white/[0.06] hover:border-amber-500/40 bg-white/[0.03] backdrop-blur-md transition-all duration-300 active:scale-95 cursor-pointer"
-            style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}
+            className="absolute bottom-8 right-8 z-20 font-serif text-xs text-[#E8C56A] hover:text-white font-medium tracking-[0.15em] px-4 py-2 rounded-full border border-[#D4AF37]/40 hover:border-[#D4AF37] bg-[#6B1717]/60 backdrop-blur-md shadow-md transition-all duration-300 active:scale-95 cursor-pointer"
             aria-label="Skip introduction"
           >
-            SKIP
+            SKIP →
           </button>
         </motion.div>
       )}

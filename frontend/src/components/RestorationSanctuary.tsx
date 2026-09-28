@@ -36,55 +36,55 @@ export const RestorationSanctuary = ({ t, language, onNavigate, onDonate, openMo
 
     if (loading) {
         return (
-            <div className="min-h-0 bg-[#0f172a] flex items-center justify-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-amber-500"></div>
+            <div className="min-h-0 bg-[#FAF5ED] flex items-center justify-center py-24">
+                <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#6B1717]"></div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-0 bg-[#0f172a] text-white p-6 md:p-12 font-sans pt-24">
-            <div className="max-w-7xl mx-auto space-y-16">
+        <div className="min-h-0 bg-[#FAF5ED] text-[#3B0F0F] p-6 md:p-12 font-serif pt-12 pb-24">
+            <div className="max-w-7xl mx-auto space-y-12">
 
                 {/* Hero Header */}
-                <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-amber-500/10 pb-12">
-                    <div className="space-y-4">
+                <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-[#E8DFC9] pb-8">
+                    <div className="space-y-3">
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
-                            className="flex items-center gap-2 text-amber-500 font-bold tracking-widest uppercase text-sm"
+                            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFDF9] border border-[#E8DFC9] text-[#6B1717] font-serif font-bold tracking-wider uppercase text-xs shadow-sm"
                         >
-                            <Icon name="heart-hand" className="w-5 h-5" /> {t.navRestorationSanctuary}
+                            <span>🪷</span> {t.navRestorationSanctuary}
                         </motion.div>
-                        <h1 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500">
+                        <h1 className="text-4xl md:text-5xl font-serif font-bold text-[#3B0F0F]">
                             {t.restorationSanctuaryTitle}
                         </h1>
-                        <p className="text-xl text-slate-400 max-w-2xl">
+                        <p className="text-base sm:text-lg text-[#5C3A21] max-w-2xl font-serif">
                             Restoring forgotten shrines to their former glory. Help us identify lost temples and contribute to their physical and spiritual revival.
                         </p>
                     </div>
 
                     <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
                         onClick={() => onNavigate('restorationSubmission')}
-                        className="px-8 py-4 bg-amber-500/10 border border-amber-500/30 text-amber-400 rounded-2xl font-bold hover:bg-amber-500/20 transition-all flex items-center gap-2 group whitespace-nowrap"
+                        className="px-6 py-3 bg-[#6B1717] hover:bg-[#851D1D] text-white rounded-full font-serif font-semibold text-xs tracking-wider transition-all flex items-center gap-2 shadow-md cursor-pointer whitespace-nowrap"
                     >
-                        <Icon name="plus" className="w-5 h-5 group-hover:rotate-90 transition-transform" />
+                        <Icon name="plus" className="w-4 h-4" />
                         Submit Forgotten Site
                     </motion.button>
                 </header>
 
                 {/* Restoration Grid */}
-                <section className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {restorationTemples.map(temple => (
                         <RestorationCard key={temple.id} temple={temple} onDonate={() => onDonate(temple)} />
                     ))}
                 </section>
 
-                <footer className="mt-20 p-10 rounded-[2.5rem] bg-gradient-to-br from-amber-900/20 to-transparent border border-amber-500/10 text-center">
-                    <h2 className="text-3xl font-bold text-amber-200 mb-6">Every Stone is a Prayer</h2>
-                    <p className="text-slate-400 max-w-3xl mx-auto text-lg leading-relaxed">
+                <footer className="mt-14 p-8 md:p-10 rounded-3xl bg-[#FFFDF9] border border-[#E8DFC9] text-center shadow-sm">
+                    <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#3B0F0F] mb-3">Every Stone is a Sacred Prayer</h2>
+                    <p className="text-[#5C3A21] max-w-2xl mx-auto text-sm sm:text-base font-serif leading-relaxed">
                         Funds are allocated to archaeological clearance, structural stabilization, and skilled artisans specializing in ancient Shastra-compliant architecture.
                     </p>
                 </footer>
@@ -103,68 +103,67 @@ const RestorationCard = ({ temple, onDonate }: { temple: Temple; onDonate: () =>
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="group rounded-[2.5rem] bg-slate-900/40 border border-slate-800 overflow-hidden backdrop-blur-xl hover:border-amber-500/30 transition-all shadow-2xl"
+            className="group rounded-3xl bg-[#FFFDF9] border border-[#E8DFC9] overflow-hidden hover:border-[#D4AF37]/60 transition-all shadow-sm hover:shadow-md"
         >
             <div className="flex flex-col md:flex-row h-full">
-                <div className="w-full md:w-2/5 h-64 md:h-auto relative overflow-hidden">
-                    <img src={temple.imageUrl} alt={temple.name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-transparent to-transparent hidden md:block" />
+                <div className="w-full md:w-2/5 h-64 md:h-auto relative overflow-hidden bg-stone-100">
+                    <img src={temple.imageUrl} alt={temple.name} className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" />
                     <div className="absolute bottom-4 left-4">
-                        <div className="bg-amber-500/90 backdrop-blur-md text-slate-900 text-[10px] font-black px-2 py-1 rounded-lg flex items-center gap-1 shadow-lg">
-                            <Icon name="info" className="w-3 h-3" /> RUINS DETECTED
+                        <div className="bg-[#6B1717] text-white text-[10px] font-serif font-bold px-2.5 py-1 rounded-md flex items-center gap-1 shadow-md">
+                            <Icon name="info" className="w-3 h-3 text-[#D4AF37]" /> JIRNODHARANA
                         </div>
                     </div>
                 </div>
 
-                <div className="p-8 flex-1 flex flex-col justify-between space-y-6">
+                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
                     <div className="space-y-3">
                         <div className="flex justify-between items-start">
-                            <h3 className="text-2xl font-bold group-hover:text-amber-300 transition-colors">{temple.name}</h3>
+                            <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#3B0F0F] group-hover:text-[#6B1717] transition-colors">{temple.name}</h3>
                         </div>
-                        <p className="text-sm text-slate-500 flex items-center gap-1">
-                            <Icon name="map-pin" className="w-3 h-3 text-amber-500" /> {temple.location}
+                        <p className="text-xs text-[#7A5B43] flex items-center gap-1 font-serif">
+                            <Icon name="map-pin" className="w-3.5 h-3.5 text-[#6B1717]" /> {temple.location}
                         </p>
-                        <p className="text-sm text-slate-400 line-clamp-3 italic">"{temple.history}"</p>
+                        <p className="text-xs text-[#5C3A21] line-clamp-3 italic font-serif">"{temple.history}"</p>
                     </div>
 
                     <div className="space-y-5">
                         <div className="space-y-2">
-                            <div className="flex justify-between text-[10px] font-black uppercase tracking-widest text-slate-500">
+                            <div className="flex justify-between text-[10px] font-serif font-bold uppercase tracking-widest text-[#7A5B43]">
                                 <span>Restoration Status</span>
-                                <span className="text-amber-500">{progress}% Secured</span>
+                                <span className="text-[#6B1717]">{progress}% Secured</span>
                             </div>
-                            <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                            <div className="h-2 w-full bg-[#FAF5ED] border border-[#E8DFC9] rounded-full overflow-hidden">
                                 <motion.div
                                     initial={{ width: 0 }}
                                     whileInView={{ width: `${progress}%` }}
-                                    className="h-full bg-gradient-to-r from-amber-600 to-amber-400 shadow-[0_0_15px_rgba(217,119,6,0.5)]"
+                                    className="h-full bg-gradient-to-r from-[#6B1717] to-[#D4AF37]"
                                 />
                             </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-3 pb-2">
-                            <div className="p-3 rounded-2xl bg-amber-500/5 border border-amber-500/10">
-                                <p className="text-[10px] text-slate-500 font-bold uppercase">Heritage Goal</p>
-                                <p className="text-lg font-bold text-amber-200">₹{temple.restorationGoal?.toLocaleString()}</p>
+                            <div className="p-3 rounded-2xl bg-[#FAF5ED] border border-[#E8DFC9]">
+                                <p className="text-[10px] text-[#7A5B43] font-serif font-bold uppercase">Heritage Goal</p>
+                                <p className="text-lg font-serif font-bold text-[#3B0F0F]">₹{temple.restorationGoal?.toLocaleString()}</p>
                             </div>
-                            <div className="p-3 rounded-2xl bg-indigo-500/5 border border-indigo-500/10">
-                                <p className="text-[10px] text-slate-500 font-bold uppercase">Raised So Far</p>
-                                <p className="text-lg font-bold text-indigo-300">₹{temple.restorationReceived?.toLocaleString()}</p>
+                            <div className="p-3 rounded-2xl bg-[#FAF5ED] border border-[#E8DFC9]">
+                                <p className="text-[10px] text-[#7A5B43] font-serif font-bold uppercase">Raised So Far</p>
+                                <p className="text-lg font-serif font-bold text-[#6B1717]">₹{temple.restorationReceived?.toLocaleString()}</p>
                             </div>
                         </div>
 
                         <div className="flex flex-col sm:flex-row gap-3">
                             <button
                                 onClick={onDonate}
-                                className="flex-1 py-4 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-2xl transition-all shadow-xl shadow-amber-900/40"
+                                className="flex-1 py-3 bg-[#6B1717] hover:bg-[#851D1D] text-white font-serif font-semibold text-xs rounded-full transition-all shadow-md cursor-pointer"
                             >
                                 Contribute Fund
                             </button>
                             <button
                                 onClick={onDonate}
-                                className="flex-1 py-4 bg-slate-800 border border-slate-700 hover:border-amber-500/50 text-amber-400 font-bold rounded-2xl transition-all flex items-center justify-center gap-2 group"
+                                className="flex-1 py-3 bg-[#FAF5ED] hover:bg-[#F2E8D8] border border-[#E8DFC9] text-[#3B0F0F] font-serif font-semibold text-xs rounded-full transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                             >
-                                <Icon name="plus" className="w-4 h-4 group-hover:scale-125 transition-transform" />
+                                <Icon name="plus" className="w-3.5 h-3.5 text-[#6B1717]" />
                                 Adopt a Brick (₹{brickCost})
                             </button>
                         </div>

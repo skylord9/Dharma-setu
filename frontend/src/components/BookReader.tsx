@@ -74,29 +74,29 @@ export const BookReader = ({ bookId, t, language }: BookReaderProps) => {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen bg-[#0d0f1a] flex flex-col items-center justify-center gap-4">
-                <Icon name="lotus" className="w-16 h-16 text-amber-500 animate-spin" />
-                <div className="text-amber-200 font-serif italic animate-pulse">Unrolling sacred scrolls...</div>
+            <div className="min-h-screen bg-[#FAF5ED] flex flex-col items-center justify-center gap-4">
+                <Icon name="lotus" className="w-16 h-16 text-[#6B1717] animate-spin" />
+                <div className="text-[#6B1717] font-serif italic text-lg animate-pulse">Unrolling sacred scrolls...</div>
             </div>
         );
     }
 
     if (error || !book) {
         return (
-            <div className="min-h-screen bg-[#0d0f1a] flex items-center justify-center px-4">
-                <div className="max-w-md w-full bg-white/5 border border-white/10 p-10 rounded-3xl backdrop-blur-xl text-center space-y-6">
-                    <div className="w-20 h-20 mx-auto rounded-full bg-red-500/10 flex items-center justify-center">
-                        <Icon name="alert-circle" className="w-10 h-10 text-red-400" />
+            <div className="min-h-screen bg-[#FAF5ED] flex items-center justify-center px-4">
+                <div className="max-w-md w-full bg-[#FFFDF9] border border-[#E8DFC9] p-8 rounded-3xl shadow-md text-center space-y-6">
+                    <div className="w-16 h-16 mx-auto rounded-full bg-red-100 flex items-center justify-center">
+                        <Icon name="alert-circle" className="w-8 h-8 text-red-600" />
                     </div>
                     <div>
-                        <h2 className="text-2xl font-bold text-white mb-2">Scripture Not Found</h2>
-                        <p className="text-stone-500 text-sm leading-relaxed">{error || 'This scripture could not be loaded. It may not have content available yet.'}</p>
+                        <h2 className="text-2xl font-serif font-bold text-[#3B0F0F] mb-2">Scripture Not Found</h2>
+                        <p className="text-[#6D4C41] text-xs leading-relaxed">{error || 'This scripture could not be loaded. It may not have content available yet.'}</p>
                     </div>
                     <div className="flex flex-col sm:flex-row gap-3">
-                        <button onClick={onBack} className="flex-1 py-3 rounded-2xl font-bold bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all">
+                        <button onClick={onBack} className="flex-1 py-2.5 rounded-full font-bold bg-[#FAF5ED] border border-[#E8DFC9] text-[#5D4037] hover:bg-[#FAF5ED]/80 transition-all text-xs">
                             Go Back
                         </button>
-                        <button onClick={() => window.location.hash = '/knowledge'} className="flex-1 py-3 rounded-2xl font-bold bg-amber-600 text-white hover:bg-amber-700 transition-all">
+                        <button onClick={() => window.location.hash = '/knowledge'} className="flex-1 py-2.5 rounded-full font-bold btn-primary text-white transition-all text-xs">
                             Browse Library
                         </button>
                     </div>
@@ -106,15 +106,15 @@ export const BookReader = ({ bookId, t, language }: BookReaderProps) => {
     }
 
     const renderVerse = (verse: BookVerse) => (
-        <div key={verse.verse} className="py-6 border-b border-white/5 group/verse">
+        <div key={verse.verse} className="py-5 border-b border-[#E8DFC9]/70 last:border-b-0 group/verse">
             <div className="flex items-start gap-4">
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[10px] font-bold text-amber-500/60 group-hover/verse:text-amber-400 group-hover/verse:border-amber-500/30 transition-all">
+                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-[#FAF5ED] border border-[#D4AF37]/40 flex items-center justify-center text-xs font-bold text-[#6B1717] group-hover/verse:bg-[#6B1717] group-hover/verse:text-white transition-all">
                     {verse.verse}
                 </span>
                 <div className="flex-grow">
                     <p className={`leading-relaxed ${activeTab === 'sanskrit'
-                        ? 'font-noto-serif text-2xl text-amber-100 drop-shadow-[0_2px_10px_rgba(251,191,36,0.1)]'
-                        : 'text-lg text-blue-100/90 italic font-light'}`}>
+                        ? 'font-serif text-2xl text-[#3B0F0F]'
+                        : 'text-base text-[#5D4037] italic font-normal'}`}>
                         {activeTab === 'sanskrit' ? verse.sanskrit : verse.translation}
                     </p>
                 </div>
@@ -130,9 +130,9 @@ export const BookReader = ({ bookId, t, language }: BookReaderProps) => {
     const renderChapterContent = () => {
         if (!content || !content.chapters || content.chapters.length === 0) {
             return (
-                <div className="text-center py-20 bg-white/5 rounded-3xl border border-dashed border-white/10">
-                    <Icon name="book-open" className="w-12 h-12 text-stone-700 mx-auto mb-4" />
-                    <div className="text-stone-500 italic">This scripture's verses are currently being verified by the scholars...</div>
+                <div className="text-center py-20 bg-[#FFFDF9] rounded-3xl border border-dashed border-[#E8DFC9]">
+                    <Icon name="book-open" className="w-12 h-12 text-[#8B2500]/40 mx-auto mb-4" />
+                    <div className="text-[#6D4C41] italic font-serif">This scripture's verses are currently being verified by the scholars...</div>
                 </div>
             );
         }
@@ -148,7 +148,7 @@ export const BookReader = ({ bookId, t, language }: BookReaderProps) => {
                             <button
                                 key={chapter.chapter}
                                 onClick={() => scrollToChapter(chapter.chapter)}
-                                className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${activeChapter === chapter.chapter ? 'bg-amber-500 text-white' : 'bg-white/5 text-white/40 hover:bg-white/10 hover:text-white/70'}`}
+                                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${activeChapter === chapter.chapter ? 'bg-[#6B1717] text-white shadow-xs' : 'bg-[#FFFDF9] text-[#6D4C41] border border-[#E8DFC9] hover:bg-[#FAF5ED]'}`}
                             >
                                 Ch. {chapter.chapter}
                             </button>
@@ -156,17 +156,17 @@ export const BookReader = ({ bookId, t, language }: BookReaderProps) => {
                     </div>
                 )}
 
-                <div className="space-y-12">
+                <div className="space-y-10">
                     {chapters.map((chapter: any) => (
-                        <div key={chapter.chapter} ref={el => { chapterRefs.current[chapter.chapter] = el; }} className="animate-fade-in-up scroll-mt-20">
-                            <div className="flex items-center gap-4 mb-8">
-                                <div className="h-[1px] flex-grow bg-gradient-to-r from-transparent to-amber-500/30"></div>
-                                <h2 className="text-xl md:text-2xl font-bold text-amber-400 uppercase tracking-[0.2em] px-4 text-center">
+                        <div key={chapter.chapter} ref={el => { chapterRefs.current[chapter.chapter] = el; }} className="animate-fade-in-up scroll-mt-24">
+                            <div className="flex items-center gap-4 mb-6">
+                                <div className="h-[1px] flex-grow bg-gradient-to-r from-transparent to-[#D4AF37]/50"></div>
+                                <h2 className="text-lg md:text-xl font-bold font-serif text-[#6B1717] uppercase tracking-[0.15em] px-4 text-center">
                                     Chapter {chapter.chapter}: {chapter.title}
                                 </h2>
-                                <div className="h-[1px] flex-grow bg-gradient-to-l from-transparent to-amber-500/30"></div>
+                                <div className="h-[1px] flex-grow bg-gradient-to-l from-transparent to-[#D4AF37]/50"></div>
                             </div>
-                            <div className="bg-white/[0.02] rounded-[2rem] p-4 md:p-8 border border-white/5 shadow-inner">
+                            <div className="bg-[#FFFDF9] rounded-3xl p-6 md:p-10 border border-[#E8DFC9] shadow-sm">
                                 {chapter.verses.map((verse: any) => renderVerse(verse))}
                             </div>
                         </div>
@@ -177,46 +177,40 @@ export const BookReader = ({ bookId, t, language }: BookReaderProps) => {
     };
 
     return (
-        <div className="min-h-screen bg-[#0d0f1a] text-white pb-24 overflow-hidden relative">
-            {/* Background Effects */}
-            <div className="fixed inset-0 pointer-events-none">
-                <div className="absolute top-0 right-0 w-[50%] h-[50%] bg-amber-500/5 rounded-full blur-[150px]"></div>
-                <div className="absolute bottom-0 left-0 w-[50%] h-[50%] bg-blue-500/5 rounded-full blur-[150px]"></div>
-            </div>
-
+        <div className="min-h-screen bg-[#FAF5ED] text-[#3B0F0F] pb-24 overflow-hidden relative">
             <div className="container mx-auto px-4 relative z-10 pt-8">
-                <div className="max-w-5xl mx-auto">
-                    <button onClick={onBack} className="mb-8 group flex items-center text-stone-500 hover:text-amber-400 transition-colors font-bold tracking-widest uppercase text-xs">
-                        <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center mr-3 group-hover:bg-amber-500/20 transition-all">
-                            <Icon name="chevron-left" className="h-4 w-4" />
+                <div className="max-w-4xl mx-auto">
+                    <button onClick={onBack} className="mb-6 group flex items-center text-[#6B1717] hover:text-[#8B2500] transition-colors font-bold tracking-wider uppercase text-xs">
+                        <div className="w-8 h-8 rounded-full bg-[#FFFDF9] border border-[#E8DFC9] flex items-center justify-center mr-3 group-hover:bg-[#FAF5ED] transition-all">
+                            <Icon name="chevron-left" className="h-4 w-4 text-[#6B1717]" />
                         </div>
                         Back to Library
                     </button>
 
-                    <div className="flex flex-col md:flex-row items-center md:items-start gap-8 mb-12 bg-white/5 p-8 rounded-[2.5rem] border border-white/10 backdrop-blur-xl shadow-2xl">
-                        <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-[0_0_30px_rgba(251,191,36,0.2)] flex-shrink-0">
-                            <Icon name="book-open" className="w-12 h-12 sm:w-16 sm:h-16 text-white" />
+                    <div className="flex flex-col md:flex-row items-center md:items-start gap-6 mb-10 bg-[#FFFDF9] p-6 md:p-8 rounded-3xl border border-[#E8DFC9] shadow-sm">
+                        <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#6B1717] to-[#3B0F0F] flex items-center justify-center shadow-md flex-shrink-0 border border-[#D4AF37]/40">
+                            <Icon name="book-open" className="w-10 h-10 sm:w-12 sm:h-12 text-[#F5E6C8]" />
                         </div>
                         <div className="text-center md:text-left">
-                            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-yellow-500 mb-4 tracking-tight">
+                            <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-[#3B0F0F] mb-2 tracking-tight">
                                 {book.name}
                             </h1>
-                            <p className="text-stone-500 text-lg font-light leading-relaxed max-w-2xl">{book.description}</p>
+                            <p className="text-[#5D4037] text-base font-light leading-relaxed max-w-2xl">{book.description}</p>
                         </div>
                     </div>
 
                     <div className="relative">
-                        <div className="mb-10 sticky top-4 z-30 flex justify-center">
-                            <div className="flex items-center bg-[#161b33]/80 backdrop-blur-2xl rounded-full p-1.5 border border-white/10 shadow-2xl">
+                        <div className="mb-8 sticky top-4 z-30 flex justify-center">
+                            <div className="flex items-center bg-[#FAF5ED]/95 backdrop-blur-xl rounded-full p-1.5 border border-[#E8DFC9] shadow-md">
                                 <button
                                     onClick={() => setActiveTab('sanskrit')}
-                                    className={`py-2.5 px-8 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 ${activeTab === 'sanskrit' ? 'bg-primary text-white shadow-[0_0_15px_rgba(234,88,12,0.4)]' : 'text-stone-500 hover:text-white'}`}
+                                    className={`py-2 px-7 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 ${activeTab === 'sanskrit' ? 'bg-[#6B1717] text-white shadow-xs' : 'text-[#6D4C41] hover:text-[#3B0F0F]'}`}
                                 >
                                     Sanskrit
                                 </button>
                                 <button
                                     onClick={() => setActiveTab('english')}
-                                    className={`py-2.5 px-8 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 ${activeTab === 'english' ? 'bg-primary text-white shadow-[0_0_15px_rgba(234,88,12,0.4)]' : 'text-stone-500 hover:text-white'}`}
+                                    className={`py-2 px-7 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 ${activeTab === 'english' ? 'bg-[#6B1717] text-white shadow-xs' : 'text-[#6D4C41] hover:text-[#3B0F0F]'}`}
                                 >
                                     Translation
                                 </button>

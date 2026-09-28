@@ -63,7 +63,6 @@ app.use(helmet({
             connectSrc: [
                 "'self'",
                 "https://accounts.google.com",
-                "https://api.groq.com",
                 "https://api.gemini.com",
                 "https://generativelanguage.googleapis.com"
             ],

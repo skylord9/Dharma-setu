@@ -41,13 +41,13 @@ export const EventCard = React.memo(({ event, t, onSelectEvent, isAdmin, onEdit,
             role="button"
             tabIndex={0}
             aria-label={`View details for ${event.name}`}
-            className="card-spiritual group flex flex-col md:flex-row cursor-pointer h-full focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/70 hover:shadow-[0_0_24px_rgba(234,88,12,0.2)] hover:-translate-y-0.5 transition-all duration-300"
+            className="group flex flex-col md:flex-row cursor-pointer h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6B1717] rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] hover:border-[#D4AF37]/60 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 overflow-hidden"
         >
             {/* Image Column */}
-            <div className="md:w-5/12 relative overflow-hidden h-56 md:h-auto bg-stone-900 rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none flex-shrink-0">
+            <div className="md:w-5/12 relative overflow-hidden h-52 md:h-auto bg-[#2D0B0E] rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none flex-shrink-0">
                 {status === 'loading' && (
                     <div className="absolute inset-0 flex items-center justify-center">
-                        <Icon name="lotus" className="w-8 h-8 text-amber-600/40 animate-spin" />
+                        <Icon name="lotus" className="w-8 h-8 text-[#D4AF37] animate-spin" />
                     </div>
                 )}
                 <img
@@ -56,11 +56,11 @@ export const EventCard = React.memo(({ event, t, onSelectEvent, isAdmin, onEdit,
                     onLoad={onLoad}
                     onError={onError}
                     onClick={handleImageClick}
-                    className={`w-full h-full object-cover transform group-hover:scale-105 transition-all duration-500 ease-out cursor-pointer brightness-90 group-hover:brightness-100 ${status === 'loading' ? 'opacity-0' : 'opacity-100'}`}
+                    className={`w-full h-full object-cover transform group-hover:scale-105 transition-all duration-500 ease-out cursor-pointer ${status === 'loading' ? 'opacity-0' : 'opacity-100'}`}
                     referrerPolicy="no-referrer"
                 />
                 {/* Multi-direction gradient for text legibility */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-black/30 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2D0B0E]/80 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#2D0B0E]/40 pointer-events-none" />
 
                 {/* Zoom button */}
                 <button
@@ -68,18 +68,18 @@ export const EventCard = React.memo(({ event, t, onSelectEvent, isAdmin, onEdit,
                     aria-label={`View image for ${event.name}`}
                     className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/30 pointer-events-auto cursor-pointer"
                 >
-                    <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm border border-white/40 flex items-center justify-center">
-                        <Icon name="zoom-in" className="w-6 h-6 text-white" />
+                    <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm border border-white/40 flex items-center justify-center">
+                        <Icon name="zoom-in" className="w-5 h-5 text-white" />
                     </div>
                 </button>
 
                 {/* Admin buttons */}
                 {isAdmin && (
                     <div className="absolute top-3 right-3 flex gap-2 z-10 pointer-events-auto">
-                        <button onClick={handleEdit} className="bg-blue-600/80 text-white p-2 rounded-full hover:bg-blue-700 transition-colors shadow-lg" aria-label={`Edit ${event.name}`}>
+                        <button onClick={handleEdit} className="bg-[#6B1717]/90 text-white p-2 rounded-full hover:bg-[#6B1717] transition-colors shadow-lg" aria-label={`Edit ${event.name}`}>
                             <Icon name="edit" className="w-4 h-4" />
                         </button>
-                        <button onClick={handleDelete} className="bg-red-600/80 text-white p-2 rounded-full hover:bg-red-700 transition-colors shadow-lg" aria-label={`Delete ${event.name}`}>
+                        <button onClick={handleDelete} className="bg-red-600/90 text-white p-2 rounded-full hover:bg-red-700 transition-colors shadow-lg" aria-label={`Delete ${event.name}`}>
                             <Icon name="trash" className="w-4 h-4" />
                         </button>
                     </div>
@@ -87,28 +87,28 @@ export const EventCard = React.memo(({ event, t, onSelectEvent, isAdmin, onEdit,
             </div>
 
             {/* Content Column */}
-            <div className="md:w-7/12 p-6 flex flex-col">
-                <h3 className="text-xl md:text-2xl font-serif font-bold text-ink mb-3 leading-tight">{event.name}</h3>
+            <div className="md:w-7/12 p-6 flex flex-col bg-[#FFFDF9]">
+                <h3 className="text-xl md:text-2xl font-serif font-bold text-[#3B0F0F] mb-3 leading-tight">{event.name}</h3>
 
                 <div className="flex flex-col gap-2 mb-3">
-                    <div className="flex items-center text-sm text-stone-500">
-                        <Icon name="calendar" className="w-4 h-4 mr-2 text-primary flex-shrink-0" />
+                    <div className="flex items-center text-xs text-[#6D4C41]">
+                        <Icon name="calendar" className="w-4 h-4 mr-2 text-[#6B1717] flex-shrink-0" />
                         <span className="whitespace-normal break-words">{event.dates}</span>
                     </div>
-                    <div className="flex items-center text-sm text-stone-500">
-                        <Icon name="map-pin" className="w-4 h-4 mr-2 text-primary flex-shrink-0" />
+                    <div className="flex items-center text-xs text-[#6D4C41]">
+                        <Icon name="map-pin" className="w-4 h-4 mr-2 text-[#6B1717] flex-shrink-0" />
                         <span className="whitespace-normal break-words">{event.location}</span>
                     </div>
                 </div>
 
-                <p className="text-stone-500 text-sm mb-4 flex-grow line-clamp-3 leading-relaxed">{event.description}</p>
+                <p className="text-[#5D4037] text-xs mb-4 flex-grow line-clamp-3 leading-relaxed">{event.description}</p>
 
-                <div className="mt-auto pt-4 border-t border-stone-100 flex items-center justify-between gap-4">
+                <div className="mt-auto pt-4 border-t border-[#E8DFC9] flex items-center justify-between gap-4">
                     <CrowdLevelIndicator level={event.crowdLevel} size="small" />
                     <div className="flex items-center gap-2">
                         <button
                             onClick={(e) => { e.stopPropagation(); openModal('task', { item: event, itemType: 'Event', t }); }}
-                            className="text-stone-500 hover:text-primary transition-colors p-2 rounded-full hover:bg-primary/10"
+                            className="text-[#6D4C41] hover:text-[#6B1717] transition-colors p-2 rounded-full hover:bg-[#FAF5ED]"
                             title={t.setTask}
                             aria-label={t.setTask}
                         >
@@ -116,13 +116,13 @@ export const EventCard = React.memo(({ event, t, onSelectEvent, isAdmin, onEdit,
                         </button>
                         <button
                             onClick={handleSubscribe}
-                            className="text-stone-500 hover:text-primary transition-colors p-2 rounded-full hover:bg-primary/10"
+                            className="text-[#6D4C41] hover:text-[#6B1717] transition-colors p-2 rounded-full hover:bg-[#FAF5ED]"
                             title="Subscribe for Updates"
                             aria-label="Subscribe for updates"
                         >
                             <Icon name="bell" className="w-4 h-4" />
                         </button>
-                        <span className="font-bold text-primary text-sm hover:text-secondary transition-colors whitespace-nowrap group-hover:translate-x-0.5 transition-transform">
+                        <span className="font-bold text-[#6B1717] text-xs hover:text-[#8B2500] transition-colors whitespace-nowrap group-hover:translate-x-1 transition-transform flex items-center gap-1">
                             {t.readMore} →
                         </span>
                     </div>

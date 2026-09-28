@@ -28,16 +28,39 @@ export const PillarGrid = ({ t }: PillarGridProps) => {
     const isAdmin = currentUser?.role === 'admin';
 
     // The Authentic 9 Sacred Pillars of Dharma Setu
+    // CORE PILLARS (1-3) are visually dominant, others are secondary
     const devoteePillars: Pillar[] = [
         {
-            id: 1,
-            title: "Dharma Gurukul",
-            description: t.dharmaGurukulDesc || "10,000+ Sacred Texts: Vedas, Upanishads, Puranas with verified translations & AI Shloka Explainer.",
-            icon: "book-open",
-            color: "from-amber-500/20 to-amber-600/20",
+            id: 6,
+            title: "Paroksha Seva",
+            description: "Remote Pooja at ancient & forgotten rural temples — live-streamed with geotagged video proof, Prasad delivery, and verified Vedic priests.",
+            icon: "video",
+            color: "from-[#FF6B35]/25 to-[#FFD700]/15",
             span: "md:col-span-2 md:row-span-2",
-            badge: "Sacred Knowledge",
-            details: "Explore ancient scriptures, decode Sanskrit shlokas in real-time, and study the living philosophy of Sanatana Dharma with AI Guru insights.",
+            badge: "🪔 Core Pillar",
+            details: "Participate in Vedic rituals performed in your name and Gotra at ancient rural temples. Receive blessed prasad and verifiable proof.",
+            action: "divyaMarga"
+        },
+        {
+            id: 4,
+            title: "Dharma Mart",
+            description: "Farm-to-Faith marketplace. Farmers list organic produce directly — we verify, lab-test, and deliver pure satvik products. ₹0 middleman fee.",
+            icon: "shopping-bag",
+            color: "from-[#00C853]/25 to-[#1B5E20]/15",
+            span: "md:col-span-2 md:row-span-2",
+            badge: "🌿 Core Pillar",
+            details: "Temple-tested ritual items sourced directly from rural heritage artisans and farmers, ensuring 100% authenticity and Satvik purity.",
+            action: "mart"
+        },
+        {
+            id: 1,
+            title: "Dharma Vidya",
+            description: "10,000+ Sacred Texts, live classes, college session bookings, curated book collections & AI Shloka Explainer. Learn from verified Acharyas.",
+            icon: "book-open",
+            color: "from-[#7C4DFF]/25 to-[#448AFF]/15",
+            span: "md:col-span-2 md:row-span-2",
+            badge: "📚 Core Pillar",
+            details: "Explore ancient scriptures, book campus workshops, attend live Sanskrit classes, and decode shlokas in real-time with AI Guru.",
             action: "knowledge"
         },
         {
@@ -61,17 +84,6 @@ export const PillarGrid = ({ t }: PillarGridProps) => {
             action: "poojas"
         },
         {
-            id: 4,
-            title: "Dharma Mart",
-            description: "Sacred Commerce. Authenticated puja samagri, brass idols, and lab-tested organic essentials delivered.",
-            icon: "shopping-bag",
-            color: "from-emerald-500/20 to-emerald-600/20",
-            span: "md:col-span-2",
-            badge: "Pure Samagri",
-            details: "Temple-tested ritual items sourced directly from rural heritage artisans, ensuring 100% authenticity and Satvik purity.",
-            action: "mart"
-        },
-        {
             id: 5,
             title: "Divya Darshan",
             description: "Temple Intelligence. Live crowd indicators, darshan timings, Sthala Purana & 360° VR tours.",
@@ -80,16 +92,6 @@ export const PillarGrid = ({ t }: PillarGridProps) => {
             badge: "Smart Darshan",
             details: "Discover over 500+ sacred shrines across Bharat. View real-time crowd levels, book VIP darshan, and explore 3D sanctum tours.",
             action: "temples"
-        },
-        {
-            id: 6,
-            title: "Divya Marga",
-            description: "Remote Pooja & Sankalpa at rural shrines with geotagged video proof, Daily Sadhana & prasad delivery.",
-            icon: "video",
-            color: "from-yellow-500/20 to-yellow-600/20",
-            badge: "Remote Seva",
-            details: "Participate in Vedic rituals performed in your name and Gotra at ancient rural temples. Receive blessed prasad and verifiable proof.",
-            action: "divyaMarga"
         },
         {
             id: 7,
@@ -270,7 +272,11 @@ export const PillarGrid = ({ t }: PillarGridProps) => {
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 auto-rows-fr">
-            {pillars.map((pillar, index) => (
+            {pillars.map((pillar, index) => {
+                const isCorePillar = pillar.badge?.includes('Core Pillar');
+                const coreAccent = pillar.id === 6 ? '#FF6B35' : pillar.id === 4 ? '#00C853' : pillar.id === 1 ? '#7C4DFF' : undefined;
+
+                return (
                 <motion.div
                     key={pillar.id}
                     initial={{ opacity: 0, y: 20 }}
@@ -278,41 +284,90 @@ export const PillarGrid = ({ t }: PillarGridProps) => {
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.06 }}
                     onClick={() => handlePillarClick(pillar)}
-                    className={`group relative overflow-hidden rounded-[2rem] border border-white/[0.08] neo-glass p-6 md:p-8 flex flex-col justify-between hover:border-amber-500/50 hover:shadow-[0_0_30px_rgba(245,158,11,0.15)] transition-all duration-500 cursor-pointer shadow-lg min-h-[260px] ${pillar.span || ''}`}
+                    className={`group relative overflow-hidden rounded-3xl border border-[#E8DFC9] bg-white/95 p-6 md:p-8 flex flex-col justify-between transition-all duration-500 cursor-pointer shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:shadow-[0_16px_40px_rgba(140,109,53,0.15)] min-h-[260px] ${pillar.span || ''} ${
+                        isCorePillar
+                            ? 'hover:border-[#D4AF37]'
+                            : 'hover:border-amber-400/60'
+                    }`}
+                    style={isCorePillar && coreAccent ? {
+                        boxShadow: `0 8px 30px rgba(140,109,53,0.08)`,
+                    } : undefined}
+                    onMouseEnter={(e) => {
+                        if (isCorePillar && coreAccent) {
+                            (e.currentTarget as HTMLElement).style.borderColor = `${coreAccent}80`;
+                            (e.currentTarget as HTMLElement).style.boxShadow = `0 12px 35px ${coreAccent}20, 0 8px 30px rgba(140,109,53,0.08)`;
+                        }
+                    }}
+                    onMouseLeave={(e) => {
+                        if (isCorePillar && coreAccent) {
+                            (e.currentTarget as HTMLElement).style.borderColor = '#E8DFC9';
+                            (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(140,109,53,0.08)';
+                        }
+                    }}
                 >
                     {/* Background subtle gradient on hover */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${pillar.color} opacity-0 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none`} />
+                    <div className={`absolute inset-0 bg-gradient-to-br ${pillar.color} ${isCorePillar ? 'opacity-15 group-hover:opacity-30' : 'opacity-0 group-hover:opacity-15'} transition-opacity duration-500 pointer-events-none`} />
 
                     <div className="relative z-10 flex-grow">
                         <div className="flex items-center justify-between mb-4">
-                            <div className="p-3 bg-white/[0.04] border border-white/[0.08] rounded-2xl w-fit group-hover:scale-110 group-hover:bg-primary/20 group-hover:border-primary/40 transition-all duration-500 shadow-[0_0_15px_rgba(245,158,11,0.1)]">
-                                <Icon name={pillar.icon as any} className="w-8 h-8 text-primary group-hover:text-amber-300 transition-colors" />
+                            <div
+                                className="p-3 border rounded-2xl w-fit group-hover:scale-110 transition-all duration-500 shadow-sm"
+                                style={isCorePillar && coreAccent ? {
+                                    background: `${coreAccent}12`,
+                                    borderColor: `${coreAccent}35`,
+                                } : {
+                                    background: '#FAF5ED',
+                                    borderColor: '#E8DFC9',
+                                }}
+                            >
+                                <Icon
+                                    name={pillar.icon as any}
+                                    className="w-8 h-8 transition-colors"
+                                    style={isCorePillar && coreAccent ? { color: coreAccent } : { color: '#8C6D35' }}
+                                />
                             </div>
                             {pillar.badge && (
-                                <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-white/[0.04] text-stone-300 border border-white/[0.08] group-hover:bg-primary/20 group-hover:text-amber-300 group-hover:border-primary/40 transition-all">
+                                <span
+                                    className="text-[10px] font-bold font-serif tracking-wider uppercase px-2.5 py-1 rounded-full border transition-all"
+                                    style={isCorePillar && coreAccent ? {
+                                        background: `${coreAccent}15`,
+                                        borderColor: `${coreAccent}35`,
+                                        color: coreAccent,
+                                    } : {
+                                        background: '#FAF5ED',
+                                        borderColor: '#E8DFC9',
+                                        color: '#795548',
+                                    }}
+                                >
                                     {pillar.badge}
                                 </span>
                             )}
                         </div>
-                        <h3 className="text-xl font-serif font-bold text-white mb-2 group-hover:text-primary transition-colors" style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>
+                        <h3
+                            className="text-2xl font-cormorant font-bold text-[#3B0F0F] mb-2 group-hover:text-[#6B1717] transition-colors"
+                        >
                             {pillar.title}
                         </h3>
-                        <p className="text-stone-400 text-sm leading-relaxed mb-4">
+                        <p className="text-[#6D4C41] text-sm leading-relaxed mb-4 font-light">
                             {pillar.description}
                         </p>
                     </div>
 
-                    <div className="relative z-10 mt-auto pt-4 flex items-center justify-between text-xs font-bold tracking-widest uppercase text-primary border-t border-white/[0.06]">
+                    <div
+                        className="relative z-10 mt-auto pt-4 flex items-center justify-between text-xs font-serif font-bold tracking-widest uppercase border-t border-[#E8DFC9]/70"
+                        style={isCorePillar && coreAccent ? { color: coreAccent } : { color: '#8C6D35' }}
+                    >
                         <span className="flex items-center gap-1.5">
-                            {isAdmin ? "Manage Module" : "Explore Pillar"}
+                            {isAdmin ? "Manage Module" : (isCorePillar ? "Enter Pillar" : "Explore Pillar")}
                             <Icon name="chevron-right" className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform duration-300" />
                         </span>
-                        <span className="text-[10px] text-stone-500 font-normal normal-case opacity-0 group-hover:opacity-100 transition-opacity font-mono">
+                        <span className="text-[11px] text-[#8D6E63] font-serif font-semibold normal-case opacity-0 group-hover:opacity-100 transition-opacity">
                             Direct Access &rarr;
                         </span>
                     </div>
                 </motion.div>
-            ))}
+                );
+            })}
         </div>
     );
 };

@@ -2,7 +2,7 @@ import logger from '../logger.js';
 
 /**
  * AI Adapter & Strategy Pattern
- * Unifies Gemini and Groq AI SDKs into a single interchangeable completion interface.
+ * Unifies AI provider adapters into a single interchangeable completion interface.
  */
 
 // Target Interface (Adapter Contract)
@@ -41,49 +41,31 @@ export class GeminiAdapter extends AIProviderAdapter {
     }
 }
 
-// Concrete Adapter 2: Groq Adapter (Fallback Strategy)
-export class GroqAdapter extends AIProviderAdapter {
-    constructor(apiKey) {
-        super();
-        this.apiKey = apiKey;
-    }
-
+// Concrete Adapter 2: Local Scriptural Fallback Adapter
+export class LocalDharmaFallbackAdapter extends AIProviderAdapter {
     async generateCompletion(prompt, options = {}) {
-        if (!this.apiKey) throw new Error('Groq API key missing');
-        const { default: Groq } = await import('groq-sdk');
-        const groq = new Groq({ apiKey: this.apiKey });
-
-        const completion = await groq.chat.completions.create({
-            messages: [
-                { role: 'system', content: options.systemInstruction || 'You are Dharma-AI Guru.' },
-                { role: 'user', content: prompt }
-            ],
-            model: options.model || 'llama-3.3-70b-versatile',
-            temperature: options.temperature || 0.7,
-        });
-
         return {
-            text: completion.choices[0]?.message?.content || '',
-            provider: 'Groq AI',
-            model: options.model || 'llama-3.3-70b-versatile',
+            text: 'Dharma-AI Offline Guidance: Reflect on the eternal principles of Dharma, Satya, and Ahimsa found within the sacred Bhagavad Gita and Vedic knowledge.',
+            provider: 'Local Dharma Knowledge',
+            model: 'local-scriptural-rules',
         };
     }
 }
 
-// Smart Resilient Provider (Strategy Switcher with automatic failover)
+// Smart Resilient Provider (Strategy Switcher with automatic fallback)
 export class ResilientAIProvider {
-    constructor(geminiAdapter, groqAdapter) {
-        this.gemini = geminiAdapter;
-        this.groq = groqAdapter;
+    constructor(primaryAdapter, fallbackAdapter = new LocalDharmaFallbackAdapter()) {
+        this.primary = primaryAdapter;
+        this.fallback = fallbackAdapter;
     }
 
     async generateCompletion(prompt, options = {}) {
         try {
-            return await this.gemini.generateCompletion(prompt, options);
+            return await this.primary.generateCompletion(prompt, options);
         } catch (err) {
-            logger.warn({ error: err.message }, '[AIAdapter] Primary Gemini provider failed. Failing over to Groq...');
-            if (this.groq && this.groq.apiKey) {
-                return await this.groq.generateCompletion(prompt, options);
+            logger.warn({ error: err.message }, '[AIAdapter] Primary provider encountered an error. Falling back to local scriptural guidance...');
+            if (this.fallback) {
+                return await this.fallback.generateCompletion(prompt, options);
             }
             throw err;
         }

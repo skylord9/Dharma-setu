@@ -64,24 +64,24 @@ export const YatraCard = React.memo(({ yatra, t, onViewItinerary, onViewImage, i
             role="button"
             tabIndex={0}
             aria-label={`View itinerary for ${yatra.name}`}
-            className="group relative flex flex-col cursor-pointer h-full card-spiritual overflow-hidden focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 transition-all duration-500 hover:-translate-y-2 border border-transparent hover:border-primary/30"
+            className="group relative flex flex-col cursor-pointer h-full overflow-hidden rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] hover:border-[#D4AF37]/60 shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6B1717] transition-all duration-300 hover:-translate-y-1.5"
         >
             {isAdmin && (
                 <div className="absolute top-3 right-3 flex gap-2 z-20">
-                    <button onClick={handleEdit} className="bg-primary/80 backdrop-blur-md text-white p-2 rounded-full hover:bg-primary transition-colors shadow-sm" aria-label={`Edit ${yatra.name}`}>
+                    <button onClick={handleEdit} className="bg-[#6B1717]/90 backdrop-blur-md text-white p-2 rounded-full hover:bg-[#6B1717] transition-colors shadow-sm" aria-label={`Edit ${yatra.name}`}>
                         <Icon name="edit" className="w-4 h-4" />
                     </button>
-                    <button onClick={handleDelete} className="bg-red-500/80 backdrop-blur-md text-white p-2 rounded-full hover:bg-red-600 transition-colors shadow-sm" aria-label={`Delete ${yatra.name}`}>
+                    <button onClick={handleDelete} className="bg-red-600/90 backdrop-blur-md text-white p-2 rounded-full hover:bg-red-700 transition-colors shadow-sm" aria-label={`Delete ${yatra.name}`}>
                         <Icon name="trash" className="w-4 h-4" />
                     </button>
                 </div>
             )}
 
             {/* Image section */}
-            <div className="relative overflow-hidden h-52 bg-stone-900 flex-shrink-0">
+            <div className="relative overflow-hidden h-52 bg-[#2D0B0E] flex-shrink-0">
                 {status === 'loading' && (
                     <div className="absolute inset-0 flex items-center justify-center">
-                        <Icon name="lotus" className="w-8 h-8 text-primary/40 animate-pulse" />
+                        <Icon name="lotus" className="w-8 h-8 text-[#D4AF37] animate-pulse" />
                     </div>
                 )}
                 <img
@@ -90,28 +90,27 @@ export const YatraCard = React.memo(({ yatra, t, onViewItinerary, onViewImage, i
                     onLoad={onLoad}
                     onError={onError}
                     onClick={handleImageClick}
-                    className={`w-full h-full object-cover transform group-hover:scale-110 group-hover:-rotate-1 transition-all duration-700 ease-out cursor-pointer ${status === 'loading' ? 'opacity-0' : 'opacity-100'}`}
+                    className={`w-full h-full object-cover transform group-hover:scale-105 transition-all duration-700 ease-out cursor-pointer ${status === 'loading' ? 'opacity-0' : 'opacity-100'}`}
                     referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/30 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2D0B0E]/90 via-[#2D0B0E]/20 to-transparent pointer-events-none" />
                 {/* Name overlay at bottom of image */}
-                <div className="absolute bottom-5 left-5 right-5 text-white pointer-events-none">
-                    <h3 className="text-xl font-serif font-bold leading-tight drop-shadow-md">{yatra.name}</h3>
+                <div className="absolute bottom-4 left-4 right-4 text-[#FFFDF9] pointer-events-none">
+                    <h3 className="text-xl font-serif font-bold leading-tight drop-shadow-md text-[#FFFDF9]">{yatra.name}</h3>
                 </div>
             </div>
 
             {/* Card body */}
-            <div className="p-6 flex flex-col flex-grow relative z-20 bg-white/[0.04] backdrop-blur-md">
-                <div className="absolute top-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
-                <p className="text-stone-400 text-sm mb-5 flex-grow line-clamp-2 leading-relaxed mt-1">{yatra.description}</p>
+            <div className="p-5 flex flex-col flex-grow relative z-20 bg-[#FFFDF9]">
+                <p className="text-[#5D4037] text-xs mb-4 flex-grow line-clamp-2 leading-relaxed mt-1">{yatra.description}</p>
 
-                <div className="flex items-center text-[11px] text-stone-400 mb-5 gap-3 border-b border-white/[0.08] pb-4">
-                    <span className="flex items-center gap-1.5 font-bold uppercase tracking-widest bg-white/[0.05] text-amber-300 px-2.5 py-1 rounded-md border border-white/[0.08]">
-                        <Icon name="clock" className="w-3 h-3 text-primary" />
+                <div className="flex items-center text-[10px] mb-4 gap-2 border-b border-[#E8DFC9] pb-3.5">
+                    <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider bg-[#FAF5ED] text-[#8B2500] px-2.5 py-1 rounded-md border border-[#D4AF37]/30">
+                        <Icon name="clock" className="w-3 h-3 text-[#6B1717]" />
                         <span>{yatra.durationDays ?? 'N/A'} Days</span>
                     </span>
-                    <span className="flex items-center gap-1.5 font-bold uppercase tracking-widest bg-white/[0.05] text-stone-300 px-2.5 py-1 rounded-md border border-white/[0.08]">
-                        <Icon name="users" className="w-3 h-3 text-primary" />
+                    <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider bg-[#FAF5ED] text-[#5D4037] px-2.5 py-1 rounded-md border border-[#E8DFC9]">
+                        <Icon name="users" className="w-3 h-3 text-[#6B1717]" />
                         <span>Up to {yatra.groupSize ?? 'N/A'}</span>
                     </span>
                 </div>
@@ -120,16 +119,18 @@ export const YatraCard = React.memo(({ yatra, t, onViewItinerary, onViewImage, i
                     <div>
                         {startingPrice !== null ? (
                             <>
-                                <p className="text-[9px] text-stone-400 uppercase tracking-widest font-bold mb-0.5">Starts from</p>
-                                <p className="text-2xl font-serif font-bold text-white flex items-center gap-1"><span className="text-amber-400 text-base font-medium">₹</span>{startingPrice.toLocaleString('en-IN')}</p>
+                                <p className="text-[9px] text-[#7D5A50] uppercase tracking-widest font-bold mb-0.5">Starts from</p>
+                                <p className="text-2xl font-serif font-bold text-[#3B0F0F] flex items-center gap-0.5">
+                                    <span className="text-[#6B1717] text-lg font-semibold">₹</span>{startingPrice.toLocaleString('en-IN')}
+                                </p>
                             </>
                         ) : (
-                            <p className="text-sm font-bold text-white border-b border-primary/30 inline-block pb-0.5">Check Details</p>
+                            <p className="text-sm font-bold text-[#3B0F0F] border-b border-[#D4AF37]/40 inline-block pb-0.5">Check Details</p>
                         )}
                     </div>
                     <button
                         onClick={handleItineraryClick}
-                        className="btn-primary py-3 px-5 text-[10px]"
+                        className="btn-primary py-2.5 px-5 text-[10px] uppercase tracking-widest rounded-full"
                     >
                         {t.viewItinerary}
                     </button>

@@ -107,10 +107,10 @@ export const YatraPlannerView = ({ t, language }: YatraPlannerViewProps) => {
     const TabButton = ({ tab, label }: { tab: ActiveTab; label: string }) => (
         <button
             onClick={() => setActiveTab(tab)}
-            className={`px-6 py-3 font-bold text-lg rounded-t-lg transition-colors focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary ${
+            className={`px-6 py-2.5 font-bold text-sm rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-[#6B1717] ${
                 activeTab === tab 
-                    ? 'bg-main text-primary border-b-4 border-primary' 
-                    : 'bg-transparent text-text-muted hover:bg-white/50'
+                    ? 'bg-[#6B1717] text-white shadow-sm' 
+                    : 'text-[#6D4C41] hover:text-[#3B0F0F] hover:bg-[#FAF5ED]'
             }`}
         >
             {label}
@@ -118,9 +118,9 @@ export const YatraPlannerView = ({ t, language }: YatraPlannerViewProps) => {
     );
 
     return (
-        <div className="h-full flex flex-col bg-main">
-            <header className="flex-shrink-0 bg-white/60 backdrop-blur-sm border-b border-stone-200 px-4">
-                <div className="flex items-center gap-2">
+        <div className="h-full flex flex-col bg-[#FAF5ED]">
+            <header className="flex-shrink-0 bg-[#FFFDF9] border-b border-[#E8DFC9] px-6 py-3">
+                <div className="flex items-center gap-3">
                     <TabButton tab="custom" label="Custom Planner" />
                     <TabButton tab="packages" label={t.yatraPackages} />
                 </div>
@@ -153,8 +153,8 @@ export const YatraPlannerView = ({ t, language }: YatraPlannerViewProps) => {
                         <div className="h-full flex flex-col md:flex-row">
                             <div className="md:w-3/5 lg:w-2/3 h-1/2 md:h-full relative">
                                 {isLoadingTemples ? (
-                                    <div className="absolute inset-0 flex justify-center items-center bg-stone-200">
-                                        <Icon name="lotus" className="w-12 h-12 text-primary animate-spin" />
+                                    <div className="absolute inset-0 flex justify-center items-center bg-[#FAF5ED]">
+                                        <Icon name="lotus" className="w-12 h-12 text-[#6B1717] animate-spin" />
                                     </div>
                                 ) : (
                                     <TempleMap 
@@ -163,8 +163,8 @@ export const YatraPlannerView = ({ t, language }: YatraPlannerViewProps) => {
                                         selectedTempleIds={yatraPlan.map(t => t.temple.id)}
                                     />
                                 )}
-                                <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-sm text-white p-3 rounded-lg shadow-lg text-sm z-10">
-                                    <p>Click a temple on the map to add/remove it.</p>
+                                <div className="absolute top-4 left-4 bg-[#2D0B0E]/85 border border-[#D4AF37]/35 text-[#FFFDF9] p-3 rounded-xl shadow-lg text-xs z-10 backdrop-blur-md">
+                                    <p className="flex items-center gap-1.5"><Icon name="map-pin" className="w-3.5 h-3.5 text-[#D4AF37]" /> Click a temple on the map to add/remove it.</p>
                                 </div>
                             </div>
                             <div className="md:w-2/5 lg:w-1/3 h-1/2 md:h-full flex flex-col">

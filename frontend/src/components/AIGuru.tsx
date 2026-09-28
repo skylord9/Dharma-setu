@@ -217,33 +217,32 @@ export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem,
     };
 
     return (
-        <div className="flex flex-col h-full bg-[#0a0b10] relative overflow-hidden font-sans rounded-2xl">
-            {/* Subtle ambient glows for cinematic effect */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-indigo-500/5 rounded-full blur-[80px] pointer-events-none" />
+        <div className="flex flex-col h-full bg-[#FFFDF9] relative overflow-hidden font-sans rounded-3xl border border-[#E8DFC9] shadow-[0_8px_30px_rgba(140,109,53,0.08)]">
+            {/* Subtle ambient glows for warm effect */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-[100px] pointer-events-none" />
 
-            <div ref={chatContainerRef} className="flex-grow overflow-y-auto mb-4 pr-2 pl-2 relative z-10 custom-scrollbar">
+            <div ref={chatContainerRef} className="flex-grow overflow-y-auto mb-4 p-4 relative z-10 custom-scrollbar">
                 {messages.map((msg, index) => (
                     <div key={index} className={`flex items-start gap-3 my-4 animate-fade-in ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                         {msg.role === 'guru' && (
-                            <div className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center flex-shrink-0 mt-1 shadow-[0_0_15px_rgba(255,255,255,0.05)]">
-                                <Icon name="cosmic-logo" className="w-5 h-5 text-primary" />
+                            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#801C1C] to-[#4A0E0E] flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-amber-400/40 text-amber-300 text-sm">
+                                🪷
                             </div>
                         )}
                         <div className={`max-w-[85%] sm:max-w-md ${msg.role === 'user' ? 'order-2' : ''} group relative`}>
-                            <div className={`p-4 shadow-sm backdrop-blur-md relative leading-relaxed ${
+                            <div className={`p-4 shadow-xs relative leading-relaxed ${
                                 msg.role === 'user' 
-                                ? 'bg-gradient-to-br from-primary to-primary/80 text-white rounded-[20px] rounded-br-sm shadow-[0_4px_15px_rgba(234,88,12,0.2)] border border-primary/20' 
-                                : 'bg-white/[0.03] text-stone-200 rounded-[20px] rounded-bl-sm border border-white/[0.06] font-serif'
+                                ? 'bg-[#6B1717] text-white rounded-[22px] rounded-br-sm shadow-md font-serif text-sm' 
+                                : 'bg-[#FAF5ED] text-[#3B0F0F] rounded-[22px] rounded-bl-sm border border-[#E8DFC9] font-serif shadow-xs'
                             }`}>
                                 <p className="whitespace-pre-wrap text-[15px]">
                                     {msg.text}
-                                    {isLoading && msg.role === 'guru' && index === messages.length - 1 && <span className="inline-block w-1.5 h-4 ml-1 bg-primary animate-pulse"></span>}
+                                    {isLoading && msg.role === 'guru' && index === messages.length - 1 && <span className="inline-block w-1.5 h-4 ml-1 bg-[#6B1717] animate-pulse"></span>}
                                 </p>
                                 {msg.role === 'guru' && !isLoading && (
                                     <button
                                         onClick={() => handleBookmark(msg.text)}
-                                        className="absolute -right-3 -bottom-3 p-2 bg-[#12131a] rounded-full shadow-lg border border-white/[0.06] text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 active:scale-95 hover:bg-white/[0.05]"
+                                        className="absolute -right-3 -bottom-3 p-2 bg-white rounded-full shadow-md border border-[#E8DFC9] text-[#8C6D35] opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 active:scale-95 hover:text-[#6B1717] cursor-pointer"
                                         title="Save this divine insight"
                                     >
                                         <Icon name={(bookmarks || []).some(b => b.text === msg.text) ? "heart-filled" : "heart"} className="w-4 h-4" />
@@ -252,25 +251,25 @@ export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem,
                             </div>
                         </div>
                         {msg.role === 'user' && (
-                            <div className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center flex-shrink-0 mt-1">
-                                <Icon name="user-circle" className="w-5 h-5 text-stone-400" />
+                            <div className="w-9 h-9 rounded-full bg-amber-100 border border-amber-300/80 flex items-center justify-center flex-shrink-0 mt-1 shadow-xs">
+                                <Icon name="user-circle" className="w-5 h-5 text-[#8C6D35]" />
                             </div>
                         )}
                     </div>
                 ))}
                 {isLoading && messages[messages.length - 1]?.role === 'user' && (
                     <div className="flex justify-start animate-fade-in">
-                        <div className="max-w-sm p-4 rounded-[20px] rounded-bl-sm mb-2 bg-white/[0.02] border border-white/[0.04]">
+                        <div className="max-w-sm p-4 rounded-[22px] rounded-bl-sm mb-2 bg-[#FAF5ED] border border-[#E8DFC9]">
                             <div className="flex gap-2">
-                                <div className="w-2 h-2 rounded-full bg-primary/50 animate-bounce" style={{ animationDelay: '0ms' }} />
-                                <div className="w-2 h-2 rounded-full bg-primary/50 animate-bounce" style={{ animationDelay: '150ms' }} />
-                                <div className="w-2 h-2 rounded-full bg-primary/50 animate-bounce" style={{ animationDelay: '300ms' }} />
+                                <div className="w-2 h-2 rounded-full bg-[#8C6D35] animate-bounce" style={{ animationDelay: '0ms' }} />
+                                <div className="w-2 h-2 rounded-full bg-[#8C6D35] animate-bounce" style={{ animationDelay: '150ms' }} />
+                                <div className="w-2 h-2 rounded-full bg-[#8C6D35] animate-bounce" style={{ animationDelay: '300ms' }} />
                             </div>
                         </div>
                     </div>
                 )}
                 {error && (
-                    <div className="text-center text-red-400 p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-sm font-mono tracking-wide mt-2">
+                    <div className="text-center text-rose-700 p-3 bg-rose-50 border border-rose-200 rounded-2xl text-sm font-serif mt-2">
                         {error}
                     </div>
                 )}
@@ -278,9 +277,9 @@ export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem,
             </div>
 
             {recommendations.length > 0 && (
-                <div className="flex-shrink-0 mt-4 border-t border-white/[0.06] pt-4 relative z-10 px-2">
-                    <h4 className="font-serif text-sm tracking-widest uppercase mb-3 text-primary/80">Divine Recommendations</h4>
-                    <div className="flex overflow-x-auto space-x-4 pb-2 custom-scrollbar">
+                <div className="flex-shrink-0 mt-2 border-t border-[#E8DFC9] pt-4 relative z-10 px-4 bg-[#FAF5ED]/50">
+                    <h4 className="font-serif text-xs font-bold tracking-widest uppercase mb-3 text-[#8C6D35]">Divine Recommendations</h4>
+                    <div className="flex overflow-x-auto space-x-4 pb-3 custom-scrollbar">
                         {recommendations.map((rec, index) => (
                             <ProductRecommendationCard
                                 key={index}
@@ -296,7 +295,7 @@ export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem,
                 </div>
             )}
 
-            <div className="flex-shrink-0 relative z-10 p-4 border-t border-white/[0.06] bg-white/[0.01] backdrop-blur-xl">
+            <div className="flex-shrink-0 relative z-10 p-4 border-t border-[#E8DFC9] bg-[#FAF5ED]/80 backdrop-blur-md">
                 <form onSubmit={handleFormSubmit} className="flex items-center gap-3">
                     <div className="relative flex-grow">
                         <input
@@ -304,7 +303,7 @@ export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem,
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder={t.aiGuruPlaceholder}
-                            className="w-full py-3.5 px-5 bg-white/[0.03] border border-white/[0.08] rounded-2xl focus:ring-1 focus:ring-primary/30 focus:border-primary/40 focus:bg-white/[0.05] outline-none transition-all text-white placeholder:text-stone-600 text-sm font-sans"
+                            className="w-full py-3 px-5 bg-white border border-[#E8DFC9] rounded-full focus:ring-2 focus:ring-[#6B1717]/20 focus:border-[#6B1717] outline-none transition-all text-[#3B0F0F] placeholder:text-[#8D6E63] text-sm font-serif shadow-xs"
                             disabled={isLoading}
                         />
                     </div>
@@ -312,9 +311,9 @@ export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem,
                         id="ai-guru-submit"
                         type="submit"
                         disabled={isLoading || !query.trim()}
-                        className="flex-shrink-0 bg-gradient-to-br from-primary to-secondary text-white w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(234,88,12,0.3)] hover:-translate-y-0.5 disabled:opacity-30 disabled:hover:shadow-none disabled:hover:translate-y-0 active:scale-95 border border-white/10"
+                        className="flex-shrink-0 bg-[#6B1717] hover:bg-[#801C1C] text-white w-11 h-11 rounded-full flex items-center justify-center transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-40 active:scale-95 border border-amber-400/30 cursor-pointer"
                     >
-                        <Icon name="play" className="w-5 h-5 rotate-90 ml-0.5" />
+                        <Icon name="play" className="w-4 h-4 rotate-90 ml-0.5 text-amber-200" />
                     </button>
                 </form>
             </div>

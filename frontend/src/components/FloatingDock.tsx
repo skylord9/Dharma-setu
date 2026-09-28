@@ -85,11 +85,11 @@ export const FloatingDock = () => {
       {/* Floating Pill Container */}
       <div className="mx-3 my-3 relative">
         {/* Ambient glow beneath the dock */}
-        <div className="absolute inset-x-4 bottom-0 h-8 bg-amber-500/20 blur-2xl rounded-full pointer-events-none" />
+        <div className="absolute inset-x-4 bottom-0 h-8 bg-amber-500/10 blur-2xl rounded-full pointer-events-none" />
 
-        <div className="relative bg-neutral-900/95 backdrop-blur-2xl border border-white/[0.1] rounded-2xl shadow-[0_-4px_40px_rgba(0,0,0,0.5),0_0_0_0.5px_rgba(255,255,255,0.06)] flex items-end justify-around px-2 pt-2 pb-1 overflow-hidden">
+        <div className="relative bg-[#FAF5ED]/95 backdrop-blur-2xl border border-[#E8DFC9] rounded-2xl shadow-[0_8px_30px_rgba(140,109,53,0.15)] flex items-end justify-around px-2 pt-2 pb-1 overflow-hidden">
           {/* Inner top shimmer line */}
-          <div className="absolute top-0 left-[10%] right-[10%] h-[1px] bg-gradient-to-r from-transparent via-amber-400/30 to-transparent pointer-events-none" />
+          <div className="absolute top-0 left-[10%] right-[10%] h-[1px] bg-gradient-to-r from-transparent via-amber-400/40 to-transparent pointer-events-none" />
 
           {navItems.map((item, idx) => {
             const active = isActive(item.path);
@@ -100,9 +100,9 @@ export const FloatingDock = () => {
                   {/* Elevated platform */}
                   <motion.button
                     onClick={(e) => { triggerRipple(e, idx); item.action(); }}
-                    className="relative flex flex-col items-center justify-center w-14 h-14 rounded-2xl overflow-hidden -mt-5 shadow-[0_4px_20px_rgba(200,89,10,0.6)] border-2 border-amber-900/30"
+                    className="relative flex flex-col items-center justify-center w-14 h-14 rounded-2xl overflow-hidden -mt-5 shadow-[0_4px_20px_rgba(107,23,23,0.4)] border-2 border-amber-300/60"
                     style={{
-                      background: 'linear-gradient(135deg, #C8590A 0%, #D4A853 50%, #C8590A 100%)',
+                      background: 'linear-gradient(135deg, #6B1717 0%, #801C1C 50%, #6B1717 100%)',
                       backgroundSize: '200% 200%',
                     }}
                     whileTap={{ scale: 0.90 }}
@@ -132,7 +132,7 @@ export const FloatingDock = () => {
                       />
                     ))}
                   </motion.button>
-                  <span className="text-[9px] font-bold tracking-wide uppercase text-amber-400/80 mt-1.5 select-none">
+                  <span className="text-[9px] font-bold tracking-wide uppercase text-[#6B1717] mt-1.5 select-none font-serif">
                     {item.label}
                   </span>
                 </div>
@@ -153,7 +153,7 @@ export const FloatingDock = () => {
                   {active && (
                     <motion.div
                       layoutId="dock-active-bg"
-                      className="absolute inset-0 rounded-xl bg-amber-500/10"
+                      className="absolute inset-0 rounded-xl bg-[#6B1717]/10 border border-[#6B1717]/20"
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.8 }}
@@ -170,7 +170,7 @@ export const FloatingDock = () => {
                   }}
                   transition={gentleSpring}
                   className={`relative z-10 mb-1 transition-colors ${
-                    active ? 'text-amber-400' : 'text-stone-500'
+                    active ? 'text-[#6B1717]' : 'text-[#8D6E63]'
                   }`}
                 >
                   {item.icon}
@@ -178,9 +178,9 @@ export const FloatingDock = () => {
 
                 {/* Label */}
                 <motion.span
-                  animate={{ color: active ? 'rgb(251 191 36)' : 'rgb(120 113 108)' }}
+                  animate={{ color: active ? '#6B1717' : '#8D6E63' }}
                   transition={{ duration: 0.2 }}
-                  className="text-[9px] font-semibold tracking-wide uppercase relative z-10 select-none"
+                  className="text-[9px] font-bold tracking-wide uppercase relative z-10 select-none font-serif"
                 >
                   {item.label}
                 </motion.span>
@@ -189,7 +189,7 @@ export const FloatingDock = () => {
                 <AnimatePresence>
                   {active && (
                     <motion.div
-                      className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-amber-400"
+                      className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#6B1717]"
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       exit={{ scale: 0, opacity: 0 }}

@@ -88,24 +88,24 @@ export const CosmosView = ({ t }: CosmosViewProps) => {
                     {/* Legend Drawer Toggle Button */}
                     <button
                         onClick={() => setShowLegend(!showLegend)}
-                        className={`p-3 rounded-xl border transition-all duration-300 flex items-center gap-2 font-medium backdrop-blur-md text-sm ${
+                        className={`px-4 py-2.5 rounded-full border transition-all duration-300 flex items-center gap-2 font-serif font-bold backdrop-blur-md text-xs ${
                             showLegend 
-                                ? 'bg-amber-500/20 border-amber-400 text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.25)]'
-                                : 'bg-[#0a0a1e]/80 border-amber-500/20 text-[#e8dcc8] hover:border-amber-500/40 hover:bg-[#12122c]/90'
+                                ? 'bg-[#6B1717] border-[#D4AF37] text-white shadow-md'
+                                : 'bg-[#2D0B0E]/90 border-[#D4AF37]/30 text-[#FFFDF9] hover:border-[#D4AF37]/60 hover:bg-[#3B0F0F]'
                         }`}
                         title="Toggle Sampradaya Legend"
                     >
-                        <Icon name="info-circle" className="w-5 h-5 text-amber-400 animate-pulse" />
+                        <Icon name="info-circle" className="w-4 h-4 text-[#D4AF37] animate-pulse" />
                         <span className="hidden md:inline">Lineages Legend</span>
                     </button>
 
                     {/* Full Screen Toggle Button */}
                     <button
                         onClick={toggleFullscreen}
-                        className="p-3 rounded-xl bg-[#0a0a1e]/80 border border-amber-500/20 text-[#e8dcc8] hover:border-amber-500/40 hover:bg-[#12122c]/90 transition-all duration-300 flex items-center justify-center backdrop-blur-md"
+                        className="p-2.5 rounded-full bg-[#2D0B0E]/90 border border-[#D4AF37]/30 text-[#FFFDF9] hover:border-[#D4AF37]/60 hover:bg-[#3B0F0F] transition-all duration-300 flex items-center justify-center backdrop-blur-md shadow-sm"
                         title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
                     >
-                        <Icon name={isFullscreen ? "chevrons-left-right" : "zoom-in"} className="w-5 h-5 text-amber-400" />
+                        <Icon name={isFullscreen ? "chevrons-left-right" : "zoom-in"} className="w-4 h-4 text-[#D4AF37]" />
                     </button>
                 </div>
 
@@ -116,38 +116,39 @@ export const CosmosView = ({ t }: CosmosViewProps) => {
                             initial={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 1, ease: "easeInOut" }}
-                            className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-radial-gradient from-[#0a0a1a] to-[#03030c]"
+                            className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#2D0B0E]"
                         >
                             {/* Cosmic glowing effects */}
-                            <div className="absolute w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-[100px] pointer-events-none animate-pulse" />
+                            <div className="absolute w-[500px] h-[500px] bg-[#D4AF37]/10 rounded-full blur-[100px] pointer-events-none animate-pulse" />
 
                             <div className="relative flex flex-col items-center text-center max-w-lg px-6 z-10">
                                 {/* Spinning Sudarshana Chakra */}
                                 <motion.div
                                     animate={{ rotate: 360 }}
                                     transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-                                    className="mb-8 filter drop-shadow-[0_0_25px_rgba(218,165,32,0.45)]"
+                                    className="mb-6 filter drop-shadow-[0_0_25px_rgba(212,175,55,0.5)]"
                                 >
-                                    <Icon name="sudarshana-chakra" className="w-24 h-24 text-amber-400" />
+                                    <Icon name="sudarshana-chakra" className="w-20 h-20 text-[#D4AF37]" />
                                 </motion.div>
 
-                                <h2 className="text-3xl md:text-4xl font-bold tracking-[6px] text-amber-400 uppercase font-serif drop-shadow-md mb-3">
-                                    Parampara Cosmos
+                                <h2 className="text-3xl md:text-4xl font-serif font-bold tracking-widest text-[#FFFDF9] uppercase drop-shadow-md mb-2 flex items-center gap-2">
+                                    <span>Parampara Cosmos</span>
+                                    <span className="text-xl text-[#D4AF37]">ॐ</span>
                                 </h2>
-                                <p className="text-sm font-light text-[#8a8a9a] uppercase tracking-[3px] mb-8">
-                                    Synchronizing Spiritual Lineages
+                                <p className="text-xs font-serif text-[#E8DFC9] uppercase tracking-wider mb-6">
+                                    Synchronizing Spiritual Lineages & Sacred Traditions
                                 </p>
 
                                 {/* Aesthetic progress loader */}
-                                <div className="w-64 h-1 bg-amber-500/10 rounded-full overflow-hidden relative">
+                                <div className="w-64 h-1.5 bg-[#FFFDF9]/10 rounded-full overflow-hidden relative border border-[#D4AF37]/20">
                                     <motion.div 
-                                        className="absolute top-0 left-0 h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full"
+                                        className="absolute top-0 left-0 h-full bg-gradient-to-r from-[#D4AF37] to-[#FF8C00] rounded-full"
                                         initial={{ width: "0%" }}
                                         animate={{ width: "100%" }}
                                         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                                     />
                                 </div>
-                                <span className="text-[11px] text-amber-400/60 uppercase tracking-[2px] mt-3 animate-pulse">
+                                <span className="text-xs font-serif text-[#D4AF37] uppercase tracking-wider mt-3 animate-pulse">
                                     Loading cosmic 3D lineages...
                                 </span>
                             </div>
@@ -163,42 +164,42 @@ export const CosmosView = ({ t }: CosmosViewProps) => {
                             animate={{ x: 0, opacity: 1 }}
                             exit={{ x: 350, opacity: 0 }}
                             transition={{ type: "spring", stiffness: 260, damping: 25 }}
-                            className="absolute top-20 right-4 bottom-4 w-[320px] md:w-[360px] bg-[#0a0a1e]/95 border border-amber-500/25 rounded-2xl p-5 backdrop-blur-xl shadow-[0_15px_40px_rgba(0,0,0,0.7)] z-30 overflow-y-auto flex flex-col custom-scrollbar"
+                            className="absolute top-20 right-4 bottom-4 w-[320px] md:w-[360px] bg-[#2D0B0E]/95 border border-[#D4AF37]/35 rounded-3xl p-5 backdrop-blur-xl shadow-2xl z-30 overflow-y-auto flex flex-col custom-scrollbar"
                         >
-                            <div className="flex items-center justify-between pb-3 border-b border-amber-500/15 mb-4">
-                                <h3 className="text-lg font-bold text-amber-400 font-serif tracking-wider uppercase flex items-center gap-2">
-                                    <Icon name="om" className="w-5 h-5 text-amber-400" />
-                                    Sampradayas
+                            <div className="flex items-center justify-between pb-3 border-b border-[#D4AF37]/20 mb-4">
+                                <h3 className="text-base font-serif font-bold text-[#FFFDF9] tracking-wider uppercase flex items-center gap-2">
+                                    <Icon name="om" className="w-4 h-4 text-[#D4AF37]" />
+                                    <span>Sampradayas</span>
                                 </h3>
                                 <button
                                     onClick={() => setShowLegend(false)}
-                                    className="p-1 rounded-lg bg-white/5 hover:bg-white/10 text-stone-400 hover:text-white transition-colors"
+                                    className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#E8DFC9] hover:text-white transition-colors"
                                     title="Close Legend"
                                 >
                                     <Icon name="x" className="w-4 h-4" />
                                 </button>
                             </div>
 
-                            <p className="text-xs text-stone-400 leading-relaxed mb-4">
+                            <p className="text-xs font-serif text-[#E8DFC9] leading-relaxed mb-4">
                                 The Parampara Cosmos charts the sacred lineages (Guru-Shishya chains) across 10 traditional philosophical systems (Sampradayas). Toggle Sampradayas inside the menu or select individual Guru spheres to explore deep historical records.
                             </p>
 
-                            <div className="space-y-4 flex-1">
+                            <div className="space-y-3 flex-1">
                                 {sampradayas.map((s) => (
                                     <div 
                                         key={s.name} 
-                                        className="p-3 bg-[#11112b]/60 border border-white/5 rounded-xl hover:border-amber-500/20 hover:bg-[#11112b]/95 transition-all group"
+                                        className="p-3 bg-[#3B0F0F]/80 border border-[#D4AF37]/20 rounded-2xl hover:border-[#D4AF37]/50 hover:bg-[#3B0F0F] transition-all group"
                                     >
-                                        <div className="flex items-center gap-2 mb-1.5">
+                                        <div className="flex items-center gap-2 mb-1">
                                             <span 
-                                                className="w-3 h-3 rounded-full border border-white/10 flex-shrink-0"
+                                                className="w-3 h-3 rounded-full border border-white/20 flex-shrink-0"
                                                 style={{ backgroundColor: s.color, boxShadow: `0 0 8px ${s.color}` }}
                                             />
-                                            <h4 className="font-bold text-sm text-white group-hover:text-amber-300 transition-colors">
+                                            <h4 className="font-serif font-bold text-sm text-[#FFFDF9] group-hover:text-[#D4AF37] transition-colors">
                                                 {s.name}
                                             </h4>
                                         </div>
-                                        <p className="text-xs text-stone-400 leading-relaxed pl-5">
+                                        <p className="text-xs text-[#E8DFC9] leading-relaxed pl-5 font-serif">
                                             {s.desc}
                                         </p>
                                     </div>
@@ -209,12 +210,12 @@ export const CosmosView = ({ t }: CosmosViewProps) => {
                 </AnimatePresence>
 
                 {/* Bottom Left Dynamic Description Drawer */}
-                <div className="absolute bottom-4 left-4 z-20 hidden md:block max-w-sm p-4 bg-[#0a0a1e]/80 border border-amber-500/10 rounded-2xl backdrop-blur-md pointer-events-auto">
-                    <div className="flex items-center gap-2 mb-1 text-amber-400 font-bold text-sm font-serif">
+                <div className="absolute bottom-4 left-4 z-20 hidden md:block max-w-sm p-4 bg-[#2D0B0E]/90 border border-[#D4AF37]/30 rounded-2xl backdrop-blur-md pointer-events-auto shadow-lg">
+                    <div className="flex items-center gap-2 mb-1 text-[#D4AF37] font-serif font-bold text-sm">
                         <Icon name="sparkles" className="w-4 h-4" />
                         <span>3D Cosmic Lineage Navigation</span>
                     </div>
-                    <p className="text-[11px] text-[#8a8a9a] leading-relaxed">
+                    <p className="text-xs text-[#E8DFC9] font-serif leading-relaxed">
                         Drag to rotate. Scroll to zoom. Left-click a guru's sphere to lock onto their information card, view their direct links, or trigger cosmic path highlights!
                     </p>
                 </div>

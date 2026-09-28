@@ -496,27 +496,27 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
 
                 {/* Pooja Sub-tabs */}
                 {type === 'poojas' && (
-                    <div className="flex gap-2 mb-6 bg-stone-100 p-1.5 rounded-xl w-fit">
+                    <div className="flex gap-2 mb-6 bg-[#FAF5ED] p-1.5 rounded-full border border-[#E8DFC9] w-fit shadow-xs">
                         <button
                             onClick={() => setPoojaSubTab('services')}
-                            className={`px-5 py-2.5 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${
+                            className={`px-5 py-2 rounded-full font-serif font-bold text-xs transition-all flex items-center gap-2 ${
                                 poojaSubTab === 'services'
-                                    ? 'bg-white text-primary shadow-md'
-                                    : 'text-text-muted hover:text-text-base'
+                                    ? 'bg-[#6B1717] text-white shadow-xs'
+                                    : 'text-[#7A6B58] hover:text-[#3B0F0F]'
                             }`}
                         >
-                            <Icon name="bell" className="w-4 h-4" />
+                            <Icon name="bell" className="w-3.5 h-3.5" />
                             Pooja Services
                         </button>
                         <button
                             onClick={() => setPoojaSubTab('pandits')}
-                            className={`px-5 py-2.5 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${
+                            className={`px-5 py-2 rounded-full font-serif font-bold text-xs transition-all flex items-center gap-2 ${
                                 poojaSubTab === 'pandits'
-                                    ? 'bg-white text-primary shadow-md'
-                                    : 'text-text-muted hover:text-text-base'
+                                    ? 'bg-[#6B1717] text-white shadow-xs'
+                                    : 'text-[#7A6B58] hover:text-[#3B0F0F]'
                             }`}
                         >
-                            <Icon name="user-edit" className="w-4 h-4" />
+                            <Icon name="user-edit" className="w-3.5 h-3.5" />
                             Find Pandits Near You
                         </button>
                     </div>
@@ -526,26 +526,26 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
                 {type === 'poojas' && poojaSubTab === 'pandits' ? (
                     <div className="animate-fade-in">
                         {/* Rural-Urban Banner */}
-                        <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-4 mb-6 flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                                <Icon name="heart-hand" className="w-6 h-6 text-green-700" />
+                        <div className="bg-[#FFFDF9] border border-[#E8DFC9] rounded-2xl p-4 mb-6 flex items-center gap-4 shadow-xs">
+                            <div className="w-12 h-12 rounded-full bg-[#2D5A27]/15 flex items-center justify-center flex-shrink-0 border border-[#2D5A27]/30">
+                                <Icon name="heart-hand" className="w-6 h-6 text-[#2D5A27]" />
                             </div>
                             <div>
-                                <h3 className="font-bold text-green-800 text-sm">Connecting Rural Pandits to Urban Devotees</h3>
-                                <p className="text-green-600 text-xs mt-0.5">Support verified pandits from small towns and pilgrimage cities. Rural pandits offer lower travel costs and deep traditional expertise.</p>
+                                <h3 className="font-serif font-bold text-[#3B0F0F] text-sm">Connecting Rural Pandits to Urban Devotees</h3>
+                                <p className="text-[#5D4037] text-xs mt-0.5">Support verified pandits from small towns and pilgrimage cities. Rural pandits offer lower travel costs and deep traditional expertise.</p>
                             </div>
                         </div>
 
                         {/* Location Selector + Search */}
-                        <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 shadow-md mb-6 space-y-4">
+                        <div className="bg-[#FFFDF9] rounded-2xl p-4 border border-[#E8DFC9] shadow-xs mb-6 space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {/* City Selector */}
                                 <div className="relative">
-                                    <Icon name="map-pin" className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-primary" />
+                                    <Icon name="map-pin" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B1717]" />
                                     <select
                                         value={userCityIndex}
                                         onChange={(e) => setUserCityIndex(Number(e.target.value))}
-                                        className="w-full pl-10 pr-4 py-3 bg-stone-50 rounded-lg border border-stone-200 focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors appearance-none"
+                                        className="w-full pl-10 pr-4 py-2.5 bg-[#FAF5ED] rounded-full border border-[#E8DFC9] text-xs font-serif font-semibold text-[#3B0F0F] focus:border-[#6B1717] outline-none transition-colors appearance-none cursor-pointer"
                                     >
                                         <option value={-1}>Select your city (for distance & transport cost)</option>
                                         {INDIAN_CITIES.map((city, i) => (
@@ -555,13 +555,13 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
                                 </div>
                                 {/* Search */}
                                 <div className="relative">
-                                    <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-500" />
+                                    <Icon name="search" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8C7A6B]" />
                                     <input
                                         type="text"
                                         placeholder="Search by name, location, or specialization..."
                                         value={panditSearch}
                                         onChange={(e) => setPanditSearch(e.target.value)}
-                                        className="w-full pl-10 pr-4 py-3 bg-stone-50 rounded-lg border border-stone-200 focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"
+                                        className="w-full pl-10 pr-4 py-2.5 bg-[#FAF5ED] rounded-full border border-[#E8DFC9] text-xs font-serif text-[#3B0F0F] placeholder:text-[#8C7A6B] focus:border-[#6B1717] outline-none transition-colors"
                                     />
                                 </div>
                             </div>
@@ -572,28 +572,28 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
                                         <button
                                             key={f}
                                             onClick={() => setPanditServiceFilter(f)}
-                                            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                                            className={`px-3 py-1.5 rounded-full text-xs font-serif font-bold transition-all ${
                                                 panditServiceFilter === f
-                                                    ? 'bg-primary text-white shadow-md'
-                                                    : 'bg-stone-100 text-text-muted hover:bg-stone-200'
+                                                    ? 'bg-[#6B1717] text-white shadow-xs'
+                                                    : 'bg-[#FAF5ED] text-[#7A6B58] border border-[#E8DFC9] hover:bg-[#F3ECE0]'
                                             }`}
                                         >
                                             {f === 'all' ? 'All Modes' : f === 'Online' ? '🌐 Online' : '🏠 In-person'}
                                         </button>
                                     ))}
                                 </div>
-                                <div className="h-5 w-px bg-stone-300"></div>
+                                <div className="h-5 w-px bg-[#E8DFC9]"></div>
                                 {/* Sort */}
                                 <select
                                     value={panditSortBy}
                                     onChange={(e) => setPanditSortBy(e.target.value as typeof panditSortBy)}
-                                    className="px-3 py-1.5 bg-stone-100 rounded-lg border border-stone-200 text-xs font-medium"
+                                    className="px-3 py-1.5 bg-[#FAF5ED] rounded-full border border-[#E8DFC9] text-xs font-serif font-semibold text-[#3B0F0F]"
                                 >
                                     <option value="distance">Nearest First</option>
                                     <option value="rating">Highest Rated</option>
                                     <option value="cost">Lowest Cost</option>
                                 </select>
-                                <span className="text-xs text-text-muted ml-auto">{filteredPandits.length} pandits found</span>
+                                <span className="text-xs text-[#7A6B58] font-serif ml-auto">{filteredPandits.length} pandits found</span>
                             </div>
                         </div>
 
@@ -632,7 +632,7 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
                     /* Original content (poojas grid, temples, yatras, events) */
                     <>
                 {type === 'temples' && (
-                    <div className="mb-8 space-y-6">
+                    <div className="mb-8 space-y-4">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {/* Search Bar */}
                             <div className="relative">
@@ -641,10 +641,10 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     placeholder="Search by temple name or location..."
-                                    className="w-full pl-12 pr-4 py-3 text-lg rounded-full bg-white shadow-md border-2 border-transparent focus:border-primary focus:ring-primary focus:outline-none"
+                                    className="w-full pl-12 pr-4 py-3 text-base rounded-full bg-[#FFFDF9] shadow-xs border border-[#E8DFC9] text-[#3B0F0F] placeholder:text-[#8C7A6B] focus:border-[#6B1717] focus:outline-none"
                                 />
                                 <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                                    <Icon name="search" className="w-6 h-6 text-text-muted" />
+                                    <Icon name="search" className="w-5 h-5 text-[#8C7A6B]" />
                                 </div>
                             </div>
 
@@ -653,7 +653,7 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
                                 <select
                                     value={activeRegion}
                                     onChange={(e) => setActiveRegion(e.target.value)}
-                                    className="w-full pl-12 pr-10 py-3 text-lg rounded-full bg-white shadow-md border-2 border-transparent focus:border-primary focus:ring-primary focus:outline-none appearance-none"
+                                    className="w-full pl-12 pr-10 py-3 text-base rounded-full bg-[#FFFDF9] shadow-xs border border-[#E8DFC9] text-[#3B0F0F] focus:border-[#6B1717] focus:outline-none appearance-none cursor-pointer"
                                     aria-label="Filter by region"
                                 >
                                     {allRegions.map(region => (
@@ -663,36 +663,36 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
                                     ))}
                                 </select>
                                 <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                                    <Icon name="map-pin" className="w-6 h-6 text-text-muted" />
+                                    <Icon name="map-pin" className="w-5 h-5 text-[#6B1717]" />
                                 </div>
                                 <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
-                                    <svg className="w-5 h-5 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+                                    <svg className="w-5 h-5 text-[#8C7A6B]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
                                 </div>
                             </div>
                         </div>
 
                         {/* Category Filters */}
-                        <div className="bg-white/50 p-4 rounded-xl shadow-sm">
+                        <div className="bg-[#FFFDF9] p-3.5 rounded-2xl border border-[#E8DFC9] shadow-xs">
                             <div className="flex flex-wrap items-center gap-2">
                                 <button
                                     onClick={() => handleCategoryClick('All')}
-                                    className={`px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-300 flex items-center gap-2 ${activeCategory === 'All'
-                                            ? 'bg-primary text-white shadow-md'
-                                            : 'bg-white/60 text-primary hover:bg-white'
+                                    className={`px-4 py-1.5 text-xs font-serif font-bold rounded-full transition-colors duration-300 flex items-center gap-1.5 ${activeCategory === 'All'
+                                            ? 'bg-[#6B1717] text-white shadow-xs'
+                                            : 'bg-[#FAF5ED] text-[#3B0F0F] border border-[#E8DFC9] hover:bg-[#F3ECE0]'
                                         }`}
                                 >
                                     All Temples
                                 </button>
-                                <div className="h-6 w-px bg-stone-300 hidden sm:block"></div>
+                                <div className="h-5 w-px bg-[#E8DFC9] hidden sm:block"></div>
                                 {templeCategoryGroups.map(group => (
                                     <React.Fragment key={group.title}>
                                         {group.categories.map(category => (
                                             <button
                                                 key={category.name}
                                                 onClick={() => handleCategoryClick(category.tag)}
-                                                className={`px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-300 flex items-center gap-2 ${activeCategory === category.tag
-                                                        ? 'bg-primary text-white shadow-md'
-                                                        : 'bg-white/60 text-primary hover:bg-white'
+                                                className={`px-4 py-1.5 text-xs font-serif font-bold rounded-full transition-colors duration-300 flex items-center gap-1.5 ${activeCategory === category.tag
+                                                        ? 'bg-[#6B1717] text-white shadow-xs'
+                                                        : 'bg-[#FAF5ED] text-[#3B0F0F] border border-[#E8DFC9] hover:bg-[#F3ECE0]'
                                                     }`}
                                             >
                                                 {category.name}
@@ -752,30 +752,30 @@ const PanditLocationCard = React.memo(({ pandit, t, onBook, userCity }: {
     const isOffline = pandit.services.includes('Offline');
 
     return (
-        <div className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col border border-stone-100 hover:shadow-xl transition-shadow h-full">
+        <div className="bg-[#FFFDF9] rounded-2xl shadow-xs overflow-hidden flex flex-col border border-[#E8DFC9] hover:shadow-md transition-shadow h-full">
             {/* Header */}
-            <div className="bg-gradient-to-br from-primary/10 via-secondary/5 to-transparent p-5 relative">
+            <div className="bg-[#FAF5ED] p-4 relative border-b border-[#E8DFC9]">
                 <div className="flex items-start gap-3">
-                    <div className="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xl font-bold flex-shrink-0 border-2 border-primary/30">
+                    <div className="w-12 h-12 rounded-full bg-[#6B1717]/10 flex items-center justify-center text-[#6B1717] text-lg font-serif font-bold flex-shrink-0 border border-[#6B1717]/20">
                         {pandit.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                     </div>
-                    <div className="flex-1 min-w-0">
-                        <h3 className="text-lg font-bold text-text-base truncate">{pandit.name}</h3>
-                        <p className="text-xs text-primary font-medium">{pandit.specialization}</p>
-                        <p className="text-xs text-text-muted flex items-center gap-1 mt-0.5">
-                            <Icon name="map-pin" className="w-3 h-3" />
+                    <div className="flex-1 min-w-0 pr-12">
+                        <h3 className="text-base font-serif font-bold text-[#3B0F0F] truncate">{pandit.name}</h3>
+                        <p className="text-xs text-[#6B1717] font-semibold">{pandit.specialization}</p>
+                        <p className="text-xs text-[#7A6B58] flex items-center gap-1 mt-0.5">
+                            <Icon name="map-pin" className="w-3 h-3 text-[#6B1717]" />
                             {pandit.location}
                         </p>
                     </div>
                 </div>
                 {/* Badges */}
                 <div className="absolute top-3 right-3 flex flex-col items-end gap-1.5">
-                    <div className="bg-yellow-100 text-yellow-800 px-2 py-0.5 text-xs font-bold rounded-full flex items-center gap-1">
-                        <Icon name="star" className="w-3 h-3" />
+                    <div className="bg-[#D4AF37]/20 text-[#8B2500] px-2 py-0.5 text-xs font-serif font-bold rounded-full flex items-center gap-1 border border-[#D4AF37]/40">
+                        <Icon name="star" className="w-3 h-3 text-[#D4AF37]" />
                         {pandit.rating.toFixed(1)}
                     </div>
                     {pandit.isRural && (
-                        <div className="bg-green-100 text-green-700 px-2 py-0.5 text-[10px] font-bold rounded-full">
+                        <div className="bg-[#2D5A27]/15 text-[#2D5A27] px-2 py-0.5 text-[10px] font-bold rounded-full border border-[#2D5A27]/30">
                             Rural Pandit
                         </div>
                     )}
@@ -783,54 +783,54 @@ const PanditLocationCard = React.memo(({ pandit, t, onBook, userCity }: {
             </div>
 
             {/* Distance & Cost Row */}
-            <div className="px-5 py-3 bg-stone-50 border-y border-stone-100">
+            <div className="px-4 py-2.5 bg-[#FFFDF9] border-b border-[#E8DFC9]">
                 <div className="grid grid-cols-3 gap-2 text-center">
                     <div>
-                        <p className="text-sm font-bold text-primary">{pandit.experience}yr</p>
-                        <p className="text-[10px] text-text-muted">Experience</p>
+                        <p className="text-sm font-serif font-bold text-[#6B1717]">{pandit.experience} yr</p>
+                        <p className="text-[10px] text-[#8C7A6B]">Experience</p>
                     </div>
                     <div>
                         {pandit.distance !== null ? (
                             <>
-                                <p className="text-sm font-bold text-blue-600">{pandit.distance} km</p>
-                                <p className="text-[10px] text-text-muted">Distance</p>
+                                <p className="text-sm font-serif font-bold text-[#3B0F0F]">{pandit.distance} km</p>
+                                <p className="text-[10px] text-[#8C7A6B]">Distance</p>
                             </>
                         ) : (
                             <>
-                                <p className="text-sm font-bold text-stone-500">—</p>
-                                <p className="text-[10px] text-text-muted">Select city</p>
+                                <p className="text-sm font-bold text-[#8C7A6B]">—</p>
+                                <p className="text-[10px] text-[#8C7A6B]">Select city</p>
                             </>
                         )}
                     </div>
                     <div>
-                        <p className="text-sm font-bold text-primary">₹{pandit.cost.toLocaleString()}</p>
-                        <p className="text-[10px] text-text-muted">Base Cost</p>
+                        <p className="text-sm font-serif font-bold text-[#6B1717]">₹{pandit.cost.toLocaleString()}</p>
+                        <p className="text-[10px] text-[#8C7A6B]">Base Dakshina</p>
                     </div>
                 </div>
             </div>
 
             {/* Transport Cost (if applicable) */}
             {isOffline && pandit.distance !== null && pandit.transportCost > 0 && (
-                <div className="px-5 py-2 bg-amber-50 border-b border-amber-100">
+                <div className="px-4 py-2 bg-[#FAF5ED] border-b border-[#E8DFC9]">
                     <div className="flex justify-between items-center text-xs">
-                        <span className="text-amber-700 flex items-center gap-1">
-                            <Icon name="compass" className="w-3 h-3" />
+                        <span className="text-[#5D4037] flex items-center gap-1">
+                            <Icon name="compass" className="w-3 h-3 text-[#6B1717]" />
                             Transport ({pandit.distance} km)
                         </span>
-                        <span className="font-bold text-amber-800">+ ₹{pandit.transportCost.toLocaleString()}</span>
+                        <span className="font-bold text-[#8B2500]">+ ₹{pandit.transportCost.toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between items-center text-xs mt-1">
-                        <span className="font-semibold text-text-base">Estimated Total</span>
-                        <span className="font-bold text-primary text-sm">₹{totalCost.toLocaleString()}</span>
+                        <span className="font-serif font-semibold text-[#3B0F0F]">Estimated Total</span>
+                        <span className="font-serif font-bold text-[#6B1717] text-sm">₹{totalCost.toLocaleString()}</span>
                     </div>
                 </div>
             )}
 
             {/* Service modes */}
-            <div className="px-5 py-2 flex items-center gap-2">
+            <div className="px-4 py-2 flex items-center gap-2">
                 {pandit.services.map(s => (
                     <span key={s} className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
-                        s === 'Online' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'
+                        s === 'Online' ? 'bg-[#2D5A27]/15 text-[#2D5A27] border border-[#2D5A27]/30' : 'bg-[#FAF5ED] text-[#3B0F0F] border border-[#E8DFC9]'
                     }`}>
                         {s === 'Online' ? '🌐 Online' : '🏠 In-person'}
                     </span>
@@ -838,10 +838,10 @@ const PanditLocationCard = React.memo(({ pandit, t, onBook, userCity }: {
             </div>
 
             {/* Expandable poojas */}
-            <div className="px-5 py-2 flex-grow">
+            <div className="px-4 py-2 flex-grow">
                 <button
                     onClick={() => setExpanded(!expanded)}
-                    className="flex items-center justify-between w-full text-xs font-semibold text-text-base hover:text-primary transition-colors"
+                    className="flex items-center justify-between w-full text-xs font-serif font-semibold text-[#3B0F0F] hover:text-[#6B1717] transition-colors"
                 >
                     <span>Poojas ({pandit.specialties.length})</span>
                     <Icon name="chevron-left" className={`w-3 h-3 transition-transform ${expanded ? 'rotate-90' : '-rotate-90'}`} />
@@ -849,18 +849,18 @@ const PanditLocationCard = React.memo(({ pandit, t, onBook, userCity }: {
                 {expanded && (
                     <div className="mt-2 space-y-1">
                         {pandit.specialties.map((s, i) => (
-                            <div key={i} className="flex items-center gap-1.5 text-xs text-text-muted">
-                                <Icon name="om" className="w-2.5 h-2.5 text-primary flex-shrink-0" />
+                            <div key={i} className="flex items-center gap-1.5 text-xs text-[#5D4037]">
+                                <Icon name="om" className="w-2.5 h-2.5 text-[#D4AF37] flex-shrink-0" />
                                 <span>{s}</span>
                             </div>
                         ))}
-                        <div className="mt-2 pt-2 border-t border-stone-100 text-[10px] text-text-muted space-y-0.5">
+                        <div className="mt-2 pt-2 border-t border-[#E8DFC9] text-[10px] text-[#7A6B58] space-y-0.5">
                             <p className="flex items-center gap-1">
-                                <Icon name="calendar" className="w-2.5 h-2.5" />
+                                <Icon name="calendar" className="w-2.5 h-2.5 text-[#6B1717]" />
                                 {availableDays}
                             </p>
                             <p className="flex items-center gap-1">
-                                <Icon name="clock" className="w-2.5 h-2.5" />
+                                <Icon name="clock" className="w-2.5 h-2.5 text-[#6B1717]" />
                                 {timings}
                             </p>
                         </div>
@@ -872,7 +872,7 @@ const PanditLocationCard = React.memo(({ pandit, t, onBook, userCity }: {
             <div className="p-4 pt-2 mt-auto">
                 <button
                     onClick={() => onBook(pandit)}
-                    className="w-full bg-primary text-white font-bold py-2.5 px-6 rounded-full hover:bg-secondary transition-all duration-300 transform hover:scale-[1.02] shadow-md text-sm"
+                    className="w-full bg-[#6B1717] text-white font-serif font-bold py-2.5 px-6 rounded-full hover:bg-[#8B2500] transition-all duration-300 shadow-md text-sm"
                 >
                     {t.bookPandit}
                 </button>

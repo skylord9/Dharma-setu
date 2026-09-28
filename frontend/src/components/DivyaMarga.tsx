@@ -217,48 +217,48 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: D
     const getStatusIndex = (s: Sankalpa['status']) => STATUS_STEPS.indexOf(s);
 
     if (loading) return (
-        <div className="min-h-screen bg-[#022c22] flex items-center justify-center">
-            <div className="w-16 h-16 border-4 border-teal-500/30 border-t-teal-400 rounded-full animate-spin" />
+        <div className="min-h-screen bg-[#FAF5ED] flex items-center justify-center">
+            <div className="w-16 h-16 border-4 border-[#6B1717]/20 border-t-[#6B1717] rounded-full animate-spin" />
         </div>
     );
 
     return (
-        <div className="min-h-0 bg-[#022c22] text-white overflow-hidden font-sans pt-20 pb-4 relative">
-            {/* Background */}
+        <div className="min-h-0 bg-[#FAF5ED] text-[#3B0F0F] overflow-hidden font-sans pt-12 pb-12 relative">
+            {/* Ambient Background Glows */}
             <div className="fixed inset-0 pointer-events-none z-0">
-                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-emerald-900/40 rounded-full blur-[120px]" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-teal-900/30 rounded-full blur-[120px]" />
+                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-amber-500/[0.04] rounded-full blur-[120px]" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#6B1717]/[0.03] rounded-full blur-[120px]" />
             </div>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 {/* Header */}
-                <header className="py-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <header className="py-8 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#E8DFC9] mb-8">
                     <div className="space-y-3">
-                        <div className="flex items-center gap-2 text-teal-400 font-bold tracking-widest uppercase text-xs">
-                            <span className="w-8 h-[1px] bg-teal-400/50" />
-                            Digital Sanctuary • Rural Temples
+                        <div className="flex items-center gap-2 text-[#8B2500] font-bold tracking-widest uppercase text-xs">
+                            <span className="w-8 h-[1px] bg-[#D4AF37]" />
+                            Digital Sanctuary • Remote & Ancient Temples
                         </div>
-                        <h1 className="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-100 via-teal-300 to-emerald-200" style={{ fontFamily: '"Playfair Display", serif' }}>
+                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-[#3B0F0F]">
                             {t.divyaMargaTitle}
                         </h1>
-                        <p className="text-lg text-emerald-100/60 max-w-xl font-light">
-                            Remote poojas at sacred rural temples. Geotagged video proof, prasad & sacred items delivered to your doorstep.
+                        <p className="text-base text-[#5D4037] max-w-xl font-light">
+                            Remote poojas at ancient & remote temples. Geotagged video proof, authentic prasad & sacred items delivered to your doorstep.
                         </p>
                     </div>
 
                     {/* Devotee / Pandit Toggle */}
-                    <div className="flex bg-emerald-950/50 border border-emerald-500/20 p-1 rounded-2xl backdrop-blur-md">
+                    <div className="flex bg-[#FFFDF9] border border-[#E8DFC9] p-1.5 rounded-full shadow-xs">
                         <button
                             onClick={() => setActiveTab('devotee')}
-                            className={`px-6 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${activeTab === 'devotee' ? 'bg-teal-500 text-emerald-950 shadow-lg' : 'text-teal-400/70 hover:text-teal-300'}`}
+                            className={`px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${activeTab === 'devotee' ? 'bg-[#6B1717] text-white shadow-sm' : 'text-[#6D4C41] hover:text-[#3B0F0F]'}`}
                         >
-                            <Icon name="heart" className="w-4 h-4" /> Devotee
+                            <Icon name="heart" className="w-3.5 h-3.5" /> Devotee
                         </button>
                         <button
                             onClick={() => setActiveTab('pandit')}
-                            className={`px-6 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${activeTab === 'pandit' ? 'bg-teal-500 text-emerald-950 shadow-lg' : 'text-teal-400/70 hover:text-teal-300'}`}
+                            className={`px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${activeTab === 'pandit' ? 'bg-[#6B1717] text-white shadow-sm' : 'text-[#6D4C41] hover:text-[#3B0F0F]'}`}
                         >
-                            <Icon name="user-edit" className="w-4 h-4" /> Temple Pandit
+                            <Icon name="user-edit" className="w-3.5 h-3.5" /> Temple Pandit
                         </button>
                     </div>
                 </header>
@@ -267,29 +267,29 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: D
                     {activeTab === 'devotee' ? (
                         <motion.div key="devotee" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}>
                             {/* Devotee Sub-tabs */}
-                            <div className="flex flex-wrap gap-2 mb-8">
+                            <div className="flex flex-wrap gap-2.5 mb-8">
                                 <button
                                     onClick={() => { setDevoteeSubTab('explore'); setSelectedSeva(null); }}
-                                    className={`px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${devoteeSubTab === 'explore' ? 'bg-emerald-800 text-teal-300 border border-teal-500/30 shadow-lg' : 'text-emerald-100/40 hover:text-emerald-100/60'}`}
+                                    className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${devoteeSubTab === 'explore' ? 'bg-[#6B1717] text-white shadow-sm' : 'bg-[#FFFDF9] text-[#6D4C41] border border-[#E8DFC9] hover:bg-[#FAF5ED]'}`}
                                 >
                                     <Icon name="temple" className="w-4 h-4" />
                                     Explore Remote Sevas
                                 </button>
                                 <button
                                     onClick={() => { setDevoteeSubTab('sadhana'); setSelectedSeva(null); }}
-                                    className={`px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${devoteeSubTab === 'sadhana' ? 'bg-emerald-800 text-teal-300 border border-teal-500/30 shadow-lg' : 'text-emerald-100/40 hover:text-emerald-100/60'}`}
+                                    className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${devoteeSubTab === 'sadhana' ? 'bg-[#6B1717] text-white shadow-sm' : 'bg-[#FFFDF9] text-[#6D4C41] border border-[#E8DFC9] hover:bg-[#FAF5ED]'}`}
                                 >
-                                    <Icon name="flame" className="w-4 h-4 text-orange-400" />
+                                    <Icon name="flame" className="w-4 h-4 text-amber-500" />
                                     Daily Sadhana & Quests
-                                    <span className="bg-orange-500/20 text-orange-300 text-[10px] font-black px-1.5 py-0.5 rounded-full border border-orange-500/30">Level {currentUser?.level || 1}</span>
+                                    <span className="bg-[#FAF5ED] text-[#8B2500] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#D4AF37]/30">Level {currentUser?.level || 1}</span>
                                 </button>
                                 <button
                                     onClick={() => { setDevoteeSubTab('bookings'); setSelectedSeva(null); }}
-                                    className={`px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${devoteeSubTab === 'bookings' ? 'bg-emerald-800 text-teal-300 border border-teal-500/30 shadow-lg' : 'text-emerald-100/40 hover:text-emerald-100/60'}`}
+                                    className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${devoteeSubTab === 'bookings' ? 'bg-[#6B1717] text-white shadow-sm' : 'bg-[#FFFDF9] text-[#6D4C41] border border-[#E8DFC9] hover:bg-[#FAF5ED]'}`}
                                 >
                                     <Icon name="clipboard-list" className="w-4 h-4" />
                                     My Sankalpas
-                                    {sankalpas.length > 0 && <span className="bg-teal-500 text-emerald-950 text-[10px] font-black px-1.5 py-0.5 rounded-full">{sankalpas.length}</span>}
+                                    {sankalpas.length > 0 && <span className="bg-[#6B1717] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">{sankalpas.length}</span>}
                                 </button>
                             </div>
 
@@ -311,27 +311,27 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: D
                             {devoteeSubTab === 'explore' && !selectedSeva && (
                                 <div className="space-y-8">
                                     {/* Rural Temple Banner */}
-                                    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-green-900/60 to-emerald-950 border border-green-500/20 p-6 md:p-8">
-                                        <div className="absolute top-0 right-0 w-64 h-64 bg-green-400/5 rounded-full blur-[80px] -mr-16 -mt-16" />
-                                        <div className="flex items-start gap-4">
-                                            <div className="w-14 h-14 rounded-2xl bg-green-500/10 border border-green-500/20 flex items-center justify-center flex-shrink-0">
-                                                <Icon name="heart-hand" className="w-7 h-7 text-green-400" />
+                                    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#2D0B0E] via-[#3B0F0F] to-[#2D0B0E] border border-[#D4AF37]/40 p-6 md:p-8 text-[#FFFDF9] shadow-md">
+                                        <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-[80px] -mr-16 -mt-16 pointer-events-none" />
+                                        <div className="flex items-start gap-4 relative z-10">
+                                            <div className="w-14 h-14 rounded-2xl bg-white/10 border border-[#D4AF37]/30 flex items-center justify-center flex-shrink-0">
+                                                <Icon name="heart-hand" className="w-7 h-7 text-[#D4AF37]" />
                                             </div>
                                             <div>
-                                                <h3 className="text-xl font-bold text-green-100">Supporting Rural Temple Pandits</h3>
-                                                <p className="text-green-200/60 text-sm mt-1 max-w-2xl">
-                                                    Your remote seva directly supports pandits and priests at ancient rural temples across India.
-                                                    Every booking includes geotagged video proof, your name & gotra in the sankalpa, and sacred prasad delivered to your home.
+                                                <h3 className="text-xl font-serif font-bold text-[#FFFDF9]">Supporting Remote & Rural Temple Pandits</h3>
+                                                <p className="text-[#E8DFC9] text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
+                                                    Your remote seva directly supports priests and caretakers at ancient rural temples across Bharat.
+                                                    Every booking includes geotagged video proof, your sacred name & gotra in the sankalpa, and consecrated prasad delivered to your home.
                                                 </p>
-                                                <div className="flex flex-wrap gap-3 mt-4">
-                                                    <span className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-wider text-green-300 bg-green-900/50 px-3 py-1 rounded-full border border-green-500/20">
-                                                        <Icon name="camera" className="w-3 h-3" /> Geotagged Video
+                                                <div className="flex flex-wrap gap-2.5 mt-4">
+                                                    <span className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-wider text-[#F5E6C8] bg-white/10 px-3 py-1 rounded-full border border-[#D4AF37]/30">
+                                                        <Icon name="camera" className="w-3 h-3 text-[#D4AF37]" /> Geotagged Video
                                                     </span>
-                                                    <span className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-wider text-green-300 bg-green-900/50 px-3 py-1 rounded-full border border-green-500/20">
-                                                        <Icon name="package" className="w-3 h-3" /> Prasad Delivery
+                                                    <span className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-wider text-[#F5E6C8] bg-white/10 px-3 py-1 rounded-full border border-[#D4AF37]/30">
+                                                        <Icon name="package" className="w-3 h-3 text-[#D4AF37]" /> Prasad Delivery
                                                     </span>
-                                                    <span className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-wider text-green-300 bg-green-900/50 px-3 py-1 rounded-full border border-green-500/20">
-                                                        <Icon name="shield-check" className="w-3 h-3" /> Verified Pandits
+                                                    <span className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-wider text-[#F5E6C8] bg-white/10 px-3 py-1 rounded-full border border-[#D4AF37]/30">
+                                                        <Icon name="shield-check" className="w-3 h-3 text-[#D4AF37]" /> Verified Pandits
                                                     </span>
                                                 </div>
                                             </div>
@@ -346,8 +346,8 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: D
                                                 onClick={() => setCategoryFilter(cat)}
                                                 className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
                                                     categoryFilter === cat
-                                                        ? 'bg-teal-500 text-emerald-950 shadow-lg'
-                                                        : 'bg-emerald-950/50 border border-emerald-500/20 text-emerald-100/60 hover:bg-emerald-500/10 hover:text-emerald-200'
+                                                        ? 'bg-[#6B1717] text-white shadow-sm'
+                                                        : 'bg-[#FFFDF9] border border-[#E8DFC9] text-[#6D4C41] hover:bg-[#FAF5ED] hover:text-[#3B0F0F]'
                                                 }`}
                                             >
                                                 {cat}
@@ -428,65 +428,65 @@ const RemoteSevaCard = ({ seva, templeImage, pandit, onBook, delay }: {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay }}
         whileHover={{ y: -5 }}
-        className="group rounded-[2rem] bg-emerald-950/40 border border-emerald-500/10 overflow-hidden backdrop-blur-md shadow-2xl flex flex-col hover:border-emerald-400/30 transition-all duration-500"
+        className="group rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] hover:border-[#D4AF37]/60 shadow-sm hover:shadow-md flex flex-col overflow-hidden transition-all duration-300"
     >
-        <div className="h-48 relative overflow-hidden">
+        <div className="h-48 relative overflow-hidden bg-[#2D0B0E]">
             <img
                 src={seva.imageUrl || templeImage || getItemFallbackImage(seva.templeName, 'temple')}
                 alt={seva.templeName}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 opacity-80"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = getItemFallbackImage(seva.templeName, 'temple');
                 }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#022c22] via-[#022c22]/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#2D0B0E]/90 via-[#2D0B0E]/20 to-transparent pointer-events-none" />
             <div className="absolute top-3 left-3 flex gap-2">
-                <span className="bg-emerald-950/80 backdrop-blur-md text-[9px] font-black px-2 py-1 rounded border border-emerald-500/30 text-emerald-400 uppercase tracking-widest">{seva.category}</span>
+                <span className="bg-[#FAF5ED] text-[#6B1717] border border-[#D4AF37]/40 text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">{seva.category}</span>
                 {seva.isRuralTemple && (
-                    <span className="bg-green-900/80 backdrop-blur-md text-[9px] font-black px-2 py-1 rounded border border-green-500/30 text-green-300 uppercase tracking-widest">Rural Temple</span>
+                    <span className="bg-[#E8F3E8] text-[#2D4739] border border-[#C5D8B8] text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Rural Temple</span>
                 )}
             </div>
-            <div className="absolute bottom-3 left-3 right-3">
-                <h4 className="text-base font-bold text-white leading-tight">{seva.name}</h4>
-                <p className="text-emerald-200/50 text-xs mt-1 flex items-center gap-1">
-                    <Icon name="map-pin" className="w-3 h-3" /> {seva.templeLocation}
+            <div className="absolute bottom-3 left-4 right-4 pointer-events-none">
+                <h4 className="text-base font-serif font-bold text-[#FFFDF9] leading-tight drop-shadow-sm">{seva.name}</h4>
+                <p className="text-[#F5E6C8] text-xs mt-0.5 flex items-center gap-1 font-sans">
+                    <Icon name="map-pin" className="w-3 h-3 text-[#D4AF37]" /> {seva.templeLocation}
                 </p>
             </div>
         </div>
 
-        <div className="p-5 flex flex-col flex-grow space-y-4">
-            <p className="text-emerald-100/50 text-xs leading-relaxed line-clamp-2">{seva.description}</p>
+        <div className="p-5 flex flex-col flex-grow space-y-4 bg-[#FFFDF9]">
+            <p className="text-[#5D4037] text-xs leading-relaxed line-clamp-2">{seva.description}</p>
 
             {/* Deliverables */}
             <div className="flex flex-wrap gap-1.5">
                 {seva.deliverables.map(d => (
-                    <span key={d} className="bg-emerald-900/50 border border-emerald-500/10 text-[9px] font-bold text-emerald-300/70 px-2 py-0.5 rounded-full">{d}</span>
+                    <span key={d} className="bg-[#FAF5ED] border border-[#E8DFC9] text-[9px] font-semibold text-[#6B1717] px-2 py-0.5 rounded-md">{d}</span>
                 ))}
             </div>
 
             {/* Pandit Info */}
             {pandit && (
-                <div className="flex items-center gap-2 bg-emerald-900/30 rounded-xl p-2 border border-emerald-500/10">
-                    <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-300 text-xs font-bold flex-shrink-0">
+                <div className="flex items-center gap-2 bg-[#FAF5ED] rounded-xl p-2.5 border border-[#E8DFC9]">
+                    <div className="w-8 h-8 rounded-full bg-[#6B1717] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
                         {pandit.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                     </div>
                     <div className="min-w-0">
-                        <p className="text-xs font-semibold text-emerald-100 truncate">{pandit.name}</p>
-                        <p className="text-[10px] text-emerald-300/50">{pandit.experience}yr exp • ⭐ {pandit.rating}</p>
+                        <p className="text-xs font-semibold text-[#3B0F0F] truncate">{pandit.name}</p>
+                        <p className="text-[10px] text-[#7D5A50]">{pandit.experience}yr exp • ⭐ {pandit.rating}</p>
                     </div>
                 </div>
             )}
 
             {/* Price & Duration */}
-            <div className="flex items-center justify-between pt-2 mt-auto">
+            <div className="flex items-center justify-between pt-2 mt-auto border-t border-[#E8DFC9]">
                 <div>
-                    <p className="text-2xl font-black text-teal-300">₹{seva.cost.toLocaleString()}</p>
-                    <p className="text-[10px] text-emerald-100/40 uppercase tracking-wider">{seva.duration}</p>
+                    <p className="text-2xl font-serif font-bold text-[#6B1717]">₹{seva.cost.toLocaleString()}</p>
+                    <p className="text-[10px] text-[#7D5A50] uppercase tracking-wider">{seva.duration}</p>
                 </div>
                 <button
                     onClick={onBook}
-                    className="bg-teal-500 hover:bg-teal-400 text-emerald-950 font-black px-6 py-3 rounded-2xl text-xs transition-all shadow-[0_0_20px_rgba(20,184,166,0.2)]"
+                    className="btn-primary px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm"
                 >
                     Book Seva
                 </button>
@@ -509,111 +509,111 @@ const SankalpaBookingForm = ({ seva, form, setForm, onSubmit, onCancel, templeIm
     const minDate = new Date(Date.now() + 2 * 86400000).toISOString().split('T')[0];
 
     return (
-        <div className="rounded-[2rem] bg-emerald-950/60 border border-teal-500/20 overflow-hidden backdrop-blur-md">
+        <div className="rounded-3xl bg-[#FFFDF9] border border-[#E8DFC9] overflow-hidden shadow-lg">
             {/* Header with temple image */}
-            <div className="relative h-36 overflow-hidden">
+            <div className="relative h-36 overflow-hidden bg-[#2D0B0E]">
                 <img
                     src={seva.imageUrl || templeImage || getItemFallbackImage(seva.templeName, 'temple')}
                     alt={seva.templeName}
-                    className="w-full h-full object-cover opacity-40"
+                    className="w-full h-full object-cover opacity-60"
                     referrerPolicy="no-referrer"
                     onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src = getItemFallbackImage(seva.templeName, 'temple');
                     }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#022c22] to-transparent" />
-                <div className="absolute bottom-4 left-6 right-6">
-                    <p className="text-[10px] uppercase tracking-widest text-teal-400 font-bold">Sankalpa Booking</p>
-                    <h3 className="text-xl font-bold text-white">{seva.name}</h3>
-                    <p className="text-xs text-emerald-100/50">{seva.templeName} • {seva.templeLocation}</p>
+                <div className="absolute inset-0 bg-gradient-to-r from-[#2D0B0E]/90 via-[#2D0B0E]/50 to-transparent pointer-events-none" />
+                <div className="absolute bottom-4 left-6 right-6 pointer-events-none">
+                    <p className="text-[10px] uppercase tracking-widest text-[#D4AF37] font-bold">Sankalpa Booking</p>
+                    <h3 className="text-xl font-serif font-bold text-[#FFFDF9]">{seva.name}</h3>
+                    <p className="text-xs text-[#E8DFC9]">{seva.templeName} • {seva.templeLocation}</p>
                 </div>
-                <button onClick={onCancel} className="absolute top-4 right-4 w-8 h-8 rounded-full bg-emerald-900/80 flex items-center justify-center hover:bg-emerald-800 transition-colors">
-                    <Icon name="x" className="w-4 h-4 text-emerald-100" />
+                <button onClick={onCancel} className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#FAF5ED] text-[#6B1717] border border-[#E8DFC9] flex items-center justify-center hover:bg-[#6B1717] hover:text-white transition-colors">
+                    <Icon name="x" className="w-4 h-4" />
                 </button>
             </div>
 
             <div className="p-6 space-y-6">
                 {/* Info Banner */}
-                <div className="bg-teal-900/30 border border-teal-500/10 rounded-xl p-3 text-xs text-teal-200/70">
-                    <strong className="text-teal-300">Your Name & Gotra will be recited during the Sankalpa</strong> — the pandit will take your details and invoke your presence in the ritual. You will receive geotagged video proof and prasad delivered home.
+                <div className="bg-[#FAF5ED] border border-[#D4AF37]/30 rounded-xl p-3.5 text-xs text-[#5D4037]">
+                    <strong className="text-[#6B1717]">Your Name & Gotra will be recited during the Sankalpa</strong> — the pandit will take your details and invoke your presence in the ritual. You will receive geotagged video proof and sacred prasad delivered home.
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Devotee Name */}
                     <div>
-                        <label className="block text-xs font-bold text-teal-300 mb-1 uppercase tracking-wider">Devotee Name (for Sankalpa) *</label>
+                        <label className="block text-xs font-bold text-[#6B1717] mb-1 uppercase tracking-wider">Devotee Name (for Sankalpa) *</label>
                         <input
                             type="text"
                             value={form.devoteeName}
                             onChange={e => update('devoteeName', e.target.value)}
                             placeholder="Full name as to be recited"
-                            className="w-full p-3 rounded-xl bg-emerald-900/50 border border-emerald-500/20 text-white placeholder-emerald-100/30 focus:border-teal-400 focus:outline-none"
+                            className="w-full p-2.5 rounded-xl bg-[#FAF5ED] border border-[#E8DFC9] text-[#3B0F0F] placeholder-stone-400 focus:border-[#6B1717] focus:outline-none text-xs"
                             required
                         />
                     </div>
 
                     {/* Gotra */}
                     <div>
-                        <label className="block text-xs font-bold text-teal-300 mb-1 uppercase tracking-wider">Gotra (Lineage) *</label>
+                        <label className="block text-xs font-bold text-[#6B1717] mb-1 uppercase tracking-wider">Gotra (Lineage) *</label>
                         <select
                             value={form.gotra}
                             onChange={e => update('gotra', e.target.value)}
-                            className="w-full p-3 rounded-xl bg-emerald-900/50 border border-emerald-500/20 text-white focus:border-teal-400 focus:outline-none appearance-none"
+                            className="w-full p-2.5 rounded-xl bg-[#FAF5ED] border border-[#E8DFC9] text-[#3B0F0F] focus:border-[#6B1717] focus:outline-none appearance-none text-xs"
                             required
                         >
-                            <option value="" className="bg-emerald-950">Select Gotra</option>
-                            {GOTRA_LIST.map(g => <option key={g} value={g} className="bg-emerald-950">{g}</option>)}
+                            <option value="">Select Gotra</option>
+                            {GOTRA_LIST.map(g => <option key={g} value={g}>{g}</option>)}
                         </select>
                     </div>
 
                     {/* Rashi */}
                     <div>
-                        <label className="block text-xs font-bold text-emerald-300/60 mb-1 uppercase tracking-wider">Rashi (Moon Sign)</label>
+                        <label className="block text-xs font-bold text-[#7D5A50] mb-1 uppercase tracking-wider">Rashi (Moon Sign)</label>
                         <select
                             value={form.rashi}
                             onChange={e => update('rashi', e.target.value)}
-                            className="w-full p-3 rounded-xl bg-emerald-900/50 border border-emerald-500/20 text-white focus:border-teal-400 focus:outline-none appearance-none"
+                            className="w-full p-2.5 rounded-xl bg-[#FAF5ED] border border-[#E8DFC9] text-[#3B0F0F] focus:border-[#6B1717] focus:outline-none appearance-none text-xs"
                         >
-                            <option value="" className="bg-emerald-950">Optional — Select Rashi</option>
-                            {RASHI_LIST.map(r => <option key={r} value={r} className="bg-emerald-950">{r}</option>)}
+                            <option value="">Optional — Select Rashi</option>
+                            {RASHI_LIST.map(r => <option key={r} value={r}>{r}</option>)}
                         </select>
                     </div>
 
                     {/* Nakshatra */}
                     <div>
-                        <label className="block text-xs font-bold text-emerald-300/60 mb-1 uppercase tracking-wider">Nakshatra (Birth Star)</label>
+                        <label className="block text-xs font-bold text-[#7D5A50] mb-1 uppercase tracking-wider">Nakshatra (Birth Star)</label>
                         <select
                             value={form.nakshatra}
                             onChange={e => update('nakshatra', e.target.value)}
-                            className="w-full p-3 rounded-xl bg-emerald-900/50 border border-emerald-500/20 text-white focus:border-teal-400 focus:outline-none appearance-none"
+                            className="w-full p-2.5 rounded-xl bg-[#FAF5ED] border border-[#E8DFC9] text-[#3B0F0F] focus:border-[#6B1717] focus:outline-none appearance-none text-xs"
                         >
-                            <option value="" className="bg-emerald-950">Optional — Select Nakshatra</option>
-                            {NAKSHATRA_LIST.map(n => <option key={n} value={n} className="bg-emerald-950">{n}</option>)}
+                            <option value="">Optional — Select Nakshatra</option>
+                            {NAKSHATRA_LIST.map(n => <option key={n} value={n}>{n}</option>)}
                         </select>
                     </div>
 
                     {/* Preferred Date */}
                     <div>
-                        <label className="block text-xs font-bold text-teal-300 mb-1 uppercase tracking-wider">Preferred Date *</label>
+                        <label className="block text-xs font-bold text-[#6B1717] mb-1 uppercase tracking-wider">Preferred Date *</label>
                         <input
                             type="date"
                             value={form.selectedDate}
                             min={minDate}
                             onChange={e => update('selectedDate', e.target.value)}
-                            className="w-full p-3 rounded-xl bg-emerald-900/50 border border-emerald-500/20 text-white focus:border-teal-400 focus:outline-none"
+                            className="w-full p-2.5 rounded-xl bg-[#FAF5ED] border border-[#E8DFC9] text-[#3B0F0F] focus:border-[#6B1717] focus:outline-none text-xs"
                             required
                         />
                     </div>
 
                     {/* Phone */}
                     <div>
-                        <label className="block text-xs font-bold text-teal-300 mb-1 uppercase tracking-wider">Phone Number *</label>
+                        <label className="block text-xs font-bold text-[#6B1717] mb-1 uppercase tracking-wider">Phone Number *</label>
                         <input
                             type="tel"
                             value={form.phone}
                             onChange={e => update('phone', e.target.value)}
                             placeholder="+91 XXXXX XXXXX"
-                            className="w-full p-3 rounded-xl bg-emerald-900/50 border border-emerald-500/20 text-white placeholder-emerald-100/30 focus:border-teal-400 focus:outline-none"
+                            className="w-full p-2.5 rounded-xl bg-[#FAF5ED] border border-[#E8DFC9] text-[#3B0F0F] placeholder-stone-400 focus:border-[#6B1717] focus:outline-none text-xs"
                             required
                         />
                     </div>
@@ -621,63 +621,63 @@ const SankalpaBookingForm = ({ seva, form, setForm, onSubmit, onCancel, templeIm
 
                 {/* Address for Prasad Delivery */}
                 <div>
-                    <label className="block text-xs font-bold text-teal-300 mb-1 uppercase tracking-wider">Delivery Address (for Prasad & Sacred Items) *</label>
+                    <label className="block text-xs font-bold text-[#6B1717] mb-1 uppercase tracking-wider">Delivery Address (for Prasad & Sacred Items) *</label>
                     <textarea
                         value={form.address}
                         onChange={e => update('address', e.target.value)}
                         placeholder="Full address including House No, Street, City, State"
-                        rows={3}
-                        className="w-full p-3 rounded-xl bg-emerald-900/50 border border-emerald-500/20 text-white placeholder-emerald-100/30 focus:border-teal-400 focus:outline-none resize-none"
+                        rows={2}
+                        className="w-full p-2.5 rounded-xl bg-[#FAF5ED] border border-[#E8DFC9] text-[#3B0F0F] placeholder-stone-400 focus:border-[#6B1717] focus:outline-none resize-none text-xs"
                         required
                     />
                 </div>
-                <div className="w-40">
-                    <label className="block text-xs font-bold text-teal-300 mb-1 uppercase tracking-wider">Pincode *</label>
+                <div className="w-44">
+                    <label className="block text-xs font-bold text-[#6B1717] mb-1 uppercase tracking-wider">Pincode *</label>
                     <input
                         type="text"
                         value={form.pincode}
                         onChange={e => update('pincode', e.target.value)}
                         placeholder="6-digit PIN"
                         maxLength={6}
-                        className="w-full p-3 rounded-xl bg-emerald-900/50 border border-emerald-500/20 text-white placeholder-emerald-100/30 focus:border-teal-400 focus:outline-none"
+                        className="w-full p-2.5 rounded-xl bg-[#FAF5ED] border border-[#E8DFC9] text-[#3B0F0F] placeholder-stone-400 focus:border-[#6B1717] focus:outline-none text-xs"
                         required
                     />
                 </div>
 
                 {/* Deliverables Preview */}
-                <div className="bg-emerald-900/30 rounded-xl p-4 border border-emerald-500/10">
-                    <p className="text-xs font-bold text-teal-300 uppercase tracking-wider mb-2">You will receive</p>
+                <div className="bg-[#FAF5ED] rounded-xl p-3.5 border border-[#E8DFC9]">
+                    <p className="text-[10px] font-bold text-[#8B2500] uppercase tracking-wider mb-2">You will receive</p>
                     <div className="flex flex-wrap gap-2">
                         {seva.deliverables.map(d => (
-                            <span key={d} className="flex items-center gap-1 text-xs font-semibold text-emerald-200 bg-emerald-800/50 px-3 py-1 rounded-full border border-emerald-500/20">
-                                <Icon name="check" className="w-3 h-3 text-teal-400" /> {d}
+                            <span key={d} className="flex items-center gap-1 text-xs font-semibold text-[#6B1717] bg-[#FFFDF9] px-3 py-1 rounded-full border border-[#E8DFC9]">
+                                <Icon name="check" className="w-3 h-3 text-[#2D4739]" /> {d}
                             </span>
                         ))}
                     </div>
                 </div>
 
                 {/* Pandit & Cost */}
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between pt-2 border-t border-[#E8DFC9]">
                     {pandit && (
                         <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-sm font-bold text-emerald-300">
+                            <div className="w-10 h-10 rounded-full bg-[#6B1717] flex items-center justify-center text-sm font-bold text-white">
                                 {pandit.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                             </div>
                             <div>
-                                <p className="text-sm font-bold text-emerald-100">{pandit.name}</p>
-                                <p className="text-[10px] text-emerald-300/50">{pandit.specialization}</p>
+                                <p className="text-sm font-serif font-bold text-[#3B0F0F]">{pandit.name}</p>
+                                <p className="text-[10px] text-[#7D5A50]">{pandit.specialization}</p>
                             </div>
                         </div>
                     )}
                     <div className="text-right">
-                        <p className="text-3xl font-black text-teal-300">₹{seva.cost.toLocaleString()}</p>
-                        <p className="text-[10px] text-emerald-100/40 uppercase">Includes Prasad Delivery</p>
+                        <p className="text-3xl font-serif font-bold text-[#6B1717]">₹{seva.cost.toLocaleString()}</p>
+                        <p className="text-[10px] text-[#7D5A50] uppercase tracking-wider">Includes Prasad Delivery</p>
                     </div>
                 </div>
 
                 <button
                     onClick={onSubmit}
-                    className="w-full py-4 rounded-2xl bg-teal-500 hover:bg-teal-400 text-emerald-950 font-black text-sm transition-all shadow-[0_0_25px_rgba(20,184,166,0.3)]"
+                    className="btn-primary w-full py-3.5 rounded-full text-xs uppercase tracking-widest font-bold shadow-md"
                 >
                     Confirm Sankalpa & Book Seva
                 </button>

@@ -88,7 +88,7 @@ export const Sidebar = ({
         { id: 'home', label: t.navHome, icon: 'home' },
         { id: 'temples', label: 'Divya Darshan', icon: 'temple' },
         { id: 'poojas', label: 'Pooja Services', icon: 'diya' },
-        { id: 'divyaMarga', label: 'Remote Seva', icon: 'shield-check' },
+        { id: 'divyaMarga', label: 'Paroksha Seva', icon: 'diya' },
         { id: 'divyaMarga/sadhana', label: 'Daily Sadhana', icon: 'flame' },
         { id: 'knowledge', label: 'Dharma Gurukul', icon: 'book-open' },
         { id: 'mart', label: 'Dharma Mart', icon: 'shopping-bag' },
@@ -130,12 +130,7 @@ export const Sidebar = ({
             <aside
                 role="navigation"
                 aria-label="Main navigation"
-                className="hidden md:flex fixed md:sticky top-0 left-0 z-40 h-screen w-72 text-gray-200 flex-col overflow-hidden sacred-grid-bg"
-                style={{
-                    background: 'linear-gradient(180deg, rgba(10,10,20,0.98), rgba(8,8,16,0.99))',
-                    borderRight: '1px solid rgba(245,158,11,0.06)',
-                    boxShadow: '4px 0 32px rgba(0,0,0,0.5)',
-                }}
+                className="hidden md:flex fixed md:sticky top-0 left-0 z-40 h-screen w-72 text-[#3B0F0F] flex-col overflow-hidden bg-[#FAF5ED] border-r border-[#E8DFC9] shadow-[4px_0_30px_rgba(140,109,53,0.06)]"
             >
                 <SidebarInner
                     currentLang={currentLang}
@@ -164,12 +159,7 @@ export const Sidebar = ({
                         initial="hidden"
                         animate="show"
                         exit="exit"
-                        className="md:hidden fixed top-0 left-0 z-40 h-screen w-72 text-gray-200 flex flex-col overflow-hidden sacred-grid-bg"
-                        style={{
-                            background: 'linear-gradient(180deg, rgba(10,10,20,0.98), rgba(8,8,16,0.99))',
-                            borderRight: '1px solid rgba(245,158,11,0.06)',
-                            boxShadow: '4px 0 40px rgba(0,0,0,0.6)',
-                        }}
+                        className="md:hidden fixed top-0 left-0 z-50 h-screen w-72 text-[#3B0F0F] flex flex-col overflow-hidden bg-[#FAF5ED] border-r border-[#E8DFC9] shadow-[8px_0_40px_rgba(140,109,53,0.18)]"
                     >
                         <SidebarInner
                             currentLang={currentLang}
@@ -221,55 +211,38 @@ const SidebarInner = ({
     return (
         <>
             {/* Logo Area */}
-            <div className="p-6 flex items-center gap-3 flex-shrink-0" style={{ borderBottom: '1px solid rgba(245,158,11,0.06)' }}>
-                <motion.div
-                    className="relative w-10 h-10 rounded-xl overflow-hidden flex-shrink-0"
-                    whileHover={{ scale: 1.08, rotate: 3 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                    style={{
-                        boxShadow: '0 0 20px rgba(245,158,11,0.25), 0 0 0 1px rgba(245,158,11,0.15)',
-                    }}
+            <div className="p-5 flex items-center gap-3 flex-shrink-0 border-b border-[#E8DFC9] bg-[#FAF5ED]">
+                <div
+                    onClick={() => { onSetView(''); setIsOpen(false); }}
+                    className="relative w-10 h-10 rounded-full bg-gradient-to-br from-[#801C1C] to-[#4A0E0E] flex items-center justify-center text-amber-300 shadow-md border border-amber-400/40 cursor-pointer flex-shrink-0"
                 >
-                    <img src="/logo-premium.jpg" alt="" className="w-full h-full object-cover" />
-                    {/* Flame shimmer overlay */}
-                    <motion.div
-                        className="absolute inset-0 bg-gradient-to-br from-amber-400/20 to-transparent"
-                        animate={{ opacity: [0.3, 0.7, 0.3] }}
-                        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                    />
-                </motion.div>
+                    <span className="text-xl">🪷</span>
+                </div>
 
-                <div className="min-w-0 flex-1">
-                    <h1 className="text-sm font-bold tracking-tight leading-tight"
-                        style={{
-                            fontFamily: "'Orbitron', 'Inter', sans-serif",
-                            background: 'linear-gradient(135deg, #fef3c7, #fbbf24, #d97706)',
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent',
-                        }}
-                    >
-                        {t.heroTitle}
+                <div className="min-w-0 flex-1 cursor-pointer" onClick={() => { onSetView(''); setIsOpen(false); }}>
+                    <h1 className="text-xl font-cormorant font-bold tracking-tight text-[#3B0F0F] leading-tight">
+                        {t.heroTitle || 'Dharma Setu'}
                     </h1>
-                    <p className="text-[10px] text-stone-600 uppercase tracking-[0.25em] truncate mt-0.5" style={{ fontFamily: "'Orbitron', 'Inter', sans-serif" }}>Bridge to Dharma</p>
+                    <p className="text-[10px] text-[#8D6E63] font-serif tracking-[0.2em] uppercase truncate mt-0.5">
+                        Bridge to Dharma
+                    </p>
                 </div>
 
                 {showClose && (
-                    <motion.button
+                    <button
                         onClick={() => setIsOpen(false)}
-                        className="p-2 text-stone-500 hover:text-white rounded-lg hover:bg-white/5 transition-colors flex-shrink-0"
-                        whileTap={{ scale: 0.88, rotate: 90 }}
-                        transition={{ type: 'spring', stiffness: 500, damping: 25 }}
+                        className="p-2 text-[#8D6E63] hover:text-[#3B0F0F] rounded-lg hover:bg-stone-200/50 transition-colors flex-shrink-0"
                         aria-label="Close sidebar"
                     >
                         <Icon name="x" className="w-5 h-5" />
-                    </motion.button>
+                    </button>
                 )}
             </div>
 
             {/* Navigation */}
-            <nav className="flex-1 overflow-y-auto py-3 px-3 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+            <nav className="flex-1 overflow-y-auto py-3 px-3 scrollbar-thin scrollbar-thumb-amber-700/20 scrollbar-track-transparent">
                 <motion.div
-                    className="space-y-0.5"
+                    className="space-y-1"
                     variants={staggerParent}
                     initial="hidden"
                     animate="show"
@@ -291,36 +264,23 @@ const SidebarInner = ({
 
             {/* Bottom Section */}
             <motion.div
-                className="flex-shrink-0 p-4 space-y-3"
-                style={{ borderTop: '1px solid rgba(245,158,11,0.06)' }}
+                className="flex-shrink-0 p-4 space-y-3 border-t border-[#E8DFC9] bg-[#FAF5ED]"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35, duration: 0.4 }}
             >
-                {/* Seva Button */}
+                {/* Seva Button matching reference deep maroon pill */}
                 <motion.button
                     onClick={onSevaClick}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold relative overflow-hidden"
-                    style={{
-                        background: 'linear-gradient(135deg, rgba(200,89,10,0.15), rgba(212,168,83,0.1))',
-                        border: '1px solid rgba(200,89,10,0.25)',
-                        color: 'rgb(251 191 36)',
-                    }}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-sm font-serif font-bold text-white bg-[#6B1717] hover:bg-[#801C1C] border border-amber-400/30 shadow-md transition-all active:scale-95 cursor-pointer relative overflow-hidden"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.97 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
                 >
-                    {/* Shimmer sweep */}
-                    <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 pointer-events-none"
-                        animate={{ x: ['-150%', '250%'] }}
-                        transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 1.5, ease: 'easeInOut' }}
-                    />
-                    <Icon name="heart-hand" className="w-4 h-4 relative z-10" />
-                    <span className="relative z-10">{t.navSeva}</span>
+                    <Icon name="heart-hand" className="w-4 h-4 text-amber-300" />
+                    <span>{t.navSeva || 'Offer Seva'}</span>
                 </motion.button>
 
-                {/* Language & Notifications */}
+                {/* Language Switcher */}
                 <div className="flex items-center justify-between px-1">
                     <LanguageSwitcher currentLang={currentLang} setLang={setLang} />
                     {currentUser && <NotificationBell />}
@@ -329,74 +289,43 @@ const SidebarInner = ({
                 {/* User Section */}
                 <AnimatePresence mode="wait">
                     {currentUser ? (
-                        <motion.div
-                            key="user"
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                            className="rounded-xl p-3"
-                            style={{
-                                background: 'rgba(255,255,255,0.03)',
-                                border: '1px solid rgba(255,255,255,0.05)',
-                            }}
-                        >
+                        <div className="bg-white/90 border border-[#E8DFC9] rounded-2xl p-3 shadow-xs">
                             <div className="flex items-center gap-3 mb-3">
-                                <motion.img
+                                <img
                                     src={currentUser.avatarUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=random`}
                                     alt={currentUser.name}
-                                    className="w-9 h-9 rounded-full object-cover flex-shrink-0"
-                                    style={{ border: '2px solid rgba(200,89,10,0.4)' }}
-                                    whileHover={{ scale: 1.08 }}
-                                    transition={{ type: 'spring', stiffness: 400 }}
+                                    className="w-9 h-9 rounded-full object-cover flex-shrink-0 border-2 border-amber-400/50 shadow-xs"
                                 />
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-sm font-semibold text-white truncate">{currentUser.name}</p>
-                                    <p className="text-[11px] text-stone-500 truncate">{currentUser.email}</p>
+                                    <p className="text-sm font-serif font-bold text-[#3B0F0F] truncate">{currentUser.name}</p>
+                                    <p className="text-[11px] text-[#8D6E63] truncate">{currentUser.email}</p>
                                 </div>
                             </div>
                             <div className="flex gap-2">
-                                <motion.button
+                                <button
                                     onClick={() => { onSetView('settings'); setIsOpen(false); }}
-                                    className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs text-stone-400 hover:text-white rounded-lg transition-colors"
-                                    style={{ background: 'rgba(255,255,255,0.03)' }}
-                                    whileHover={{ scale: 1.03, background: 'rgba(255,255,255,0.07)' }}
-                                    whileTap={{ scale: 0.96 }}
+                                    className="flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-serif font-semibold text-[#5D4037] hover:text-[#3B0F0F] bg-[#FAF5ED] hover:bg-[#F3EAD8] rounded-xl transition-colors border border-[#E8DFC9] cursor-pointer"
                                 >
-                                    <Icon name="settings" className="w-3.5 h-3.5" />
+                                    <Icon name="settings" className="w-3.5 h-3.5 text-[#8C6D35]" />
                                     <span>{t.navSettings}</span>
-                                </motion.button>
-                                <motion.button
+                                </button>
+                                <button
                                     onClick={logout}
-                                    className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs text-red-400 hover:text-red-300 rounded-lg transition-colors"
-                                    style={{ background: 'rgba(255,255,255,0.03)' }}
-                                    whileHover={{ scale: 1.03, background: 'rgba(239,68,68,0.08)' }}
-                                    whileTap={{ scale: 0.96 }}
+                                    className="flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-serif font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors border border-rose-200 cursor-pointer"
                                 >
                                     <Icon name="log-out" className="w-3.5 h-3.5" />
                                     <span>{t.logout}</span>
-                                </motion.button>
+                                </button>
                             </div>
-                        </motion.div>
+                        </div>
                     ) : (
-                        <motion.button
-                            key="login"
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
+                        <button
                             onClick={onLoginClick}
-                            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold text-white relative overflow-hidden"
-                            style={{
-                                background: 'rgba(255,255,255,0.05)',
-                                border: '1px solid rgba(255,255,255,0.08)',
-                            }}
-                            whileHover={{ scale: 1.02, borderColor: 'rgba(200,89,10,0.5)' }}
-                            whileTap={{ scale: 0.97 }}
-                            transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+                            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-sm font-serif font-bold text-[#3B0F0F] bg-white border border-[#E8DFC9] hover:border-[#D4AF37]/60 hover:bg-[#FAF5ED] transition-all shadow-xs active:scale-95 cursor-pointer"
                         >
-                            <Icon name="user-circle" className="w-4 h-4" />
+                            <Icon name="user-circle" className="w-4 h-4 text-[#8C6D35]" />
                             <span>{t.login}</span>
-                        </motion.button>
+                        </button>
                     )}
                 </AnimatePresence>
             </motion.div>
@@ -414,75 +343,31 @@ const NavButton = ({
     return (
         <motion.button
             onClick={onClick}
-            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium relative overflow-hidden group"
-            style={{
-                background: active ? 'rgba(245,158,11,0.06)' : 'transparent',
-                color: active ? 'rgb(251 191 36)' : 'rgb(156 148 139)',
-                border: active ? '1px solid rgba(245,158,11,0.1)' : '1px solid transparent',
-            }}
-            whileHover={active ? {} : { x: 3 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+            className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm font-serif transition-all relative overflow-hidden group cursor-pointer ${
+                active 
+                    ? 'bg-[#6B1717] text-white font-bold shadow-md border border-amber-400/30' 
+                    : 'text-[#5D4037] hover:text-[#3B0F0F] hover:bg-[#F3EAD8]/80'
+            }`}
+            whileTap={{ scale: 0.98 }}
             aria-current={active ? 'page' : undefined}
         >
-            {/* Hover fill */}
-            {!active && (
-                <motion.div
-                    className="absolute inset-0 rounded-xl bg-white/[0.03] pointer-events-none"
-                    initial={{ opacity: 0 }}
-                    whileHover={{ opacity: 1 }}
-                    transition={{ duration: 0.15 }}
-                />
-            )}
-
-            {/* Active left accent bar */}
-            <AnimatePresence>
-                {active && (
-                    <motion.div
-                        layoutId="sidebar-active-bar"
-                        className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-r-full"
-                        style={{
-                            height: '55%',
-                            background: 'linear-gradient(180deg, #fbbf24, #8b5cf6)',
-                            boxShadow: '0 0 12px rgba(245,158,11,0.5), 0 0 4px rgba(139,92,246,0.3)',
-                        }}
-                        initial={{ scaleY: 0, opacity: 0 }}
-                        animate={{ scaleY: 1, opacity: 1 }}
-                        exit={{ scaleY: 0, opacity: 0 }}
-                        transition={{ type: 'spring', stiffness: 500, damping: 28 }}
-                    />
-                )}
-            </AnimatePresence>
-
-            {/* Shimmer for active items */}
-            {active && (
-                <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-400/5 to-transparent pointer-events-none"
-                    animate={{ x: ['-100%', '200%'] }}
-                    transition={{ duration: 3, repeat: Infinity, repeatDelay: 2, ease: 'easeInOut' }}
-                />
-            )}
-
-            <motion.div
-                animate={{
-                    scale: active ? 1.12 : 1,
-                    color: active ? 'rgb(251 191 36)' : 'rgb(120 113 108)',
-                }}
-                transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                className="flex-shrink-0"
-            >
+            <div className={`flex-shrink-0 transition-transform ${active ? 'text-amber-300 scale-110' : 'text-[#8C6D35] group-hover:scale-105'}`}>
                 <Icon
                     name={item.icon}
                     className="w-[18px] h-[18px]"
                 />
-            </motion.div>
+            </div>
 
-            <span className="truncate relative z-10">{item.label}</span>
+            <span className="truncate relative z-10 text-[13px]">{item.label}</span>
 
             {item.adminOnly && (
-                <span className="ml-auto text-[9px] bg-amber-500/15 text-amber-400 px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                <span className="ml-auto text-[9px] bg-amber-100 text-[#8C6D35] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider border border-amber-300/40">
                     Admin
                 </span>
+            )}
+            
+            {active && (
+                <span className="ml-auto text-amber-300 text-xs">🪷</span>
             )}
         </motion.button>
     );

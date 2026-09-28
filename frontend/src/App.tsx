@@ -600,10 +600,10 @@ export const App = () => {
 
 
   const renderView = () => {
-    const yatraPlanProps = { yatraPlan: yatraPlan.map(item => item.temple), isInYatraPlan, onToggleYatraPlan: toggleInYatraPlan };
+    const yatraPlanProps = { yatraPlan: yatraPlan.map(item => item.temple), isInYatraPlan, onToggleYatraPlan: toggleInYatraPlan, onMenuClick: () => setIsSidebarOpen(true) };
     switch (view) {
       case 'home':
-        return <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
+        return <Home t={t} language={language} setLanguage={setLanguage} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
       case 'temples':
       case 'poojas':
       case 'yatras':
@@ -711,7 +711,7 @@ export const App = () => {
           onUserClick={() => setView('settings')}
           onLoginClick={() => openModal('login')}
         />
-        <main id="main-content" className={`flex-1 overflow-y-auto transition-colors duration-500 pb-24 ${view === 'satsang' ? 'bg-[#08090f]' : 'bg-stone-50/50'}`} aria-live="polite" aria-busy={userLoading}>
+        <main id="main-content" className="flex-1 overflow-y-auto transition-colors duration-500 pb-24 bg-paper" aria-live="polite" aria-busy={userLoading}>
           {userLoading ? (
             <div role="status" className="flex justify-center items-center h-full" aria-label={t.festivalsLoading}>
               <Icon name="lotus" className="h-16 w-16 text-primary animate-spin" />
@@ -754,7 +754,7 @@ export const App = () => {
               setView('yatraPlanner');
             }
           })}
-          className="fixed bottom-6 right-6 z-20 w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-full shadow-lg flex items-center justify-center transform hover:scale-110 transition-transform animate-fade-in-up"
+          className="fixed bottom-6 right-6 z-20 w-16 h-16 bg-gradient-to-br from-primary to-secondary text-white rounded-full shadow-lg flex items-center justify-center transform hover:scale-110 transition-transform animate-fade-in-up glow-gold"
           aria-label={`View Yatra Plan with ${yatraPlan.length} temples`}
         >
           <Icon name="compass" className="w-8 h-8" />
@@ -811,7 +811,7 @@ export const App = () => {
       {view !== 'satsang' && (
         <button
           onClick={() => openModal('panchang')}
-          className="fixed bottom-[170px] right-6 z-20 w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-full shadow-[0_0_20px_rgba(245,158,11,0.5)] flex items-center justify-center transform hover:scale-110 transition-all duration-300 animate-fade-in-up hover:shadow-[0_0_30px_rgba(245,158,11,0.8)] border border-amber-300/30 group"
+          className="fixed bottom-[170px] right-6 z-20 w-16 h-16 bg-gradient-to-br from-primary to-saffron text-white rounded-full shadow-[0_0_20px_rgba(212,168,83,0.5)] flex items-center justify-center transform hover:scale-110 transition-all duration-300 animate-fade-in-up hover:shadow-[0_0_30px_rgba(212,168,83,0.8)] border border-primary/30 group"
           aria-label="Daily Panchang"
           style={{ animationDelay: '0.4s' }}
         >
@@ -823,7 +823,7 @@ export const App = () => {
       {view !== 'satsang' && (
         <button
           onClick={() => openModal('aiGuruChat')}
-          className="fixed bottom-24 right-6 z-20 w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-full shadow-[0_0_20px_rgba(99,102,241,0.5)] flex items-center justify-center transform hover:scale-110 transition-all duration-300 animate-fade-in-up hover:shadow-[0_0_30px_rgba(99,102,241,0.8)] border border-indigo-300/30 group"
+          className="fixed bottom-24 right-6 z-20 w-16 h-16 bg-gradient-to-br from-accent to-lotus text-white rounded-full shadow-[0_0_20px_rgba(123,45,142,0.5)] flex items-center justify-center transform hover:scale-110 transition-all duration-300 animate-fade-in-up hover:shadow-[0_0_30px_rgba(123,45,142,0.8)] border border-accent/30 group"
           aria-label="Open AI Guru"
           style={{ animationDelay: '0.5s' }}
         >

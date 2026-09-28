@@ -8,7 +8,7 @@ export const FloatingLotus = ({ delay: d }: { delay: number }) => (
         animate={{ y: '-10%', rotate: 360 * (Math.random() > 0.5 ? 1 : -1), opacity: [0.1, 0.3, 0.1] }}
         transition={{ duration: 15 + Math.random() * 10, delay: d, repeat: Infinity, ease: 'linear' }}
     >
-        ??
+        🪷
     </motion.div>
 );
 
