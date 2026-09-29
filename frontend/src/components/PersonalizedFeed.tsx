@@ -7,6 +7,8 @@ import { Section } from './Section';
 import { Icon } from './Icon';
 import { useModal } from '../contexts/ModalContext';
 
+import { CarouselSlider } from './CarouselSlider';
+
 interface PersonalizedFeedProps {
     t: I18nContent;
     language: Language;
@@ -14,16 +16,15 @@ interface PersonalizedFeedProps {
 
 const RecommendationCardSkeleton = () => (
     <div className="w-64 flex-shrink-0 animate-pulse">
-        <div className="bg-gray-300 h-32 rounded-t-lg"></div>
-        <div className="bg-white p-3 rounded-b-lg">
-            <div className="h-3 bg-gray-200 rounded w-1/2 mb-2"></div>
-            <div className="h-5 bg-gray-300 rounded w-3/4 mb-2"></div>
-            <div className="h-3 bg-gray-200 rounded w-full"></div>
-            <div className="h-3 bg-gray-200 rounded w-5/6 mt-1"></div>
+        <div className="bg-stone-300 h-32 rounded-t-lg"></div>
+        <div className="bg-white p-3 rounded-b-lg border border-stone-200">
+            <div className="h-3 bg-stone-200 rounded w-1/2 mb-2"></div>
+            <div className="h-5 bg-stone-300 rounded w-3/4 mb-2"></div>
+            <div className="h-3 bg-stone-200 rounded w-full"></div>
+            <div className="h-3 bg-stone-200 rounded w-5/6 mt-1"></div>
         </div>
     </div>
 );
-
 
 export const PersonalizedFeed = ({ t, language }: PersonalizedFeedProps) => {
     const { currentUser } = useAuth();
@@ -37,8 +38,8 @@ export const PersonalizedFeed = ({ t, language }: PersonalizedFeedProps) => {
     if (isLoading) {
         return (
             <Section id="personalized-feed" title={title} icon={<Icon name="star" className="w-8 h-8" />}>
-                <div className="flex overflow-x-auto space-x-6 carousel-container pb-4 -mx-4 px-4">
-                    {[...Array(5)].map((_, i) => <RecommendationCardSkeleton key={i} />)}
+                <div className="flex gap-4 overflow-hidden py-2 px-1">
+                    {[...Array(4)].map((_, i) => <RecommendationCardSkeleton key={i} />)}
                 </div>
             </Section>
         );
@@ -50,7 +51,7 @@ export const PersonalizedFeed = ({ t, language }: PersonalizedFeedProps) => {
 
     return (
         <Section id="personalized-feed" title={title} icon={<Icon name="star" className="w-8 h-8" />}>
-            <div className="flex overflow-x-auto space-x-6 carousel-container pb-4 -mx-4 px-4">
+            <CarouselSlider ariaLabel="Personalized recommendations" itemClassName="w-64 sm:w-72 shrink-0 snap-start">
                 {feed.map((item, index) => (
                     <RecommendationCard
                         key={`${item.type}-${item.item.id}-${index}`}
@@ -59,7 +60,7 @@ export const PersonalizedFeed = ({ t, language }: PersonalizedFeedProps) => {
                         onViewImage={() => openModal('imageDetail', { imageUrl: item.item.imageUrl, altText: item.item.name })}
                     />
                 ))}
-            </div>
+            </CarouselSlider>
         </Section>
     );
 };

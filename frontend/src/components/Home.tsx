@@ -8,7 +8,7 @@ import { SLOKA_DATA } from '../constants';
 import { useHomePageData } from '../hooks/useHomePageData';
 import { Icon } from './Icon';
 
-// Components
+// Core Layout & Devotional Components
 import { Section } from './Section';
 import { SlokaOfTheDay } from './SlokaOfTheDay';
 import { TempleCard } from './TempleCard';
@@ -16,7 +16,6 @@ import { PoojaCard } from './PoojaCard';
 import { YatraCard } from './YatraCard';
 import { EventCard } from './EventCard';
 import { VRDarshan } from './VRDarshan';
-import { AIGuru } from './AIGuru';
 import { FestivalCalendar } from './FestivalCalendar';
 import { TestimonialCard } from './TestimonialCard';
 import { Footer } from './Footer';
@@ -25,9 +24,9 @@ import { LiveDarshanCard } from './LiveDarshanCard';
 import { DonationCard } from './DonationCard';
 import { FeaturedYatra } from './FeaturedYatra';
 import { PersonalizedFeed } from './PersonalizedFeed';
-import { PillarGrid } from './PillarGrid';
 import { CustomYatraCard } from './CustomYatraCard';
 import { PanditCard } from './PanditCard';
+import { CarouselSlider } from './CarouselSlider';
 import { getDailySloka } from '../services/aiService';
 
 // Authentic Temple Experience Components matching reference design
@@ -54,7 +53,16 @@ export interface HomeProps {
     onMenuClick?: () => void;
 }
 
-export const Home = ({ t, language, setLanguage, onDarshanClick, yatraPlan, isInYatraPlan, onToggleYatraPlan, onMenuClick }: HomeProps) => {
+export const Home = ({ 
+    t, 
+    language, 
+    setLanguage, 
+    onDarshanClick, 
+    yatraPlan, 
+    isInYatraPlan, 
+    onToggleYatraPlan, 
+    onMenuClick 
+}: HomeProps) => {
     const { openModal } = useModal();
     const { currentUser } = useAuth();
     const { addToast } = useToast();
@@ -101,8 +109,8 @@ export const Home = ({ t, language, setLanguage, onDarshanClick, yatraPlan, isIn
     };
 
     return (
-        <>
-            {/* Authentic Temple Hero matching reference image */}
+        <div className="w-full overflow-x-hidden">
+            {/* 1. Authentic Temple Hero Vista */}
             <TempleHero
                 t={t}
                 currentLang={language}
@@ -117,209 +125,95 @@ export const Home = ({ t, language, setLanguage, onDarshanClick, yatraPlan, isIn
                 onMenuClick={onMenuClick}
             />
 
-            {/* WHAT WE OFFER: 5 Circular Medallions matching reference image */}
-            <div id="what-we-offer">
-                <WhatWeOffer
-                    onNavigate={navigateTo}
-                    onOpenGuru={() => openModal('aiGuruChat')}
-                />
-            </div>
+            <div className="bg-[#FAF5ED] relative text-[#3B0F0F]">
+                {/* 2. Daily Sloka & Daily Dharma Quest (Immediate Sacred Touchpoint) */}
+                <div className="container mx-auto px-4 sm:px-6 pt-8 pb-4">
+                    {dailySloka && (
+                        <div className="mb-8">
+                            <SlokaOfTheDay sloka={dailySloka} t={t} />
+                        </div>
+                    )}
 
-            {/* THREE PRIMARY PILLARS: Paroksha Seva, Dharma Mart, Knowledge */}
-            <TriPillarShowcase onNavigate={navigateTo} />
+                    {/* Daily Dharma Quest (when logged in) */}
+                    {currentUser && (
+                        <div className="mb-10 animate-fade-in-up">
+                            <div className="bg-white/95 border border-[#E8DFC9] rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-5 overflow-hidden relative group shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:border-[#D4AF37]/50 transition-all">
+                                <div className="absolute -right-10 -top-10 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl group-hover:bg-amber-500/10 transition-colors duration-700 pointer-events-none" />
 
-            {/* HOW IT WORKS: 4-Step Journey matching reference image */}
-            <div id="how-it-works">
-                <HowItWorks
-                    onNavigate={navigateTo}
-                    onOpenAuth={() => openModal('login')}
-                />
-            </div>
-
-            {/* Sacred Shloka Banner: "धर्मो रक्षति रक्षितः" matching reference image */}
-            <SacredShlokaBanner onNavigate={navigateTo} />
-
-            <div className="bg-[#FAF5ED] relative pt-8 text-[#3B0F0F]">
-                {/* Daily Sloka Section */}
-                {dailySloka && (
-                    <div className="container mx-auto px-4 relative z-30 mb-10">
-                        <SlokaOfTheDay sloka={dailySloka} t={t} />
-                    </div>
-                )}
-
-                {/* Daily Dharma Quest - Stickiness & Gamification */}
-                {currentUser && (
-                    <div className="container mx-auto px-4 mb-12 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-                        <div className="bg-white/95 border border-[#E8DFC9] rounded-[2rem] p-6 lg:p-8 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative group shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:border-[#D4AF37]/50 transition-all">
-                            <div className="absolute -right-10 -top-10 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl group-hover:bg-amber-500/10 transition-colors duration-700"></div>
-
-                            <div className="flex items-center gap-6 z-10">
-                                <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 flex items-center justify-center bg-amber-50 rounded-2xl border border-amber-200/60 shadow-sm">
-                                    {/* Glowing spinning lotus for gamification */}
-                                    <div className="absolute inset-0 rounded-2xl border-2 border-dashed border-amber-400/40 animate-slow-spin"></div>
-                                    <Icon name="lotus" className="w-8 h-8 sm:w-10 sm:h-10 text-amber-700 drop-shadow-[0_0_8px_rgba(245,158,11,0.4)] animate-deity-breathe" />
-                                </div>
-                                <div>
-                                    <div className="flex items-center gap-2 mb-1">
-                                        <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#3B0F0F]">Daily Dharma Quest</h3>
-                                        <span className="px-2.5 py-0.5 bg-emerald-50 text-emerald-800 text-[10px] uppercase tracking-widest font-bold rounded-full border border-emerald-300">Day {currentUser.currentStreak || 1}</span>
+                                <div className="flex items-center gap-4 sm:gap-6 z-10 w-full md:w-auto">
+                                    <div className="relative w-14 h-14 sm:w-18 sm:h-18 flex-shrink-0 flex items-center justify-center bg-amber-50 rounded-2xl border border-amber-200/60 shadow-xs">
+                                        <div className="absolute inset-0 rounded-2xl border-2 border-dashed border-amber-400/40 animate-slow-spin pointer-events-none" />
+                                        <Icon name="lotus" className="w-7 h-7 sm:w-9 sm:h-9 text-amber-700 drop-shadow-[0_0_8px_rgba(245,158,11,0.4)]" />
                                     </div>
-                                    <p className="text-[#6D4C41] text-sm">Light your virtual diya or chant 108 times to maintain your spiritual streak.</p>
+                                    <div>
+                                        <div className="flex items-center gap-2 mb-1">
+                                            <h3 className="text-lg sm:text-xl font-serif font-bold text-[#3B0F0F]">Daily Dharma Quest</h3>
+                                            <span className="px-2.5 py-0.5 bg-emerald-50 text-emerald-800 text-[10px] uppercase tracking-widest font-bold rounded-full border border-emerald-300">Day {currentUser.currentStreak || 1}</span>
+                                        </div>
+                                        <p className="text-[#6D4C41] text-xs sm:text-sm">Maintain your daily spiritual streak with sacred japa and deepam.</p>
+                                    </div>
+                                </div>
+
+                                <div className="flex w-full md:w-auto gap-3 z-10">
+                                    <button
+                                        type="button"
+                                        onClick={() => navigateTo('/chakraSanctuary')}
+                                        className="flex-1 md:flex-none px-5 py-2.5 bg-amber-50/80 text-[#8C6D35] border border-amber-300/50 hover:bg-amber-100 font-serif font-bold text-xs sm:text-sm rounded-full shadow-xs hover:shadow transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                                    >
+                                        <Icon name="flame" className="w-4 h-4 text-amber-600" />
+                                        <span>Light Diya</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => navigateTo('/chantingZone')}
+                                        className="flex-1 md:flex-none px-5 py-2.5 bg-[#6B1717] hover:bg-[#801C1C] text-white font-serif font-bold text-xs sm:text-sm rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                                    >
+                                        <span>Start Japa</span>
+                                        <Icon name="chevron-right" className="w-3.5 h-3.5 text-amber-300" />
+                                    </button>
                                 </div>
                             </div>
-
-                            <div className="flex w-full md:w-auto gap-3 z-10">
-                                <button
-                                    onClick={() => navigateTo('/chakraSanctuary')}
-                                    className="flex-1 md:flex-none px-6 py-3 bg-amber-50/80 text-[#8C6D35] border border-amber-300/50 hover:bg-amber-100/80 font-serif font-bold rounded-full shadow-sm hover:shadow transition-all active:scale-95 flex items-center justify-center gap-2 group/btn cursor-pointer"
-                                >
-                                    <Icon name="flame" className="w-5 h-5 text-amber-600 group-hover/btn:animate-pulse" />
-                                    <span>Light Diya</span>
-                                </button>
-                                <button
-                                    onClick={() => navigateTo('/chantingZone')}
-                                    className="flex-1 md:flex-none px-6 py-3 bg-[#6B1717] hover:bg-[#801C1C] text-white font-serif font-bold rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
-                                >
-                                    <span>Start Japa</span>
-                                    <Icon name="chevron-right" className="w-4 h-4 text-amber-300" />
-                                </button>
-                            </div>
                         </div>
-                    </div>
-                )}
-
-                {/* Featured Temple Spotlight */}
-                {data.temples.length > 0 && (() => {
-                    const featured = data.temples[0];
-                    return (
-                <div className="container mx-auto px-4 py-8">
-                    <div className="bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 rounded-[2.5rem] p-8 md:p-12 overflow-hidden relative group shadow-[0_8px_30px_rgba(140,109,53,0.08)] transition-all duration-500">
-                        <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                            <Icon name="temple" className="w-64 h-64 text-[#8C6D35]" />
-                        </div>
-                        <div className="relative z-10 flex flex-col md:flex-row items-center gap-12">
-                            <div className="flex-shrink-0 relative">
-                                <div className="absolute inset-0 bg-amber-400/20 blur-3xl rounded-full"></div>
-                                <img
-                                    src={featured.imageUrl}
-                                    alt={featured.name}
-                                    className="w-48 h-48 object-cover rounded-2xl relative z-10 shadow-xl border border-amber-200/60"
-                                />
-                                <div className="absolute -bottom-2 -right-2 bg-emerald-600 w-6 h-6 rounded-full border-4 border-white animate-pulse shadow-md" title="Active"></div>
-                            </div>
-                            <div className="flex-grow text-center md:text-left">
-                                <div className="flex items-center justify-center md:justify-start gap-3 mb-4">
-                                    <span className="px-3 py-1 bg-amber-50 text-[#8C6D35] text-[10px] font-bold font-serif tracking-widest uppercase rounded-full border border-amber-300/50 shadow-xs">Featured Spotlight</span>
-                                    <span className="text-[#8D6E63] text-xs font-serif font-medium">{featured.location}</span>
-                                </div>
-                                <h2 className="text-3xl md:text-5xl font-cormorant font-bold text-[#3B0F0F] mb-4">{featured.name}</h2>
-                                <p className="text-[#6D4C41] text-sm md:text-base mb-8 max-w-lg line-clamp-2 leading-relaxed font-light">{featured.history}</p>
-                                <button onClick={() => navigateTo(`/templeDetail/${featured.id}`)} className="bg-[#6B1717] hover:bg-[#801C1C] text-white px-8 py-3.5 rounded-full font-serif font-bold shadow-md hover:shadow-xl transition-all w-full md:w-auto cursor-pointer">
-                                    View Temple & Book Darshan
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                    )}
                 </div>
-                    );
-                })()}
 
-                {/* 9 Pillars Bento Grid */}
-                <section id="pillars" className="container mx-auto px-4 py-20">
-                    <div className="text-center mb-16 max-w-3xl mx-auto">
-                        {currentUser?.role === 'admin' ? (
-                            <>
-                                <div className="flex items-center justify-center gap-3 mb-3">
-                                    <div className="w-12 h-px bg-[#B8860B]/50"></div>
-                                    <span className="text-xs font-semibold tracking-[0.25em] text-[#8C6D35] uppercase font-serif">COMMAND CENTER</span>
-                                    <div className="w-12 h-px bg-[#B8860B]/50"></div>
-                                </div>
-                                <h2 className="text-3xl md:text-5xl font-cormorant font-bold text-[#3B0F0F] mb-4">Partner Command Center</h2>
-                                <p className="text-[#6D4C41] text-base font-light">Manage operations, track donations, and monitor the spiritual ecosystem.</p>
-                            </>
-                        ) : (
-                            <>
-                                <div className="flex items-center justify-center gap-3 mb-3">
-                                    <div className="w-12 h-px bg-[#B8860B]/50"></div>
-                                    <span className="text-xs font-semibold tracking-[0.25em] text-[#8C6D35] uppercase font-serif">OUR SACRED MISSION</span>
-                                    <div className="w-12 h-px bg-[#B8860B]/50"></div>
-                                </div>
-                                <h2 className="text-3xl md:text-5xl font-cormorant font-bold text-[#3B0F0F] mb-4">The 9-Pillar Sacred Ecosystem</h2>
-                                <p className="text-[#6D4C41] text-base md:text-lg font-light leading-relaxed">
-                                    Centering on our 3 core pillars — ancient temple poojas, direct farmer connect, and sacred youth wisdom — while serving the entire devotional lifecycle.
-                                </p>
-                            </>
-                        )}
-                    </div>
-                    <PillarGrid t={t} />
-                </section>
+                {/* 3. WHAT WE OFFER: 5 Circular Medallions */}
+                <div id="what-we-offer">
+                    <WhatWeOffer
+                        onNavigate={navigateTo}
+                        onOpenGuru={() => openModal('aiGuruChat')}
+                    />
+                </div>
 
-                {/* Featured Hooks Section */}
-                <section className="py-20 px-6 bg-[#FAF5ED] border-y border-[#E8DFC9]">
-                    <div className="max-w-7xl mx-auto">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                            <motion.div
-                                whileHover={{ scale: 1.02, y: -4 }}
-                                className="p-8 rounded-3xl bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 text-center shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:shadow-xl transition-all duration-300 relative group overflow-hidden"
-                            >
-                                <div className="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/25 flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:scale-110 transition-transform">
-                                    <Icon name="microphone" className="w-8 h-8 text-amber-700" />
-                                </div>
-                                <h3 className="text-2xl font-cormorant font-bold text-[#3B0F0F] mb-3">Bal-Vihar</h3>
-                                <p className="text-[#6D4C41] mb-6 text-sm leading-relaxed">&ldquo;Duolingo for Shlokas.&rdquo; AI-powered pronunciation coach for the next generation.</p>
-                                <button onClick={() => navigateTo('/chantingZone')} className="text-[#6B1717] hover:text-[#801C1C] font-serif font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-1.5 mx-auto cursor-pointer">
-                                    <span>Try Kids Mode</span>
-                                    <span>&rarr;</span>
-                                </button>
-                            </motion.div>
+                {/* 4. THE THREE PRIMARY PILLARS: Paroksha Seva, Dharma Mart, Knowledge */}
+                <TriPillarShowcase onNavigate={navigateTo} />
 
-                            <motion.div
-                                whileHover={{ scale: 1.02, y: -4 }}
-                                className="p-8 rounded-3xl bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 text-center shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:shadow-xl transition-all duration-300 relative group overflow-hidden"
-                            >
-                                <div className="w-16 h-16 rounded-full bg-blue-500/10 border border-blue-500/25 flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:scale-110 transition-transform">
-                                    <Icon name="users-group" className="w-8 h-8 text-blue-700" />
-                                </div>
-                                <h3 className="text-2xl font-cormorant font-bold text-[#3B0F0F] mb-3">Dharma Connect</h3>
-                                <p className="text-[#6D4C41] mb-6 text-sm leading-relaxed">&ldquo;Uber for Priests.&rdquo; Book verified Vedic pandits for any ritual at your doorstep.</p>
-                                <button onClick={() => navigateTo('/poojas')} className="text-[#6B1717] hover:text-[#801C1C] font-serif font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-1.5 mx-auto cursor-pointer">
-                                    <span>Book a Pandit</span>
-                                    <span>&rarr;</span>
-                                </button>
-                            </motion.div>
-
-                            <motion.div
-                                whileHover={{ scale: 1.02, y: -4 }}
-                                className="p-8 rounded-3xl bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 text-center shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:shadow-xl transition-all duration-300 relative group overflow-hidden"
-                            >
-                                <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:scale-110 transition-transform">
-                                    <Icon name="shield-check" className="w-8 h-8 text-emerald-700" />
-                                </div>
-                                <h3 className="text-2xl font-cormorant font-bold text-[#3B0F0F] mb-3">Satvik-Trace</h3>
-                                <p className="text-[#6D4C41] mb-6 text-sm leading-relaxed">&ldquo;The Purity Engine.&rdquo; QR-based verification for Prasad and Puja essentials.</p>
-                                <button onClick={() => openModal('satvikTrace')} className="text-[#6B1717] hover:text-[#801C1C] font-serif font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-1.5 mx-auto cursor-pointer">
-                                    <span>Scan for Purity</span>
-                                    <span>&rarr;</span>
-                                </button>
-                            </motion.div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Personalized Feed */}
+                {/* 5. Personalized Recommendations Feed (if available) */}
                 <PersonalizedFeed t={t} language={language} />
 
-                {/* New Yatra Planner Card */}
-                <div className="container mx-auto px-4 py-8">
-                    <CustomYatraCard onPlanYatra={() => navigateTo('/yatraPlanner')} />
-                </div>
-
-                {/* Featured Temples */}
-                <Section id="featured-temples" title={t.featuredTemples} icon={<Icon name="temple" className="w-8 h-8" />} onViewAll={() => navigateTo('/temples')} viewAllText={t.exploreAll}>
-                    <div className="flex overflow-x-auto space-x-6 pb-4 -mx-4 px-4">
-                        {isLoading.temples ? [...Array(5)].map((_, i) => <div key={i} className="w-80 flex-shrink-0"><TempleCardSkeleton /></div>) : data.temples.slice(0, 5).map(temple => (
-                            <div key={temple.id} className="w-80 flex-shrink-0">
-                                <CardAnimator>
+                {/* 6. Featured Sacred Temples (Powered by smooth CarouselSlider) */}
+                <Section 
+                    id="featured-temples" 
+                    title={t.featuredTemples} 
+                    icon={<Icon name="temple" className="w-8 h-8" />} 
+                    onViewAll={() => navigateTo('/temples')} 
+                    viewAllText={t.exploreAll}
+                >
+                    {isLoading.temples ? (
+                        <div className="flex gap-4 overflow-hidden py-2 px-1">
+                            {[...Array(4)].map((_, i) => (
+                                <div key={i} className="w-[82vw] max-w-[320px] sm:w-[320px] lg:w-[350px] shrink-0">
+                                    <TempleCardSkeleton />
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <CarouselSlider 
+                            ariaLabel="Featured Temples Carousel" 
+                            itemClassName="w-[82vw] max-w-[320px] sm:w-[320px] lg:w-[350px] shrink-0 snap-start"
+                        >
+                            {data.temples.slice(0, 8).map(temple => (
+                                <CardAnimator key={temple.id}>
                                     <TempleCard
                                         temple={temple}
                                         t={t}
@@ -332,18 +226,157 @@ export const Home = ({ t, language, setLanguage, onDarshanClick, yatraPlan, isIn
                                         onToggleYatraPlan={onToggleYatraPlan}
                                     />
                                 </CardAnimator>
-                            </div>
-                        ))}
-                    </div>
+                            ))}
+                        </CarouselSlider>
+                    )}
                 </Section>
 
-                {/* Chanting Zone for Kids */}
-                <div className="container mx-auto px-4 my-8">
-                    <div className="relative rounded-3xl p-8 md:p-10 overflow-hidden flex flex-col justify-center bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 shadow-[0_8px_30px_rgba(140,109,53,0.08)] transition-all duration-500">
+                {/* 7. Explore Sacred Poojas & Rituals (Smooth CarouselSlider) */}
+                <Section 
+                    id="explore-poojas" 
+                    title={t.explorePoojas} 
+                    icon={<Icon name="bell" className="w-8 h-8" />} 
+                    onViewAll={() => navigateTo('/poojas')} 
+                    viewAllText={t.exploreAll}
+                >
+                    {isLoading.poojas ? (
+                        <div className="flex gap-4 overflow-hidden py-2 px-1">
+                            {[...Array(4)].map((_, i) => (
+                                <div key={i} className="w-[78vw] max-w-[300px] sm:w-[280px] lg:w-[300px] shrink-0">
+                                    <PoojaCardSkeleton />
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <CarouselSlider 
+                            ariaLabel="Sacred Poojas Carousel" 
+                            itemClassName="w-[78vw] max-w-[300px] sm:w-[280px] lg:w-[300px] shrink-0 snap-start"
+                        >
+                            {data.poojas.slice(0, 8).map(pooja => (
+                                <CardAnimator key={pooja.id}>
+                                    <PoojaCard
+                                        pooja={pooja}
+                                        t={t}
+                                        onBook={handlePoojaBooking}
+                                        onViewImage={() => openModal('imageDetail', { imageUrl: pooja.imageUrl, altText: pooja.name })}
+                                        onAskGuru={handleAskGuruAboutPooja}
+                                    />
+                                </CardAnimator>
+                            ))}
+                        </CarouselSlider>
+                    )}
+                </Section>
+
+                {/* 8. Unified Sacred Yatras & Pilgrimages Hub */}
+                <div id="yatras-hub" className="py-12 border-t border-[#E8DFC9]/70 bg-gradient-to-b from-[#FAF5ED] to-[#F5ECE0]/50">
+                    <div className="container mx-auto px-4 sm:px-6">
+                        {/* Section Subheading */}
+                        <div className="text-center max-w-3xl mx-auto mb-10">
+                            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 text-[#8C6D35] text-[10px] font-bold font-serif tracking-[0.2em] uppercase border border-amber-300/40 mb-3 shadow-xs">
+                                <span>🏔️ TEERTHA YATRA PORTAL</span>
+                            </div>
+                            <h2 className="text-3xl sm:text-5xl font-cormorant font-bold text-[#3B0F0F] mb-3">Sacred Pilgrimages & Yatras</h2>
+                            <p className="text-[#6D4C41] text-sm sm:text-base font-light">Explore guided spiritual expeditions, holy kshetras, and tailor your personal yatra itinerary.</p>
+                        </div>
+
+                        {/* Pilgrimage of the Month Spotlight */}
+                        <div className="mb-12">
+                            <FeaturedYatra t={t} onExplore={() => navigateTo('/yatras')} />
+                        </div>
+
+                        {/* Popular Yatra Packages Slider */}
+                        <div className="mb-10">
+                            <div className="flex items-center justify-between mb-6">
+                                <div>
+                                    <h3 className="text-2xl sm:text-3xl font-cormorant font-bold text-[#3B0F0F]">Curated Yatra Packages</h3>
+                                    <p className="text-[#795548] text-xs sm:text-sm">Complete travel, accommodation, puja sankalpa, and darshan pass packages.</p>
+                                </div>
+                                <button
+                                    onClick={() => navigateTo('/yatras')}
+                                    className="hidden sm:flex items-center gap-1.5 text-xs font-serif font-bold text-[#6B1717] hover:text-[#801C1C] uppercase tracking-wider cursor-pointer"
+                                >
+                                    <span>{t.viewAll}</span>
+                                    <span>&rarr;</span>
+                                </button>
+                            </div>
+
+                            {isLoading.yatras ? (
+                                <div className="flex gap-4 overflow-hidden py-2 px-1">
+                                    {[...Array(4)].map((_, i) => (
+                                        <div key={i} className="w-[82vw] max-w-[320px] sm:w-[320px] lg:w-[340px] shrink-0">
+                                            <YatraCardSkeleton />
+                                        </div>
+                                    ))}
+                                </div>
+                            ) : (
+                                <CarouselSlider 
+                                    ariaLabel="Yatra Packages Slider" 
+                                    itemClassName="w-[82vw] max-w-[320px] sm:w-[320px] lg:w-[340px] shrink-0 snap-start"
+                                >
+                                    {data.yatras.slice(0, 8).map(yatra => (
+                                        <CardAnimator key={yatra.id}>
+                                            <YatraCard
+                                                yatra={yatra}
+                                                t={t}
+                                                onViewItinerary={() => openModal('yatraDetail', { yatra })}
+                                                onViewImage={() => openModal('imageDetail', { imageUrl: yatra.imageUrl, altText: yatra.name })}
+                                            />
+                                        </CardAnimator>
+                                    ))}
+                                </CarouselSlider>
+                            )}
+                        </div>
+
+                        {/* Custom Yatra Planner Card */}
+                        <div>
+                            <CustomYatraCard onPlanYatra={() => navigateTo('/yatraPlanner')} />
+                        </div>
+                    </div>
+                </div>
+
+                {/* 9. Featured Vedic Pandits & Purohits */}
+                <Section 
+                    id="featured-pandits" 
+                    title="Featured Vedic Pandits" 
+                    icon={<Icon name="users" className="w-8 h-8" />}
+                    onViewAll={() => navigateTo('/poojas')}
+                    viewAllText="View All Pandits"
+                >
+                    {isLoading.pandits ? (
+                        <div className="flex gap-4 overflow-hidden py-2 px-1">
+                            {[...Array(4)].map((_, i) => (
+                                <div key={i} className="h-64 w-[78vw] max-w-[290px] sm:w-[270px] lg:w-[290px] bg-stone-200 animate-pulse rounded-2xl shrink-0" />
+                            ))}
+                        </div>
+                    ) : (
+                        <CarouselSlider 
+                            ariaLabel="Featured Vedic Pandits" 
+                            itemClassName="w-[78vw] max-w-[290px] sm:w-[270px] lg:w-[290px] shrink-0 snap-start"
+                        >
+                            {data.pandits.slice(0, 8).map(pandit => (
+                                <CardAnimator key={pandit.id}>
+                                    <PanditCard
+                                        pandit={pandit}
+                                        t={t}
+                                        onBook={(p) => handleLoginOrAction(() => openModal('panditBooking', { pandit: p, event: null }))}
+                                    />
+                                </CardAnimator>
+                            ))}
+                        </CarouselSlider>
+                    )}
+                </Section>
+
+                {/* 10. Bal-Vihar: Chanting Zone for Kids & Youth */}
+                <div className="container mx-auto px-4 sm:px-6 my-10">
+                    <div className="relative rounded-3xl p-6 sm:p-10 overflow-hidden flex flex-col justify-center bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 shadow-[0_8px_30px_rgba(140,109,53,0.08)] transition-all duration-500">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
                         <div className="relative z-10 md:flex md:items-center md:gap-8 text-center md:text-left">
-                            <div className="relative mx-auto md:mx-0 mb-4 md:mb-0 w-36 h-36 flex-shrink-0 flex items-center justify-center bg-amber-50 rounded-2xl border border-amber-200/80 shadow-xs">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Ganesha_with_Modak.svg/512px-Ganesha_with_Modak.svg.png" alt="Smiling Ganesha" className="w-28 h-28 object-contain drop-shadow-[0_4px_12px_rgba(180,83,9,0.2)]" />
+                            <div className="relative mx-auto md:mx-0 mb-4 md:mb-0 w-32 h-32 sm:w-36 sm:h-36 flex-shrink-0 flex items-center justify-center bg-amber-50 rounded-2xl border border-amber-200/80 shadow-xs">
+                                <img 
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Ganesha_with_Modak.svg/512px-Ganesha_with_Modak.svg.png" 
+                                    alt="Smiling Ganesha" 
+                                    className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_4px_12px_rgba(180,83,9,0.2)]" 
+                                />
                             </div>
                             <div>
                                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-[#8C6D35] text-[10px] font-bold tracking-widest uppercase mb-3 border border-amber-300/50 shadow-xs">
@@ -351,10 +384,10 @@ export const Home = ({ t, language, setLanguage, onDarshanClick, yatraPlan, isIn
                                     <span>Bal-Vihar Interactive Portal</span>
                                 </div>
                                 <h3 className="text-2xl sm:text-3xl font-cormorant font-bold mb-2 text-[#3B0F0F]">{t.chantingZoneForKids}</h3>
-                                <p className="mb-6 text-[#6D4C41] text-sm leading-relaxed max-w-xl font-light">{t.chantingZoneSubtitle}</p>
+                                <p className="mb-6 text-[#6D4C41] text-xs sm:text-sm leading-relaxed max-w-xl font-light">{t.chantingZoneSubtitle}</p>
                                 <button
                                     onClick={() => navigateTo('/chantingZone')}
-                                    className="bg-[#6B1717] hover:bg-[#801C1C] text-white py-3.5 px-8 text-xs font-serif font-bold uppercase tracking-widest rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
+                                    className="bg-[#6B1717] hover:bg-[#801C1C] text-white py-3 px-7 text-xs font-serif font-bold uppercase tracking-widest rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
                                 >
                                     {t.chantNow}
                                 </button>
@@ -363,104 +396,59 @@ export const Home = ({ t, language, setLanguage, onDarshanClick, yatraPlan, isIn
                     </div>
                 </div>
 
+                {/* 11. Immersive Sacred Experiences & Major Events */}
+                <div className="container mx-auto px-4 sm:px-6 py-10">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12">
+                        <LiveDarshanCard 
+                            title={t.liveDarshanTitle} 
+                            description="From Ganga Aarti in Varanasi to your screen." 
+                            buttonText={t.liveDarshanButton} 
+                            onClick={() => openModal('liveDarshan')} 
+                        />
+                        <VRDarshan 
+                            t={t} 
+                            onClick={() => openModal('vrDarshan')} 
+                        />
+                    </div>
 
-                {/* Pilgrimage of the Month */}
-                <div className="container mx-auto px-4">
-                    <FeaturedYatra t={t} onExplore={() => navigateTo('/yatras')} />
+                    {/* Major Events */}
+                    <Section 
+                        id="major-events" 
+                        title={t.majorEvents} 
+                        icon={<Icon name="users-group" className="w-8 h-8" />} 
+                        onViewAll={() => navigateTo('/events')} 
+                        viewAllText={t.viewAll}
+                    >
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                            {isLoading.events ? [...Array(2)].map((_, i) => <EventCardSkeleton key={i} />) : data.events.slice(0, 2).map(event => (
+                                <CardAnimator key={event.id}>
+                                    <EventCard
+                                        event={event}
+                                        t={t}
+                                        onSelectEvent={() => navigateTo(`/eventDetail/${event.id}`)}
+                                        onViewImage={() => openModal('imageDetail', { imageUrl: event.imageUrl, altText: event.name })}
+                                    />
+                                </CardAnimator>
+                            ))}
+                        </div>
+                    </Section>
                 </div>
 
-                {/* Major Events */}
-                <Section id="major-events" title={t.majorEvents} icon={<Icon name="users-group" className="w-8 h-8" />} onViewAll={() => navigateTo('/events')} viewAllText={t.viewAll}>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                        {isLoading.events ? [...Array(2)].map((_, i) => <EventCardSkeleton key={i} />) : data.events.slice(0, 2).map(event => (
-                            <CardAnimator key={event.id}>
-                                <EventCard
-                                    event={event}
-                                    t={t}
-                                    onSelectEvent={() => navigateTo(`/eventDetail/${event.id}`)}
-                                    onViewImage={() => openModal('imageDetail', { imageUrl: event.imageUrl, altText: event.name })}
-                                />
-                            </CardAnimator>
-                        ))}
-                    </div>
-                </Section>
-
-                {/* Explore Poojas */}
-                <Section id="explore-poojas" title={t.explorePoojas} icon={<Icon name="bell" className="w-8 h-8" />} onViewAll={() => navigateTo('/poojas')} viewAllText={t.exploreAll}>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {isLoading.poojas ? [...Array(4)].map((_, i) => <PoojaCardSkeleton key={i} />) : data.poojas.slice(0, 4).map(pooja => (
-                            <CardAnimator key={pooja.id}>
-                                <PoojaCard
-                                    pooja={pooja}
-                                    t={t}
-                                    onBook={handlePoojaBooking}
-                                    onViewImage={() => openModal('imageDetail', { imageUrl: pooja.imageUrl, altText: pooja.name })}
-                                    onAskGuru={handleAskGuruAboutPooja}
-                                />
-                            </CardAnimator>
-                        ))}
-                    </div>
-                </Section>
-
-                {/* Featured Vedic Pandits */}
-                <Section id="featured-pandits" title="Featured Vedic Pandits" icon={<Icon name="users" className="w-8 h-8" />}>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {isLoading.pandits ? [...Array(4)].map((_, i) => <div key={i} className="h-64 bg-stone-200 animate-pulse rounded-lg"></div>) : data.pandits.slice(0, 4).map(pandit => (
-                            <CardAnimator key={pandit.id}>
-                                <PanditCard
-                                    pandit={pandit}
-                                    t={t}
-                                    onBook={(pandit) => handleLoginOrAction(() => openModal('panditBooking', { pandit, event: null }))}
-                                />
-                            </CardAnimator>
-                        ))}
-                    </div>
-                </Section>
-
-                {/* Yatra Packages */}
-                <Section id="yatra-packages" title={t.yatraPackages} icon={<Icon name="compass" className="w-8 h-8" />} onViewAll={() => navigateTo('/yatras')} viewAllText={t.viewAll}>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {isLoading.yatras ? [...Array(4)].map((_, i) => <YatraCardSkeleton key={i} />) : data.yatras.slice(0, 4).map(yatra => (
-                            <CardAnimator key={yatra.id}>
-                                <YatraCard
-                                    yatra={yatra}
-                                    t={t}
-                                    onViewItinerary={() => openModal('yatraDetail', { yatra })}
-                                    onViewImage={() => openModal('imageDetail', { imageUrl: yatra.imageUrl, altText: yatra.name })}
-                                />
-                            </CardAnimator>
-                        ))}
-                    </div>
-                </Section>
-
-                {/* Immersive Experiences Section */}
-                <div className="container mx-auto px-4 py-16">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <LiveDarshanCard title={t.liveDarshanTitle} description="From Ganga Aarti in Varanasi to your screen." buttonText={t.liveDarshanButton} onClick={() => openModal('liveDarshan')} />
-                        <VRDarshan t={t} onClick={() => openModal('vrDarshan')} />
-                    </div>
-                </div>
-
-                {/* AI Guru */}
-                <Section id="ai-guru" title={t.aiGuruTitle} icon={<Icon name="cosmic-logo" className="w-8 h-8 text-primary" />}>
-                    <AIGuru t={t} />
-                </Section>
-
-                {/* Forgotten Temple (Jeernodharana) */}
-                <section className="relative bg-gradient-to-br from-[#3E1216] via-[#320B0F] to-[#25080A] text-[#FFF8E7] py-20 overflow-hidden border-y border-[#D4AF37]/30">
+                {/* 12. Forgotten Temple (Jeernodharana Sacred Revival) */}
+                <section className="relative bg-gradient-to-br from-[#3E1216] via-[#320B0F] to-[#25080A] text-[#FFF8E7] py-16 sm:py-20 overflow-hidden border-y border-[#D4AF37]/30">
                     <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
-                    <div className="container mx-auto px-4 relative z-10">
-                        <div className="grid md:grid-cols-2 gap-12 items-center">
+                    <div className="container mx-auto px-4 sm:px-6 relative z-10">
+                        <div className="grid md:grid-cols-2 gap-10 sm:gap-12 items-center">
                             <div className="text-center md:text-left">
                                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-200 text-[10px] font-bold tracking-widest uppercase mb-3 border border-amber-300/30">
                                     <Icon name="heart-hand" className="w-3 h-3 text-amber-300" />
                                     <span>Jeernodharana • Sacred Revival</span>
                                 </div>
-                                <h2 className="text-3xl md:text-5xl font-bold font-cormorant mb-4 text-amber-100">{t.forgottenTempleTitle}</h2>
-                                <p className="text-base text-[#E8DFC9] mb-8 max-w-lg font-light leading-relaxed">{t.forgottenTempleDesc}</p>
+                                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-cormorant mb-4 text-amber-100">{t.forgottenTempleTitle}</h2>
+                                <p className="text-sm sm:text-base text-[#E8DFC9] mb-8 max-w-lg font-light leading-relaxed">{t.forgottenTempleDesc}</p>
                                 <button
                                     onClick={() => handleLoginOrAction(() => openModal('uploadTemple'))}
-                                    className="bg-[#FAF5ED] text-[#6B1717] hover:bg-white font-serif font-bold py-3.5 px-8 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-95 flex items-center gap-2 mx-auto md:mx-0 text-xs uppercase tracking-widest cursor-pointer"
+                                    className="bg-[#FAF5ED] text-[#6B1717] hover:bg-white font-serif font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-95 flex items-center gap-2 mx-auto md:mx-0 text-xs uppercase tracking-widest cursor-pointer"
                                 >
                                     <Icon name="upload" className="w-4 h-4 text-[#8C6D35]" />
                                     <span>{t.uploadTemple}</span>
@@ -469,13 +457,19 @@ export const Home = ({ t, language, setLanguage, onDarshanClick, yatraPlan, isIn
                             <div className="relative flex items-center justify-center">
                                 <div className="flex gap-4 p-3 bg-black/30 rounded-3xl backdrop-blur-md border border-amber-400/30 shadow-2xl">
                                     {/* Ruined Temple */}
-                                    <div className="w-40 sm:w-44 h-40 sm:h-44 bg-cover bg-center rounded-2xl border border-stone-600 relative overflow-hidden shadow-md" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1587895259837-2637b51e133e?q=80&w=800')` }}>
-                                        <div className="absolute inset-0 bg-black/40"></div>
+                                    <div 
+                                        className="w-36 sm:w-44 h-36 sm:h-44 bg-cover bg-center rounded-2xl border border-stone-600 relative overflow-hidden shadow-md" 
+                                        style={{ backgroundImage: `url('https://images.unsplash.com/photo-1587895259837-2637b51e133e?q=80&w=800')` }}
+                                    >
+                                        <div className="absolute inset-0 bg-black/40" />
                                         <span className="absolute bottom-2 left-2 text-white font-serif font-bold text-xs bg-black/70 px-2.5 py-0.5 rounded-full border border-white/20">Before</span>
                                     </div>
                                     {/* Restored Temple */}
-                                    <div className="w-40 sm:w-44 h-40 sm:h-44 bg-cover bg-center rounded-2xl border-2 border-amber-400 relative overflow-hidden shadow-md" style={{ backgroundImage: `url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Somnath_Temple_At_Sunset_2.jpg/1280px-Somnath_Temple_At_Sunset_2.jpg')` }}>
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                                    <div 
+                                        className="w-36 sm:w-44 h-36 sm:h-44 bg-cover bg-center rounded-2xl border-2 border-amber-400 relative overflow-hidden shadow-md" 
+                                        style={{ backgroundImage: `url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Somnath_Temple_At_Sunset_2.jpg/1280px-Somnath_Temple_At_Sunset_2.jpg')` }}
+                                    >
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                                         <span className="absolute bottom-2 left-2 text-amber-200 font-serif font-bold text-xs bg-[#3E1212]/90 px-2.5 py-0.5 rounded-full border border-amber-400/50">Restored</span>
                                     </div>
                                 </div>
@@ -484,20 +478,33 @@ export const Home = ({ t, language, setLanguage, onDarshanClick, yatraPlan, isIn
                     </div>
                 </section>
 
-                {/* Seva Section */}
+                {/* 13. HOW IT WORKS: 4-Step Devotee Journey */}
+                <div id="how-it-works">
+                    <HowItWorks
+                        onNavigate={navigateTo}
+                        onOpenAuth={() => openModal('login')}
+                    />
+                </div>
+
+                {/* 14. Sacred Shloka Banner: "धर्मो रक्षति रक्षितः" */}
+                <SacredShlokaBanner onNavigate={navigateTo} />
+
+                {/* 15. Seva Section & Temple Renovation */}
                 <Section id="seva" title={t.sevaTitle} icon={<Icon name="heart-hand" className="w-8 h-8" />}>
                     <DonationCard t={t} onDonate={() => handleLoginOrAction(() => openModal('donation'))} />
                 </Section>
 
-                {/* Festivals */}
+                {/* 16. Sacred Festivals Calendar */}
                 <Section id="festivals" title={t.festivalsTitle} icon={<Icon name="calendar" className="w-8 h-8" />}>
                     <FestivalCalendar t={t} />
                 </Section>
 
-                {/* Testimonials */}
+                {/* 17. Words from Devotees (Testimonials) */}
                 <Section id="testimonials" title="Words from Devotees" icon={<Icon name="users-group" className="w-8 h-8" />}>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {isLoading.testimonials ? [...Array(3)].map((_, i) => <div key={i} className="h-64 bg-white rounded-xl shadow-lg animate-pulse"></div>) : data.testimonials.map(testimonial => (
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                        {isLoading.testimonials ? [...Array(3)].map((_, i) => (
+                            <div key={i} className="h-64 bg-white rounded-2xl shadow-sm animate-pulse border border-stone-200" />
+                        )) : data.testimonials.map(testimonial => (
                             <CardAnimator key={testimonial.id}>
                                 <TestimonialCard testimonial={testimonial} />
                             </CardAnimator>
@@ -506,7 +513,8 @@ export const Home = ({ t, language, setLanguage, onDarshanClick, yatraPlan, isIn
                 </Section>
             </div>
 
+            {/* 18. Sacred Footer */}
             <Footer t={t} />
-        </>
+        </div>
     );
 };

@@ -754,7 +754,7 @@ export const App = () => {
               setView('yatraPlanner');
             }
           })}
-          className="fixed bottom-6 right-6 z-20 w-16 h-16 bg-gradient-to-br from-primary to-secondary text-white rounded-full shadow-lg flex items-center justify-center transform hover:scale-110 transition-transform animate-fade-in-up glow-gold"
+          className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[#801C1C] to-[#4A0E0E] text-white rounded-full shadow-xl flex items-center justify-center transform hover:scale-110 active:scale-95 transition-all duration-300 animate-fade-in-up border border-amber-300/40 cursor-pointer"
           aria-label={`View Yatra Plan with ${yatraPlan.length} temples`}
         >
           <Icon name="compass" className="w-8 h-8" />

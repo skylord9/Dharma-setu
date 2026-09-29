@@ -67,8 +67,8 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                 <div className="absolute inset-0 bg-radial-gradient from-amber-500/10 via-transparent to-transparent pointer-events-none"></div>
             </div>
 
-            {/* Top Navigation Bar Matching Reference Image */}
-            <header className="relative z-30 w-full px-4 sm:px-8 py-5 flex items-center justify-between">
+            {/* Top Navigation Bar Matching Reference Image (Desktop & Tablet only to avoid duplicate header with mobile app header) */}
+            <header className="hidden md:flex relative z-30 w-full px-6 lg:px-8 py-5 items-center justify-between">
                 {/* Left Brand: Dharma Setu with Golden Lotus Ornament */}
                 <div className="flex items-center gap-3">
                     {onMenuClick && (
@@ -160,8 +160,8 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                 </div>
             </header>
 
-            {/* Interactive Left Foreground: Temple Pillar with Hanging Bell & Burning Diya */}
-            <div className="absolute left-3 sm:left-6 md:left-10 top-24 sm:top-28 z-20 flex flex-col items-center pointer-events-auto">
+            {/* Interactive Left Foreground Pillar: Only on Desktop to prevent small screen text collision */}
+            <div className="hidden md:flex absolute left-4 lg:left-10 top-24 lg:top-28 z-20 flex-col items-center pointer-events-auto">
                 {/* Hanging Brass Temple Bell */}
                 <div
                     onClick={handleRingBell}
@@ -171,15 +171,15 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                     }`}
                 >
                     {/* Brass Chain with Links */}
-                    <div className="w-1.5 h-14 sm:h-20 bg-gradient-to-b from-[#8C6D35] via-[#D4AF37] to-[#8C6D35] rounded-full shadow-sm relative">
+                    <div className="w-1.5 h-16 lg:h-20 bg-gradient-to-b from-[#8C6D35] via-[#D4AF37] to-[#8C6D35] rounded-full shadow-sm relative">
                         <div className="absolute inset-0 bg-repeat-y bg-[radial-gradient(circle_at_center,_#FFF8E7_1px,_transparent_2px)] bg-[size:4px_6px] opacity-70"></div>
                     </div>
 
                     {/* Brass Bell Body */}
                     <div className="relative -mt-1">
-                        <div className="w-11 h-13 sm:w-14 sm:h-16 bg-gradient-to-b from-[#F2C94C] via-[#D4AF37] to-[#8C6218] rounded-t-full rounded-b-xl shadow-2xl border border-amber-200/50 flex flex-col items-center justify-end pb-1 group-hover:brightness-110 transition-all">
+                        <div className="w-12 h-14 lg:w-14 lg:h-16 bg-gradient-to-b from-[#F2C94C] via-[#D4AF37] to-[#8C6218] rounded-t-full rounded-b-xl shadow-2xl border border-amber-200/50 flex flex-col items-center justify-end pb-1 group-hover:brightness-110 transition-all">
                             <div className="w-full h-1 bg-[#6D4C12]/40 mb-1"></div>
-                            <div className="w-7 sm:w-9 h-0.5 bg-[#FFF8E7]/60 rounded-full mb-1"></div>
+                            <div className="w-8 lg:w-9 h-0.5 bg-[#FFF8E7]/60 rounded-full mb-1"></div>
                             <span className="text-[9px] text-[#4A2E05] font-bold">ॐ</span>
                         </div>
                         <div className="w-2 h-3.5 bg-[#6D4C12] mx-auto rounded-b-full shadow-sm"></div>
@@ -194,10 +194,10 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                 <div
                     onClick={handleLightDiya}
                     title="Click to offer sacred deepam"
-                    className="mt-6 sm:mt-10 cursor-pointer group flex flex-col items-center relative"
+                    className="mt-8 lg:mt-10 cursor-pointer group flex flex-col items-center relative"
                 >
                     <div className="relative mb-0.5">
-                        <div className="w-4 h-7 sm:w-5 sm:h-8 bg-gradient-to-t from-orange-600 via-amber-400 to-yellow-100 rounded-full animate-diya-flame shadow-[0_0_18px_#FFA500]">
+                        <div className="w-4 h-7 lg:w-5 lg:h-8 bg-gradient-to-t from-orange-600 via-amber-400 to-yellow-100 rounded-full animate-diya-flame shadow-[0_0_18px_#FFA500]">
                             <div className="w-1.5 h-3 bg-white rounded-full mx-auto mt-2 blur-[0.5px]"></div>
                         </div>
 
@@ -209,11 +209,11 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                         )}
                     </div>
 
-                    <div className="w-12 sm:w-16 h-4 sm:h-5 bg-gradient-to-b from-[#F2C94C] to-[#8C6218] rounded-b-full rounded-t-sm shadow-xl border border-amber-300/40 flex items-center justify-center group-hover:brightness-110 transition-all">
-                        <div className="w-8 sm:w-12 h-1 bg-[#4A2E05]/60 rounded-full"></div>
+                    <div className="w-14 lg:w-16 h-4 lg:h-5 bg-gradient-to-b from-[#F2C94C] to-[#8C6218] rounded-b-full rounded-t-sm shadow-xl border border-amber-300/40 flex items-center justify-center group-hover:brightness-110 transition-all">
+                        <div className="w-10 lg:w-12 h-1 bg-[#4A2E05]/60 rounded-full"></div>
                     </div>
 
-                    <div className="w-6 sm:w-8 h-1.5 bg-[#6D4C12] rounded-b-md shadow-md"></div>
+                    <div className="w-7 lg:w-8 h-1.5 bg-[#6D4C12] rounded-b-md shadow-md"></div>
 
                     <span className="mt-1 text-[8px] font-bold tracking-wider uppercase text-[#542D08] bg-[#FFF8E7]/95 px-2 py-0.5 rounded-full border border-amber-300/40 shadow-sm opacity-85 group-hover:opacity-100 transition-opacity">
                         Light Diya 🪔
@@ -222,13 +222,13 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
             </div>
 
             {/* Central Hero Content Exactly Matching Reference Image */}
-            <div className="relative z-20 container mx-auto px-4 sm:px-6 max-w-4xl text-center pt-8 pb-10 flex flex-col items-center justify-center flex-1">
+            <div className="relative z-20 container mx-auto px-4 sm:px-6 max-w-4xl text-center pt-6 sm:pt-8 pb-8 sm:pb-10 flex flex-col items-center justify-center flex-1">
                 {/* Title: Dharma Setu */}
                 <motion.h1
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
-                    className="font-cormorant text-6xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-[#3B0F0F] mb-3 drop-shadow-sm leading-none"
+                    className="font-cormorant text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-[#3B0F0F] mb-2 sm:mb-3 drop-shadow-sm leading-tight sm:leading-none"
                 >
                     Dharma Setu
                 </motion.h1>
@@ -238,19 +238,44 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.6, delay: 0.15 }}
-                    className="flex items-center justify-center gap-2 mb-4 opacity-90"
+                    className="flex items-center justify-center gap-2 mb-3 sm:mb-4 opacity-90"
                 >
                     <div className="w-8 sm:w-12 h-px bg-[#B8860B]/60"></div>
-                    <span className="text-amber-700 text-lg">🪷</span>
+                    <span className="text-amber-700 text-base sm:text-lg">🪷</span>
                     <div className="w-8 sm:w-12 h-px bg-[#B8860B]/60"></div>
                 </motion.div>
+
+                {/* Mobile / Compact Sacred Interaction Chips */}
+                <div className="flex md:hidden items-center justify-center gap-2.5 mb-4 z-20">
+                    <button
+                        type="button"
+                        onClick={handleRingBell}
+                        className={`px-3.5 py-1.5 rounded-full bg-white/95 border border-amber-300/60 shadow-xs text-xs font-serif font-bold text-[#542D08] flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer ${
+                            isBellRinging ? 'animate-bell-ring ring-2 ring-amber-400' : ''
+                        }`}
+                    >
+                        <span>🔔</span>
+                        <span>Ring Bell</span>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={handleLightDiya}
+                        className="px-3.5 py-1.5 rounded-full bg-white/95 border border-amber-300/60 shadow-xs text-xs font-serif font-bold text-[#542D08] flex items-center gap-1.5 active:scale-95 transition-all relative overflow-hidden cursor-pointer"
+                    >
+                        <span>🪔</span>
+                        <span>Light Diya {diyaLitCount > 1 ? `(${diyaLitCount})` : ''}</span>
+                        {showBlessingBurst && (
+                            <span className="absolute right-1 text-amber-500 animate-ping">✨</span>
+                        )}
+                    </button>
+                </div>
 
                 {/* Slogan: The Bridge Between Faith and Future */}
                 <motion.h2
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.25 }}
-                    className="font-cormorant text-2xl sm:text-3xl lg:text-4xl font-medium text-[#4A1515] mb-5 tracking-wide"
+                    className="font-cormorant text-xl sm:text-3xl lg:text-4xl font-medium text-[#4A1515] mb-3 sm:mb-5 tracking-wide px-2"
                 >
                     The Bridge Between Faith and Future
                 </motion.h2>
@@ -260,7 +285,7 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.35 }}
-                    className="text-base sm:text-lg text-[#5D4037] mb-8 font-light leading-relaxed max-w-md mx-auto"
+                    className="text-sm sm:text-lg text-[#5D4037] mb-6 sm:mb-8 font-light leading-relaxed max-w-md mx-auto px-4"
                 >
                     <p>Ancient wisdom. Modern access.</p>
                     <p>For every seeker, everywhere.</p>
@@ -271,11 +296,11 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.45 }}
-                    className="flex flex-col sm:flex-row items-center gap-4 justify-center"
+                    className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 justify-center w-full sm:w-auto px-4"
                 >
                     <button
                         onClick={() => onNavigate('/poojas')}
-                        className="bg-[#6B1717] hover:bg-[#801C1C] text-white px-8 sm:px-10 py-3.5 sm:py-4 rounded-full text-base sm:text-lg font-serif font-bold tracking-wide shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-3 cursor-pointer group"
+                        className="w-full sm:w-auto bg-[#6B1717] hover:bg-[#801C1C] text-white px-8 sm:px-10 py-3 sm:py-4 rounded-full text-base sm:text-lg font-serif font-bold tracking-wide shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-3 cursor-pointer group"
                     >
                         <span>Explore Now</span>
                         <span className="text-amber-300 group-hover:translate-x-1.5 transition-transform duration-300">&rarr;</span>
@@ -283,7 +308,7 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
 
                     <button
                         onClick={() => openModal('aiGuruChat')}
-                        className="bg-white/85 hover:bg-white text-[#4A1515] border border-[#B8860B]/40 px-6 py-3.5 rounded-full text-sm font-serif font-semibold shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center gap-2 cursor-pointer"
+                        className="w-full sm:w-auto bg-white/85 hover:bg-white text-[#4A1515] border border-[#B8860B]/40 px-6 py-3 sm:py-3.5 rounded-full text-sm font-serif font-semibold shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
                     >
                         <span>Ask AI Guru</span>
                         <span className="text-amber-600">🕉️</span>
