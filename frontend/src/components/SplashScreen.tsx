@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { AnimatedSwastik } from './AnimatedSwastik';
 import { templeAudio } from '../utils/templeAudio';
 
 interface SplashScreenProps {
@@ -35,7 +34,7 @@ const SacredEmber = ({ ember }: { ember: EmberParticle }) => {
       }}
       initial={{ y: 0, x: 0, opacity: 0 }}
       animate={{
-        y: -350,
+        y: -380,
         x: [0, ember.xOffset, -ember.xOffset, 0],
         opacity: [0, ember.opacity, ember.opacity * 0.7, 0],
       }}
@@ -63,7 +62,7 @@ export const SplashScreen = ({ onFinished }: SplashScreenProps) => {
     setIsExiting(true);
     setTimeout(() => {
       onFinished();
-    }, 550);
+    }, 500);
   }, [isExiting, onFinished]);
 
   // Gentle 3.8s progress bar with automatic exit
@@ -85,17 +84,17 @@ export const SplashScreen = ({ onFinished }: SplashScreenProps) => {
     return () => clearInterval(interval);
   }, [handleEnter]);
 
-  // Generate 22 ambient golden embers
+  // Generate 20 ambient golden embers
   const embers: EmberParticle[] = useMemo(() => {
-    return Array.from({ length: 22 }, (_, i) => ({
+    return Array.from({ length: 20 }, (_, i) => ({
       id: i,
       left: Math.random() * 96 + 2,
-      bottom: Math.random() * 25,
-      size: Math.random() * 4 + 2,
+      bottom: Math.random() * 20,
+      size: Math.random() * 3.5 + 2,
       duration: Math.random() * 3 + 4,
-      delay: Math.random() * 3.5,
-      xOffset: (Math.random() - 0.5) * 40,
-      opacity: Math.random() * 0.5 + 0.4,
+      delay: Math.random() * 3,
+      xOffset: (Math.random() - 0.5) * 35,
+      opacity: Math.random() * 0.45 + 0.35,
     }));
   }, []);
 
@@ -103,27 +102,17 @@ export const SplashScreen = ({ onFinished }: SplashScreenProps) => {
     <AnimatePresence>
       {!isExiting && (
         <motion.div
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-between bg-[#140305] text-[#FFFDF9] select-none touch-none overflow-hidden"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-between bg-[#0F0204] text-[#FFFDF9] select-none touch-none overflow-hidden"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.02, filter: 'blur(8px)' }}
-          transition={{ duration: 0.55, ease: EASE_OUT }}
+          transition={{ duration: 0.5, ease: EASE_OUT }}
         >
           {/* Deep Sacred Temple Sanctum Ambient Radiance */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'radial-gradient(circle at 50% 38%, rgba(245,158,11,0.22) 0%, rgba(128,28,32,0.65) 45%, #100204 100%)',
-            }}
-          />
-
-          {/* Sacred Golden Ring Pattern Overlay */}
-          <div
-            className="absolute inset-0 pointer-events-none opacity-20"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at center, rgba(212,175,55,0.2) 1.2px, transparent 1.2px)',
-              backgroundSize: '36px 36px',
+                'radial-gradient(circle at 50% 40%, rgba(245,158,11,0.2) 0%, rgba(128,28,32,0.55) 45%, #0B0102 100%)',
             }}
           />
 
@@ -134,82 +123,12 @@ export const SplashScreen = ({ onFinished }: SplashScreenProps) => {
             ))}
           </div>
 
-          {/* Majestic Concentric Sacred Mandalas in Background */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            {/* Outer Slow Orbit Mandala Ring (60s) */}
-            <motion.svg
-              viewBox="0 0 500 500"
-              className="absolute w-[440px] h-[440px] sm:w-[580px] sm:h-[580px] text-[#D4AF37]/25"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-            >
-              <circle
-                cx="250"
-                cy="250"
-                r="220"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.2"
-                strokeDasharray="8 12"
-              />
-              <circle
-                cx="250"
-                cy="250"
-                r="195"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.8"
-                strokeDasharray="3 6"
-              />
-              {/* 12 Radiant Ray Markers */}
-              {Array.from({ length: 12 }).map((_, i) => (
-                <line
-                  key={i}
-                  x1="250"
-                  y1="32"
-                  x2="250"
-                  y2="52"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  transform={`rotate(${i * 30} 250 250)`}
-                />
-              ))}
-            </motion.svg>
-
-            {/* Inner Counter-Rotating Orbit Ring (40s) */}
-            <motion.svg
-              viewBox="0 0 360 360"
-              className="absolute w-[320px] h-[320px] sm:w-[420px] sm:h-[420px] text-[#F59E0B]/20"
-              animate={{ rotate: -360 }}
-              transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-            >
-              <circle
-                cx="180"
-                cy="180"
-                r="160"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeDasharray="5 7"
-              />
-              <circle
-                cx="180"
-                cy="180"
-                r="135"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.8"
-              />
-            </motion.svg>
-          </div>
-
           {/* Top Bar with Invocative Devanagari and Skip Button */}
-          <div className="relative z-20 w-full flex items-center justify-between px-6 pt-6 sm:px-10 sm:pt-8">
+          <header className="relative z-20 w-full flex items-center justify-between px-6 pt-6 sm:px-10 sm:pt-8">
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.7 }}
               className="flex items-center gap-2"
             >
               <span className="text-xs sm:text-sm font-serif tracking-[0.25em] text-[#D4AF37]/90 uppercase font-semibold">
@@ -224,128 +143,141 @@ export const SplashScreen = ({ onFinished }: SplashScreenProps) => {
             >
               Skip →
             </button>
-          </div>
+          </header>
 
-          {/* Central Sacred Presentation */}
-          <motion.div
-            className="relative z-10 flex flex-col items-center text-center px-4 max-w-2xl my-auto"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease: EASE_OUT }}
-          >
-            {/* Dynamic Animated Swastik with Warm Divine Aura */}
-            <div className="mb-4 sm:mb-6 relative">
-              <AnimatedSwastik size={120} />
-              {/* Pulsing Sacred Halo Ring */}
-              <motion.div
-                className="absolute inset-[-20px] rounded-full border border-[#D4AF37]/50 pointer-events-none"
-                style={{
-                  boxShadow: '0 0 35px rgba(245,158,11,0.35)',
-                }}
-                animate={{ scale: [0.98, 1.08, 0.98], opacity: [0.4, 0.85, 0.4] }}
-                transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-              />
-            </div>
-
-            {/* Brand Title: Dharma Setu */}
-            <div className="relative">
-              <motion.h1
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
-                className="font-cormorant text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#FFFDF9] via-[#FCE38A] to-[#D4AF37] drop-shadow-[0_3px_20px_rgba(212,175,55,0.45)]"
-              >
-                Dharma Setu
-              </motion.h1>
-
-              {/* Devanagari Title & Sacred Lotus Ornament */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="flex items-center justify-center gap-3 mt-1.5"
-              >
-                <div className="w-10 sm:w-16 h-px bg-gradient-to-r from-transparent to-[#D4AF37]/70" />
-                <span className="text-xs sm:text-sm font-serif tracking-[0.25em] text-[#E8C56A] uppercase font-semibold">
-                  धर्म सेतु
-                </span>
-                <span className="text-sm text-[#D4AF37]">🪷</span>
-                <span className="text-xs sm:text-sm font-serif tracking-[0.25em] text-[#E8C56A] uppercase font-semibold">
-                  SANATANA DPI
-                </span>
-                <div className="w-10 sm:w-16 h-px bg-gradient-to-l from-transparent to-[#D4AF37]/70" />
-              </motion.div>
-            </div>
-
-            {/* ─── THE REQUESTED SIGNATURE SLOGAN ─── */}
+          {/* Central Sacred Presentation — Perfectly Proportioned & Aligned */}
+          <main className="relative z-10 flex flex-col items-center text-center px-4 max-w-xl my-auto">
+            {/* Official Dharma Setu Emblem Medallion */}
             <motion.div
-              className="mt-6 sm:mt-7 max-w-xl mx-auto px-2"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.45 }}
+              className="relative mb-5 sm:mb-6"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, ease: EASE_OUT }}
             >
-              <div className="relative inline-block py-2 px-4 rounded-2xl bg-[#3B0A0E]/50 border border-[#D4AF37]/30 backdrop-blur-xs shadow-lg">
-                <p className="font-serif text-lg sm:text-2xl md:text-[26px] font-medium tracking-wide text-[#FFFDF9] leading-snug drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)]">
-                  “The distance between you and the Divine is now zero.”
-                </p>
-                <p className="mt-1 text-xs sm:text-sm font-serif italic text-[#E8C56A]/90 tracking-widest">
-                  तव च ईश्वरस्य च मध्ये दूरी शून्या जाता
-                </p>
+              {/* Outer Radiant Corona Halo */}
+              <motion.div
+                className="absolute inset-[-18px] rounded-full pointer-events-none"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(245,158,11,0.4) 0%, rgba(212,175,55,0.2) 60%, transparent 80%)',
+                }}
+                animate={{ scale: [0.98, 1.08, 0.98], opacity: [0.5, 0.9, 0.5] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+              />
+
+              {/* Rotating Celestial Rays Ring */}
+              <motion.svg
+                viewBox="0 0 200 200"
+                className="absolute inset-[-24px] w-[calc(100%+48px)] h-[calc(100%+48px)] text-[#D4AF37]/40 pointer-events-none"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 50, repeat: Infinity, ease: 'linear' }}
+              >
+                {Array.from({ length: 16 }).map((_, i) => (
+                  <line
+                    key={i}
+                    x1="100"
+                    y1="10"
+                    x2="100"
+                    y2="20"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    transform={`rotate(${i * 22.5} 100 100)`}
+                  />
+                ))}
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="85"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  strokeDasharray="4 6"
+                />
+              </motion.svg>
+
+              {/* The Official Brand Emblem Medallion (Temple, Lotus & Sacred Swastik) */}
+              <div className="relative w-40 h-40 sm:w-48 sm:h-48 md:w-52 md:h-52 rounded-full overflow-hidden border-2 border-[#D4AF37]/80 shadow-[0_0_40px_rgba(245,158,11,0.5)] bg-[#141414] flex items-center justify-center">
+                <img
+                  src="/logo-premium.jpg"
+                  alt="Dharma Setu Official Emblem"
+                  className="w-full h-full object-cover transform scale-110"
+                  loading="eager"
+                />
               </div>
             </motion.div>
 
-            {/* Sacred Mantra Shloka */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.65 }}
-              className="mt-4 sm:mt-5 text-xs sm:text-sm font-serif italic text-[#FAF5ED]/80 tracking-wide max-w-lg px-2"
-            >
-              स्वस्ति न इन्द्रो वृद्धश्रवाः स्वस्ति नः पूषा विश्ववेदाः ।
-            </motion.p>
-
-            {/* Spiritual Benediction Tagline */}
+            {/* Brand Title: Dharma Setu */}
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
-              className="mt-3 flex items-center justify-center gap-2 text-[11px] sm:text-xs font-serif tracking-[0.2em] text-[#D4AF37]/85 uppercase font-medium"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
             >
-              <span>धर्मो रक्षति रक्षितः</span>
-              <span>•</span>
-              <span>Bridging Devotion & Technology</span>
+              <h1 className="font-cormorant text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#FFFDF9] via-[#FCE38A] to-[#D4AF37] drop-shadow-[0_2px_15px_rgba(212,175,55,0.4)]">
+                Dharma Setu
+              </h1>
+
+              {/* Devanagari Title & Sub-bar */}
+              <div className="flex items-center justify-center gap-3 mt-1.5">
+                <div className="w-10 sm:w-14 h-px bg-gradient-to-r from-transparent to-[#D4AF37]/70" />
+                <span className="text-xs sm:text-sm font-serif tracking-[0.25em] text-[#E8C56A] uppercase font-semibold">
+                  धर्म सेतु
+                </span>
+                <span className="text-xs text-[#D4AF37]">🪷</span>
+                <span className="text-xs sm:text-sm font-serif tracking-[0.25em] text-[#E8C56A] uppercase font-semibold">
+                  SANATANA DPI
+                </span>
+                <div className="w-10 sm:w-14 h-px bg-gradient-to-l from-transparent to-[#D4AF37]/70" />
+              </div>
+            </motion.div>
+
+            {/* Signature Slogan — Beautifully Placed & Spaced */}
+            <motion.div
+              className="mt-5 sm:mt-6 px-2"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+            >
+              <p className="font-serif text-lg sm:text-2xl font-medium tracking-wide text-[#FFFDF9] leading-snug drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)]">
+                “The distance between you and the Divine is now zero.”
+              </p>
+              <p className="mt-1 text-xs sm:text-sm font-serif italic text-[#E8C56A]/90 tracking-widest">
+                तव च ईश्वरस्य च मध्ये दूरी शून्या जाता
+              </p>
             </motion.div>
 
             {/* "Enter Sanctuary" Interactive Button */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.95 }}
+              transition={{ duration: 0.7, delay: 0.6 }}
               className="mt-6 sm:mt-8"
             >
               <button
                 onClick={handleEnter}
-                className="group relative inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F59E0B] to-[#D4AF37] text-[#3B0A0E] font-serif font-bold text-sm tracking-widest uppercase shadow-[0_0_25px_rgba(212,175,55,0.45)] hover:shadow-[0_0_35px_rgba(245,158,11,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+                className="group relative inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F59E0B] to-[#D4AF37] text-[#3B0A0E] font-serif font-bold text-sm tracking-widest uppercase shadow-[0_0_25px_rgba(212,175,55,0.45)] hover:shadow-[0_0_35px_rgba(245,158,11,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
               >
                 <span className="text-base group-hover:scale-110 transition-transform">🪔</span>
                 <span>Enter Sanctuary • प्रवेश करें</span>
                 <span className="text-xs group-hover:translate-x-1 transition-transform">→</span>
               </button>
             </motion.div>
-          </motion.div>
+          </main>
 
-          {/* Bottom Golden Progress Line */}
-          <div className="relative z-20 w-full max-w-md px-6 pb-6 sm:pb-8 flex flex-col items-center gap-2">
-            <div className="w-full h-1 bg-[#4A0E13]/80 rounded-full overflow-hidden border border-[#D4AF37]/25 shadow-inner">
+          {/* Bottom Progress Bar & Sacred Motto */}
+          <footer className="relative z-20 w-full max-w-md px-6 pb-6 sm:pb-8 flex flex-col items-center gap-2">
+            <div className="w-full h-1 bg-[#3A0A0E]/80 rounded-full overflow-hidden border border-[#D4AF37]/25 shadow-inner">
               <motion.div
                 className="h-full bg-gradient-to-r from-[#801C1C] via-[#D4AF37] to-[#FFF5DC] rounded-full shadow-[0_0_8px_rgba(212,175,55,0.8)]"
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <span className="text-[10px] font-serif tracking-widest text-[#E8C56A]/75 uppercase">
-              Awakening Sanatana Digital Public Infrastructure...
-            </span>
-          </div>
+            <div className="flex items-center gap-2 text-[10px] font-serif tracking-widest text-[#E8C56A]/80 uppercase">
+              <span>धर्मो रक्षति रक्षितः</span>
+              <span>•</span>
+              <span>Awakening Sanatana DPI</span>
+            </div>
+          </footer>
         </motion.div>
       )}
     </AnimatePresence>

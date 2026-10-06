@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 
 export interface DharmaLogoProps {
@@ -8,6 +8,7 @@ export interface DharmaLogoProps {
   animate?: boolean;
   className?: string;
   onClick?: () => void;
+  variant?: 'official' | 'vector';
 }
 
 const sizeMap = {
@@ -25,8 +26,12 @@ export const DharmaLogo: React.FC<DharmaLogoProps> = ({
   animate = true,
   className = '',
   onClick,
+  variant = 'official',
 }) => {
+  const [imageError, setImageError] = useState(false);
   const pixelSize = customSize || sizeMap[size] || 44;
+
+  const showOfficialImage = variant === 'official' && !imageError;
 
   return (
     <div
@@ -41,7 +46,8 @@ export const DharmaLogo: React.FC<DharmaLogoProps> = ({
         <div
           className="absolute inset-0 rounded-full pointer-events-none filter blur-md opacity-40 group-hover:opacity-75 transition-opacity duration-700"
           style={{
-            background: 'radial-gradient(circle, rgba(212, 168, 83, 0.7) 0%, rgba(184, 51, 42, 0.3) 60%, transparent 80%)',
+            background:
+              'radial-gradient(circle, rgba(212, 168, 83, 0.7) 0%, rgba(184, 51, 42, 0.3) 60%, transparent 80%)',
             transform: 'scale(1.35)',
           }}
         />
@@ -95,87 +101,94 @@ export const DharmaLogo: React.FC<DharmaLogoProps> = ({
         />
       </motion.svg>
 
-      {/* Main Core Disc with Deep Royal Maroon Gradient & Sacred Golden Bezel */}
-      <svg
-        viewBox="0 0 100 100"
-        className="w-full h-full transform transition-transform duration-500 group-hover:scale-105"
-      >
-        {/* Core Base Disc */}
-        <circle
-          cx="50"
-          cy="50"
-          r="36"
-          fill="url(#dharmaCoreGrad)"
-          stroke="url(#dharmaGoldGrad)"
-          strokeWidth="2.5"
-          className="shadow-inner"
-        />
-
-        {/* Inner Concentric Golden Ring */}
-        <circle
-          cx="50"
-          cy="50"
-          r="31"
-          fill="none"
-          stroke="#D4AF37"
-          strokeWidth="0.8"
-          opacity="0.6"
-        />
-
-        {/* 4 Cardinal Sacred Bindu Dots */}
-        <circle cx="50" cy="22" r="1.5" fill="#F9E498" />
-        <circle cx="50" cy="78" r="1.5" fill="#F9E498" />
-        <circle cx="22" cy="50" r="1.5" fill="#F9E498" />
-        <circle cx="78" cy="50" r="1.5" fill="#F9E498" />
-
-        {/* Exquisite Sacred Lotus (Padma) Petals in Gold */}
-        <g transform="translate(50, 52) scale(0.95)" textAnchor="middle">
-          {/* Base Calyx */}
-          <path
-            d="M -14 6 C -10 12, 10 12, 14 6 C 8 10, -8 10, -14 6 Z"
-            fill="#D4AF37"
-            opacity="0.85"
+      {/* Official Emblem: Features the Temple, Crystal Lotus, and Sacred Swastik */}
+      {showOfficialImage ? (
+        <div
+          className="relative w-[78%] h-[78%] rounded-full overflow-hidden border border-[#D4AF37]/80 shadow-md bg-[#161616] flex items-center justify-center transform transition-transform duration-500 group-hover:scale-105"
+        >
+          <img
+            src="/logo-premium.jpg"
+            alt="Dharma Setu Emblem"
+            className="w-full h-full object-cover transform scale-110"
+            onError={() => setImageError(true)}
+            loading="eager"
+          />
+        </div>
+      ) : (
+        /* Vector Medallion with Sacred Lotus & Authentic Vedic Swastik (卐) */
+        <svg
+          viewBox="0 0 100 100"
+          className="w-full h-full transform transition-transform duration-500 group-hover:scale-105"
+        >
+          {/* Core Base Disc */}
+          <circle
+            cx="50"
+            cy="50"
+            r="36"
+            fill="url(#dharmaCoreGrad)"
+            stroke="url(#dharmaGoldGrad)"
+            strokeWidth="2.5"
+            className="shadow-inner"
           />
 
-          {/* Left Outer Petal */}
-          <path
-            d="M 0 5 C -18 3, -22 -10, -11 -16 C -7 -10, -3 0, 0 5 Z"
-            fill="url(#dharmaGoldGrad)"
-            opacity="0.9"
+          {/* Inner Concentric Golden Ring */}
+          <circle
+            cx="50"
+            cy="50"
+            r="31"
+            fill="none"
+            stroke="#D4AF37"
+            strokeWidth="0.8"
+            opacity="0.6"
           />
 
-          {/* Right Outer Petal */}
-          <path
-            d="M 0 5 C 18 3, 22 -10, 11 -16 C 7 -10, 3 0, 0 5 Z"
-            fill="url(#dharmaGoldGrad)"
-            opacity="0.9"
-          />
+          {/* Sacred Lotus Petals Foundation */}
+          <g transform="translate(50, 52) scale(0.92)" textAnchor="middle">
+            {/* Base Calyx */}
+            <path
+              d="M -14 6 C -10 12, 10 12, 14 6 C 8 10, -8 10, -14 6 Z"
+              fill="#D4AF37"
+              opacity="0.85"
+            />
+            {/* Outer Petals */}
+            <path
+              d="M 0 5 C -18 3, -22 -10, -11 -16 C -7 -10, -3 0, 0 5 Z"
+              fill="url(#dharmaGoldGrad)"
+              opacity="0.9"
+            />
+            <path
+              d="M 0 5 C 18 3, 22 -10, 11 -16 C 7 -10, 3 0, 0 5 Z"
+              fill="url(#dharmaGoldGrad)"
+              opacity="0.9"
+            />
+          </g>
 
-          {/* Left Inner Petal */}
-          <path
-            d="M 0 5 C -11 0, -14 -15, -5 -21 C -2 -14, -1 -3, 0 5 Z"
-            fill="#F9E498"
-            opacity="0.95"
-          />
+          {/* Authentic Vedic Swastik (卐) with 4 Sacred Bindus at Center */}
+          <g
+            stroke="#FFF5DC"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+            transform="translate(50, 48) scale(0.75)"
+          >
+            {/* Vertical & Horizontal Cross */}
+            <path d="M 0 -15 L 0 15" />
+            <path d="M -15 0 L 15 0" />
+            {/* Clockwise Arms */}
+            <path d="M 0 -15 L 12 -15" />
+            <path d="M 15 0 L 15 12" />
+            <path d="M 0 15 L -12 15" />
+            <path d="M -15 0 L -15 -12" />
 
-          {/* Right Inner Petal */}
-          <path
-            d="M 0 5 C 11 0, 14 -15, 5 -21 C 2 -14, 1 -3, 0 5 Z"
-            fill="#F9E498"
-            opacity="0.95"
-          />
-
-          {/* Central Supreme Petal / Flame (Jyoti) */}
-          <path
-            d="M 0 5 C -7 -4, -6 -23, 0 -27 C 6 -23, 7 -4, 0 5 Z"
-            fill="#FFF5C2"
-          />
-
-          {/* Central Sacred Divine Bindu / Spark */}
-          <circle cx="0" cy="-28.5" r="2.2" fill="#FFE17D" />
-          <circle cx="0" cy="-28.5" r="1.2" fill="#FFFFFF" />
-        </g>
-      </svg>
+            {/* 4 Sacred Bindus */}
+            <circle cx="7" cy="-7" r="1.8" fill="#FCE38A" stroke="none" />
+            <circle cx="7" cy="7" r="1.8" fill="#FCE38A" stroke="none" />
+            <circle cx="-7" cy="7" r="1.8" fill="#FCE38A" stroke="none" />
+            <circle cx="-7" cy="-7" r="1.8" fill="#FCE38A" stroke="none" />
+          </g>
+        </svg>
+      )}
     </div>
   );
 };
