@@ -655,8 +655,10 @@ export const App = () => {
     return <SplashScreen onFinished={handleSplashFinished} />;
   }
 
+  const isHomeView = view === 'home' || (view as string) === '';
+
   return (
-    <div className={`relative h-screen md:flex ${theme.className}`}>
+    <div className={`relative h-screen flex flex-col ${theme.className}`}>
       {/* Skip to main content link for keyboard/screen reader users */}
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[200] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:text-sm">
         Skip to main content
@@ -680,7 +682,7 @@ export const App = () => {
       {isSidebarOpen && (
         <div
           onClick={() => setIsSidebarOpen(false)}
-          className="fixed inset-0 bg-black/60 z-30 md:hidden animate-fade-in"
+          className="fixed inset-0 bg-black/60 z-40 backdrop-blur-xs animate-fade-in cursor-pointer"
           aria-hidden="true"
         />
       )}
@@ -694,6 +696,7 @@ export const App = () => {
           onMenuClick={() => setIsSidebarOpen(true)}
           onUserClick={() => setView('settings')}
           onLoginClick={() => openModal('login')}
+          isHomeOnDesktop={isHomeView}
         />
         <main id="main-content" className="flex-1 overflow-y-auto transition-colors duration-500 pb-24 bg-paper" aria-live="polite" aria-busy={userLoading}>
           {userLoading ? (

@@ -15,9 +15,19 @@ export interface HeaderProps {
     onMenuClick: () => void;
     onUserClick: () => void;
     onLoginClick: () => void;
+    isHomeOnDesktop?: boolean;
 }
 
-export const Header = ({ currentUser, t, currentLang, setLang, onMenuClick, onUserClick, onLoginClick }: HeaderProps) => {
+export const Header = ({
+    currentUser,
+    t,
+    currentLang,
+    setLang,
+    onMenuClick,
+    onUserClick,
+    onLoginClick,
+    isHomeOnDesktop = false,
+}: HeaderProps) => {
     const { theme } = useTheme();
     const [punya, setPunya] = React.useState(() => parseInt(localStorage.getItem('dd-punya-balance') || '0', 10));
     const [avatarFallback, setAvatarFallback] = React.useState(false);
@@ -35,14 +45,24 @@ export const Header = ({ currentUser, t, currentLang, setLang, onMenuClick, onUs
     return (
         <header
             role="banner"
-            className="md:hidden flex items-center justify-between px-4 py-3 bg-[#FAF5ED]/95 backdrop-blur-md border-b border-[#E8DFC9] text-[#3B0F0F] sticky top-0 z-20 shadow-xs transition-all duration-300"
+            className={`${
+                isHomeOnDesktop ? 'md:hidden' : ''
+            } flex items-center justify-between px-4 sm:px-6 py-3 bg-[#FAF5ED]/95 backdrop-blur-md border-b border-[#E8DFC9] text-[#3B0F0F] sticky top-0 z-20 shadow-xs transition-all duration-300`}
         >
-            <button onClick={onMenuClick} className="p-2 text-[#3B0F0F] hover:text-[#6B1717] transition-colors rounded-full hover:bg-[#F3EAD8] cursor-pointer" aria-label="Open menu">
-                <Icon name="menu" className="w-5 h-5" />
-            </button>
-            <div className="flex items-center gap-2">
-                <DharmaLogo size="sm" showGlow={false} />
-                <span className="font-cormorant font-bold text-lg text-[#3B0F0F] tracking-tight">{t.heroTitle || 'Dharma Setu'}</span>
+            <div className="flex items-center gap-3">
+                <button
+                    onClick={onMenuClick}
+                    className="p-2 text-[#3B0F0F] hover:text-[#6B1717] transition-colors rounded-full hover:bg-[#F3EAD8] cursor-pointer flex items-center gap-1.5"
+                    aria-label="Open sacred navigation menu"
+                    title="Menu"
+                >
+                    <Icon name="menu" className="w-5 h-5" />
+                    <span className="hidden sm:inline font-serif text-xs font-semibold">Menu</span>
+                </button>
+                <div className="flex items-center gap-2">
+                    <DharmaLogo size="sm" showGlow={false} />
+                    <span className="font-cormorant font-bold text-lg text-[#3B0F0F] tracking-tight">{t.heroTitle || 'Dharma Setu'}</span>
+                </div>
             </div>
             
             <div className="flex items-center gap-2">

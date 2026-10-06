@@ -126,62 +126,36 @@ export const Sidebar = ({
     const filteredItems = navItems.filter(item => !item.adminOnly || currentUser?.role === 'admin');
 
     return (
-        <>
-            {/* ── Desktop Sidebar ── always visible on md+ */}
-            <aside
-                role="navigation"
-                aria-label="Main navigation"
-                className="hidden md:flex fixed md:sticky top-0 left-0 z-40 h-screen w-72 text-[#3B0F0F] flex-col overflow-hidden bg-[#FAF5ED] border-r border-[#E8DFC9] shadow-[4px_0_30px_rgba(140,109,53,0.06)]"
-            >
-                <SidebarInner
-                    currentLang={currentLang}
-                    setLang={setLang}
-                    t={t}
-                    currentUser={currentUser}
-                    filteredItems={filteredItems}
-                    isActive={isActive}
-                    handleNavClick={handleNavClick}
-                    onLoginClick={onLoginClick}
-                    onSevaClick={onSevaClick}
-                    logout={logout}
-                    setIsOpen={setIsOpen}
-                    onSetView={onSetView}
-                    animateItems={true}
-                />
-            </aside>
-
-            {/* ── Mobile Sidebar ── slide-in drawer */}
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.aside
-                        role="navigation"
-                        aria-label="Main navigation"
-                        variants={sidebarVariant}
-                        initial="hidden"
-                        animate="show"
-                        exit="exit"
-                        className="md:hidden fixed top-0 left-0 z-50 h-screen w-72 text-[#3B0F0F] flex flex-col overflow-hidden bg-[#FAF5ED] border-r border-[#E8DFC9] shadow-[8px_0_40px_rgba(140,109,53,0.18)]"
-                    >
-                        <SidebarInner
-                            currentLang={currentLang}
-                            setLang={setLang}
-                            t={t}
-                            currentUser={currentUser}
-                            filteredItems={filteredItems}
-                            isActive={isActive}
-                            handleNavClick={handleNavClick}
-                            onLoginClick={onLoginClick}
-                            onSevaClick={onSevaClick}
-                            logout={logout}
-                            setIsOpen={setIsOpen}
-                            onSetView={onSetView}
-                            animateItems={true}
-                            showClose
-                        />
-                    </motion.aside>
-                )}
-            </AnimatePresence>
-        </>
+        <AnimatePresence>
+            {isOpen && (
+                <motion.aside
+                    role="navigation"
+                    aria-label="Sacred navigation menu"
+                    variants={sidebarVariant}
+                    initial="hidden"
+                    animate="show"
+                    exit="exit"
+                    className="fixed top-0 left-0 z-50 h-screen w-80 max-w-[85vw] text-[#3B0F0F] flex flex-col overflow-hidden bg-[#FAF5ED] border-r border-[#E8DFC9] shadow-[12px_0_50px_rgba(59,15,15,0.25)]"
+                >
+                    <SidebarInner
+                        currentLang={currentLang}
+                        setLang={setLang}
+                        t={t}
+                        currentUser={currentUser}
+                        filteredItems={filteredItems}
+                        isActive={isActive}
+                        handleNavClick={handleNavClick}
+                        onLoginClick={onLoginClick}
+                        onSevaClick={onSevaClick}
+                        logout={logout}
+                        setIsOpen={setIsOpen}
+                        onSetView={onSetView}
+                        animateItems={true}
+                        showClose
+                    />
+                </motion.aside>
+            )}
+        </AnimatePresence>
     );
 };
 
