@@ -70,11 +70,14 @@ export const LoginModal = ({ onClose, t }: LoginModalProps) => {
     const handleGoogleLogin = async () => {
         setIsSubmitting(true);
         try {
-            // In a real app, Google Sign-In SDK provides a credential token.
-            // Here we mock it for dev; the backend verifies or mocks accordingly.
-            await loginWithGoogle('mock-google-credential', { name: 'Google User', email: 'google@example.com' });
-            addToast(t.welcome + '!', 'success');
-            onClose();
+            const googleCredential = (window as any).googleLastCredential;
+            if (googleCredential) {
+                await loginWithGoogle(googleCredential);
+                addToast(t.welcome + '!', 'success');
+                onClose();
+            } else {
+                addToast('Google Sign-In requires active OAuth credentials. Please register or sign in with your email.', 'info');
+            }
         } catch (err: any) {
             addToast(err?.message || 'Google login failed', 'error');
         } finally {

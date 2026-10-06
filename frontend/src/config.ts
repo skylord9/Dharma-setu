@@ -26,11 +26,7 @@ export const CHANTING_BADGES_DATA: Badge[] = [
     { id: 'mantra_master', nameKey: 'badge_mantra_master_name', descriptionKey: 'badge_mantra_master_desc', icon: 'lotus', chantCount: 108 },
 ];
 
-export const TESTIMONIALS_DATA: Testimonial[] = [
-    { id: 1, name: 'Devotee', location: 'Mumbai, IN', quote: 'This app has truly transformed my spiritual practice. The daily slokas and temple information are invaluable.', avatarUrl: '' },
-    { id: 2, name: 'Devotee', location: 'London, UK', quote: 'Booking a pooja for my family back home has never been easier. A wonderful service for the diaspora.', avatarUrl: '' },
-    { id: 3, name: 'Devotee', location: 'New York, USA', quote: 'The live darshan feature is wonderful. It feels like I am right there in the temple.', avatarUrl: '' }
-];
+export const TESTIMONIALS_DATA: Testimonial[] = [];
 
 export const DARSHAN_TIERS: DarshanTier[] = [
     { name: 'General Darshan', cost: 0, description: 'General queue for all devotees.' },

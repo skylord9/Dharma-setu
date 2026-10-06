@@ -658,14 +658,11 @@ export const registerUser = async (name: string, email: string, pass: string): P
     return result.data;
 };
 
-export const loginWithGoogle = async (credential: string, mockData?: { name: string; email: string }): Promise<{ user: User; token: string }> => {
-    const body = mockData
-        ? { credential: 'mock_google_credential', mock: true, name: mockData.name, email: mockData.email }
-        : { credential };
+export const loginWithGoogle = async (credential: string): Promise<{ user: User; token: string }> => {
     const response = await fetch('/api/auth/google', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
+        body: JSON.stringify({ credential })
     });
     const result = await response.json();
     if (!response.ok || !result.success) {

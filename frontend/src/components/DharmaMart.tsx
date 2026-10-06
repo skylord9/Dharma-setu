@@ -297,15 +297,9 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
                                 <Icon name="arrow-right" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             </button>
                             
-                            <div className="flex items-center gap-4 text-stone-500 font-bold uppercase tracking-[0.2em] text-[10px] border-l border-stone-200 pl-10">
-                                <div className="flex -space-x-4">
-                                    {[1,2,3].map(i => (
-                                        <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-stone-100 overflow-hidden shadow-sm">
-                                            <img src={`https://i.pravatar.cc/100?img=${i+40}`} alt="User" />
-                                        </div>
-                                    ))}
-                                </div>
-                                <span className="text-left">850+ Verified<br/>Farmers & Artisans</span>
+                            <div className="flex items-center gap-3 text-stone-600 font-serif font-bold uppercase tracking-wider text-[11px] border-l border-stone-200 pl-8">
+                                <span className="text-xl">🌾</span>
+                                <span className="text-left">Direct from Indian Farmers & Artisans<br/><span className="text-[10px] text-amber-700 font-sans font-semibold normal-case">100% Satvik Certified Purity</span></span>
                             </div>
                         </div>
                     </motion.div>

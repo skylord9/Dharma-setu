@@ -348,3 +348,5 @@ export const getMonthCalendar = (year: number, month: number): DaySignificance[]
 
     return days;
 };
+
+export const calculateDaySignificance = calculateDayDetails;

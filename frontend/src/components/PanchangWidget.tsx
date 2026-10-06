@@ -1,84 +1,43 @@
 import React, { useState, useEffect } from 'react';
 import { Icon } from './Icon';
+import { calculateDaySignificance } from '../utils/vedicCalendar';
 
-// A deterministic approximation for demo purposes since we don't have an ephemeris API
-const calculatePanchang = (date: Date) => {
-    // Known New Moon approx: Jan 11, 2024 (UTC)
-    const newMoonDate = new Date(Date.UTC(2024, 0, 11, 11, 57));
-    const daysSince = (date.getTime() - newMoonDate.getTime()) / (1000 * 60 * 60 * 24);
-    
-    // Synodic month is approx 29.530588 days
-    const phase = (daysSince % 29.530588) / 29.530588;
-    const tithiNumber = Math.floor(phase * 30) + 1;
-    
-    const paksha = tithiNumber <= 15 ? 'Shukla Paksha (Waxing Moon)' : 'Krishna Paksha (Waning Moon)';
-    const tithiIndex = (tithiNumber - 1) % 15;
-    
-    const tithiNames = [
-        'Pratipada', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 
-        'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami', 
-        'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi'
-    ];
-    
-    let tithiName = tithiNames[tithiIndex];
-    if (tithiNumber === 15) tithiName = 'Purnima (Full Moon)';
-    if (tithiNumber === 30) tithiName = 'Amavasya (New Moon)';
+const formatTimeFromMinutes = (totalMin: number): string => {
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    const period = h >= 12 ? 'PM' : 'AM';
+    const h12 = h > 12 ? h - 12 : h === 0 ? 12 : h;
+    return `${h12.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')} ${period}`;
+};
 
-    // Deterministic mock Nakshatras based on day of year
-    const nakshatras = ['Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashirsha', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha', 'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha', 'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'];
+const getPanchangData = (date: Date) => {
+    const sig = calculateDaySignificance(date);
     
-    const dayOfYear = Math.floor((date.getTime() - new Date(date.getFullYear(), 0, 0).getTime()) / (1000 * 60 * 60 * 24));
-    const nakshatra = nakshatras[dayOfYear % 27];
-
-    // Approximate sunrise/sunset for Indian latitudes (~13°N)
-    const yearFraction = (dayOfYear / 365.25) * 2 * Math.PI;
-    const sunriseMinutes = 370 + Math.round(25 * Math.cos(yearFraction - 0.1));
-    const sunsetMinutes = 1100 + Math.round(25 * Math.sin(yearFraction + 0.5));
-
-    const formatTime = (totalMin: number): string => {
-        const h = Math.floor(totalMin / 60);
-        const m = totalMin % 60;
-        const period = h >= 12 ? 'PM' : 'AM';
-        const h12 = h > 12 ? h - 12 : h === 0 ? 12 : h;
-        return `${h12.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')} ${period}`;
-    };
-
-    // Rahu Kaal per weekday (traditional order)
-    const rahuKaalSlots = [
-        { start: 16 * 60 + 30, dur: 90 },
-        { start: 7 * 60 + 30, dur: 90 },
-        { start: 15 * 60, dur: 90 },
-        { start: 12 * 60, dur: 90 },
-        { start: 13 * 60 + 30, dur: 90 },
-        { start: 10 * 60 + 30, dur: 90 },
-        { start: 9 * 60, dur: 90 },
-    ];
+    // Traditional Yama Ganda Muhurat slots per weekday (Sunday to Saturday)
     const yamaGandaSlots = [
-        { start: 13 * 60 + 30, dur: 90 },
-        { start: 10 * 60 + 30, dur: 90 },
-        { start: 9 * 60, dur: 90 },
-        { start: 7 * 60 + 30, dur: 90 },
-        { start: 6 * 60, dur: 90 },
-        { start: 15 * 60, dur: 90 },
-        { start: 16 * 60 + 30, dur: 90 },
+        { start: 13 * 60 + 30, dur: 90 }, // Sun
+        { start: 10 * 60 + 30, dur: 90 }, // Mon
+        { start: 9 * 60, dur: 90 },       // Tue
+        { start: 7 * 60 + 30, dur: 90 },  // Wed
+        { start: 6 * 60, dur: 90 },       // Thu
+        { start: 15 * 60, dur: 90 },      // Fri
+        { start: 16 * 60 + 30, dur: 90 }, // Sat
     ];
-
-    const dow = date.getDay();
-    const rk = rahuKaalSlots[dow];
-    const yg = yamaGandaSlots[dow];
+    const yg = yamaGandaSlots[date.getDay()];
+    const yamaGanda = `${formatTimeFromMinutes(yg.start)} - ${formatTimeFromMinutes(yg.start + yg.dur)}`;
 
     return {
-        tithi: `${tithiName} - ${paksha}`,
-        nakshatra: nakshatra,
-        sunrise: formatTime(sunriseMinutes),
-        sunset: formatTime(sunsetMinutes),
-        rahuKaal: `${formatTime(rk.start)} - ${formatTime(rk.start + rk.dur)}`,
-        yamaGanda: `${formatTime(yg.start)} - ${formatTime(yg.start + yg.dur)}`
+        tithi: `${sig.tithiName} - ${sig.paksha}`,
+        nakshatra: sig.nakshatra,
+        sunrise: sig.muhurats.sunrise,
+        sunset: sig.muhurats.sunset,
+        rahuKaal: sig.muhurats.rahuKaal,
+        yamaGanda
     };
 };
 
 export const PanchangWidget = () => {
-    const [panchang, setPanchang] = useState(() => calculatePanchang(new Date()));
+    const [panchang, setPanchang] = useState(() => getPanchangData(new Date()));
     const [currentDate, setCurrentDate] = useState('');
     const [currentTime, setCurrentTime] = useState('');
 
@@ -90,7 +49,7 @@ export const PanchangWidget = () => {
             
             setCurrentDate(d.toLocaleDateString('en-IN', dateOptions));
             setCurrentTime(d.toLocaleTimeString('en-IN', timeOptions));
-            setPanchang(calculatePanchang(d));
+            setPanchang(getPanchangData(d));
         };
 
         // Initial call

@@ -90,7 +90,7 @@ export const PillarGrid = ({ t }: PillarGridProps) => {
             icon: "temple",
             color: "from-purple-500/20 to-purple-600/20",
             badge: "Smart Darshan",
-            details: "Discover over 500+ sacred shrines across Bharat. View real-time crowd levels, book VIP darshan, and explore 3D sanctum tours.",
+            details: "Discover sacred shrines across Bharat. View real-time crowd levels, book VIP darshan, and explore 3D sanctum tours.",
             action: "temples"
         },
         {

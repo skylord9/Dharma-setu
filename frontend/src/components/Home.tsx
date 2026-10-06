@@ -505,18 +505,18 @@ export const Home = ({
                     <FestivalCalendar t={t} />
                 </Section>
 
-                {/* 17. Words from Devotees (Testimonials) */}
-                <Section id="testimonials" title="Words from Devotees" icon={<Icon name="users-group" className="w-8 h-8" />}>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                        {isLoading.testimonials ? [...Array(3)].map((_, i) => (
-                            <div key={i} className="h-64 bg-white rounded-2xl shadow-sm animate-pulse border border-stone-200" />
-                        )) : data.testimonials.map(testimonial => (
-                            <CardAnimator key={testimonial.id}>
-                                <TestimonialCard testimonial={testimonial} />
-                            </CardAnimator>
-                        ))}
-                    </div>
-                </Section>
+                {/* 17. Words from Devotees (Testimonials - Only rendered when genuine testimonials exist) */}
+                {data.testimonials && data.testimonials.length > 0 && (
+                    <Section id="testimonials" title="Words from Devotees" icon={<Icon name="users-group" className="w-8 h-8" />}>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                            {data.testimonials.map(testimonial => (
+                                <CardAnimator key={testimonial.id}>
+                                    <TestimonialCard testimonial={testimonial} />
+                                </CardAnimator>
+                            ))}
+                        </div>
+                    </Section>
+                )}
             </div>
 
             {/* 18. Sacred Footer */}

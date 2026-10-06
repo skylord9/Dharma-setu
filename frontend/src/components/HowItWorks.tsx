@@ -25,7 +25,7 @@ const STEPS: StepItem[] = [
     {
         step: 2,
         title: 'Explore',
-        description: 'Discover 500+ remote temples, farmer-direct produce, and sacred courses.',
+        description: 'Discover remote temples, farmer-direct produce, and sacred courses.',
         icon: '🧭',
         action: '/divyaMarga',
     },

@@ -73,7 +73,7 @@ export function calculateGpsDistanceMeters(
 }
 
 /**
- * SHA-256 Mock Hash Generator for Client/Node Runtime
+ * Deterministic Digest Generator for Client/Node Runtime
  */
 export function generateSankalpaHash(payload: string): string {
   let hash = 0;
