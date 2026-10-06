@@ -100,7 +100,7 @@ export const DailySacredMoment = ({
         className="absolute inset-0 bg-cover bg-center pointer-events-none opacity-50 scale-105"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1920&auto=format&fit=crop')",
+            "url('/images/temple_sunset.jpg')",
           y: bgY,
         }}
       />

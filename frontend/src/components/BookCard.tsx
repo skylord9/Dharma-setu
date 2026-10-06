@@ -16,7 +16,7 @@ interface BookCardProps {
 }
 
 export const BookCard = ({ book, t, onSelectBook, isAdmin, onEdit, onDelete, onViewImage }: BookCardProps) => {
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(book.imageUrl, PLACEHOLDER_IMAGE_URL, book.name, 'general');
+    const { imgSrc, status, onLoad, onError } = useImageWithFallback(book.imageUrl, PLACEHOLDER_IMAGE_URL, book.name, 'book');
 
     const handleEdit = (e: React.MouseEvent) => {
         e.stopPropagation();

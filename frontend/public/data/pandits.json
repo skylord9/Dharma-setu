@@ -16,7 +16,7 @@
     "experience": 25,
     "rating": 4.9,
     "cost": 7500,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_1.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -60,7 +60,7 @@
     "experience": 30,
     "rating": 4.8,
     "cost": 5100,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_2.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -98,7 +98,7 @@
     "experience": 20,
     "rating": 4.7,
     "cost": 6000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_3.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -144,7 +144,7 @@
     "experience": 15,
     "rating": 4.8,
     "cost": 7100,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_4.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -187,7 +187,7 @@
     "experience": 18,
     "rating": 4.9,
     "cost": 8500,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_1.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -230,7 +230,7 @@
     "experience": 35,
     "rating": 4.9,
     "cost": 9000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_2.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -275,7 +275,7 @@
     "experience": 22,
     "rating": 4.8,
     "cost": 5500,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_3.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -318,7 +318,7 @@
     "experience": 28,
     "rating": 4.7,
     "cost": 4500,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_4.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -362,7 +362,7 @@
     "experience": 18,
     "rating": 4.8,
     "cost": 6500,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_1.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -410,7 +410,7 @@
     "experience": 30,
     "rating": 4.9,
     "cost": 8000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_2.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -453,7 +453,7 @@
     "experience": 15,
     "rating": 4.6,
     "cost": 3500,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_3.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -496,7 +496,7 @@
     "experience": 20,
     "rating": 4.7,
     "cost": 5000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_4.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -542,7 +542,7 @@
     "experience": 24,
     "rating": 4.9,
     "cost": 7000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_1.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -589,7 +589,7 @@
     "experience": 40,
     "rating": 5,
     "cost": 11000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_2.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -630,7 +630,7 @@
     "experience": 16,
     "rating": 4.6,
     "cost": 4000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_3.jpg",
     "status": "verified",
     "availability": {
       "days": [
@@ -674,7 +674,7 @@
     "experience": 19,
     "rating": 4.8,
     "cost": 6000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_4.jpg",
     "status": "verified",
     "availability": {
       "days": [

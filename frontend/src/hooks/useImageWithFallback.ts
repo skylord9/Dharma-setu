@@ -12,16 +12,20 @@ type ImageStatus = 'loading' | 'loaded' | 'error';
  */
 export const useImageWithFallback = (defaultSrc: string, fallbackSrc: string, itemName: string = 'Spiritual Item', itemType: ItemImageType = 'general') => {
   const [status, setStatus] = useState<ImageStatus>('loading');
-  const [currentSrc, setCurrentSrc] = useState(defaultSrc || fallbackSrc || '');
-  const [attempt, setAttempt] = useState(0); // 0=primary, 1=fallback, 2=ultimate
+  const [currentSrc, setCurrentSrc] = useState(() => {
+    if (defaultSrc && defaultSrc.trim() !== '') return defaultSrc;
+    if (fallbackSrc && fallbackSrc.trim() !== '') return fallbackSrc;
+    return getItemFallbackImage(itemName, itemType);
+  });
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     setStatus('loading');
     setAttempt(0);
-    setCurrentSrc(defaultSrc || fallbackSrc || '');
-    // If both are empty initially, jump straight to ultimate fallback
-    if (!defaultSrc && !fallbackSrc) {
-      setCurrentSrc(getItemFallbackImage(itemName, itemType));
+    if (!defaultSrc || defaultSrc.trim() === '') {
+      setCurrentSrc(fallbackSrc && fallbackSrc.trim() !== '' ? fallbackSrc : getItemFallbackImage(itemName, itemType));
+    } else {
+      setCurrentSrc(defaultSrc);
     }
   }, [defaultSrc, fallbackSrc, itemName, itemType]);
 
@@ -35,16 +39,14 @@ export const useImageWithFallback = (defaultSrc: string, fallbackSrc: string, it
       if (next === 1 && fallbackSrc && fallbackSrc !== currentSrc) {
         setCurrentSrc(fallbackSrc);
         setStatus('loading');
-      } else if (next === 2) {
-        // Use a beautiful inline SVG - never fails
-        setCurrentSrc(getItemFallbackImage(itemName, itemType));
-        setStatus('loading');
       } else {
-        setStatus('error');
+        // Automatically switch to rich custom-designed sacred art SVG
+        setCurrentSrc(getItemFallbackImage(itemName, itemType));
+        setStatus('loaded');
       }
       return next;
     });
-  }, [currentSrc, fallbackSrc]);
+  }, [currentSrc, fallbackSrc, itemName, itemType]);
 
   return { imgSrc: currentSrc, status, onLoad, onError };
 };

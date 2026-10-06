@@ -379,7 +379,7 @@ export const Home = ({
                         <div className="relative z-10 md:flex md:items-center md:gap-8 text-center md:text-left">
                             <div className="relative mx-auto md:mx-0 mb-4 md:mb-0 w-32 h-32 sm:w-36 sm:h-36 flex-shrink-0 flex items-center justify-center bg-amber-50 rounded-2xl border border-amber-200/80 shadow-xs">
                                 <img 
-                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Ganesha_with_Modak.svg/512px-Ganesha_with_Modak.svg.png" 
+                                    src="/images/deities/deity_ganesh.png" 
                                     alt="Smiling Ganesha" 
                                     className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_4px_12px_rgba(180,83,9,0.2)]" 
                                 />
@@ -465,7 +465,7 @@ export const Home = ({
                                     {/* Ruined Temple */}
                                     <div 
                                         className="w-36 sm:w-44 h-36 sm:h-44 bg-cover bg-center rounded-2xl border border-stone-600 relative overflow-hidden shadow-md" 
-                                        style={{ backgroundImage: `url('https://images.unsplash.com/photo-1587895259837-2637b51e133e?q=80&w=800')` }}
+                                        style={{ backgroundImage: `url('/images/temples/temple_ruined_ancient.jpg')` }}
                                     >
                                         <div className="absolute inset-0 bg-black/40" />
                                         <span className="absolute bottom-2 left-2 text-white font-serif font-bold text-xs bg-black/70 px-2.5 py-0.5 rounded-full border border-white/20">Before</span>
@@ -473,7 +473,7 @@ export const Home = ({
                                     {/* Restored Temple */}
                                     <div 
                                         className="w-36 sm:w-44 h-36 sm:h-44 bg-cover bg-center rounded-2xl border-2 border-amber-400 relative overflow-hidden shadow-md" 
-                                        style={{ backgroundImage: `url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Somnath_Temple_At_Sunset_2.jpg/1280px-Somnath_Temple_At_Sunset_2.jpg')` }}
+                                        style={{ backgroundImage: `url('/images/temples/temple_restored_grand.jpg')` }}
                                     >
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                                         <span className="absolute bottom-2 left-2 text-amber-200 font-serif font-bold text-xs bg-[#3E1212]/90 px-2.5 py-0.5 rounded-full border border-amber-400/50">Restored</span>

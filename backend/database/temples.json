@@ -4,7 +4,7 @@
     "name": "Akshardham Temple",
     "location": "Delhi",
     "history": "A modern architectural marvel, Akshardham is a spiritual-cultural campus dedicated to showcasing Hindu and Indian culture, spirituality, and architecture. The complex displays millennia of traditional Hindu and Indian culture, spirituality, and architecture.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Akshardham_Temple.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 28.6127,
     "lng": 77.2773,
     "crowdLevel": "Very High",
@@ -19,19 +19,14 @@
     ],
     "estimatedCost": 1500,
     "estimatedDays": 1,
-    "featuredOrder": 20,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Temple Administration Committee",
-    "certificateRef": "DS-VER-14-F20UIM",
-    "totalVerifiedBookings": 2458
+    "featuredOrder": 20
   },
   {
     "id": 126,
     "name": "Ambaji Temple",
     "location": "Ambaji, Gujarat",
     "history": "One of the 18 Maha Shakti Peeths, this sacred temple is where the heart of Goddess Sati is believed to have fallen. The temple is unique as there is no idol; the main object of worship is the sacred Shree Visa Yantra. It's a major pilgrimage center in Gujarat.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Ambaji_temple_Gujarat.jpg",
+    "imageUrl": "/images/temple_afternoon.jpg",
     "lat": 24.331,
     "lng": 72.853,
     "crowdLevel": "Very High",
@@ -44,15 +39,14 @@
     ],
     "estimatedCost": 2500,
     "estimatedDays": 1,
-    "featuredOrder": 35,
-    "verificationStatus": "pending"
+    "featuredOrder": 35
   },
   {
     "id": 142,
     "name": "Amarnath Cave Temple",
     "location": "Anantnag, Jammu and Kashmir",
     "history": "One of the most revered Hindu shrines, the Amarnath Cave is dedicated to Lord Shiva. The cave, situated at an altitude of 3,888m, houses an ice stalagmite that waxes and wanes with the moon's phases, and is considered a 'swayambhu' lingam of Shiva.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Amarnath_Temple.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 34.2155,
     "lng": 75.5037,
     "crowdLevel": "High",
@@ -65,19 +59,14 @@
     ],
     "estimatedCost": 7000,
     "estimatedDays": 4,
-    "featuredOrder": 15,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Temple Administration Committee",
-    "certificateRef": "DS-VER-142-F20UIM",
-    "totalVerifiedBookings": 710
+    "featuredOrder": 15
   },
   {
     "id": 133,
     "name": "Arunachaleswarar Temple",
     "location": "Tiruvannamalai, Tamil Nadu",
     "history": "Representing the element of Fire (Agni Lingam), this grand temple is at the base of the Arunachala hill, considered a manifestation of Shiva. It is a major center for the Shaiva sect and is famous for its massive gopurams and the Karthigai Deepam festival.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Arunachalesvara_temple.jpg",
+    "imageUrl": "/images/temple_sunset.jpg",
     "lat": 12.2319,
     "lng": 79.0677,
     "crowdLevel": "High",
@@ -92,19 +81,14 @@
     "circuitOrder": {
       "panchabhoota": 3
     },
-    "featuredOrder": 28,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Temple Administration Committee",
-    "certificateRef": "DS-VER-133-F20UIM",
-    "totalVerifiedBookings": 3379
+    "featuredOrder": 28
   },
   {
     "id": 13,
     "name": "Badrinath Temple",
     "location": "Badrinath, Uttarakhand",
     "history": "Located on the banks of the Alaknanda River in Uttarakhand, Badrinath Temple is a sacred abode of Lord Vishnu. It is a key site in both the Char Dham and Chota Char Dham pilgrimages. The temple is dedicated to Vishnu's dual form of Badrinarayan, and the main idol is a black Saligram stone believed to be self-manifested.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Badrinath_Temple,_Uttarakhand.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 30.7433,
     "lng": 79.4938,
     "crowdLevel": "High",
@@ -122,19 +106,14 @@
       "char_dham": 4,
       "himalayan_char_dham": 4
     },
-    "featuredOrder": 6,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Shri Badrinath-Kedarnath Temple Committee",
-    "certificateRef": "DS-VER-13-F20UIM",
-    "totalVerifiedBookings": 2272
+    "featuredOrder": 6
   },
   {
     "id": 6,
     "name": "Bhimashankar Temple",
     "location": "Bhimashankar, Maharashtra",
     "history": "Located in the Sahyadri hills, this Jyotirlinga shrine is the source of the river Bhima. The temple is built in the Nagara style of architecture and is surrounded by a rich wildlife sanctuary. The legend associated with this temple is of Shiva slaying the demon Tripurasura.",
-    "imageUrl": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 19.071,
     "lng": 73.5358,
     "crowdLevel": "Medium",
@@ -149,15 +128,14 @@
     "circuitOrder": {
       "jyotirlinga": 6
     },
-    "featuredOrder": 10,
-    "verificationStatus": "community"
+    "featuredOrder": 10
   },
   {
     "id": 110,
     "name": "Brihadeeswarar Temple",
     "location": "Thanjapur, Tamil Nadu",
     "history": "Also known as the Big Temple, this stunning example of Dravidian architecture was built by Raja Raja Chola I. Dedicated to Lord Shiva, it is a UNESCO World Heritage Site, famed for its massive vimana (tower) and the monolithic Nandi.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Brihadeeswarar_Temple_Thanjavur.jpg",
+    "imageUrl": "/images/temples/meenakshi_gopuram.jpg",
     "lat": 10.7828,
     "lng": 79.1318,
     "crowdLevel": "High",
@@ -170,15 +148,14 @@
     ],
     "estimatedCost": 2000,
     "estimatedDays": 1,
-    "featuredOrder": 40,
-    "verificationStatus": "community"
+    "featuredOrder": 40
   },
   {
     "id": 132,
     "name": "Chandranath Temple",
     "location": "Sitakunda, Bangladesh",
     "history": "One of the 18 Maha Shakti Peeths, located on top of the Chandranath hill. This is the sacred site where the right arm of Goddess Sati is believed to have fallen. It is a prominent pilgrimage site in Bangladesh.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Chandranath_Temple.jpg",
+    "imageUrl": "/images/temples/temple_vr_sanctum.jpg",
     "lat": 22.653,
     "lng": 91.688,
     "crowdLevel": "Medium",
@@ -191,15 +168,14 @@
     ],
     "estimatedCost": 9000,
     "estimatedDays": 4,
-    "featuredOrder": 46,
-    "verificationStatus": "community"
+    "featuredOrder": 46
   },
   {
     "id": 111,
     "name": "Dwaraka Pitha",
     "location": "Dwarka, Gujarat",
     "history": "The western Matha, also known as the Sharada Peetham. It is one of the four cardinal peethams established by Adi Shankaracharya, with the motto 'Tat Tvam Asi' from the Samaveda.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Dwarka_Sharada_Peetham.jpg",
+    "imageUrl": "/images/temples/puri_jagannath.jpg",
     "lat": 22.2415,
     "lng": 68.9734,
     "crowdLevel": "Medium",
@@ -211,15 +187,14 @@
     ],
     "estimatedCost": 2000,
     "estimatedDays": 1,
-    "featuredOrder": 32,
-    "verificationStatus": "community"
+    "featuredOrder": 32
   },
   {
     "id": 15,
     "name": "Dwarkadhish Temple",
     "location": "Dwarka, Gujarat",
     "history": "The Dwarkadhish temple, also known as the Jagat Mandir, is dedicated to Lord Krishna. It is one of the four main pilgrimage sites of the Char Dham. The temple's main shrine is a five-storied structure supported by 72 pillars, believed to be over 2,200 years old. It is situated at the confluence of the Gomti river and the Arabian Sea.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Dwarkadhish_Temple.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 22.2375,
     "lng": 68.9675,
     "crowdLevel": "High",
@@ -236,19 +211,14 @@
     "circuitOrder": {
       "char_dham": 3
     },
-    "featuredOrder": 5,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Temple Administration Committee",
-    "certificateRef": "DS-VER-15-F20UIM",
-    "totalVerifiedBookings": 2489
+    "featuredOrder": 5
   },
   {
     "id": 135,
     "name": "Ekambareswarar Temple",
     "location": "Kanchipuram, Tamil Nadu",
     "history": "Representing the element of Earth (Prithvi Lingam), this ancient temple is one of Kanchipuram's most famous landmarks. The Lingam here is believed to be self-manifested (Swayambhu) and is made of sand. The temple has a mango tree said to be 3,500 years old.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Ekambareswarar_Temple.jpg",
+    "imageUrl": "/images/temple_afternoon.jpg",
     "lat": 12.8476,
     "lng": 79.7027,
     "crowdLevel": "High",
@@ -263,15 +233,14 @@
     "circuitOrder": {
       "panchabhoota": 1
     },
-    "featuredOrder": 26,
-    "verificationStatus": "community"
+    "featuredOrder": 26
   },
   {
     "id": 139,
     "name": "Gangotri Temple",
     "location": "Uttarkashi, Uttarakhand",
     "history": "The sacred origin of the River Ganges, this temple is dedicated to Goddess Ganga. It is the second pilgrimage site in the Himalayan Char Dham Yatra. The original temple was built by the Gorkha general Amar Singh Thapa in the early 18th century.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Gangotri_Temple_2013.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 30.9946,
     "lng": 78.9405,
     "crowdLevel": "High",
@@ -286,15 +255,14 @@
     "circuitOrder": {
       "himalayan_char_dham": 2
     },
-    "featuredOrder": 18,
-    "verificationStatus": "community"
+    "featuredOrder": 18
   },
   {
     "id": 109,
     "name": "Golden Temple (Harmandir Sahib)",
     "location": "Amritsar, Punjab",
     "history": "The holiest Gurdwara and the most important pilgrimage site of Sikhism. It is an open house of worship for all people, from all walks of life and faiths. The temple is surrounded by a sacred pool (sarovar) and has a stunning golden dome.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Golden_Temple_India.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 31.62,
     "lng": 74.8765,
     "crowdLevel": "Very High",
@@ -307,19 +275,14 @@
     ],
     "estimatedCost": 1800,
     "estimatedDays": 1,
-    "featuredOrder": 42,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Temple Administration Committee",
-    "certificateRef": "DS-VER-109-F20UIM",
-    "totalVerifiedBookings": 5211
+    "featuredOrder": 42
   },
   {
     "id": 112,
     "name": "Govardhan Math",
     "location": "Puri, Odisha",
     "history": "The eastern Matha established by Adi Shankaracharya. It is associated with the Rigveda and the Mahavakya 'Prajnanam Brahma'. The deity is Jagannath (a form of Vishnu).",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Govardhan_Math.jpg",
+    "imageUrl": "/images/temple_afternoon.jpg",
     "lat": 19.809,
     "lng": 85.83,
     "crowdLevel": "Medium",
@@ -331,15 +294,14 @@
     ],
     "estimatedCost": 2000,
     "estimatedDays": 1,
-    "featuredOrder": 31,
-    "verificationStatus": "community"
+    "featuredOrder": 31
   },
   {
     "id": 12,
     "name": "Grishneshwar Temple",
     "location": "Aurangabad, Maharashtra",
     "history": "The Grishneshwar temple is the last of the twelve Jyotirlingas. It is located near the UNESCO World Heritage site of Ellora Caves. The temple was destroyed and rebuilt several times, with the current structure being restored in the 18th century by Ahilyabai Holkar.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Ghrishneshwar_temple_front_view.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 20.0381,
     "lng": 75.1669,
     "crowdLevel": "Medium",
@@ -354,15 +316,14 @@
     "circuitOrder": {
       "jyotirlinga": 12
     },
-    "featuredOrder": 14,
-    "verificationStatus": "community"
+    "featuredOrder": 14
   },
   {
     "id": 113,
     "name": "Guruvayur Temple",
     "location": "Guruvayur, Kerala",
     "history": "A famous Krishna temple, often referred to as 'Bhuloka Vaikunta' (the holy abode of Vishnu on Earth). The central icon is a four-armed standing Krishna carrying the Panchajanya (conch), the Sudarshana Chakra (discus), the Kaumodaki (mace) and a lotus.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Guruvayur_Temple.jpg",
+    "imageUrl": "/images/temple_afternoon.jpg",
     "lat": 10.5946,
     "lng": 76.0396,
     "crowdLevel": "Very High",
@@ -376,19 +337,14 @@
     ],
     "estimatedCost": 2200,
     "estimatedDays": 1,
-    "featuredOrder": 21,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Guruvayur Devaswom Board",
-    "certificateRef": "DS-VER-113-F20UIM",
-    "totalVerifiedBookings": 4605
+    "featuredOrder": 21
   },
   {
     "id": 19,
     "name": "Harsiddhi Mata Temple",
     "location": "Ujjain, Madhya Pradesh",
     "history": "One of the 18 Maha Shakti Peeths, Harsiddhi Temple is where the elbow of Goddess Sati is said to have fallen. The temple is famous for its two towering deep-stambhas (lamp pillars) that are lit with hundreds of lamps during Navaratri, creating a spectacular sight.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Harsiddhi_temple_Ujjain.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 23.18,
     "lng": 75.765,
     "crowdLevel": "Medium",
@@ -401,15 +357,14 @@
     ],
     "estimatedCost": 1200,
     "estimatedDays": 1,
-    "featuredOrder": 36,
-    "verificationStatus": "community"
+    "featuredOrder": 36
   },
   {
     "id": 105,
     "name": "Hinglaj Mata Temple",
     "location": "Balochistan, Pakistan",
     "history": "One of the most significant Shakti Peeths, located in a mountain cave on the banks of the Hingol River. It is where Sati's head (Brahmarandhra) is believed to have fallen. It is a revered pilgrimage site for Hindus in Pakistan and beyond.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Hinglaj_Mata_temple.jpg",
+    "imageUrl": "/images/temples/kedarnath_himalayas.jpg",
     "lat": 25.5147,
     "lng": 65.5161,
     "crowdLevel": "Medium",
@@ -421,15 +376,14 @@
     ],
     "estimatedCost": 15000,
     "estimatedDays": 5,
-    "featuredOrder": 45,
-    "verificationStatus": "community"
+    "featuredOrder": 45
   },
   {
     "id": 141,
     "name": "Jagannath Temple, Puri",
     "location": "Puri, Odisha",
     "history": "A monumental temple in Puri, dedicated to Lord Jagannath (a form of Vishnu), along with his siblings Balabhadra and Subhadra. It is one of the Char Dham pilgrimage sites. The temple is famous for its annual Ratha Yatra, or chariot festival. The main idols are uniquely carved from neem wood and are ceremoniously replaced every twelve or nineteen years.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Puri_Jagannath_Temple.jpg",
+    "imageUrl": "/images/temples/puri_jagannath.jpg",
     "lat": 19.8048,
     "lng": 85.8182,
     "crowdLevel": "Very High",
@@ -446,19 +400,14 @@
     "circuitOrder": {
       "char_dham": 1
     },
-    "featuredOrder": 3,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Shree Jagannath Temple Administration",
-    "certificateRef": "DS-VER-141-F20UIM",
-    "totalVerifiedBookings": 3670
+    "featuredOrder": 3
   },
   {
     "id": 134,
     "name": "Jambukeshwarar Temple",
     "location": "Thiruvanaikaval, Tamil Nadu",
     "history": "This temple represents the element of Water (Appu Lingam). The sanctum sanctorum has an underground water stream that perpetually surrounds the Lingam. It is one of the 275 Paadal Petra Sthalams, where the Nayanars have sung praises of the Lord.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Jambukeswarar_Temple_Thiruvanaikaval.jpg",
+    "imageUrl": "/images/temple_sunset.jpg",
     "lat": 10.8534,
     "lng": 78.7054,
     "crowdLevel": "Medium",
@@ -473,8 +422,7 @@
     "circuitOrder": {
       "panchabhoota": 2
     },
-    "featuredOrder": 27,
-    "verificationStatus": "community"
+    "featuredOrder": 27
   },
   {
     "id": 123,
@@ -482,7 +430,7 @@
     "location": "Alampur, Telangana",
     "region": "Telangana",
     "history": "One of the 18 Maha Shakti Peeths, this is the sacred site where the upper teeth of Goddess Sati are believed to have fallen. The Goddess Jogulamba is a fierce form of Shakti and is depicted seated on a corpse. The temple is part of the Navabrahma temples complex.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Jogulamba_Temple.jpg",
+    "imageUrl": "/images/temples/meenakshi_gopuram.jpg",
     "lat": 15.869,
     "lng": 78.136,
     "crowdLevel": "High",
@@ -495,15 +443,14 @@
     ],
     "estimatedCost": 2800,
     "estimatedDays": 2,
-    "featuredOrder": 37,
-    "verificationStatus": "community"
+    "featuredOrder": 37
   },
   {
     "id": 114,
     "name": "Jyotirmath",
     "location": "Joshimath, Uttarakhand",
     "history": "The northern Matha, established by Adi Shankaracharya. It is associated with the Atharvaveda and the Mahavakya 'Ayam Atma Brahma'. The temple houses the deity of Badrinarayan and is a significant pilgrimage center in the Himalayas.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Jyotir_Math.jpg",
+    "imageUrl": "/images/temples/meenakshi_gopuram.jpg",
     "lat": 30.5517,
     "lng": 79.5657,
     "crowdLevel": "Medium",
@@ -515,15 +462,14 @@
     ],
     "estimatedCost": 3500,
     "estimatedDays": 2,
-    "featuredOrder": 33,
-    "verificationStatus": "community"
+    "featuredOrder": 33
   },
   {
     "id": 107,
     "name": "Jwala Ji Temple",
     "location": "Kangra, Himachal Pradesh",
     "history": "A powerful Maha Shakti Peeth where Sati's tongue is said to have fallen. The temple is unique as it does not house an idol, but instead, eternal flames that burn from fissures in the rock, representing the Goddess's fiery form.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Jwala_Ji_Temple.jpg",
+    "imageUrl": "/images/temple_sunset.jpg",
     "lat": 31.8741,
     "lng": 76.3243,
     "crowdLevel": "High",
@@ -536,15 +482,14 @@
     ],
     "estimatedCost": 2500,
     "estimatedDays": 2,
-    "featuredOrder": 38,
-    "verificationStatus": "community"
+    "featuredOrder": 38
   },
   {
     "id": 108,
     "name": "Kalighat Kali Temple",
     "location": "Kolkata, West Bengal",
     "history": "One of the 18 Maha Shakti Peeths in India, where the toes of Sati's right foot are said to have fallen. The temple is a major pilgrimage site for devotees of Goddess Kali, the fierce form of Shakti.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Kalighat_Kali_Temple.jpg",
+    "imageUrl": "/images/temple_sunset.jpg",
     "lat": 22.5204,
     "lng": 88.3414,
     "crowdLevel": "Very High",
@@ -557,15 +502,14 @@
     ],
     "estimatedCost": 2000,
     "estimatedDays": 1,
-    "featuredOrder": 39,
-    "verificationStatus": "community"
+    "featuredOrder": 39
   },
   {
     "id": 122,
     "name": "Kamakshi Amman Temple",
     "location": "Kanchipuram, Tamil Nadu",
     "history": "A famous Hindu temple dedicated to Kamakshi, one of the forms of the goddess Parvati. The Temple is believed to be one of the three most sacred places of Shakti worship in India.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Kamakshi_Amman_Temple.jpg",
+    "imageUrl": "/images/temples/meenakshi_gopuram.jpg",
     "lat": 12.8407,
     "lng": 79.7032,
     "crowdLevel": "High",
@@ -577,15 +521,14 @@
     ],
     "estimatedCost": 1800,
     "estimatedDays": 1,
-    "featuredOrder": 41,
-    "verificationStatus": "community"
+    "featuredOrder": 41
   },
   {
     "id": 106,
     "name": "Kamakhya Temple",
     "location": "Guwahati, Assam",
     "history": "A major Shakti Peeth, this temple is dedicated to the Goddess Kamakhya. It is one of the oldest of the 51 Shakti Peeths. The temple is unique as it worships the yoni (vulva) of the Goddess, symbolized by a rock with a natural spring flowing over it.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Kamakhya_Temple.jpg",
+    "imageUrl": "/images/temple_sunset.jpg",
     "lat": 26.1661,
     "lng": 91.7055,
     "crowdLevel": "Very High",
@@ -597,19 +540,14 @@
     ],
     "estimatedCost": 3500,
     "estimatedDays": 2,
-    "featuredOrder": 19,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Temple Administration Committee",
-    "certificateRef": "DS-VER-106-F20UIM",
-    "totalVerifiedBookings": 1767
+    "featuredOrder": 19
   },
   {
     "id": 125,
     "name": "Kanchi Kamakoti Peetham",
     "location": "Kanchipuram, Tamil Nadu",
     "history": "One of the five Pancha Bootha Sthalams, established by Adi Shankaracharya. This Mutt is dedicated to the Advaita Vedanta tradition and has had an unbroken lineage of pontiffs.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Kanchi_Kamakoti_Peetham.jpg",
+    "imageUrl": "/images/temples/meenakshi_gopuram.jpg",
     "lat": 12.839,
     "lng": 79.703,
     "crowdLevel": "Medium",
@@ -621,15 +559,14 @@
     ],
     "estimatedCost": 1800,
     "estimatedDays": 1,
-    "featuredOrder": 34,
-    "verificationStatus": "community"
+    "featuredOrder": 34
   },
   {
     "id": 4,
     "name": "Kashi Vishwanath Temple",
     "location": "Varanasi, Uttar Pradesh",
     "history": "The Kashi Vishwanath Temple, located on the western bank of the holy Ganga in Varanasi, is a cornerstone of Hindu spirituality. As one of the twelve Jyotirlingas, it is an exceptionally powerful site dedicated to Lord Shiva, known here as Vishvanatha, the 'Ruler of the Universe'. The temple complex has been rebuilt multiple times through history, with the current structure dating back to the 18th century, featuring its famous gold-plated spires.",
-    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 25.3109,
     "lng": 83.0104,
     "crowdLevel": "Very High",
@@ -646,19 +583,14 @@
     "circuitOrder": {
       "jyotirlinga": 9
     },
-    "featuredOrder": 3,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Shri Kashi Vishwanath Temple Trust",
-    "certificateRef": "DS-VER-4-F20UIM",
-    "totalVerifiedBookings": 1154
+    "featuredOrder": 3
   },
   {
     "id": 10,
     "name": "Kedarnath Temple",
     "location": "Kedarnath, Uttarakhand",
     "history": "Nestled in the Garhwal Himalayas, Kedarnath is one of the most revered Jyotirlingas and a part of the Chota Char Dham Yatra. The temple is believed to have been built by the Pandavas and revived by Adi Shankaracharya. It is accessible only for six months a year due to extreme weather conditions.",
-    "imageUrl": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1000&auto=format&fit=crop",
     "lat": 30.7352,
     "lng": 79.0669,
     "crowdLevel": "Very High",
@@ -675,19 +607,14 @@
       "jyotirlinga": 11,
       "himalayan_char_dham": 3
     },
-    "featuredOrder": 8,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Shri Badrinath-Kedarnath Temple Committee",
-    "certificateRef": "DS-VER-10-F20UIM",
-    "totalVerifiedBookings": 1785
+    "featuredOrder": 8
   },
   {
     "id": 127,
     "name": "Konark Sun Temple",
     "location": "Konark, Odisha",
     "history": "A 13th-century CE sun temple, attributed to king Narasimhadeva I. It is a monumental representation of the sun god Surya's chariot; its 24 wheels are decorated with symbolic designs and it is led by a team of six horses. A UNESCO World Heritage site.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Konark_Sun_Temple.jpg",
+    "imageUrl": "/images/temples/puri_jagannath.jpg",
     "lat": 19.8876,
     "lng": 86.0945,
     "crowdLevel": "High",
@@ -699,19 +626,14 @@
     ],
     "estimatedCost": 2200,
     "estimatedDays": 1,
-    "featuredOrder": 43,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Temple Administration Committee",
-    "certificateRef": "DS-VER-127-F20UIM",
-    "totalVerifiedBookings": 2836
+    "featuredOrder": 43
   },
   {
     "id": 115,
     "name": "Krishna Janmabhoomi",
     "location": "Mathura, Uttar Pradesh",
     "history": "The site is believed to be the birthplace of Lord Krishna. The temple complex includes the Keshavdeva temple, the Garbha Griha shrine and the Bhagavata Bhavan. It's a highly revered pilgrimage site for Vaishnavas.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Krishna_Janmabhoomi.jpg",
+    "imageUrl": "/images/temple_afternoon.jpg",
     "lat": 27.483,
     "lng": 77.683,
     "crowdLevel": "Very High",
@@ -724,15 +646,14 @@
     ],
     "estimatedCost": 1500,
     "estimatedDays": 1,
-    "featuredOrder": 22,
-    "verificationStatus": "community"
+    "featuredOrder": 22
   },
   {
     "id": 1,
     "name": "Mahakaleshwar Temple",
     "location": "Ujjain, Madhya Pradesh",
     "history": "Mahakaleshwar Temple in Ujjain, Madhya Pradesh, stands as one of Hinduism's most sacred shrines, revered as one of the twelve Jyotirlingas of Lord Shiva. It is the only 'dakshinamurti' (south-facing) idol, a unique feature believed to enhance its spiritual potency. The temple is renowned for its Bhasma Aarti, a pre-dawn ritual where the deity is anointed with sacred ash, symbolizing life and death's eternal cycle.",
-    "imageUrl": "https://images.unsplash.com/photo-1621252179027-94459d278660?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 23.1813,
     "lng": 75.7663,
     "crowdLevel": "Very High",
@@ -749,19 +670,14 @@
     "circuitOrder": {
       "jyotirlinga": 3
     },
-    "featuredOrder": 1,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Mahakaleshwar Temple Management Committee",
-    "certificateRef": "DS-VER-1-F20UIM",
-    "totalVerifiedBookings": 1305
+    "featuredOrder": 1
   },
   {
     "id": 7,
     "name": "Mallikarjuna Temple",
     "location": "Srisailam, Andhra Pradesh",
     "history": "Situated on the banks of the Krishna River, Mallikarjuna is unique as it is both a Jyotirlinga and a Shakti Peeth. Lord Shiva is worshipped as Mallikarjuna, and his consort Goddess Parvati is revered as Brahmaramba. The temple is located on a hill in the dense Nallamala Forest.",
-    "imageUrl": "https://images.unsplash.com/photo-1628155930542-3c7a64e2c833?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/temples/temple_vr_sanctum.jpg",
     "lat": 16.074,
     "lng": 78.868,
     "crowdLevel": "High",
@@ -778,15 +694,14 @@
     "circuitOrder": {
       "jyotirlinga": 2
     },
-    "featuredOrder": 7,
-    "verificationStatus": "community"
+    "featuredOrder": 7
   },
   {
     "id": 116,
     "name": "Meenakshi Amman Temple",
     "location": "Madurai, Tamil Nadu",
     "history": "An historic Hindu temple located on the southern bank of the Vaigai River in Madurai. It is dedicated to Parvati, known as Meenakshi, and her consort, Shiva, here named Sundareswarar. The temple is famed for its 14 gopurams (gateway towers), painted with bright colors and intricate carvings.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Madurai_Meenakshi_Amman_Temple_South_Tower.jpg",
+    "imageUrl": "/images/temples/meenakshi_gopuram.jpg",
     "lat": 9.919,
     "lng": 78.119,
     "crowdLevel": "Very High",
@@ -798,19 +713,14 @@
     ],
     "estimatedCost": 2000,
     "estimatedDays": 1,
-    "featuredOrder": 23,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "HR&CE Tamil Nadu",
-    "certificateRef": "DS-VER-116-F20UIM",
-    "totalVerifiedBookings": 1112
+    "featuredOrder": 23
   },
   {
     "id": 9,
     "name": "Nageshwar Temple",
     "location": "Dwarka, Gujarat",
     "history": "Nageshwar Temple is one of the 12 Jyotirlinga shrines mentioned in the Shiva Purana. The temple houses the Nageshwar Jyotirlinga, which is believed to protect devotees from all types of poisons. A large 25-meter tall statue of a seated Lord Shiva is a major attraction of the temple complex.",
-    "imageUrl": "https://images.unsplash.com/photo-1600861195091-690c92f1d2cc?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/temples/puri_jagannath.jpg",
     "lat": 22.3358,
     "lng": 69.085,
     "crowdLevel": "Medium",
@@ -825,15 +735,14 @@
     "circuitOrder": {
       "jyotirlinga": 10
     },
-    "featuredOrder": 13,
-    "verificationStatus": "community"
+    "featuredOrder": 13
   },
   {
     "id": 5,
     "name": "Omkareshwar Temple",
     "location": "Khandwa, Madhya Pradesh",
     "history": "Located on an island called Mandhata in the Narmada river, the shape of the island is said to be like the Hindu 'ॐ' symbol. This Jyotirlinga shrine is split, with Omkareshwar on one side of the island and Mamleshwar on the other bank of the Narmada.",
-    "imageUrl": "https://images.unsplash.com/photo-1566552881560-0be862a7c445?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/temple_afternoon.jpg",
     "lat": 22.2476,
     "lng": 76.148,
     "crowdLevel": "High",
@@ -848,15 +757,14 @@
     "circuitOrder": {
       "jyotirlinga": 4
     },
-    "featuredOrder": 9,
-    "verificationStatus": "community"
+    "featuredOrder": 9
   },
   {
     "id": 117,
     "name": "Padmanabhaswamy Temple",
     "location": "Thiruvananthapuram, Kerala",
     "history": "A magnificent temple with a blend of Chera and Dravidian styles of architecture. It is dedicated to Lord Vishnu, who is enshrined in the 'Anantha Shayanam' posture, the eternal yogic sleep on the serpent Adisheshan. The temple is famous for the vast treasures discovered in its subterranean vaults.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Padmanabhaswamy_Temple.jpg",
+    "imageUrl": "/images/temples/temple_vr_sanctum.jpg",
     "lat": 8.483,
     "lng": 76.943,
     "crowdLevel": "High",
@@ -869,19 +777,14 @@
     ],
     "estimatedCost": 2200,
     "estimatedDays": 1,
-    "featuredOrder": 24,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Travancore Devaswom Board",
-    "certificateRef": "DS-VER-117-F20UIM",
-    "totalVerifiedBookings": 1417
+    "featuredOrder": 24
   },
   {
     "id": 124,
     "name": "Pashupatinath Temple",
     "location": "Kathmandu, Nepal",
     "history": "One of the 18 Maha Shakti Peeths, where the knees of Goddess Sati fell. It's a sprawling complex of temples, ashrams, images and inscriptions raised over the centuries along the banks of the sacred Bagmati river. A UNESCO World Heritage Site.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Pashupatinath_Temple_Kathmandu.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 27.71,
     "lng": 85.348,
     "crowdLevel": "High",
@@ -896,15 +799,14 @@
     ],
     "estimatedCost": 6000,
     "estimatedDays": 3,
-    "featuredOrder": 44,
-    "verificationStatus": "community"
+    "featuredOrder": 44
   },
   {
     "id": 118,
     "name": "Prem Mandir",
     "location": "Vrindavan, Uttar Pradesh",
     "history": "A modern spiritual complex dedicated to Radha Krishna and Sita Ram. Established by Jagadguru Kripalu Parishat, this temple is an architectural marvel made of Italian marble, showcasing the life of Krishna through intricate carvings and dioramas.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Prem_Mandir_-_Vrindavan_2013-02-22_4800.jpg",
+    "imageUrl": "/images/temple_afternoon.jpg",
     "lat": 27.561,
     "lng": 77.67,
     "crowdLevel": "Very High",
@@ -918,15 +820,14 @@
     ],
     "estimatedCost": 1600,
     "estimatedDays": 1,
-    "featuredOrder": 25,
-    "verificationStatus": "community"
+    "featuredOrder": 25
   },
   {
     "id": 120,
     "name": "Ramanathaswamy Temple",
     "location": "Rameswaram, Tamil Nadu",
     "history": "This temple is significant as Lord Rama is believed to have prayed to Lord Shiva here to absolve any sins he might have committed during his war against the demon-king Ravana in Sri Lanka. It is a key site in the Char Dham pilgrimage. The temple is famous for its magnificent corridors, which are the longest among all Hindu temples in India.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Ramanathaswamy_Temple_Rameswaram.jpg",
+    "imageUrl": "/images/temple_afternoon.jpg",
     "lat": 9.2881,
     "lng": 79.3174,
     "crowdLevel": "Very High",
@@ -943,19 +844,14 @@
     },
     "estimatedCost": 2800,
     "estimatedDays": 2,
-    "featuredOrder": 4,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Temple Administration Committee",
-    "certificateRef": "DS-VER-120-F20UIM",
-    "totalVerifiedBookings": 2487
+    "featuredOrder": 4
   },
   {
     "id": 11,
     "name": "Rameswaram Temple",
     "location": "Rameswaram, Tamil Nadu",
     "history": "Located on Rameswaram island, this Jyotirlinga is closely associated with the Ramayana. It is believed that Lord Rama worshipped Shiva here to atone for the sin of killing Ravana, a Brahmin. The temple is renowned for its magnificent corridors and 22 holy water tanks (tirthas).",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Rameswaram_Temple.jpg",
+    "imageUrl": "/images/temple_afternoon.jpg",
     "lat": 9.2881,
     "lng": 79.3174,
     "crowdLevel": "Very High",
@@ -971,15 +867,14 @@
     "circuitOrder": {
       "jyotirlinga": 8
     },
-    "featuredOrder": 12,
-    "verificationStatus": "community"
+    "featuredOrder": 12
   },
   {
     "id": 128,
     "name": "Ranakpur Jain Temple",
     "location": "Ranakpur, Rajasthan",
     "history": "A stunning temple dedicated to Tirthankara Rishabhanatha. It is one of the most important pilgrimage sites of Jainism. The temple is known for its intricate carvings and 1,444 marble pillars, each carved differently.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Ranakpur_Jain_Temple.jpg",
+    "imageUrl": "/images/temples/puri_jagannath.jpg",
     "lat": 25.115,
     "lng": 73.468,
     "crowdLevel": "Medium",
@@ -991,15 +886,14 @@
     ],
     "estimatedCost": 2500,
     "estimatedDays": 1,
-    "featuredOrder": 48,
-    "verificationStatus": "community"
+    "featuredOrder": 48
   },
   {
     "id": 119,
     "name": "Shankari Devi Temple",
     "location": "Trincomalee, Sri Lanka",
     "history": "One of the 18 Maha Shakti Peeths, located in the port city of Trincomalee. The original temple was destroyed by the Portuguese in the 17th century, but it has since been restored. It is where the groin of Sati is believed to have fallen.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Shankaranarayanan_Temple.jpg",
+    "imageUrl": "/images/temple_sunset.jpg",
     "lat": 8.5833,
     "lng": 81.2333,
     "crowdLevel": "Medium",
@@ -1012,15 +906,14 @@
     ],
     "estimatedCost": 12000,
     "estimatedDays": 5,
-    "featuredOrder": 47,
-    "verificationStatus": "community"
+    "featuredOrder": 47
   },
   {
     "id": 2,
     "name": "Somnath Temple",
     "location": "Veraval, Gujarat",
     "history": "The Somnath Temple, located on the western coast of Gujarat, is traditionally considered the first of the twelve Jyotirlinga shrines of Lord Shiva. It has been destroyed and rebuilt numerous times throughout history, standing today as a symbol of eternal faith and resilience. Its seaside location adds to its profound spiritual ambiance.",
-    "imageUrl": "https://images.unsplash.com/photo-1598373182133-52452f7691ef?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/temples/puri_jagannath.jpg",
     "lat": 20.888,
     "lng": 70.4013,
     "crowdLevel": "Very High",
@@ -1035,19 +928,14 @@
     "circuitOrder": {
       "jyotirlinga": 1
     },
-    "featuredOrder": 2,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Shree Somnath Trust",
-    "certificateRef": "DS-VER-2-F20UIM",
-    "totalVerifiedBookings": 3039
+    "featuredOrder": 2
   },
   {
     "id": 136,
     "name": "Srikalahasti Temple",
     "location": "Srikalahasti, Andhra Pradesh",
     "history": "Representing the element of Air (Vayu Lingam), this temple is famous for its Vayu linga, which is one of the Panchabhoota Sthalams. An interesting feature is a lamp inside the inner sanctum that constantly flickers despite the lack of air movement.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Srikalahasti_temple_1.jpg",
+    "imageUrl": "/images/temples/meenakshi_gopuram.jpg",
     "lat": 13.759,
     "lng": 79.697,
     "crowdLevel": "High",
@@ -1062,15 +950,14 @@
     "circuitOrder": {
       "panchabhoota": 4
     },
-    "featuredOrder": 29,
-    "verificationStatus": "community"
+    "featuredOrder": 29
   },
   {
     "id": 137,
     "name": "Thillai Nataraja Temple, Chidambaram",
     "location": "Chidambaram, Tamil Nadu",
     "history": "Representing the element of Ether/Sky (Akasha Lingam), this temple is dedicated to Shiva as the cosmic dancer, Nataraja. The sanctum is unique, representing the 'Chidambara Rahasyam' (Secret of Chidambaram), which signifies formless worship.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Nataraja_temple.jpg",
+    "imageUrl": "/images/temples/temple_vr_sanctum.jpg",
     "lat": 11.399,
     "lng": 79.695,
     "crowdLevel": "High",
@@ -1085,19 +972,14 @@
     "circuitOrder": {
       "panchabhoota": 5
     },
-    "featuredOrder": 30,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Temple Administration Committee",
-    "certificateRef": "DS-VER-137-F20UIM",
-    "totalVerifiedBookings": 4918
+    "featuredOrder": 30
   },
   {
     "id": 8,
     "name": "Trimbakeshwar Temple",
     "location": "Trimbak, Maharashtra",
     "history": "Located at the source of the Godavari river, Trimbakeshwar is unique because its Jyotirlinga has three faces embodying Lord Brahma, Lord Vishnu, and Lord Shiva. The linga is in a depression on the floor of the sanctum and is constantly bathed by water flowing from the Godavari.",
-    "imageUrl": "https://images.unsplash.com/photo-1613967193490-1d17b930c1a1?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 19.9348,
     "lng": 73.5325,
     "crowdLevel": "Very High",
@@ -1112,19 +994,14 @@
     "circuitOrder": {
       "jyotirlinga": 7
     },
-    "featuredOrder": 11,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Temple Administration Committee",
-    "certificateRef": "DS-VER-8-F20UIM",
-    "totalVerifiedBookings": 3549
+    "featuredOrder": 11
   },
   {
     "id": 129,
     "name": "Vaishno Devi Temple",
     "location": "Katra, Jammu and Kashmir",
     "history": "A temple dedicated to the Hindu Goddess, located in the Trikuta Mountains. The shrine is located in a cave and the Goddess is symbolized in the form of three natural rock formations, the Pindies. It is one of the most visited pilgrimage sites in India.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Vaishno_Devi_Temple.jpg",
+    "imageUrl": "/images/temples/kedarnath_himalayas.jpg",
     "lat": 33.029,
     "lng": 74.948,
     "crowdLevel": "Very High",
@@ -1137,19 +1014,14 @@
     ],
     "estimatedCost": 3500,
     "estimatedDays": 3,
-    "featuredOrder": 16,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Shri Mata Vaishno Devi Shrine Board",
-    "certificateRef": "DS-VER-129-F20UIM",
-    "totalVerifiedBookings": 3672
+    "featuredOrder": 16
   },
   {
     "id": 3,
     "name": "Vaidyanath Temple",
     "location": "Deoghar, Jharkhand",
     "history": "Vaidyanath Jyotirlinga temple, also known as Baba Baidyanath Dham, is one of the twelve Jyotirlingas. It is also a Shakti Peeth, where the heart of Sati fell, making it a place of dual reverence. Devotees carry water from the Ganges to offer to the lingam, a pilgrimage known as the Kanwar Yatra.",
-    "imageUrl": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 24.4925,
     "lng": 86.6967,
     "crowdLevel": "Very High",
@@ -1166,15 +1038,14 @@
     "circuitOrder": {
       "jyotirlinga": 5
     },
-    "featuredOrder": 10,
-    "verificationStatus": "community"
+    "featuredOrder": 10
   },
   {
     "id": 130,
     "name": "Vindhyachal Temple",
     "location": "Mirzapur, Uttar Pradesh",
     "history": "Vindhyavasini Devi Temple is a major Hindu pilgrimage site, considered a Shakti Peeth. The goddess is worshipped in the form of Vindhyavasini, who is believed to be the instant bestower of benediction.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Vindhyachal_Temple.jpg",
+    "imageUrl": "/images/temple_sunset.jpg",
     "lat": 25.166,
     "lng": 82.502,
     "crowdLevel": "High",
@@ -1186,15 +1057,14 @@
     ],
     "estimatedCost": 1800,
     "estimatedDays": 1,
-    "featuredOrder": 49,
-    "verificationStatus": "community"
+    "featuredOrder": 49
   },
   {
     "id": 140,
     "name": "Yamunotri Temple",
     "location": "Uttarkashi, Uttarakhand",
     "history": "Situated in the western region of Garhwal Himalayas, this temple is dedicated to the Goddess Yamuna and marks the source of the Yamuna River. It is the first pilgrimage stop in the Himalayan Char Dham circuit.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Yamunotri_temple.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1000&auto=format&fit=crop",
     "lat": 31.013,
     "lng": 78.459,
     "crowdLevel": "High",
@@ -1209,15 +1079,14 @@
     "circuitOrder": {
       "himalayan_char_dham": 1
     },
-    "featuredOrder": 17,
-    "verificationStatus": "community"
+    "featuredOrder": 17
   },
   {
     "id": 151,
     "name": "Srikalahasti Temple",
     "location": "Srikalahasti, Andhra Pradesh",
     "history": "Known as the Kailash of the South, Srikalahasti Temple is one of the most famous Shiva temples in South India. It is specifically renowned for the Vayu Lingam (representing wind). It offers a powerful alternative for those visiting Tirupati but seeking a calmer, immensely deep spiritual experience.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Srikalahasti_temple.jpg/1024px-Srikalahasti_temple.jpg",
+    "imageUrl": "/images/temples/meenakshi_gopuram.jpg",
     "lat": 13.7505,
     "lng": 79.697,
     "crowdLevel": "Medium",
@@ -1229,15 +1098,14 @@
       "vayu_linga"
     ],
     "estimatedCost": 500,
-    "estimatedDays": 1,
-    "verificationStatus": "community"
+    "estimatedDays": 1
   },
   {
     "id": 152,
     "name": "Yadagirigutta Temple",
     "location": "Yadadri Bhuvanagiri, Telangana",
     "history": "Sri Lakshmi Narasimha Swamy Temple, known as Yadadri, is a highly revered cave temple dedicated to Lord Narasimha. Recently renovated into a spectacular stone masterpiece, it serves as a stunning, accessible alternative to Tirumala for devotees in the Deccan plateau.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Yadagirigutta_Temple.jpg/800px-Yadagirigutta_Temple.jpg",
+    "imageUrl": "/images/temples/temple_vr_sanctum.jpg",
     "lat": 17.5873,
     "lng": 78.9379,
     "crowdLevel": "High",
@@ -1249,15 +1117,14 @@
       "renovated"
     ],
     "estimatedCost": 400,
-    "estimatedDays": 1,
-    "verificationStatus": "community"
+    "estimatedDays": 1
   },
   {
     "id": 153,
     "name": "Bhadrachalam Temple",
     "location": "Bhadrachalam, Telangana",
     "history": "Located on the banks of the Godavari River, the Sri Sita Ramachandraswamy temple is one of the most significant Rama temples in India. Built in the 17th century by Kancharla Gopanna (Bhakta Ramadasu), the temple's peaceful riverside atmosphere provides a divine, uncrowded spiritual retreat.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Bhadrachalam_Temple.jpg/800px-Bhadrachalam_Temple.jpg",
+    "imageUrl": "/images/temple_afternoon.jpg",
     "lat": 17.6689,
     "lng": 80.8936,
     "crowdLevel": "Low",
@@ -1269,8 +1136,7 @@
       "peaceful"
     ],
     "estimatedCost": 300,
-    "estimatedDays": 1,
-    "verificationStatus": "community"
+    "estimatedDays": 1
   },
   {
     "id": 154,
@@ -1278,7 +1144,7 @@
     "location": "Basar, Telangana",
     "region": "Telangana",
     "history": "One of the very few temples dedicated to Goddess Saraswati, the Hindu goddess of knowledge, music, arts, and wisdom. This serene temple on the banks of the Godavari is the perfect alternative destination for students and seekers of wisdom looking to perform Aksharabhyasam.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Basar_Saraswathi_Temple.jpg/800px-Basar_Saraswathi_Temple.jpg",
+    "imageUrl": "/images/temples/puri_jagannath.jpg",
     "lat": 18.8833,
     "lng": 77.95,
     "crowdLevel": "Medium",
@@ -1290,8 +1156,7 @@
       "aksharabhyasam"
     ],
     "estimatedCost": 200,
-    "estimatedDays": 1,
-    "verificationStatus": "community"
+    "estimatedDays": 1
   },
   {
     "id": 155,
@@ -1299,7 +1164,7 @@
     "location": "Hyderabad, Telangana",
     "region": "Telangana",
     "history": "Built in the 12th century A.D., this historical temple dedicated to Lord Hanuman offers exceptional peace and spiritual power right in the heart of Hyderabad. It is said that even the Mughal emperor Aurangzeb could not destroy this temple due to divine intervention.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Karmanghat_Hanuman_Temple.jpg/800px-Karmanghat_Hanuman_Temple.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 17.3486,
     "lng": 78.5342,
     "crowdLevel": "Medium",
@@ -1311,15 +1176,14 @@
       "city"
     ],
     "estimatedCost": 100,
-    "estimatedDays": 1,
-    "verificationStatus": "community"
+    "estimatedDays": 1
   },
   {
     "id": 156,
     "name": "Annavaram Satyanarayana Swamy Temple",
     "location": "Annavaram, Andhra Pradesh",
     "history": "Situated on the Ratnagiri hill, this temple is devoted to Lord Sri Veera Venkata Satyanarayana Swamy. It is arguably the second most vital temple in Andhra Pradesh after Tirupati, known for fulfilling devotees' vows and providing a beautiful, well-managed alternative Darshan experience.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Annavaram_Temple_View.jpg/800px-Annavaram_Temple_View.jpg",
+    "imageUrl": "/images/temple_afternoon.jpg",
     "lat": 17.2833,
     "lng": 82.3833,
     "crowdLevel": "High",
@@ -1331,15 +1195,14 @@
       "satyanarayana_vrata"
     ],
     "estimatedCost": 500,
-    "estimatedDays": 1,
-    "verificationStatus": "community"
+    "estimatedDays": 1
   },
   {
     "id": 157,
     "name": "Simhachalam Temple",
     "location": "Visakhapatnam, Andhra Pradesh",
     "history": "The Varaha Lakshmi Narasimha temple is an exquisite 11th-century shrine situated on the Simhachalam Hill. The deity is covered with sandalwood paste throughout the year and only shown in His true form during the Chandanotsavam festival. It offers immense tranquility away from the city bustles.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Simhachalam_Temple.jpg/800px-Simhachalam_Temple.jpg",
+    "imageUrl": "/images/temples/temple_vr_sanctum.jpg",
     "lat": 17.7665,
     "lng": 83.2505,
     "crowdLevel": "Medium",
@@ -1351,8 +1214,7 @@
       "hill"
     ],
     "estimatedCost": 350,
-    "estimatedDays": 1,
-    "verificationStatus": "community"
+    "estimatedDays": 1
   },
   {
     "id": 500,
@@ -1360,7 +1222,7 @@
     "location": "Vemulawada, Telangana",
     "region": "Telangana",
     "history": "Known as 'Dakshina Kashi', this ancient temple dedicated to Lord Shiva is famous for its unique tradition where devotees tie a bull (Kode Mokku) as a vow. It's a significant pilgrimage center representing the rich architectural heritage of the Chalukyas.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Vemulawada_Temple.jpg/800px-Vemulawada_Temple.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 18.4633,
     "lng": 78.8711,
     "crowdLevel": "High",
@@ -1373,8 +1235,7 @@
       "telangana"
     ],
     "estimatedCost": 500,
-    "estimatedDays": 1,
-    "verificationStatus": "community"
+    "estimatedDays": 1
   },
   {
     "id": 501,
@@ -1382,7 +1243,7 @@
     "location": "Palampet, Telangana",
     "region": "Telangana",
     "history": "A UNESCO World Heritage site, the Ramappa Temple is an architectural masterpiece of the Kakatiya era. Named after its sculptor, it's famous for its 'floating bricks', exquisite carvings, and the massive Nandi statue that seems to look at you from every angle.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Ramappa_Temple_Main.jpg/800px-Ramappa_Temple_Main.jpg",
+    "imageUrl": "/images/temples/meenakshi_gopuram.jpg",
     "lat": 18.2614,
     "lng": 79.9431,
     "crowdLevel": "Medium",
@@ -1396,8 +1257,7 @@
       "telangana"
     ],
     "estimatedCost": 600,
-    "estimatedDays": 1,
-    "verificationStatus": "community"
+    "estimatedDays": 1
   },
   {
     "id": 502,
@@ -1405,7 +1265,7 @@
     "location": "Hanamkonda, Telangana",
     "region": "Telangana",
     "history": "Built by King Rudra Deva in 1163 AD, this temple is a brilliant example of Kakatiya architecture. Dedicated to Shiva, Vishnu, and Surya (Trikutalyam), it features intricately carved pillars and a magnificent monolithic Nandi.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Thousand_Pillar_Temple_Hanamkonda.jpg/800px-Thousand_Pillar_Temple_Hanamkonda.jpg",
+    "imageUrl": "/images/temples/puri_jagannath.jpg",
     "lat": 18.0163,
     "lng": 79.5786,
     "crowdLevel": "Medium",
@@ -1420,8 +1280,7 @@
       "telangana"
     ],
     "estimatedCost": 300,
-    "estimatedDays": 1,
-    "verificationStatus": "community"
+    "estimatedDays": 1
   },
   {
     "id": 503,
@@ -1429,7 +1288,7 @@
     "location": "Keesara, Telangana",
     "region": "Telangana",
     "history": "Located on a hillock, the Sri Ramalingeshwara Swamy Temple is believed to have been established by Lord Rama. It is famous for the thousands of Shivalingas found around the temple, making it a unique spiritual destination near Hyderabad.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Keesaragutta_Temple_Entrance.jpg/800px-Keesaragutta_Temple_Entrance.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 17.5255,
     "lng": 78.6758,
     "crowdLevel": "High",
@@ -1442,8 +1301,7 @@
       "telangana"
     ],
     "estimatedCost": 400,
-    "estimatedDays": 1,
-    "verificationStatus": "community"
+    "estimatedDays": 1
   },
   {
     "id": 504,
@@ -1451,7 +1309,7 @@
     "location": "Hyderabad, Telangana",
     "region": "Telangana",
     "history": "Built on the 280-foot high Naubath Pahad hillock, this stunning white marble temple is dedicated to Lord Venkateswara. It blends South Indian and Rajasthani architectural styles and offers a panoramic view of the city and Hussain Sagar lake.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Birla_Mandir_Hyderabad_Main.jpg/800px-Birla_Mandir_Hyderabad_Main.jpg",
+    "imageUrl": "/images/temples/temple_vr_sanctum.jpg",
     "lat": 17.4062,
     "lng": 78.4691,
     "crowdLevel": "Very High",
@@ -1465,8 +1323,7 @@
       "telangana"
     ],
     "estimatedCost": 200,
-    "estimatedDays": 0.5,
-    "verificationStatus": "community"
+    "estimatedDays": 0.5
   },
   {
     "id": 505,
@@ -1474,7 +1331,7 @@
     "location": "Banjara Hills, Hyderabad, Telangana",
     "region": "Telangana",
     "history": "A modern architectural marvel built in red sandstone, this temple is a replica of the original Puri Jagannath Temple. It is famous for its intricate carvings and the annual Ratha Yatra which draws thousands of devotees in the city.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Jagannath_Temple_Hyderabad.jpg/800px-Jagannath_Temple_Hyderabad.jpg",
+    "imageUrl": "/images/temples/puri_jagannath.jpg",
     "lat": 17.419,
     "lng": 78.435,
     "crowdLevel": "High",
@@ -1487,12 +1344,7 @@
       "telangana"
     ],
     "estimatedCost": 200,
-    "estimatedDays": 0.5,
-    "verificationStatus": "verified",
-    "verifiedDate": "2025-06-15",
-    "authorizingBody": "Shree Jagannath Temple Administration",
-    "certificateRef": "DS-VER-505-F20UIM",
-    "totalVerifiedBookings": 4205
+    "estimatedDays": 0.5
   },
   {
     "id": 506,
@@ -1500,7 +1352,7 @@
     "location": "Balkampet, Hyderabad, Telangana",
     "region": "Telangana",
     "history": "One of the oldest and most popular temples in Hyderabad, dedicated to Goddess Yellamma (an incarnation of Kali). The temple is unique as the idol is located 10 feet below the ground level in a perennial water spring.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Balkampet_Yellamma_Temple.jpg/800px-Balkampet_Yellamma_Temple.jpg",
+    "imageUrl": "/images/temple_sunset.jpg",
     "lat": 17.4475,
     "lng": 78.4485,
     "crowdLevel": "Very High",
@@ -1514,8 +1366,7 @@
       "telangana"
     ],
     "estimatedCost": 150,
-    "estimatedDays": 0.5,
-    "verificationStatus": "community"
+    "estimatedDays": 0.5
   },
   {
     "id": 600,
@@ -1523,7 +1374,7 @@
     "location": "Warangal Rural, Telangana",
     "region": "Telangana",
     "history": "A 10th-century Kakatiya-era shrine found in a dilapidated state. It requires structural reinforcement and clearing of overgrowth.",
-    "imageUrl": "https://images.unsplash.com/photo-1548013146-72479768bbaa?auto=format&fit=crop&q=80&w=800",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 17.9689,
     "lng": 79.5941,
     "crowdLevel": "Low",
@@ -1545,8 +1396,7 @@
       "Remote"
     ],
     "estimatedCost": 0,
-    "estimatedDays": 0,
-    "verificationStatus": "community"
+    "estimatedDays": 0
   },
   {
     "id": 601,
@@ -1554,7 +1404,7 @@
     "location": "Nalgonda, Telangana",
     "region": "Telangana",
     "history": "An ancient stepwell decorated with Vishnu avatars, currently filled with silt and debris. A vital part of ancient water management.",
-    "imageUrl": "https://images.unsplash.com/photo-1590050752117-23a9d7fc2ee2?auto=format&fit=crop&q=80&w=800",
+    "imageUrl": "/images/temples/puri_jagannath.jpg",
     "lat": 17.0575,
     "lng": 79.2684,
     "crowdLevel": "Low",
@@ -1575,8 +1425,7 @@
       "Annadhanam",
       "Remote"
     ],
-    "estimatedDays": 0,
-    "verificationStatus": "community"
+    "estimatedDays": 0
   },
   {
     "id": 1400,
@@ -1584,7 +1433,7 @@
     "location": "Nizamabad, Telangana",
     "region": "Telangana",
     "history": "Known as the Khajuraho of Indur, this 14th-century temple is famous for its intricate Kakatiya architecture and stone carvings.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Sri_Rama_Temple%2C_Dichpally%2C_Nizamabad_District.jpg",
+    "imageUrl": "/images/temple_afternoon.jpg",
     "lat": 18.6657,
     "lng": 78.1633,
     "crowdLevel": "Medium",
@@ -1594,8 +1443,7 @@
       "rama",
       "kakatiya",
       "architecture"
-    ],
-    "verificationStatus": "community"
+    ]
   },
   {
     "id": 1401,
@@ -1603,7 +1451,7 @@
     "location": "Nizamabad, Telangana",
     "region": "Telangana",
     "history": "A historically significant 500-year-old Shiva temple built by Satavahana king Satakarni, revered by locals.",
-    "imageUrl": "https://images.unsplash.com/photo-1590050752117-23a9d7fc2ee2?auto=format&fit=crop&q=80&w=800",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
     "lat": 18.6738,
     "lng": 78.0932,
     "crowdLevel": "High",
@@ -1612,7 +1460,6 @@
     "tags": [
       "shiva",
       "historical"
-    ],
-    "verificationStatus": "community"
+    ]
   }
 ]

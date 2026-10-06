@@ -41,7 +41,7 @@ export const TempleCard = React.memo(({
     onSelectAlternative,
 }: TempleCardProps) => {
     const fallbackImg = getItemFallbackImage(temple.name, 'temple');
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(temple.imageUrl, fallbackImg);
+    const { imgSrc, status, onLoad, onError } = useImageWithFallback(temple.imageUrl, fallbackImg, temple.name, 'temple');
     const { openModal } = useModal();
 
     const isHighCrowd = temple.crowdLevel === 'High' || temple.crowdLevel === 'Very High';

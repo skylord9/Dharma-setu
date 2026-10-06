@@ -8,7 +8,7 @@ interface FeaturedYatraProps {
     onExplore: () => void;
 }
 
-const FEATURED_YATRA_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/d/d6/Amarnath_cave_as_seen_from_the_valley.jpg";
+const FEATURED_YATRA_IMAGE = "/images/temples/kedarnath_himalayas.jpg";
 
 export const FeaturedYatra = ({ t, onExplore }: FeaturedYatraProps) => {
     const { imgSrc, status, onLoad, onError } = useImageWithFallback(FEATURED_YATRA_IMAGE, PLACEHOLDER_IMAGE_URL);

@@ -21,7 +21,7 @@
       102,
       204
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Kashi_Vishwanath_Temple_Banaras.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop"
   },
   {
     "id": 2,
@@ -43,7 +43,7 @@
     "panditIds": [
       208
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Somnath_temple_2024-1.jpg"
+    "imageUrl": "/images/temple_sunset.jpg"
   },
   {
     "id": 3,
@@ -67,7 +67,7 @@
     "panditIds": [
       209
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Srisailam_temple_view.jpg"
+    "imageUrl": "/images/temple_sunset.jpg"
   },
   {
     "id": 4,
@@ -91,7 +91,7 @@
       101,
       212
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Omkareshwar.jpg"
+    "imageUrl": "/images/temple_sunset.jpg"
   },
   {
     "id": 5,
@@ -115,7 +115,7 @@
     "panditIds": [
       201
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Kedarnath_Temple_-_October_2022.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1000&auto=format&fit=crop"
   },
   {
     "id": 6,
@@ -138,7 +138,7 @@
     "panditIds": [
       201
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Badrinath_Temple,_Uttarakhand.jpg"
+    "imageUrl": "/images/temple_sunset.jpg"
   },
   {
     "id": 7,
@@ -162,7 +162,7 @@
       208,
       203
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Nageshwar_Jyotirlinga_temple.jpg"
+    "imageUrl": "/images/temples/temple_vr_sanctum.jpg"
   },
   {
     "id": 8,
@@ -186,7 +186,7 @@
     "panditIds": [
       206
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Trimbakeshwar_Shiva_Temple,_Trimbak.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop"
   },
   {
     "id": 9,
@@ -209,7 +209,7 @@
     "panditIds": [
       207
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Kamakhya_Temple.jpg"
+    "imageUrl": "/images/temple_sunset.jpg"
   },
   {
     "id": 10,
@@ -232,7 +232,7 @@
     "panditIds": [
       210
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Puri_Jagannath_Temple_front_view.jpg"
+    "imageUrl": "/images/temples/jagannath_mahaprasad.jpg"
   },
   {
     "id": 11,
@@ -256,7 +256,7 @@
     "panditIds": [
       205
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Rameswaram_Temple.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop"
   },
   {
     "id": 12,
@@ -279,6 +279,6 @@
     "panditIds": [
       101
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Mahakaleshwar_Temple_Ujjain.jpg"
+    "imageUrl": "/images/temple_sunset.jpg"
   }
 ]

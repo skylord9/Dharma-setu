@@ -10,7 +10,7 @@ interface VRDarshanProps {
 }
 
 export const VRDarshan = ({ t, onClick }: VRDarshanProps) => {
-    const { imgSrc, onError: handleImageError } = useImageWithFallback("https://images.unsplash.com/photo-1600375685412-be99753c1b69?w=1200&auto=format&fit=crop&q=80", PLACEHOLDER_IMAGE_URL);
+    const { imgSrc, onError: handleImageError } = useImageWithFallback("/images/temples/temple_vr_sanctum.jpg", PLACEHOLDER_IMAGE_URL, "Virtual Reality Darshan", "temple");
 
     return (
         <div className="relative bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 rounded-3xl overflow-hidden shadow-[0_8px_30px_rgba(140,109,53,0.08)] group transition-all duration-500 h-full flex flex-col justify-between">

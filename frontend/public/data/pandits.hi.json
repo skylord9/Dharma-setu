@@ -4,12 +4,19 @@
     "name": "पंडित वेद शर्मा",
     "location": "उज्जैन, मध्य प्रदेश",
     "specialization": "वैदिक अनुष्ठान एवं शांति पूजा",
-    "specialties": ["रुद्र अभिषेक", "महामृत्युंजय जाप", "नवग्रह शांति पूजा"],
-    "services": ["ऑफ़लाइन", "ऑनलाइन"],
+    "specialties": [
+      "रुद्र अभिषेक",
+      "महामृत्युंजय जाप",
+      "नवग्रह शांति पूजा"
+    ],
+    "services": [
+      "ऑफ़लाइन",
+      "ऑनलाइन"
+    ],
     "experience": 25,
     "rating": 4.9,
     "cost": 7500,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_1.jpg",
     "status": "verified"
   },
   {
@@ -17,12 +24,17 @@
     "name": "आचार्य ज्ञानेश्वर मिश्रा",
     "location": "वाराणसी, उत्तर प्रदेश",
     "specialization": "ज्योतिष एवं कथा",
-    "specialties": ["सत्यनारायण पूजा", "दुर्गा सप्तशती पाठ"],
-    "services": ["ऑनलाइन"],
+    "specialties": [
+      "सत्यनारायण पूजा",
+      "दुर्गा सप्तशती पाठ"
+    ],
+    "services": [
+      "ऑनलाइन"
+    ],
     "experience": 30,
     "rating": 4.8,
     "cost": 5100,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_2.jpg",
     "status": "verified"
   },
   {
@@ -30,12 +42,17 @@
     "name": "शास्त्री नारायण पाटिल",
     "location": "पुणे, महाराष्ट्र",
     "specialization": "गृह प्रवेश एवं वास्तु शास्त्र",
-    "specialties": ["गृह प्रवेश पूजा", "गणेश होम"],
-    "services": ["ऑफ़लाइन"],
+    "specialties": [
+      "गृह प्रवेश पूजा",
+      "गणेश होम"
+    ],
+    "services": [
+      "ऑफ़लाइन"
+    ],
     "experience": 20,
     "rating": 4.7,
     "cost": 6000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_3.jpg",
     "status": "verified"
   },
   {
@@ -43,12 +60,18 @@
     "name": "उपाध्याय गोपाल पंडा",
     "location": "बेंगलुरु, कर्नाटक",
     "specialization": "कॉर्पोरेट एवं ऑनलाइन पूजा",
-    "specialties": ["लक्ष्मी कुबेर पूजा", "सरस्वती वंदना", "गणेश होम"],
-    "services": ["ऑनलाइन"],
+    "specialties": [
+      "लक्ष्मी कुबेर पूजा",
+      "सरस्वती वंदना",
+      "गणेश होम"
+    ],
+    "services": [
+      "ऑनलाइन"
+    ],
     "experience": 15,
     "rating": 4.8,
     "cost": 7100,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_4.jpg",
     "status": "verified"
   },
   {
@@ -56,12 +79,18 @@
     "name": "पंडित रत्नेश झा",
     "location": "दिल्ली",
     "specialization": "रात्रि अनुष्ठान एवं होम",
-    "specialties": ["महामृत्युंजय जाप", "गणेश होम"],
-    "services": ["ऑफ़लाइन", "ऑनलाइन"],
+    "specialties": [
+      "महामृत्युंजय जाप",
+      "गणेश होम"
+    ],
+    "services": [
+      "ऑफ़लाइन",
+      "ऑनलाइन"
+    ],
     "experience": 18,
     "rating": 4.9,
     "cost": 8500,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_1.jpg",
     "status": "verified"
   },
   {
@@ -69,12 +98,20 @@
     "name": "पंडित सुरेश दीक्षित",
     "location": "हरिद्वार, उत्तराखंड",
     "specialization": "वैदिक होम एवं यज्ञ",
-    "specialties": ["गायत्री हवन", "चंडी पाठ / दुर्गा सप्तशती हवन", "अखंड रामायण पाठ", "रुद्राभिषेक सहित लघु रुद्र"],
-    "services": ["ऑफ़लाइन", "ऑनलाइन"],
+    "specialties": [
+      "गायत्री हवन",
+      "चंडी पाठ / दुर्गा सप्तशती हवन",
+      "अखंड रामायण पाठ",
+      "रुद्राभिषेक सहित लघु रुद्र"
+    ],
+    "services": [
+      "ऑफ़लाइन",
+      "ऑनलाइन"
+    ],
     "experience": 35,
     "rating": 4.9,
     "cost": 9000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_2.jpg",
     "status": "verified"
   },
   {
@@ -82,12 +119,20 @@
     "name": "आचार्य लक्ष्मण शास्त्री",
     "location": "जयपुर, राजस्थान",
     "specialization": "ज्योतिष शास्त्र एवं ग्रह शांति",
-    "specialties": ["काल सर्प दोष निवारण पूजा", "मंगल दोष शांति पूजा", "शनि शांति पूजा", "नवग्रह शांति पूजा"],
-    "services": ["ऑनलाइन", "ऑफ़लाइन"],
+    "specialties": [
+      "काल सर्प दोष निवारण पूजा",
+      "मंगल दोष शांति पूजा",
+      "शनि शांति पूजा",
+      "नवग्रह शांति पूजा"
+    ],
+    "services": [
+      "ऑनलाइन",
+      "ऑफ़लाइन"
+    ],
     "experience": 22,
     "rating": 4.8,
     "cost": 5500,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_3.jpg",
     "status": "verified"
   },
   {
@@ -95,12 +140,19 @@
     "name": "पंडित रामेश्वर उपाध्याय",
     "location": "इलाहाबाद (प्रयागराज), उत्तर प्रदेश",
     "specialization": "पितृ कर्म एवं तर्पण विधि",
-    "specialties": ["पितृ दोष निवारण पूजा", "सत्यनारायण पूजा", "नामकरण संस्कार", "अन्नप्राशन"],
-    "services": ["ऑफ़लाइन"],
+    "specialties": [
+      "पितृ दोष निवारण पूजा",
+      "सत्यनारायण पूजा",
+      "नामकरण संस्कार",
+      "अन्नप्राशन"
+    ],
+    "services": [
+      "ऑफ़लाइन"
+    ],
     "experience": 28,
     "rating": 4.7,
     "cost": 4500,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_4.jpg",
     "status": "verified"
   },
   {
@@ -108,12 +160,20 @@
     "name": "शास्त्री वेंकटेश अय्यर",
     "location": "चेन्नई, तमिलनाडु",
     "specialization": "दक्षिण भारतीय वैदिक अनुष्ठान (आगम)",
-    "specialties": ["रुद्र अभिषेक", "सुदर्शन होम", "लक्ष्मी कुबेर पूजा", "गायत्री हवन"],
-    "services": ["ऑफ़लाइन", "ऑनलाइन"],
+    "specialties": [
+      "रुद्र अभिषेक",
+      "सुदर्शन होम",
+      "लक्ष्मी कुबेर पूजा",
+      "गायत्री हवन"
+    ],
+    "services": [
+      "ऑफ़लाइन",
+      "ऑनलाइन"
+    ],
     "experience": 18,
     "rating": 4.8,
     "cost": 6500,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_1.jpg",
     "status": "verified"
   },
   {
@@ -121,12 +181,19 @@
     "name": "पंडित देवेंद्र जोशी",
     "location": "नासिक, महाराष्ट्र",
     "specialization": "विवाह एवं संस्कार अनुष्ठान",
-    "specialties": ["विवाह संस्कार", "गृह प्रवेश पूजा", "वास्तु शांति पूजा", "भूमि पूजा"],
-    "services": ["ऑफ़लाइन"],
+    "specialties": [
+      "विवाह संस्कार",
+      "गृह प्रवेश पूजा",
+      "वास्तु शांति पूजा",
+      "भूमि पूजा"
+    ],
+    "services": [
+      "ऑफ़लाइन"
+    ],
     "experience": 30,
     "rating": 4.9,
     "cost": 8000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_2.jpg",
     "status": "verified"
   },
   {
@@ -134,12 +201,19 @@
     "name": "आचार्य प्रदीप पांडे",
     "location": "लखनऊ, उत्तर प्रदेश",
     "specialization": "हनुमान उपासना एवं सुंदरकांड",
-    "specialties": ["सुंदरकांड पाठ", "महामृत्युंजय जाप", "आयुष्य होम"],
-    "services": ["ऑनलाइन", "ऑफ़लाइन"],
+    "specialties": [
+      "सुंदरकांड पाठ",
+      "महामृत्युंजय जाप",
+      "आयुष्य होम"
+    ],
+    "services": [
+      "ऑनलाइन",
+      "ऑफ़लाइन"
+    ],
     "experience": 15,
     "rating": 4.6,
     "cost": 3500,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_3.jpg",
     "status": "verified"
   },
   {
@@ -147,12 +221,20 @@
     "name": "पुरोहित केशव भट्ट",
     "location": "अहमदाबाद, गुजरात",
     "specialization": "नवग्रह एवं दोष शांति",
-    "specialties": ["नवग्रह शांति पूजा", "काल सर्प दोष निवारण पूजा", "वाहन पूजा", "गणेश होम"],
-    "services": ["ऑफ़लाइन", "ऑनलाइन"],
+    "specialties": [
+      "नवग्रह शांति पूजा",
+      "काल सर्प दोष निवारण पूजा",
+      "वाहन पूजा",
+      "गणेश होम"
+    ],
+    "services": [
+      "ऑफ़लाइन",
+      "ऑनलाइन"
+    ],
     "experience": 20,
     "rating": 4.7,
     "cost": 5000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_4.jpg",
     "status": "verified"
   },
   {
@@ -160,12 +242,21 @@
     "name": "पंडित सत्यनारायण शर्मा",
     "location": "हैदराबाद, तेलंगाना",
     "specialization": "तेलुगु वैदिक परंपराएं एवं होम",
-    "specialties": ["सत्यनारायण पूजा", "सुदर्शन होम", "लक्ष्मी कुबेर पूजा", "महालक्ष्मी व्रत पूजा", "स्वयंवर पार्वती व्रत"],
-    "services": ["ऑफ़लाइन", "ऑनलाइन"],
+    "specialties": [
+      "सत्यनारायण पूजा",
+      "सुदर्शन होम",
+      "लक्ष्मी कुबेर पूजा",
+      "महालक्ष्मी व्रत पूजा",
+      "स्वयंवर पार्वती व्रत"
+    ],
+    "services": [
+      "ऑफ़लाइन",
+      "ऑनलाइन"
+    ],
     "experience": 24,
     "rating": 4.9,
     "cost": 7000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_1.jpg",
     "status": "verified"
   },
   {
@@ -173,12 +264,18 @@
     "name": "आचार्य माधव गोस्वामी",
     "location": "वृंदावन, उत्तर प्रदेश",
     "specialization": "भक्ति मार्ग एवं कृष्ण उपासना",
-    "specialties": ["सत्यनारायण पूजा", "सुंदरकांड पाठ", "अखंड रामायण पाठ"],
-    "services": ["ऑनलाइन"],
+    "specialties": [
+      "सत्यनारायण पूजा",
+      "सुंदरकांड पाठ",
+      "अखंड रामायण पाठ"
+    ],
+    "services": [
+      "ऑनलाइन"
+    ],
     "experience": 40,
     "rating": 5,
     "cost": 11000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_2.jpg",
     "status": "verified"
   },
   {
@@ -186,12 +283,19 @@
     "name": "पुरोहित शंकर हेगड़े",
     "location": "मंगलौर, कर्नाटक",
     "specialization": "तुलु एवं कन्नड़ वैदिक अनुष्ठान",
-    "specialties": ["सरस्वती वंदना", "गणेश होम", "भूमि पूजा", "नामकरण संस्कार"],
-    "services": ["ऑफ़लाइन"],
+    "specialties": [
+      "सरस्वती वंदना",
+      "गणेश होम",
+      "भूमि पूजा",
+      "नामकरण संस्कार"
+    ],
+    "services": [
+      "ऑफ़लाइन"
+    ],
     "experience": 16,
     "rating": 4.6,
     "cost": 4000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_3.jpg",
     "status": "verified"
   },
   {
@@ -199,12 +303,20 @@
     "name": "पंडित आनंद त्रिपाठी",
     "location": "भोपाल, मध्य प्रदेश",
     "specialization": "दुर्गा उपासना एवं शक्ति पूजा",
-    "specialties": ["दुर्गा सप्तशती पाठ", "चंडी पाठ / दुर्गा सप्तशती हवन", "स्वयंवर पार्वती व्रत", "महालक्ष्मी व्रत पूजा"],
-    "services": ["ऑफ़लाइन", "ऑनलाइन"],
+    "specialties": [
+      "दुर्गा सप्तशती पाठ",
+      "चंडी पाठ / दुर्गा सप्तशती हवन",
+      "स्वयंवर पार्वती व्रत",
+      "महालक्ष्मी व्रत पूजा"
+    ],
+    "services": [
+      "ऑफ़लाइन",
+      "ऑनलाइन"
+    ],
     "experience": 19,
     "rating": 4.8,
     "cost": 6000,
-    "imageUrl": "",
+    "imageUrl": "/images/pandits/pandit_4.jpg",
     "status": "verified"
   }
 ]

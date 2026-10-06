@@ -17,7 +17,7 @@ interface YatraCardProps {
 
 export const YatraCard = React.memo(({ yatra, t, onViewItinerary, onViewImage, isAdmin, onEdit, onDelete }: YatraCardProps) => {
     const fallbackImg = getItemFallbackImage(yatra.name, 'yatra');
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(yatra.imageUrl, fallbackImg);
+    const { imgSrc, status, onLoad, onError } = useImageWithFallback(yatra.imageUrl, fallbackImg, yatra.name, 'yatra');
 
     const startingPrice = useMemo(() => {
         if (!yatra.tiers || yatra.tiers.length === 0) return null;

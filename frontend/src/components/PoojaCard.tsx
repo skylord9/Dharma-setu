@@ -20,7 +20,7 @@ interface PoojaCardProps {
 
 export const PoojaCard = React.memo(({ pooja, t, onBook, onViewImage, onAskGuru, isAdmin, onEdit, onDelete, panditCount }: PoojaCardProps) => {
     const fallbackImg = getItemFallbackImage(pooja.name, 'pooja');
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(pooja.imageUrl, fallbackImg);
+    const { imgSrc, status, onLoad, onError } = useImageWithFallback(pooja.imageUrl, fallbackImg, pooja.name, 'pooja');
     const { openModal } = useModal();
 
     const handleEdit = (e: React.MouseEvent) => {

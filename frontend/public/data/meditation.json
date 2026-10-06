@@ -1,295 +1,295 @@
 [
-    {
-        "id": 1,
-        "title": "Om Namah Shivaya – Deep Meditation",
-        "artist": "Temple Chant Collective",
-        "deity": "Shiva",
-        "category": "mantra",
-        "purpose": [
-            "inner-peace",
-            "stress-relief"
-        ],
-        "duration": "30:00",
-        "imageUrl": "https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?w=600",
-        "audioUrl": "/audio/om-namah-shivaya.mp3",
-        "isFeatured": true,
-        "timeOfDay": "morning"
-    },
-    {
-        "id": 2,
-        "title": "Hare Krishna Maha Mantra",
-        "artist": "Vrindavan Bhajan Group",
-        "deity": "Krishna",
-        "category": "bhajan",
-        "purpose": [
-            "positive-energy",
-            "heart-healing"
-        ],
-        "duration": "25:00",
-        "imageUrl": "https://images.unsplash.com/photo-1609234656388-0ff363383899?w=600",
-        "audioUrl": "/audio/hare-krishna.mp3",
-        "isFeatured": false,
-        "timeOfDay": "morning"
-    },
-    {
-        "id": 3,
-        "title": "Gayatri Mantra – 108 Chant Loop",
-        "artist": "Sacred Vedic Chants",
-        "deity": "Surya",
-        "category": "chant-loop",
-        "purpose": [
-            "morning-energy",
-            "focus"
-        ],
-        "duration": "45:00",
-        "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600",
-        "audioUrl": "/audio/gayatri-mantra.mp3",
-        "isFeatured": true,
-        "timeOfDay": "morning"
-    },
-    {
-        "id": 4,
-        "title": "Shiva Flute Meditation",
-        "artist": "Himalayan Sounds",
-        "deity": "Shiva",
-        "category": "instrumental",
-        "purpose": [
-            "stress-relief",
-            "inner-peace",
-            "deep-sleep"
-        ],
-        "duration": "40:00",
-        "imageUrl": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600",
-        "audioUrl": "/audio/shiva-flute.mp3",
-        "isFeatured": false,
-        "timeOfDay": "night"
-    },
-    {
-        "id": 5,
-        "title": "Hanuman Chalisa – Power Chant",
-        "artist": "Bhakti Sangeet",
-        "deity": "Hanuman",
-        "category": "bhajan",
-        "purpose": [
-            "positive-energy",
-            "anxiety-relief"
-        ],
-        "duration": "15:00",
-        "imageUrl": "https://images.unsplash.com/photo-1545389336-cf090694435e?w=600",
-        "audioUrl": "/audio/hanuman-chalisa.mp3",
-        "isFeatured": false,
-        "timeOfDay": "morning"
-    },
-    {
-        "id": 6,
-        "title": "Om Chant 432 Hz – Deep Healing",
-        "artist": "Sacred Frequencies",
-        "deity": "Universal",
-        "category": "mantra",
-        "purpose": [
-            "anxiety-relief",
-            "deep-sleep",
-            "stress-relief"
-        ],
-        "duration": "60:00",
-        "imageUrl": "https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?w=600",
-        "audioUrl": "/audio/om-432hz.mp3",
-        "isFeatured": true,
-        "timeOfDay": "night"
-    },
-    {
-        "id": 7,
-        "title": "Rudram Chant – Vedic Power",
-        "artist": "Vedic Scholars Ensemble",
-        "deity": "Shiva",
-        "category": "chant-loop",
-        "purpose": [
-            "positive-energy",
-            "inner-peace"
-        ],
-        "duration": "35:00",
-        "imageUrl": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600",
-        "audioUrl": "/audio/rudram.mp3",
-        "isFeatured": false,
-        "timeOfDay": "morning"
-    },
-    {
-        "id": 8,
-        "title": "Krishna Flute – Sleep Meditation",
-        "artist": "Vrindavan Sounds",
-        "deity": "Krishna",
-        "category": "instrumental",
-        "purpose": [
-            "deep-sleep",
-            "stress-relief"
-        ],
-        "duration": "50:00",
-        "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600",
-        "audioUrl": "/audio/krishna-flute.mp3",
-        "isFeatured": false,
-        "timeOfDay": "night"
-    },
-    {
-        "id": 9,
-        "title": "Durga Stotram – Shakti Meditation",
-        "artist": "Devi Bhakti Group",
-        "deity": "Durga",
-        "category": "mantra",
-        "purpose": [
-            "positive-energy",
-            "anxiety-relief"
-        ],
-        "duration": "20:00",
-        "imageUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600",
-        "audioUrl": "/audio/durga-stotram.mp3",
-        "isFeatured": false,
-        "timeOfDay": "morning"
-    },
-    {
-        "id": 10,
-        "title": "Ganesha Atharvashirsha – Wisdom Chant",
-        "artist": "Sacred Vedic Chants",
-        "deity": "Ganesha",
-        "category": "mantra",
-        "purpose": [
-            "focus",
-            "morning-energy"
-        ],
-        "duration": "18:00",
-        "imageUrl": "https://images.unsplash.com/photo-1600353068440-6361ef3a86e8?w=600",
-        "audioUrl": "/audio/ganesha.mp3",
-        "isFeatured": false,
-        "timeOfDay": "morning"
-    },
-    {
-        "id": 11,
-        "title": "Vishnu Sahasranamam – Divine Names",
-        "artist": "Temple Chant Collective",
-        "deity": "Vishnu",
-        "category": "chant-loop",
-        "purpose": [
-            "inner-peace",
-            "heart-healing"
-        ],
-        "duration": "55:00",
-        "imageUrl": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600",
-        "audioUrl": "/audio/vishnu-sahasranamam.mp3",
-        "isFeatured": false,
-        "timeOfDay": "morning"
-    },
-    {
-        "id": 12,
-        "title": "Lakshmi Prosperity Meditation",
-        "artist": "Divine Abundance",
-        "deity": "Lakshmi",
-        "category": "mantra",
-        "purpose": [
-            "positive-energy",
-            "heart-healing"
-        ],
-        "duration": "22:00",
-        "imageUrl": "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600",
-        "audioUrl": "/audio/lakshmi-mantra.mp3",
-        "isFeatured": false,
-        "timeOfDay": "morning"
-    },
-    {
-        "id": 13,
-        "title": "Himalayan Ambient – Silent Meditation",
-        "artist": "Mountain Echoes",
-        "deity": "Universal",
-        "category": "instrumental",
-        "purpose": [
-            "stress-relief",
-            "inner-peace",
-            "deep-sleep"
-        ],
-        "duration": "60:00",
-        "imageUrl": "https://images.unsplash.com/photo-1464278533981-50106e6176b1?w=600",
-        "audioUrl": "/audio/himalayan-ambient.mp3",
-        "isFeatured": false,
-        "timeOfDay": "night"
-    },
-    {
-        "id": 14,
-        "title": "Temple Bells & River – Focus Sounds",
-        "artist": "Sacred Ambience",
-        "deity": "Universal",
-        "category": "instrumental",
-        "purpose": [
-            "focus",
-            "stress-relief"
-        ],
-        "duration": "45:00",
-        "imageUrl": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=600",
-        "audioUrl": "/audio/temple-bells-river.mp3",
-        "isFeatured": false,
-        "timeOfDay": "morning"
-    },
-    {
-        "id": 15,
-        "title": "Ram Dhun – Devotional Bliss",
-        "artist": "Bhakti Sangeet",
-        "deity": "Rama",
-        "category": "bhajan",
-        "purpose": [
-            "inner-peace",
-            "positive-energy"
-        ],
-        "duration": "28:00",
-        "imageUrl": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600",
-        "audioUrl": "/audio/ram-dhun.mp3",
-        "isFeatured": false,
-        "timeOfDay": "morning"
-    },
-    {
-        "id": 16,
-        "title": "Calm Veena – Anxiety Relief",
-        "artist": "Classical Meditation",
-        "deity": "Saraswati",
-        "category": "instrumental",
-        "purpose": [
-            "anxiety-relief",
-            "stress-relief",
-            "inner-peace"
-        ],
-        "duration": "35:00",
-        "imageUrl": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600",
-        "audioUrl": "/audio/calm-veena.mp3",
-        "isFeatured": false,
-        "timeOfDay": "night"
-    },
-    {
-        "id": 17,
-        "title": "Breathing Meditation Guide",
-        "artist": "Dharma Setu Guides",
-        "deity": "Universal",
-        "category": "guided",
-        "purpose": [
-            "anxiety-relief",
-            "stress-relief",
-            "focus"
-        ],
-        "duration": "15:00",
-        "imageUrl": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600",
-        "audioUrl": "/audio/breathing-guide.mp3",
-        "isFeatured": false,
-        "timeOfDay": "morning"
-    },
-    {
-        "id": 18,
-        "title": "Maha Mrityunjaya Mantra – Healing",
-        "artist": "Vedic Scholars Ensemble",
-        "deity": "Shiva",
-        "category": "mantra",
-        "purpose": [
-            "heart-healing",
-            "anxiety-relief"
-        ],
-        "duration": "30:00",
-        "imageUrl": "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600",
-        "audioUrl": "/audio/mrityunjaya.mp3",
-        "isFeatured": false,
-        "timeOfDay": "morning"
-    }
+  {
+    "id": 1,
+    "title": "Om Namah Shivaya – Deep Meditation",
+    "artist": "Temple Chant Collective",
+    "deity": "Shiva",
+    "category": "mantra",
+    "purpose": [
+      "inner-peace",
+      "stress-relief"
+    ],
+    "duration": "30:00",
+    "imageUrl": "/images/deities/deity_shiva.png",
+    "audioUrl": "/audio/om-namah-shivaya.mp3",
+    "isFeatured": true,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 2,
+    "title": "Hare Krishna Maha Mantra",
+    "artist": "Vrindavan Bhajan Group",
+    "deity": "Krishna",
+    "category": "bhajan",
+    "purpose": [
+      "positive-energy",
+      "heart-healing"
+    ],
+    "duration": "25:00",
+    "imageUrl": "/images/deities/deity_krishna.png",
+    "audioUrl": "/audio/hare-krishna.mp3",
+    "isFeatured": false,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 3,
+    "title": "Gayatri Mantra – 108 Chant Loop",
+    "artist": "Sacred Vedic Chants",
+    "deity": "Surya",
+    "category": "chant-loop",
+    "purpose": [
+      "morning-energy",
+      "focus"
+    ],
+    "duration": "45:00",
+    "imageUrl": "/images/deities/deity_gayatri.jpg",
+    "audioUrl": "/audio/gayatri-mantra.mp3",
+    "isFeatured": true,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 4,
+    "title": "Shiva Flute Meditation",
+    "artist": "Himalayan Sounds",
+    "deity": "Shiva",
+    "category": "instrumental",
+    "purpose": [
+      "stress-relief",
+      "inner-peace",
+      "deep-sleep"
+    ],
+    "duration": "40:00",
+    "imageUrl": "/images/deities/deity_shiva.png",
+    "audioUrl": "/audio/shiva-flute.mp3",
+    "isFeatured": false,
+    "timeOfDay": "night"
+  },
+  {
+    "id": 5,
+    "title": "Hanuman Chalisa – Power Chant",
+    "artist": "Bhakti Sangeet",
+    "deity": "Hanuman",
+    "category": "bhajan",
+    "purpose": [
+      "positive-energy",
+      "anxiety-relief"
+    ],
+    "duration": "15:00",
+    "imageUrl": "/images/deities/deity_hanuman.jpg",
+    "audioUrl": "/audio/hanuman-chalisa.mp3",
+    "isFeatured": false,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 6,
+    "title": "Om Chant 432 Hz – Deep Healing",
+    "artist": "Sacred Frequencies",
+    "deity": "Universal",
+    "category": "mantra",
+    "purpose": [
+      "anxiety-relief",
+      "deep-sleep",
+      "stress-relief"
+    ],
+    "duration": "60:00",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=800&auto=format&fit=crop",
+    "audioUrl": "/audio/om-432hz.mp3",
+    "isFeatured": true,
+    "timeOfDay": "night"
+  },
+  {
+    "id": 7,
+    "title": "Rudram Chant – Vedic Power",
+    "artist": "Vedic Scholars Ensemble",
+    "deity": "Shiva",
+    "category": "chant-loop",
+    "purpose": [
+      "positive-energy",
+      "inner-peace"
+    ],
+    "duration": "35:00",
+    "imageUrl": "/images/deities/deity_shiva.png",
+    "audioUrl": "/audio/rudram.mp3",
+    "isFeatured": false,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 8,
+    "title": "Krishna Flute – Sleep Meditation",
+    "artist": "Vrindavan Sounds",
+    "deity": "Krishna",
+    "category": "instrumental",
+    "purpose": [
+      "deep-sleep",
+      "stress-relief"
+    ],
+    "duration": "50:00",
+    "imageUrl": "/images/deities/deity_krishna.png",
+    "audioUrl": "/audio/krishna-flute.mp3",
+    "isFeatured": false,
+    "timeOfDay": "night"
+  },
+  {
+    "id": 9,
+    "title": "Durga Stotram – Shakti Meditation",
+    "artist": "Devi Bhakti Group",
+    "deity": "Durga",
+    "category": "mantra",
+    "purpose": [
+      "positive-energy",
+      "anxiety-relief"
+    ],
+    "duration": "20:00",
+    "imageUrl": "/images/deities/deity_durga.png",
+    "audioUrl": "/audio/durga-stotram.mp3",
+    "isFeatured": false,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 10,
+    "title": "Ganesha Atharvashirsha – Wisdom Chant",
+    "artist": "Sacred Vedic Chants",
+    "deity": "Ganesha",
+    "category": "mantra",
+    "purpose": [
+      "focus",
+      "morning-energy"
+    ],
+    "duration": "18:00",
+    "imageUrl": "/images/deities/deity_ganesh.png",
+    "audioUrl": "/audio/ganesha.mp3",
+    "isFeatured": false,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 11,
+    "title": "Vishnu Sahasranamam – Divine Names",
+    "artist": "Temple Chant Collective",
+    "deity": "Vishnu",
+    "category": "chant-loop",
+    "purpose": [
+      "inner-peace",
+      "heart-healing"
+    ],
+    "duration": "55:00",
+    "imageUrl": "/images/deities/deity_venkateswara.png",
+    "audioUrl": "/audio/vishnu-sahasranamam.mp3",
+    "isFeatured": false,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 12,
+    "title": "Lakshmi Prosperity Meditation",
+    "artist": "Divine Abundance",
+    "deity": "Lakshmi",
+    "category": "mantra",
+    "purpose": [
+      "positive-energy",
+      "heart-healing"
+    ],
+    "duration": "22:00",
+    "imageUrl": "/images/deities/deity_lakshmi.png",
+    "audioUrl": "/audio/lakshmi-mantra.mp3",
+    "isFeatured": false,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 13,
+    "title": "Himalayan Ambient – Silent Meditation",
+    "artist": "Mountain Echoes",
+    "deity": "Universal",
+    "category": "instrumental",
+    "purpose": [
+      "stress-relief",
+      "inner-peace",
+      "deep-sleep"
+    ],
+    "duration": "60:00",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=800&auto=format&fit=crop",
+    "audioUrl": "/audio/himalayan-ambient.mp3",
+    "isFeatured": false,
+    "timeOfDay": "night"
+  },
+  {
+    "id": 14,
+    "title": "Temple Bells & River – Focus Sounds",
+    "artist": "Sacred Ambience",
+    "deity": "Universal",
+    "category": "instrumental",
+    "purpose": [
+      "focus",
+      "stress-relief"
+    ],
+    "duration": "45:00",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=800&auto=format&fit=crop",
+    "audioUrl": "/audio/temple-bells-river.mp3",
+    "isFeatured": false,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 15,
+    "title": "Ram Dhun – Devotional Bliss",
+    "artist": "Bhakti Sangeet",
+    "deity": "Rama",
+    "category": "bhajan",
+    "purpose": [
+      "inner-peace",
+      "positive-energy"
+    ],
+    "duration": "28:00",
+    "imageUrl": "/images/deities/deity_ram.png",
+    "audioUrl": "/audio/ram-dhun.mp3",
+    "isFeatured": false,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 16,
+    "title": "Calm Veena – Anxiety Relief",
+    "artist": "Classical Meditation",
+    "deity": "Saraswati",
+    "category": "instrumental",
+    "purpose": [
+      "anxiety-relief",
+      "stress-relief",
+      "inner-peace"
+    ],
+    "duration": "35:00",
+    "imageUrl": "/images/deities/deity_saraswati.png",
+    "audioUrl": "/audio/calm-veena.mp3",
+    "isFeatured": false,
+    "timeOfDay": "night"
+  },
+  {
+    "id": 17,
+    "title": "Breathing Meditation Guide",
+    "artist": "Dharma Setu Guides",
+    "deity": "Universal",
+    "category": "guided",
+    "purpose": [
+      "anxiety-relief",
+      "stress-relief",
+      "focus"
+    ],
+    "duration": "15:00",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=800&auto=format&fit=crop",
+    "audioUrl": "/audio/breathing-guide.mp3",
+    "isFeatured": false,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 18,
+    "title": "Maha Mrityunjaya Mantra – Healing",
+    "artist": "Vedic Scholars Ensemble",
+    "deity": "Shiva",
+    "category": "mantra",
+    "purpose": [
+      "heart-healing",
+      "anxiety-relief"
+    ],
+    "duration": "30:00",
+    "imageUrl": "/images/deities/deity_shiva.png",
+    "audioUrl": "/audio/mrityunjaya.mp3",
+    "isFeatured": false,
+    "timeOfDay": "morning"
+  }
 ]

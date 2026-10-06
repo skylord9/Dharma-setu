@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShoppingRecommendation, Pooja, I18nContent } from '../types';
 import { useImageWithFallback } from '../hooks/useImageWithFallback';
+import { getItemFallbackImage } from '../hooks/useItemImage';
 import { PLACEHOLDER_IMAGE_URL } from '../constants';
 import { Icon } from './Icon';
 import { useModal } from '../contexts/ModalContext';
@@ -16,7 +17,7 @@ interface ProductRecommendationCardProps {
 }
 
 export const ProductRecommendationCard = ({ recommendation, allPoojas, t, onBookPooja, onViewImage, onBuyItem }: ProductRecommendationCardProps) => {
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(recommendation.imageUrl, PLACEHOLDER_IMAGE_URL);
+    const { imgSrc, status, onLoad, onError } = useImageWithFallback(recommendation.imageUrl, PLACEHOLDER_IMAGE_URL, recommendation.itemName, 'product');
     const { openModal } = useModal();
     const { currentUser } = useAuth();
 
