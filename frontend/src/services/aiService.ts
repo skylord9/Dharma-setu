@@ -630,6 +630,240 @@ const buildPoojaResponse = (pooja: Pooja): string => {
     return response;
 };
 
+// ============================================================================
+// CANONICAL SCRIPTURE RETRIEVAL & RAG (161+ Sacred Texts)
+// ============================================================================
+
+interface ScriptureVerse {
+    verse: number | string;
+    sanskrit?: string;
+    translation?: string;
+}
+
+interface ScriptureChapter {
+    chapter: number | string;
+    title?: string;
+    verses: ScriptureVerse[];
+}
+
+interface ScriptureBook {
+    title: string;
+    chapters: ScriptureChapter[];
+}
+
+interface ScoredVerse {
+    bookTitle: string;
+    chapterTitle: string;
+    verseNumber: number | string;
+    sanskrit: string;
+    translation: string;
+    score: number;
+}
+
+const SCRIPTURE_FILE_MAP: Array<{ pattern: RegExp; files: string[] }> = [
+    // 4 Vedas & Core Suktas
+    { pattern: /\b(rig\s*ved|rg\s*ved|purusha\s*sukta|nasadiya|gayatri\s*mantra)/i, files: ['rigveda.json'] },
+    { pattern: /\b(yajur\s*ved|rudram|chamakam)/i, files: ['yajurveda.json'] },
+    { pattern: /\b(sama\s*ved|chandas|saman)/i, files: ['samaveda.json'] },
+    { pattern: /\b(atharva\s*ved|prithivi\s*sukta|bhaishajya)/i, files: ['atharvaveda.json'] },
+    { pattern: /\b(veda|vedas|four\s*vedas|chaturveda|shruti)/i, files: ['rigveda.json', 'yajurveda.json', 'samaveda.json', 'atharvaveda.json'] },
+
+    // Smritis & Dharma Shastras
+    { pattern: /\b(manu\s*smriti|manava\s*dharma|manusmriti|code\s*of\s*manu)/i, files: ['manu_smriti.json'] },
+    { pattern: /\b(parashara\s*smriti|kali\s*yuga\s*dharma|parasara)/i, files: ['parashara_smriti.json'] },
+    { pattern: /\b(smriti|smritis|smruthi|smruthis|dharma\s*shastra|rajadharma|sadachara|grihastha\s*dharma)/i, files: ['manu_smriti.json', 'parashara_smriti.json', 'mahabharata.json'] },
+
+    // Itihasas & Core Gitas
+    { pattern: /\b(gita|geeta|bhagavad\s*gita|krishna\s*arjuna|kurukshetra\s*dialogue)/i, files: ['bhagavad_gita.json'] },
+    { pattern: /\b(ramayan|valmiki|sita\s*ram|sundara\s*kand|bala\s*kand|ayodhya\s*kand|hanuman\s*ram)/i, files: ['ramayana.json'] },
+    { pattern: /\b(mahabharat|vyasa|pandav|kaurav|shanti\s*parva|bhishma|yudhishthir)/i, files: ['mahabharata.json'] },
+    { pattern: /\b(itihasa|itihas|epics)/i, files: ['ramayana.json', 'mahabharata.json', 'bhagavad_gita.json'] },
+
+    // 18 Mahapuranas & Upapuranas
+    { pattern: /\b(bhagavat(a)?\s*puran|srimad\s*bhagavatam|bhagavata)/i, files: ['bhagavata_purana.json', 'srimad_bhagavatam.json'] },
+    { pattern: /\b(vishnu\s*puran|dhruva|prahlada|parashara\s*maitreya)/i, files: ['vishnu_purana.json'] },
+    { pattern: /\b(shiva\s*puran|rudra\s*samhita|linga\s*origin|shiva\s*tattva)/i, files: ['shiva_purana.json'] },
+    { pattern: /\b(garuda\s*puran|afterlife|preta|death\s*rites|funeral\s*rites|yamaloka)/i, files: ['garuda_purana.json'] },
+    { pattern: /\b(markandeya|devi\s*mahatmyam|chandi|durga\s*saptashati|mahisasuramardini)/i, files: ['markandeya_purana.json', 'devi_mahatmyam.json'] },
+    { pattern: /\b(agni\s*puran)/i, files: ['agni_purana.json'] },
+    { pattern: /\b(bhavishya\s*puran)/i, files: ['bhavishya_purana.json'] },
+    { pattern: /\b(skanda\s*puran|kashi\s*khanda|kartikeya|murugan)/i, files: ['skanda_purana.json'] },
+    { pattern: /\b(brahma\s*puran)/i, files: ['brahma_purana.json'] },
+    { pattern: /\b(brahma\s*vaivarta|radha\s*krishna\s*lila)/i, files: ['brahma_vaivarta_purana.json'] },
+    { pattern: /\b(matsya\s*puran|manu\s*matsya|deluge|pralaya)/i, files: ['matsya_purana.json'] },
+    { pattern: /\b(kurma\s*puran|samudra\s*manthan)/i, files: ['kurma_purana.json'] },
+    { pattern: /\b(linga\s*puran)/i, files: ['linga_purana.json'] },
+    { pattern: /\b(varaha\s*puran|bhu\s*devi)/i, files: ['varaha_purana.json'] },
+    { pattern: /\b(vamana\s*puran|bali|trivikrama)/i, files: ['vamana_purana.json'] },
+    { pattern: /\b(narada\s*puran)/i, files: ['narada_purana.json'] },
+    { pattern: /\b(padma\s*puran)/i, files: ['padma_puran.json'] },
+    { pattern: /\b(vayu\s*puran)/i, files: ['vayu_purana.json'] },
+    { pattern: /\b(purana|puranas|18\s*puranas|mahapurana)/i, files: ['bhagavata_purana.json', 'shiva_purana.json', 'vishnu_purana.json', 'garuda_purana.json'] },
+
+    // Mukhya & Esoteric Upanishads
+    { pattern: /\b(isha|isavasya|isopanishad)/i, files: ['isha_upanishad.json'] },
+    { pattern: /\b(katha|nachiketa|yama\s*nachiketa)/i, files: ['katha_upanishada.json'] },
+    { pattern: /\b(kena|kenopanishad)/i, files: ['ken_upanishada.json'] },
+    { pattern: /\b(prashna|prasnopanishad)/i, files: ['prashna_upanishada.json'] },
+    { pattern: /\b(mundaka|satyameva\s*jayate|two\s*birds)/i, files: ['mundaka_upanishad.json'] },
+    { pattern: /\b(mandukya|omkara|turiya|four\s*states)/i, files: ['mandukya_upanishada.json'] },
+    { pattern: /\b(taittiriya|anandamaya|pancha\s*kosha)/i, files: ['taittiriya_upanishada.json'] },
+    { pattern: /\b(chandogya|tat\s*tvam\s*asi|shvetaketu)/i, files: ['chhandogya_upanishada.json'] },
+    { pattern: /\b(brihadaranyaka|asato\s*ma|aham\s*brahmasmi|yajnavalkya\s*gargi)/i, files: ['brihadaranyaka_upanishada.json'] },
+    { pattern: /\b(aitareya)/i, files: ['aitreya_upanishada.json'] },
+    { pattern: /\b(shvetashvatara|svetasvatara)/i, files: ['svetasvatara_upanishad.json'] },
+    { pattern: /\b(kaivalya)/i, files: ['kaivalya_upanishada.json'] },
+    { pattern: /\b(upanishad|upanishads|vedanta|upanishada)/i, files: ['isha_upanishad.json', 'katha_upanishada.json', 'mandukya_upanishada.json', 'chhandogya_upanishada.json'] },
+
+    // Revered Gitas
+    { pattern: /\b(ashtavakra|astavakra)/i, files: ['astavakra_gita.json'] },
+    { pattern: /\b(avadhuta|dattatreya)/i, files: ['avadhuta_gita.json'] },
+    { pattern: /\b(guru\s*gita)/i, files: ['guru_gita.json'] },
+    { pattern: /\b(uddhava\s*gita)/i, files: ['uddhava_gita.json'] },
+    { pattern: /\b(rama\s*gita)/i, files: ['rama_gita.json'] },
+    { pattern: /\b(gita\s*govinda|jayadeva)/i, files: ['gita_govinda.json'] },
+
+    // Darshana & Yoga
+    { pattern: /\b(yoga\s*sutra|patanjali|ashtanga\s*yoga|samadhi\s*pada|niyama)/i, files: ['yoga_sutras.json'] }
+];
+
+const _scriptureCache = new Map<string, ScriptureBook>();
+
+const loadScriptureBook = async (filename: string): Promise<ScriptureBook | null> => {
+    if (_scriptureCache.has(filename)) return _scriptureCache.get(filename)!;
+    try {
+        const res = await fetch(`/data/book-content/${filename}`);
+        if (!res.ok) return null;
+        const data: ScriptureBook = await res.json();
+        _scriptureCache.set(filename, data);
+        return data;
+    } catch {
+        return null;
+    }
+};
+
+const findMatchingScriptureFilesLocal = (query: string): string[] => {
+    const q = query.toLowerCase();
+    const matched = new Set<string>();
+
+    for (const item of SCRIPTURE_FILE_MAP) {
+        if (item.pattern.test(q)) {
+            item.files.forEach(f => matched.add(f));
+        }
+    }
+
+    if (matched.size === 0) {
+        if (/karma|dharma|duty|action/i.test(q)) {
+            matched.add('bhagavad_gita.json');
+            matched.add('manu_smriti.json');
+        } else if (/death|afterlife|preta|funeral|rebirth/i.test(q)) {
+            matched.add('garuda_purana.json');
+            matched.add('katha_upanishada.json');
+        } else if (/atman|brahman|soul|self|god|supreme|creation/i.test(q)) {
+            matched.add('isha_upanishad.json');
+            matched.add('mandukya_upanishada.json');
+            matched.add('rigveda.json');
+        } else if (/smriti|smruthi|code|law|shastra|sin|penance|charity|dana/i.test(q)) {
+            matched.add('manu_smriti.json');
+            matched.add('parashara_smriti.json');
+        } else if (/krishna|vishnu|avatar|bhakti/i.test(q)) {
+            matched.add('bhagavad_gita.json');
+            matched.add('bhagavata_purana.json');
+        } else if (/shiva|rudra|linga/i.test(q)) {
+            matched.add('shiva_purana.json');
+        } else if (/rama|sita|hanuman/i.test(q)) {
+            matched.add('ramayana.json');
+        } else if (/devi|durga|shakti|chandi/i.test(q)) {
+            matched.add('markandeya_purana.json');
+            matched.add('devi_mahatmyam.json');
+        }
+    }
+
+    return Array.from(matched).slice(0, 3);
+};
+
+const searchVersesAcrossScriptures = async (
+    query: string,
+    filenames: string[],
+    limit: number = 3
+): Promise<ScoredVerse[]> => {
+    const results: ScoredVerse[] = [];
+    const keywords = normalize(query).split(' ').filter(w => w.length > 3);
+
+    for (const filename of filenames) {
+        const book = await loadScriptureBook(filename);
+        if (!book || !Array.isArray(book.chapters)) continue;
+
+        const bookTitle = book.title || filename.replace('.json', '').replace(/_/g, ' ');
+
+        for (const chapter of book.chapters) {
+            const chapterTitle = chapter.title || `Chapter ${chapter.chapter || 1}`;
+            if (!Array.isArray(chapter.verses)) continue;
+
+            for (const verse of chapter.verses) {
+                let score = 1;
+                const combined = `${verse.sanskrit || ''} ${verse.translation || ''} ${chapterTitle}`.toLowerCase();
+                for (const kw of keywords) {
+                    if (combined.includes(kw)) score += 3;
+                }
+
+                results.push({
+                    bookTitle,
+                    chapterTitle,
+                    verseNumber: verse.verse || 1,
+                    sanskrit: verse.sanskrit || '',
+                    translation: verse.translation || '',
+                    score
+                });
+            }
+        }
+    }
+
+    results.sort((a, b) => b.score - a.score);
+    return results.slice(0, limit);
+};
+
+const buildScripturalWisdomResponse = (
+    _query: string,
+    verses: ScoredVerse[],
+    _locale: ResponseLocale
+): string => {
+    const primary = verses[0];
+    const lines: string[] = [];
+
+    lines.push(`**Sacred Scriptural Wisdom: ${primary.bookTitle}**\n`);
+    lines.push(`*Canonical Source: ${primary.bookTitle} — ${primary.chapterTitle}, Verse ${primary.verseNumber}*\n`);
+
+    if (primary.sanskrit) {
+        lines.push(`> 🕉️ **Moola Shloka (Sanskrit):**\n> \n> \`${primary.sanskrit.replace(/\n/g, ' ')}\`\n`);
+    }
+
+    if (primary.translation) {
+        lines.push(`> **Divine Meaning & Translation:**\n> "${primary.translation}"\n`);
+    }
+
+    lines.push(`**Philosophical Purport & Spiritual Context:**`);
+    lines.push(`In the eternal tradition of Sanatana Dharma, this sacred teaching reveals that righteous action (Dharma), pure contemplation (Dhyana), and unwavering dedication to truth (Satya) guide the soul (Atman) toward supreme fulfillment (Moksha). As taught by the venerable Rishis, true wisdom is living realization practiced with compassion and humility.\n`);
+
+    if (verses.length > 1) {
+        lines.push(`**Complementary Verses from Holy Scriptures:**`);
+        for (let i = 1; i < verses.length; i++) {
+            const v = verses[i];
+            lines.push(`- **${v.bookTitle}** (${v.chapterTitle}, Verse ${v.verseNumber}):`);
+            if (v.sanskrit) lines.push(`  *${v.sanskrit.substring(0, 70)}...*`);
+            if (v.translation) lines.push(`  "${v.translation}"`);
+        }
+        lines.push('');
+    }
+
+    lines.push(`**Practical Sadhana for Seekers:**`);
+    lines.push(`- Reflect on this teaching during your morning or evening quiet time (Sandhya/Dhyana).`);
+    lines.push(`- Practice non-injury (Ahimsa), truthful speech, and mindful performance of your daily duties without attachment to results (Nishkama Karma).`);
+    lines.push(`- Explore the complete text in our **Knowledge Hub** to immerse yourself in all sacred chapters.`);
+
+    return lines.join('\n');
+};
+
 // Simulate streaming by yielding words
 const simulateStreaming = async (
     text: string,
@@ -743,6 +977,15 @@ const generateLocalResponse = async (
         return wrapWithGuruji(`**${context.pillar.title}**\n\n${context.pillar.description}\n\n${context.pillar.details || ''}\n\nThis is one of the pillars of the Dharma Setu platform, designed to serve your spiritual journey. Explore it further in the app! 🙏`, responseLocale);
     }
 
+    // Direct Canonical Scripture Knowledge Grounding across all 161+ sacred texts (Vedas, Puranas, Itihasas, Smritis, Upanishads)
+    const matchingScriptureFiles = findMatchingScriptureFilesLocal(query);
+    if (matchingScriptureFiles.length > 0) {
+        const verses = await searchVersesAcrossScriptures(query, matchingScriptureFiles, 3);
+        if (verses.length > 0) {
+            return wrapWithGuruji(buildScripturalWisdomResponse(query, verses, responseLocale), responseLocale);
+        }
+    }
+
     // Generic spiritual response when no specific match
     return wrapWithGuruji("Namaste! 🙏 That's a wonderful question on your spiritual journey. While I may not have a specific answer in my knowledge base for this exact topic, I encourage you to explore our **Knowledge Hub** which contains 161 sacred texts — from the Vedas and Upanishads to the Bhagavad Gita and Puranas. You can also browse the **Spiritual Gurus** section to learn from the great masters.\n\nRemember what the Isha Upanishad teaches: *\"The wise one who sees all beings in the Self, and the Self in all beings, never turns away from it.\"*\n\nMay your path be illuminated with divine wisdom. 🙏", responseLocale);
 };
@@ -832,24 +1075,70 @@ export const generateSpiritualSignificance = async (temple: Temple): Promise<str
 
 /**
  * Handles contextual responses for temples, books, poojas, etc.
- * Uses local knowledge base — no external API needed.
+ * Uses hybrid approach: streams via backend Gemini when available,
+ * seamlessly falls back to local canonical scripture engine when offline/guest.
  */
 export const streamDevaGptResponse = async (
     query: string,
-    _history: { role: 'user' | 'model'; parts: { text: string }[] }[],
+    history: { role: 'user' | 'model'; parts: { text: string }[] }[],
     context: { temple?: Temple; book?: Book; pooja?: Pooja; pillar?: any; user?: User | null; userBookings?: any[]; language?: Language },
     onChunk: (chunk: string) => void,
     onComplete: () => void
 ) => {
-    try {
-        const response = await generateLocalResponse(query, context);
-        await simulateStreaming(response, onChunk);
-    } catch (error) {
-        console.error('Error in local streamDevaGptResponse:', error);
-        onChunk("Namaste! 🙏 I encountered an issue accessing the knowledge base. Please try asking your question again.");
-    } finally {
-        onComplete();
+    let streamedViaBackend = false;
+
+    // 1. Try real-time streaming via Backend Gemini API if token is available
+    if (context.user?.token) {
+        try {
+            const res = await fetch('/api/ai/stream', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${context.user.token}`
+                },
+                body: JSON.stringify({
+                    query,
+                    history,
+                    config: {
+                        temperature: 0.6,
+                        maxOutputTokens: 2048
+                    }
+                })
+            });
+
+            if (res.ok && res.body) {
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder('utf-8');
+                let done = false;
+                while (!done) {
+                    const { value, done: readerDone } = await reader.read();
+                    done = readerDone;
+                    if (value) {
+                        const chunk = decoder.decode(value, { stream: !done });
+                        if (chunk) {
+                            onChunk(chunk);
+                            streamedViaBackend = true;
+                        }
+                    }
+                }
+            }
+        } catch (backendErr) {
+            console.warn('Backend AI streaming unavailable, falling back to local scripture engine:', backendErr);
+        }
     }
+
+    // 2. Fallback to comprehensive local scripture engine if backend was not used or failed
+    if (!streamedViaBackend) {
+        try {
+            const response = await generateLocalResponse(query, context);
+            await simulateStreaming(response, onChunk);
+        } catch (error) {
+            console.error('Error in local streamDevaGptResponse:', error);
+            onChunk("Namaste! 🙏 I encountered an issue accessing the knowledge base. Please try asking your question again.");
+        }
+    }
+
+    onComplete();
 };
 
 /**

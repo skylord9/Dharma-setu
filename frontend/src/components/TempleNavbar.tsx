@@ -4,6 +4,7 @@ import { templeAudio } from '../utils/templeAudio';
 import { useToast } from '../contexts/ToastContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useModal } from '../contexts/ModalContext';
+import { DharmaLogo } from './DharmaLogo';
 
 interface TempleNavbarProps {
     onNavigate: (path: string) => void;
@@ -38,9 +39,7 @@ export const TempleNavbar: React.FC<TempleNavbarProps> = ({ onNavigate }) => {
                         onClick={() => onNavigate('/')} 
                         className="flex items-center gap-3 cursor-pointer group"
                     >
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#801C1C] to-[#4A0E0E] flex items-center justify-center text-amber-300 shadow-md group-hover:scale-105 transition-transform border border-amber-400/40">
-                            <span className="text-xl">🪷</span>
-                        </div>
+                        <DharmaLogo size="md" showGlow={true} />
                         <div>
                             <span className="font-cormorant text-2xl sm:text-3xl font-bold tracking-wide text-[#3E1212] group-hover:text-[#6B1717] transition-colors">
                                 Dharma Setu
@@ -100,18 +99,23 @@ export const TempleNavbar: React.FC<TempleNavbarProps> = ({ onNavigate }) => {
                     {/* Actions: Temple Bell + Get Started Button */}
                     <div className="flex items-center gap-3">
                         {/* Interactive Temple Bell button */}
-                        <button
-                            onClick={handleRingBell}
-                            title="Ring the Sacred Brass Temple Bell (Plays Authentic Chime)"
-                            className={`p-2.5 rounded-full bg-[#F3EAD8] hover:bg-[#EBDDC5] text-[#8D6E63] hover:text-[#6B1717] border border-[#DFCBB0] shadow-sm transition-all relative group ${
-                                isBellRinging ? 'animate-bell-ring text-amber-600' : 'hover:scale-105'
-                            }`}
-                        >
-                            <span className="text-lg">🔔</span>
-                            <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#3E1212] text-[#FFF8E7] text-[10px] px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md">
-                                Ring Bell
-                            </span>
-                        </button>
+                        <div className="relative">
+                            {isBellRinging && (
+                                <div className="absolute -inset-2 rounded-full border-2 border-amber-400/80 animate-bell-resonance pointer-events-none" />
+                            )}
+                            <button
+                                onClick={handleRingBell}
+                                title="Ring the Sacred Brass Temple Bell (Plays Authentic Chime)"
+                                className={`p-2.5 rounded-full bg-[#F3EAD8] hover:bg-[#EBDDC5] text-[#8D6E63] hover:text-[#6B1717] border border-[#DFCBB0] shadow-sm transition-all relative group cursor-pointer ${
+                                    isBellRinging ? 'animate-bell-ring text-amber-600 ring-2 ring-amber-400/60' : 'hover:scale-105 active:scale-95'
+                                }`}
+                            >
+                                <span className="text-lg">🔔</span>
+                                <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#3E1212] text-[#FFF8E7] text-[10px] px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md z-50">
+                                    Ring Bell
+                                </span>
+                            </button>
+                        </div>
 
                         {/* Mute/Sound toggle */}
                         <button

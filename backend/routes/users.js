@@ -13,27 +13,34 @@ const submitTempleSchema = joi.object({
     name: joi.string().required(),
     location: joi.string().required(),
     deity: joi.string().allow('', null),
-    description: joi.string().allow('', null),
+    description: joi.string().max(5000).allow('', null),
     imageUrl: joi.string().uri().allow('', null),
-}).unknown(true);
+    history: joi.string().max(5000).allow('', null),
+    darshanTimings: joi.string().max(500).allow('', null),
+    lat: joi.number().min(-90).max(90),
+    lng: joi.number().min(-180).max(180),
+    tags: joi.array().items(joi.string()).max(50),
+});
 
 const submitPanditSchema = joi.object({
     name: joi.string().required(),
-    specialization: joi.string().allow('', null),
-    phone: joi.string().allow('', null),
-    location: joi.string().allow('', null),
-}).unknown(true);
+    specialization: joi.string().max(300).allow('', null),
+    phone: joi.string().max(20).allow('', null),
+    location: joi.string().max(300).allow('', null),
+    experience: joi.number().integer().min(0).max(100),
+    services: joi.array().items(joi.string()),
+});
 
 const yatraQuoteSchema = joi.object({
     yatraId: joi.number().integer().required(),
     groupSize: joi.number().integer().min(1).required(),
     preferredDate: joi.string().allow('', null),
-    message: joi.string().allow('', null),
-}).unknown(true);
+    message: joi.string().max(2000).allow('', null),
+});
 
 const updateProfileSchema = joi.object({
     name: joi.string().trim().min(1).max(100),
-    phone: joi.string().allow('', null),
+    phone: joi.string().max(20).allow('', null),
     avatarUrl: joi.string().max(800000).custom((value, helpers) => {
         if (!value || value === '') return value;
         if (value.startsWith('http://') || value.startsWith('https://')) return value;
@@ -41,7 +48,7 @@ const updateProfileSchema = joi.object({
         return helpers.error('string.uri');
     }).allow('', null),
     bio: joi.string().max(500).allow('', null),
-}).unknown(true);
+});
 
 const activitySchema = joi.object({
     type: joi.string().trim().max(50).allow('', null),
@@ -53,8 +60,11 @@ const userPrefsParamsSchema = joi.object({ userId: joi.number().integer().requir
 const userIdParamsSchema = joi.object({ userId: joi.number().integer().required() });
 const updatePreferencesSchema = joi.object({
     chantId: joi.number().integer().optional(),
-    imageData: joi.string().max(800000).allow('', null).optional()
-}).unknown(true);
+    imageData: joi.string().max(800000).allow('', null).optional(),
+    theme: joi.string().max(50).allow('', null),
+    language: joi.string().max(10).allow('', null),
+    notifications: joi.boolean(),
+});
 
 // --- Routes ---
 

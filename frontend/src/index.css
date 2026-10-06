@@ -55,30 +55,56 @@
   }
 
   .card-spiritual {
-    @apply bg-white/95 backdrop-blur-[20px] border border-[#E8DFC9] rounded-3xl hover:-translate-y-1.5 transition-all duration-500 hover:border-[#D4AF37]/60;
+    @apply bg-white/95 backdrop-blur-[20px] border border-[#E8DFC9] rounded-3xl transition-all duration-500 hover:border-[#D4AF37]/70;
     box-shadow: 0 8px 30px rgba(140, 109, 53, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    will-change: transform, box-shadow;
+    transform: translateZ(0);
   }
 
   .card-spiritual:hover {
-    box-shadow: 0 16px 40px rgba(140, 109, 53, 0.16), 0 0 25px rgba(212, 168, 83, 0.2);
+    transform: translateY(-6px) translateZ(0);
+    box-shadow: 0 20px 45px rgba(140, 109, 53, 0.16), 0 0 30px rgba(212, 168, 83, 0.22);
   }
 
   .btn-primary {
-    @apply relative overflow-hidden px-8 py-3.5 rounded-full font-serif font-bold transition-all duration-300 flex items-center justify-center gap-2 bg-[#6B1717] hover:bg-[#801C1C] text-white hover:-translate-y-0.5 active:scale-95 border border-amber-300/30 tracking-wide;
+    @apply relative overflow-hidden px-8 py-3.5 rounded-full font-serif font-bold transition-all duration-300 flex items-center justify-center gap-2 bg-[#6B1717] hover:bg-[#801C1C] text-white active:scale-95 border border-amber-300/30 tracking-wide;
     box-shadow: 0 4px 14px 0 rgba(107, 23, 23, 0.35), 0 0 20px rgba(212, 168, 83, 0.15);
+    will-change: transform, box-shadow;
+    transform: translateZ(0);
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -80%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.28) 50%, transparent);
+    transform: rotate(25deg);
+    transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .btn-primary:hover::after {
+    left: 150%;
   }
 
   .btn-primary:hover {
-    box-shadow: 0 6px 20px rgba(107, 23, 23, 0.5), 0 0 30px rgba(212, 168, 83, 0.25);
+    transform: translateY(-2px) scale(1.015) translateZ(0);
+    box-shadow: 0 8px 24px rgba(107, 23, 23, 0.52), 0 0 35px rgba(212, 168, 83, 0.3);
   }
 
   .btn-secondary {
-    @apply px-8 py-3.5 rounded-full font-serif font-semibold transition-all duration-300 flex items-center justify-center gap-2 bg-white/85 backdrop-blur-md text-[#6B1717] hover:bg-[#FAF5ED] hover:-translate-y-0.5 active:scale-95 border border-[#B8860B]/40 tracking-wide;
+    @apply relative overflow-hidden px-8 py-3.5 rounded-full font-serif font-semibold transition-all duration-300 flex items-center justify-center gap-2 bg-white/85 backdrop-blur-md text-[#6B1717] hover:bg-[#FAF5ED] active:scale-95 border border-[#B8860B]/40 tracking-wide;
     box-shadow: 0 2px 10px rgba(140, 109, 53, 0.08);
+    will-change: transform, box-shadow;
+    transform: translateZ(0);
   }
 
   .btn-secondary:hover {
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(212, 168, 83, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px) scale(1.015) translateZ(0);
+    box-shadow: 0 8px 25px rgba(140, 109, 53, 0.15), 0 0 20px rgba(212, 168, 83, 0.18);
   }
 
   .glass-panel {
@@ -125,87 +151,149 @@
   }
 }
 
-/* Custom Animations */
+/* Custom Animations — Hardware Accelerated with Premium Cubic-Bezier Curves */
 @keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0);
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) translateZ(0);
   }
-
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-9px) rotate(0.6deg) translateZ(0);
   }
 }
 
 .animate-float {
-  animation: float 6s ease-in-out infinite;
+  animation: float 6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
 }
 
 @keyframes fade-in {
   from {
     opacity: 0;
+    transform: scale(0.985) translateZ(0);
+    filter: blur(2px);
   }
-
   to {
     opacity: 1;
+    transform: scale(1) translateZ(0);
+    filter: blur(0px);
   }
 }
 
 .animate-fade-in {
-  animation: fade-in 0.3s ease-out forwards;
+  animation: fade-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
 }
 
 @keyframes fade-in-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(16px) scale(0.98) translateZ(0);
+    filter: blur(3px);
   }
-
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1) translateZ(0);
+    filter: blur(0px);
   }
 }
 
 .animate-fade-in-up {
-  animation: fade-in-up 0.4s ease-out forwards;
+  animation: fade-in-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
 }
 
 @keyframes fade-in-right {
   from {
     opacity: 0;
-    transform: translateX(20px);
+    transform: translateX(20px) scale(0.98) translateZ(0);
+    filter: blur(3px);
   }
-
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0) scale(1) translateZ(0);
+    filter: blur(0px);
   }
 }
 
 .animate-fade-in-right {
-  animation: fade-in-right 0.3s ease-out forwards;
+  animation: fade-in-right 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+@keyframes message-arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96) translateZ(0);
+    filter: blur(2px);
+  }
+  70% {
+    transform: translateY(-2px) scale(1.008) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) translateZ(0);
+    filter: blur(0px);
+  }
+}
+
+.animate-message-arrive {
+  animation: message-arrive 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+@keyframes typing-wave {
+  0%, 60%, 100% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-7px) scale(1.15);
+    opacity: 1;
+  }
+}
+
+.animate-typing-dot {
+  animation: typing-wave 1.3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform, opacity;
 }
 
 @keyframes om-pulse {
-
-  0%,
-  100% {
-    transform: scale(1);
+  0%, 100% {
+    transform: scale(1) translateZ(0);
     opacity: 1;
-    filter: drop-shadow(0 0 30px rgba(196, 69, 54, 0.6));
+    filter: drop-shadow(0 0 20px rgba(212, 168, 83, 0.55)) drop-shadow(0 0 35px rgba(196, 69, 54, 0.35));
   }
-
   50% {
-    transform: scale(1.1);
-    opacity: 0.85;
-    filter: drop-shadow(0 0 60px rgba(196, 69, 54, 1));
+    transform: scale(1.08) translateZ(0);
+    opacity: 0.92;
+    filter: drop-shadow(0 0 40px rgba(212, 168, 83, 0.85)) drop-shadow(0 0 65px rgba(196, 69, 54, 0.65));
   }
 }
 
 .animate-om-pulse {
-  animation: om-pulse 4s ease-in-out infinite;
+  animation: om-pulse 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, filter;
+}
+
+@keyframes golden-glint {
+  0% {
+    opacity: 0.4;
+    transform: rotate(0deg) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(180deg) scale(1.15);
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.9));
+  }
+  100% {
+    opacity: 0.4;
+    transform: rotate(360deg) scale(0.95);
+  }
+}
+
+.animate-golden-glint {
+  animation: golden-glint 5s ease-in-out infinite;
+  will-change: transform, opacity, filter;
 }
 
 /* Chakra Breathing Animations */
@@ -431,11 +519,11 @@
 /* --- CRAZY NEW ANIMATIONS --- */
 @keyframes shimmer-sweep {
   0% {
-    transform: translateX(-150%) skewX(-15deg);
+    transform: translateX(-150%) skewX(-15deg) translateZ(0);
   }
 
   100% {
-    transform: translateX(250%) skewX(-15deg);
+    transform: translateX(250%) skewX(-15deg) translateZ(0);
   }
 }
 
@@ -451,27 +539,27 @@
   left: 0;
   width: 50%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-  animation: shimmer-sweep 3s infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shimmer-sweep 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   pointer-events: none;
 }
 
 @keyframes orb-float {
-
   0%,
   100% {
-    transform: translateY(0px) scale(1);
+    transform: translateY(0px) scale(1) translateZ(0);
     opacity: 0.5;
   }
 
   50% {
-    transform: translateY(-30px) scale(1.1);
-    opacity: 0.8;
+    transform: translateY(-24px) scale(1.08) translateZ(0);
+    opacity: 0.82;
   }
 }
 
 .animate-orb-float {
-  animation: orb-float 8s ease-in-out infinite alternate;
+  animation: orb-float 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  will-change: transform, opacity;
 }
 
 @keyframes neon-flicker {
@@ -497,22 +585,29 @@
   animation: neon-flicker 4s infinite alternate;
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar — warm parchment theme */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(184, 134, 11, 0.06);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(140, 109, 53, 0.25);
   border-radius: 9999px;
+  transition: background 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(107, 23, 23, 0.4);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 109, 53, 0.25) rgba(184, 134, 11, 0.06);
 }
 
 /* Accordion Styles for Knowledge Hub */
@@ -849,30 +944,9 @@ nav {
   box-shadow: 0 0 20px rgba(224, 107, 143, 0.3), 0 0 40px rgba(224, 107, 143, 0.1);
 }
 
-/* Sacred Button Styles matching reference design */
-.btn-primary {
-  background-color: #6B1717;
-  color: #FFFDF9;
-  border-radius: 9999px;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(107, 23, 23, 0.25);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.btn-primary:hover {
-  background-color: #851D1D;
-  box-shadow: 0 6px 20px rgba(107, 23, 23, 0.35);
-  transform: translateY(-1px);
-}
-
-.btn-primary:active {
-  transform: scale(0.97);
-}
+/* Sacred Button Styles matching reference design
+   NOTE: .btn-primary is already defined in @layer components above.
+   These properties are merged via the .btn-sacred variant instead. */
 
 .btn-sacred {
   background: linear-gradient(135deg, #6B1717 0%, #851D1D 100%);
@@ -1108,55 +1182,87 @@ nav {
 
 /* Temple Bell Sway */
 @keyframes temple-bell-sway {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(4deg); }
-  75% { transform: rotate(-4deg); }
+  0%, 100% { transform: rotate(0deg) translateZ(0); }
+  25% { transform: rotate(3.5deg) translateZ(0); }
+  75% { transform: rotate(-3.5deg) translateZ(0); }
 }
 
 .animate-bell-sway {
   transform-origin: top center;
   animation: temple-bell-sway 4.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes bell-ring-active {
-  0% { transform: rotate(0deg); }
-  15% { transform: rotate(24deg); }
-  30% { transform: rotate(-20deg); }
-  45% { transform: rotate(14deg); }
-  60% { transform: rotate(-10deg); }
-  75% { transform: rotate(6deg); }
-  90% { transform: rotate(-3deg); }
-  100% { transform: rotate(0deg); }
+  0% { transform: rotate(0deg) translateZ(0); }
+  12% { transform: rotate(26deg) translateZ(0); }
+  24% { transform: rotate(-22deg) translateZ(0); }
+  36% { transform: rotate(17deg) translateZ(0); }
+  48% { transform: rotate(-13deg) translateZ(0); }
+  60% { transform: rotate(9deg) translateZ(0); }
+  72% { transform: rotate(-6deg) translateZ(0); }
+  84% { transform: rotate(3.5deg) translateZ(0); }
+  92% { transform: rotate(-1.5deg) translateZ(0); }
+  100% { transform: rotate(0deg) translateZ(0); }
 }
 
 .animate-bell-ring {
   transform-origin: top center;
-  animation: bell-ring-active 1.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  animation: bell-ring-active 1.4s cubic-bezier(0.28, 0.84, 0.42, 1) both;
+  will-change: transform;
 }
 
-/* Diya Flame Flicker */
+/* Diya Flame Flicker — Teardrop morphing with radiant heat aura */
 @keyframes diya-flame {
   0%, 100% {
-    transform: scale(1) skewX(0deg);
-    filter: drop-shadow(0 0 12px rgba(255, 170, 0, 0.95)) drop-shadow(0 0 25px rgba(255, 85, 0, 0.7));
+    transform: scale(1) skewX(0deg) translateZ(0);
+    filter: drop-shadow(0 0 14px rgba(255, 170, 0, 0.95)) drop-shadow(0 0 28px rgba(255, 85, 0, 0.75));
   }
-  25% {
-    transform: scale(1.08, 0.95) skewX(2.5deg);
-    filter: drop-shadow(0 0 18px rgba(255, 195, 40, 1)) drop-shadow(0 0 32px rgba(255, 100, 0, 0.8));
+  20% {
+    transform: scale(1.06, 0.95) skewX(2deg) translateZ(0);
+    filter: drop-shadow(0 0 19px rgba(255, 195, 40, 1)) drop-shadow(0 0 35px rgba(255, 100, 0, 0.85));
   }
-  50% {
-    transform: scale(0.96, 1.05) skewX(-2deg);
-    filter: drop-shadow(0 0 10px rgba(255, 150, 0, 0.85)) drop-shadow(0 0 22px rgba(230, 70, 0, 0.6));
+  40% {
+    transform: scale(0.96, 1.05) skewX(-1.5deg) translateZ(0);
+    filter: drop-shadow(0 0 12px rgba(255, 150, 0, 0.9)) drop-shadow(0 0 25px rgba(230, 70, 0, 0.7));
   }
-  75% {
-    transform: scale(1.04, 0.98) skewX(1.5deg);
-    filter: drop-shadow(0 0 15px rgba(255, 180, 20, 0.95)) drop-shadow(0 0 28px rgba(255, 90, 0, 0.75));
+  60% {
+    transform: scale(1.04, 0.97) skewX(1.8deg) translateZ(0);
+    filter: drop-shadow(0 0 18px rgba(255, 185, 30, 0.98)) drop-shadow(0 0 30px rgba(255, 95, 0, 0.8));
+  }
+  80% {
+    transform: scale(0.98, 1.02) skewX(-1deg) translateZ(0);
+    filter: drop-shadow(0 0 15px rgba(255, 175, 20, 0.92)) drop-shadow(0 0 27px rgba(240, 80, 0, 0.72));
   }
 }
 
 .animate-diya-flame {
   transform-origin: bottom center;
-  animation: diya-flame 2.2s ease-in-out infinite;
+  animation: diya-flame 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, filter;
+}
+
+@keyframes diya-blessing-burst {
+  0% {
+    transform: scale(0.6) rotate(0deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 1));
+  }
+  50% {
+    transform: scale(1.8) rotate(45deg);
+    opacity: 0.8;
+    filter: drop-shadow(0 0 30px rgba(255, 170, 0, 0.9));
+  }
+  100% {
+    transform: scale(2.4) rotate(90deg);
+    opacity: 0;
+    filter: drop-shadow(0 0 40px rgba(255, 100, 0, 0));
+  }
+}
+
+.animate-blessing-burst {
+  animation: diya-blessing-burst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
 }
 
 /* Incense Smoke Float */
@@ -1193,18 +1299,43 @@ nav {
 
 /* Deep Maroon Button with Golden Edge */
 .btn-temple-maroon {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, #6B1717 0%, #4A0E0E 100%);
   color: #FFF8E7;
   border: 1px solid rgba(212, 168, 83, 0.4);
   box-shadow: 0 4px 16px rgba(74, 14, 14, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.2);
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+  transform: translateZ(0);
+}
+
+.btn-temple-maroon::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.25) 50%, transparent);
+  transform: rotate(25deg);
+  transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-temple-maroon:hover::after {
+  left: 150%;
 }
 
 .btn-temple-maroon:hover {
   background: linear-gradient(135deg, #801C1C 0%, #591212 100%);
-  border-color: rgba(212, 168, 83, 0.7);
-  box-shadow: 0 6px 24px rgba(107, 23, 23, 0.5), 0 0 20px rgba(212, 168, 83, 0.25);
-  transform: translateY(-2px);
+  border-color: rgba(212, 168, 83, 0.75);
+  box-shadow: 0 8px 26px rgba(107, 23, 23, 0.55), 0 0 25px rgba(212, 168, 83, 0.3);
+  transform: translateY(-2px) scale(1.02) translateZ(0);
+}
+
+.btn-temple-maroon:active {
+  transform: translateY(0px) scale(0.97) translateZ(0);
 }
 
 /* Sacred Shloka Glow Text */
@@ -1213,4 +1344,309 @@ nav {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow: 0 2px 10px rgba(212, 168, 83, 0.2);
-}
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   MISSING CLASS DEFINITIONS — Audit Fix
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Verified Temple Green Variable ── */
+:root {
+  --color-verified-green: #16a34a;
+}
+
+/* ── Verified Temple Card — Golden Sacred Glow ── */
+.card-verified {
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 8px 30px rgba(140, 109, 53, 0.08), 0 0 0 1px rgba(212, 175, 55, 0.15);
+}
+
+.card-verified:hover {
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 0 16px 40px rgba(140, 109, 53, 0.14), 0 0 25px rgba(212, 175, 55, 0.2), 0 0 0 1px rgba(212, 175, 55, 0.3);
+}
+
+/* ── Kid-Friendly Font Utility ── */
+.font-kid-friendly {
+  font-family: 'Baloo 2', 'Comic Sans MS', cursive, sans-serif;
+}
+
+/* ── Vedas View Container ── */
+.vedas-view-container {
+  background: linear-gradient(180deg, #FAF5ED 0%, #F5ECE0 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+.vedas-view-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(212, 168, 83, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 85% 75%, rgba(196, 69, 54, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ── Vedas Toggle Switch (Sacred Styled) ── */
+.toggle-switch-vedas {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.toggle-switch-vedas input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider-vedas {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #E8DFC9;
+  border: 1px solid rgba(212, 168, 83, 0.3);
+  border-radius: 26px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: inset 0 1px 3px rgba(140, 109, 53, 0.1);
+}
+
+.slider-vedas::before {
+  content: '';
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 2px;
+  bottom: 2px;
+  background: white;
+  border-radius: 50%;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 2px 4px rgba(140, 109, 53, 0.2);
+}
+
+.toggle-switch-vedas input:checked + .slider-vedas {
+  background: linear-gradient(135deg, #6B1717 0%, #801C1C 100%);
+  border-color: rgba(212, 168, 83, 0.5);
+  box-shadow: 0 0 12px rgba(107, 23, 23, 0.3);
+}
+
+.toggle-switch-vedas input:checked + .slider-vedas::before {
+  transform: translateX(22px);
+  background: #FFF8E7;
+  box-shadow: 0 2px 6px rgba(107, 23, 23, 0.3);
+}
+
+.toggle-switch-vedas input:focus-visible + .slider-vedas {
+  outline: 2px solid #6B1717;
+  outline-offset: 2px;
+}
+
+/* ── Scroll-reveal entrance for section children ── */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-reveal-up {
+  animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Footer link hover underline slide ── */
+.footer-link {
+  position: relative;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #D4AF37, #E8C56A);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+.footer-link:hover {
+  color: #FFE082;
+  transform: translateX(3px);
+}
+
+/* ── Interactive icon button hover micro-animation ── */
+.icon-btn-sacred {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icon-btn-sacred:hover {
+  transform: scale(1.15);
+  background-color: rgba(107, 23, 23, 0.08);
+  box-shadow: 0 0 12px rgba(107, 23, 23, 0.12);
+}
+
+.icon-btn-sacred:active {
+  transform: scale(0.92);
+}
+
+/* ── Vedas card hover sacred glow ── */
+.veda-card-glow:hover {
+  border-color: rgba(212, 175, 55, 0.5) !important;
+  box-shadow: 0 16px 48px rgba(140, 109, 53, 0.12), 0 0 30px rgba(212, 168, 83, 0.12) !important;
+}
+
+/* ── Scripture Font Utility ── */
+.font-scripture {
+  font-family: 'Yatra One', 'Cinzel', 'Playfair Display', serif;
+  letter-spacing: 0.03em;
+}
+
+/* ── Sacred Temple Divider ── */
+.divider-temple {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  gap: 16px;
+}
+
+.divider-temple::before,
+.divider-temple::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 168, 83, 0.45), transparent);
+}
+
+.divider-icon {
+  color: #D4A853;
+  filter: drop-shadow(0 0 10px rgba(212, 168, 83, 0.6));
+  animation: om-pulse 3s ease-in-out infinite;
+}
+
+/* ── Radial Gradient Utility Fallback ── */
+.bg-radial-gradient {
+  background-image: radial-gradient(circle at center, var(--tw-gradient-stops, rgba(245, 158, 11, 0.15) 0%, transparent 70%));
+}
+
+/* ── Divine Shloka Mantra Radiance ── */
+@keyframes sacred-mantra-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-mantra-shimmer {
+  background: linear-gradient(90deg, #3B0F0F 0%, #D4AF37 50%, #3B0F0F 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sacred-mantra-shimmer 6s linear infinite;
+}
+
+/* ── Temple Bell Acoustic Wave / Resonance ── */
+@keyframes bell-resonance-ripple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-bell-resonance {
+  animation: bell-resonance-ripple 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* ── Sacred Aura Breathing on Cards ── */
+.card-sacred-aura {
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-sacred-aura:hover {
+  border-color: rgba(212, 175, 55, 0.6) !important;
+  box-shadow: 0 16px 40px rgba(140, 109, 53, 0.12), 0 0 25px rgba(212, 175, 55, 0.16) !important;
+  transform: translateY(-4px);
+}
+
+/* ── Diya Radiance ── */
+.diya-radiance {
+  filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.8)) drop-shadow(0 0 24px rgba(234, 88, 12, 0.45));
+}
+
+/* ── Celestial Halo & Solar Spin Animations ── */
+@keyframes celestial-halo {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.65;
+  }
+}
+
+.animate-celestial-halo {
+  animation: celestial-halo 4s ease-in-out infinite;
+}
+
+@keyframes slow-rotate-chakra {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-chakra {
+  animation: slow-rotate-chakra 30s linear infinite;
+}
+
+/* ── Dock Tap Ripple ── */
+@keyframes dock-ripple {
+  0% {
+    transform: scale(0) translateZ(0);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(14) translateZ(0);
+    opacity: 0;
+  }
+}
+
+/* ── Accessibility: Respect Reduced Motion Preferences ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

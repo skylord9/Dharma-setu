@@ -1,0 +1,15 @@
+{
+  "name": "dharma-dpi-plugin",
+  "version": "1.0.0",
+  "description": "Comprehensive developer & operational toolkit for Dharma Setu (Sanatana Dharma Digital Public Infrastructure). Packages security auditing, database operations, and Vedic calendar calculation skills.",
+  "author": {
+    "name": "Dharma Setu Core Engineering"
+  },
+  "keywords": [
+    "dharma-setu",
+    "security-scanner",
+    "database-ops",
+    "vedic-calendar",
+    "digital-public-infrastructure"
+  ]
+}

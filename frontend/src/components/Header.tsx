@@ -5,6 +5,7 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { Icon } from './Icon';
 import { useTheme } from '../contexts/ThemeContext';
 import { NotificationBell } from './NotificationBell';
+import { DharmaLogo } from './DharmaLogo';
 
 export interface HeaderProps {
     currentUser: User | null;
@@ -40,9 +41,7 @@ export const Header = ({ currentUser, t, currentLang, setLang, onMenuClick, onUs
                 <Icon name="menu" className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2">
-                <div className="relative z-10 w-7 h-7 rounded-full flex items-center justify-center bg-gradient-to-br from-[#801C1C] to-[#4A0E0E] shadow-sm border border-amber-400/40 text-amber-300 text-xs">
-                    🪷
-                </div>
+                <DharmaLogo size="sm" showGlow={false} />
                 <span className="font-cormorant font-bold text-lg text-[#3B0F0F] tracking-tight">{t.heroTitle || 'Dharma Setu'}</span>
             </div>
             

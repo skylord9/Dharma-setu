@@ -33,18 +33,38 @@ export const createBackup = async () => {
                     return reject(error);
                 }
                 logger.info({ sqlPath }, '[Maintenance] PostgreSQL backup completed successfully');
+                pruneBackups(10);
                 resolve({ success: true, type: 'postgres', path: sqlPath, timestamp });
             });
         });
     } else {
-        // JSON / SQLite Baseline Backup
-        const dbDir = path.join(__dirname, '..', 'database');
-        const collections = fs.readdirSync(dbDir).filter(f => f.endsWith('.json'));
+        // SQLite + JSON Backup
+        const backupResult = { success: true, type: 'json', path: backupPath, timestamp, artifacts: [] };
+
+        // 1. SQLite database file backup (if exists)
+        const sqliteDbPath = path.join(__dirname, '..', 'data', 'dharmasetu.db');
+        if (fs.existsSync(sqliteDbPath)) {
+            const sqliteBackupPath = path.join(BACKUP_DIR, `dharmasetu_${timestamp}.db`);
+            fs.copyFileSync(sqliteDbPath, sqliteBackupPath);
+            backupResult.artifacts.push({ type: 'sqlite', path: sqliteBackupPath });
+            logger.info({ sqliteBackupPath }, '[Maintenance] SQLite database backup completed');
+        }
+
+        // 2. JSON collections dump
+        const candidateDirs = [
+            path.join(__dirname, '..', 'data'),
+            path.join(__dirname, '..', 'database')
+        ];
+        const activeDir = candidateDirs.find(d => fs.existsSync(d)) || candidateDirs[0];
+
+        const collections = fs.existsSync(activeDir)
+            ? fs.readdirSync(activeDir).filter(f => f.endsWith('.json'))
+            : [];
 
         const fullDump = {};
         for (const file of collections) {
             const collectionName = file.replace('.json', '');
-            const filePath = path.join(dbDir, file);
+            const filePath = path.join(activeDir, file);
             try {
                 fullDump[collectionName] = JSON.parse(fs.readFileSync(filePath, 'utf8'));
             } catch (e) {
@@ -53,8 +73,38 @@ export const createBackup = async () => {
         }
 
         fs.writeFileSync(backupPath, JSON.stringify(fullDump, null, 2), 'utf8');
+        backupResult.artifacts.push({ type: 'json', path: backupPath });
         logger.info({ backupPath, collectionsCount: collections.length }, '[Maintenance] JSON Database backup completed successfully');
-        return { success: true, type: 'json', path: backupPath, timestamp };
+
+        // Prune old backups (keep latest 10)
+        pruneBackups(10);
+
+        return backupResult;
+    }
+};
+
+/**
+ * Prunes backups keeping only the N most recent files.
+ */
+export const pruneBackups = (keepCount = 10) => {
+    if (!fs.existsSync(BACKUP_DIR)) return;
+    try {
+        const files = fs.readdirSync(BACKUP_DIR)
+            .map(file => {
+                const filePath = path.join(BACKUP_DIR, file);
+                return { file, filePath, mtime: fs.statSync(filePath).mtime.getTime() };
+            })
+            .sort((a, b) => b.mtime - a.mtime);
+
+        if (files.length > keepCount) {
+            const toDelete = files.slice(keepCount);
+            for (const item of toDelete) {
+                fs.unlinkSync(item.filePath);
+                logger.info({ file: item.file }, '[Maintenance] Pruned old backup file');
+            }
+        }
+    } catch (err) {
+        logger.warn({ err: err.message }, '[Maintenance] Failed to prune old backups');
     }
 };
 

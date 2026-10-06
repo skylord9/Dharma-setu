@@ -79,7 +79,7 @@ router.get('/verify', async (req, res, next) => {
     }
 });
 
-// Refresh token
+// Refresh token — SECURITY: now returns a rotated refresh token too
 router.post('/refresh', async (req, res, next) => {
     try {
         const { refreshToken } = req.body;
@@ -89,6 +89,63 @@ router.post('/refresh', async (req, res, next) => {
         if (error.name === 'JsonWebTokenError' || error.name === 'TokenExpiredError') {
             return errorResponse(res, 401, 'Invalid or expired refresh token');
         }
+        next(error);
+    }
+});
+
+// Logout — SECURITY: Revoke token session
+router.post('/logout', authenticate, async (req, res, next) => {
+    try {
+        const token = req.headers.authorization?.split(' ')[1];
+        const result = await authService.logout(token);
+        return standardResponse(res, 200, result, 'Logged out successfully');
+    } catch (error) {
+        next(error);
+    }
+});
+
+// --- Password Reset Flow ---
+
+const forgotPasswordSchema = joi.object({
+    email: joi.string().email().required()
+});
+
+const resetPasswordSchema = joi.object({
+    token: joi.string().required(),
+    newPassword: joi.string().min(8).required()
+});
+
+const changePasswordSchema = joi.object({
+    currentPassword: joi.string().required(),
+    newPassword: joi.string().min(8).required()
+});
+
+// Request password reset — sends a reset token (emailed in production)
+router.post('/forgot-password', authLimiter, validateRequest(forgotPasswordSchema), async (req, res, next) => {
+    try {
+        const result = await authService.requestPasswordReset(req.body.email);
+        return standardResponse(res, 200, result);
+    } catch (error) {
+        next(error);
+    }
+});
+
+// Reset password using the token from the email
+router.post('/reset-password', authLimiter, validateRequest(resetPasswordSchema), async (req, res, next) => {
+    try {
+        const result = await authService.resetPassword(req.body.token, req.body.newPassword);
+        return standardResponse(res, 200, result);
+    } catch (error) {
+        next(error);
+    }
+});
+
+// Change password (authenticated users)
+router.post('/change-password', authenticate, authLimiter, validateRequest(changePasswordSchema), async (req, res, next) => {
+    try {
+        const result = await authService.changePassword(req.user.id, req.body.currentPassword, req.body.newPassword);
+        return standardResponse(res, 200, result);
+    } catch (error) {
         next(error);
     }
 });

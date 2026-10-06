@@ -108,7 +108,7 @@ export const EventCard = React.memo(({ event, t, onSelectEvent, isAdmin, onEdit,
                     <div className="flex items-center gap-2">
                         <button
                             onClick={(e) => { e.stopPropagation(); openModal('task', { item: event, itemType: 'Event', t }); }}
-                            className="text-[#6D4C41] hover:text-[#6B1717] transition-colors p-2 rounded-full hover:bg-[#FAF5ED]"
+                            className="icon-btn-sacred text-[#6D4C41] hover:text-[#6B1717] p-2 rounded-full"
                             title={t.setTask}
                             aria-label={t.setTask}
                         >
@@ -116,13 +116,13 @@ export const EventCard = React.memo(({ event, t, onSelectEvent, isAdmin, onEdit,
                         </button>
                         <button
                             onClick={handleSubscribe}
-                            className="text-[#6D4C41] hover:text-[#6B1717] transition-colors p-2 rounded-full hover:bg-[#FAF5ED]"
+                            className="icon-btn-sacred text-[#6D4C41] hover:text-[#6B1717] p-2 rounded-full"
                             title="Subscribe for Updates"
                             aria-label="Subscribe for updates"
                         >
                             <Icon name="bell" className="w-4 h-4" />
                         </button>
-                        <span className="font-bold text-[#6B1717] text-xs hover:text-[#8B2500] transition-colors whitespace-nowrap group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                        <span className="font-bold text-[#6B1717] text-xs hover:text-[#8B2500] whitespace-nowrap group-hover:translate-x-1 transition-all flex items-center gap-1">
                             {t.readMore} →
                         </span>
                     </div>

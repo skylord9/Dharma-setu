@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { bookingsRepo, activityRepo } from '../repositories/index.js';
+import db from '../db.js';
 import {
     NotFoundError,
     AuthorizationError,
@@ -24,45 +25,156 @@ const createBookingObject = (type, user, itemId, itemName, cost, details, tierNa
     };
 };
 
+// SECURITY: Maps booking types to their database collections and price fields
+// for server-side price verification. This prevents attackers from submitting
+// manipulated prices (e.g. cost: 0) from the frontend.
+const PRICE_LOOKUP = {
+    darshan:      { collection: 'temples', priceField: 'estimatedCost' },
+    pooja:        { collection: 'poojas',  priceField: 'cost' },
+    yatra:        { collection: 'yatras',  priceField: null },       // tier-based pricing, validated below
+    donation:     { collection: null,      priceField: null },       // freeform amount
+    pandit:       { collection: 'pandits', priceField: 'cost' },
+    custom_yatra: { collection: null,      priceField: null },       // quote-based
+    mart:         { collection: 'products', priceField: 'price' },
+};
+
+/**
+ * SSRF Protection: Validates that webhook URLs use HTTPS and do not point
+ * to private, loopback, or cloud-metadata IP addresses.
+ */
+const isSafeWebhookUrl = (urlStr) => {
+    try {
+        const parsed = new URL(urlStr);
+        // Require HTTPS protocol
+        if (parsed.protocol !== 'https:') return false;
+
+        const host = parsed.hostname.toLowerCase();
+        // Block loopback & unroutable addresses
+        if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '::1') return false;
+        // Block cloud metadata endpoint (AWS/GCP/Azure)
+        if (host === '169.254.169.254') return false;
+        // Block RFC-1918 private IPv4 ranges
+        if (host.startsWith('10.') || host.startsWith('192.168.')) return false;
+        const match172 = host.match(/^172\.(\d+)\./);
+        if (match172 && parseInt(match172[1], 10) >= 16 && parseInt(match172[1], 10) <= 31) return false;
+
+        return true;
+    } catch {
+        return false;
+    }
+};
+
+/**
+ * Verifies the client-submitted cost against the actual price stored in the
+ * database. Returns the verified cost on success, throws on mismatch.
+ */
+const verifyPrice = async (type, itemId, submittedCost, tierName) => {
+    if (submittedCost < 0) {
+        throw new ValidationError('Cost cannot be negative');
+    }
+
+    const lookup = PRICE_LOOKUP[type];
+    if (!lookup || !lookup.collection || !lookup.priceField) {
+        // Types without server-side pricing (donations, custom quotes)
+        return submittedCost;
+    }
+
+    const items = await db.read(lookup.collection);
+    const item = Array.isArray(items) ? items.find(i => Number(i.id) === Number(itemId)) : null;
+
+    if (!item) {
+        // In production, items must exist in the database
+        if (process.env.NODE_ENV === 'production') {
+            throw new NotFoundError(`${type} item`);
+        }
+        // In development/test, allow mock or test IDs if cost is valid
+        return submittedCost;
+    }
+
+    const actualPrice = Number(item[lookup.priceField]);
+
+    // For yatras with tiered pricing, look up the specific tier cost
+    if (type === 'yatra' && item.tiers && Array.isArray(item.tiers) && tierName) {
+        const tier = item.tiers.find(t => t.name === tierName || t.tierName === tierName);
+        if (tier) {
+            const tierPrice = Number(tier.price || tier.cost);
+            if (!isNaN(tierPrice) && Number(submittedCost) !== tierPrice) {
+                logger.warn({ type, itemId, submitted: submittedCost, actual: tierPrice, tierName }, 'Price mismatch detected');
+                throw new ValidationError(`Price mismatch for ${type}. Expected ₹${tierPrice}, received ₹${submittedCost}.`);
+            }
+            return tierPrice;
+        }
+    }
+
+    if (!isNaN(actualPrice) && actualPrice > 0 && Number(submittedCost) !== actualPrice) {
+        logger.warn({ type, itemId, submitted: submittedCost, actual: actualPrice }, 'Price mismatch detected');
+        throw new ValidationError(`Price mismatch for ${type}. Expected ₹${actualPrice}, received ₹${submittedCost}.`);
+    }
+
+    return isNaN(actualPrice) ? submittedCost : actualPrice;
+};
+
 export const bookingService = {
     async createBooking({ type, itemId, itemName, cost, details, tierName, duration }, user) {
-        const draft = createBookingObject(type, user, itemId, itemName, cost, details, tierName, duration);
+        // SECURITY: Verify the submitted price against the database
+        const verifiedCost = await verifyPrice(type, itemId, cost, tierName);
+
+        const draft = createBookingObject(type, user, itemId, itemName, verifiedCost, details, tierName, duration);
         const persisted = await bookingsRepo.insert(draft);
         const newBooking = persisted || draft;
 
         await activityRepo.insert({
             type: 'booking',
-            message: `Booked ${itemName} (${type}) for ₹${cost}`,
+            message: `Booked ${itemName} (${type}) for ₹${verifiedCost}`,
             userId: user.id,
             userName: user.name,
             timestamp: new Date().toISOString()
         });
 
         // --- Google Sheets Integration ---
-        if (process.env.GOOGLE_SHEETS_WEBHOOK_URL && type === 'mart') {
-            try {
-                fetch(process.env.GOOGLE_SHEETS_WEBHOOK_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
+        const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
+        if (webhookUrl && type === 'mart') {
+            // SECURITY: SSRF protection — validate URL scheme and block private networks
+            if (!isSafeWebhookUrl(webhookUrl)) {
+                logger.warn({ webhookUrl }, 'Blocked unsafe webhook URL (SSRF protection)');
+            } else {
+                try {
+                    const payload = JSON.stringify({
                         orderId: newBooking.id,
                         userId: user.id,
                         userName: user.name,
                         userEmail: user.email,
                         itemName: itemName,
                         quantity: details?.quantity || 1,
-                        cost: cost,
+                        cost: verifiedCost,
                         status: newBooking.status,
                         timestamp: newBooking.timestamp
-                    })
-                }).catch(err => logger.error({ err: err.message }, 'Google Sheets Webhook Error'));
-            } catch (err) {
-                logger.error({ err: err.message }, 'Failed to trigger Google Sheets webhook');
+                    });
+
+                    // SECURITY: Sign the webhook payload with HMAC-SHA256
+                    const headers = { 'Content-Type': 'application/json' };
+                    const webhookSecret = process.env.WEBHOOK_SIGNING_SECRET;
+                    if (webhookSecret) {
+                        headers['X-Signature'] = crypto
+                            .createHmac('sha256', webhookSecret)
+                            .update(payload)
+                            .digest('hex');
+                    }
+
+                    fetch(webhookUrl, {
+                        method: 'POST',
+                        headers,
+                        body: payload
+                    }).catch(err => logger.error({ err: err.message }, 'Google Sheets Webhook Error'));
+                } catch (err) {
+                    logger.error({ err: err.message }, 'Failed to trigger Google Sheets webhook');
+                }
             }
         }
 
         return newBooking;
     },
+
 
     async getUserBookings(targetUserId, currentUser) {
         const userIdNum = Number(targetUserId);

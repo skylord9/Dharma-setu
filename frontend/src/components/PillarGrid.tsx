@@ -282,9 +282,13 @@ export const PillarGrid = ({ t }: PillarGridProps) => {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.06 }}
+                    whileHover={{ y: -6 }}
+                    transition={{
+                        delay: index * 0.05,
+                        y: { type: 'spring', stiffness: 350, damping: 25 },
+                    }}
                     onClick={() => handlePillarClick(pillar)}
-                    className={`group relative overflow-hidden rounded-3xl border border-[#E8DFC9] bg-white/95 p-6 md:p-8 flex flex-col justify-between transition-all duration-500 cursor-pointer shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:shadow-[0_16px_40px_rgba(140,109,53,0.15)] min-h-[260px] ${pillar.span || ''} ${
+                    className={`group relative overflow-hidden rounded-3xl border border-[#E8DFC9] bg-white/95 p-6 md:p-8 flex flex-col justify-between transition-colors duration-300 cursor-pointer shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:shadow-[0_20px_45px_rgba(140,109,53,0.16)] min-h-[260px] ${pillar.span || ''} ${
                         isCorePillar
                             ? 'hover:border-[#D4AF37]'
                             : 'hover:border-amber-400/60'
@@ -292,18 +296,6 @@ export const PillarGrid = ({ t }: PillarGridProps) => {
                     style={isCorePillar && coreAccent ? {
                         boxShadow: `0 8px 30px rgba(140,109,53,0.08)`,
                     } : undefined}
-                    onMouseEnter={(e) => {
-                        if (isCorePillar && coreAccent) {
-                            (e.currentTarget as HTMLElement).style.borderColor = `${coreAccent}80`;
-                            (e.currentTarget as HTMLElement).style.boxShadow = `0 12px 35px ${coreAccent}20, 0 8px 30px rgba(140,109,53,0.08)`;
-                        }
-                    }}
-                    onMouseLeave={(e) => {
-                        if (isCorePillar && coreAccent) {
-                            (e.currentTarget as HTMLElement).style.borderColor = '#E8DFC9';
-                            (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(140,109,53,0.08)';
-                        }
-                    }}
                 >
                     {/* Background subtle gradient on hover */}
                     <div className={`absolute inset-0 bg-gradient-to-br ${pillar.color} ${isCorePillar ? 'opacity-15 group-hover:opacity-30' : 'opacity-0 group-hover:opacity-15'} transition-opacity duration-500 pointer-events-none`} />

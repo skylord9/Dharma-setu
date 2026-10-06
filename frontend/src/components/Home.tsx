@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { I18nContent, Temple, Pooja, Yatra, Book, Sloka, Testimonial, MajorEvent, Language } from '../types';
 import { useModal } from '../contexts/ModalContext';
@@ -20,6 +20,7 @@ import { FestivalCalendar } from './FestivalCalendar';
 import { TestimonialCard } from './TestimonialCard';
 import { Footer } from './Footer';
 import { CardAnimator } from './CardAnimator';
+import { useInView } from '../hooks/useInView';
 import { LiveDarshanCard } from './LiveDarshanCard';
 import { DonationCard } from './DonationCard';
 import { FeaturedYatra } from './FeaturedYatra';
@@ -108,6 +109,11 @@ export const Home = ({
         window.location.hash = path;
     };
 
+    const forgottenTempleRef = useRef<HTMLElement>(null);
+    const forgottenTempleVisible = useInView(forgottenTempleRef as React.RefObject<Element>, { once: true, threshold: 0.15 });
+    const balViharRef = useRef<HTMLDivElement>(null);
+    const balViharVisible = useInView(balViharRef as React.RefObject<Element>, { once: true, threshold: 0.2 });
+
     return (
         <div className="w-full overflow-x-hidden">
             {/* 1. Authentic Temple Hero Vista */}
@@ -130,7 +136,7 @@ export const Home = ({
                 <div className="container mx-auto px-4 sm:px-6 pt-8 pb-4">
                     {dailySloka && (
                         <div className="mb-8">
-                            <SlokaOfTheDay sloka={dailySloka} t={t} />
+                            <SlokaOfTheDay sloka={dailySloka} t={t} currentLanguage={language} />
                         </div>
                     )}
 
@@ -367,7 +373,7 @@ export const Home = ({
                 </Section>
 
                 {/* 10. Bal-Vihar: Chanting Zone for Kids & Youth */}
-                <div className="container mx-auto px-4 sm:px-6 my-10">
+                <div ref={balViharRef} className={`container mx-auto px-4 sm:px-6 my-10 transition-all duration-700 ${balViharVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                     <div className="relative rounded-3xl p-6 sm:p-10 overflow-hidden flex flex-col justify-center bg-white/95 border border-[#E8DFC9] hover:border-[#D4AF37]/60 shadow-[0_8px_30px_rgba(140,109,53,0.08)] transition-all duration-500">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
                         <div className="relative z-10 md:flex md:items-center md:gap-8 text-center md:text-left">
@@ -435,7 +441,7 @@ export const Home = ({
                 </div>
 
                 {/* 12. Forgotten Temple (Jeernodharana Sacred Revival) */}
-                <section className="relative bg-gradient-to-br from-[#3E1216] via-[#320B0F] to-[#25080A] text-[#FFF8E7] py-16 sm:py-20 overflow-hidden border-y border-[#D4AF37]/30">
+                <section ref={forgottenTempleRef} className={`relative bg-gradient-to-br from-[#3E1216] via-[#320B0F] to-[#25080A] text-[#FFF8E7] py-16 sm:py-20 overflow-hidden border-y border-[#D4AF37]/30 transition-all duration-1000 ${forgottenTempleVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
                     <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
                     <div className="container mx-auto px-4 sm:px-6 relative z-10">
                         <div className="grid md:grid-cols-2 gap-10 sm:gap-12 items-center">

@@ -82,7 +82,7 @@ export const VedasView = ({ t }: VedasViewProps) => {
             <main className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
                 {Object.values(vedaDetails).map(veda => (
                     <CardAnimator key={veda.titleKey}>
-                        <div className="bg-[#FFFDF9] border border-[#E8DFC9] hover:border-[#D4AF37]/60 rounded-3xl p-6 flex flex-col h-full shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:shadow-xl transition-all duration-300 group">
+                        <div className="veda-card-glow bg-[#FFFDF9] border border-[#E8DFC9] hover:border-[#D4AF37]/60 rounded-3xl p-6 flex flex-col h-full shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:shadow-xl transition-all duration-300 group">
                             <div className="text-center mb-4">
                                 <div className="inline-block p-4 bg-[#FAF5ED] rounded-full border border-[#E8DFC9] shadow-xs group-hover:scale-110 transition-transform" style={{ color: veda.color }}>
                                     <Icon name={veda.icon} className="w-12 h-12" />

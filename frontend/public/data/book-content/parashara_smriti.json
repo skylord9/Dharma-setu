@@ -1,0 +1,48 @@
+{
+  "title": "Parashara Smriti (Parāśara Smṛti)",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Dharma in the Four Yugas and the Primacy of Parashara in Kali Yuga",
+      "verses": [
+        {
+          "verse": 23,
+          "sanskrit": "कृते तु मानवो धर्मस्त्रेतायां गौतमः स्मृतः । द्वापरे शाङ्खलिखितः कलौ पाराशरः स्मृतः ॥",
+          "translation": "In the Krita (Satya) Yuga the ordinances of Manu prevail; in Treta Yuga those of Gautama; in Dvapara Yuga those of Shankha and Likhita; and in the Kali Yuga the code of Parashara is authoritative."
+        },
+        {
+          "verse": 30,
+          "sanskrit": "तपः परं कृतयुगे त्रेतायां ज्ञानमुच्यते । द्वापरे यज्ञमेवाहुर्दानमेकं कलौ युगे ॥",
+          "translation": "Austerity (Tapas) is supreme in the Krita Yuga; Divine Knowledge (Jnana) in Treta; Sacrificial Worship (Yajna) in Dvapara; and selfless Charity (Dana) is the supreme path in the Kali Yuga."
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "title": "Grihastha Duties, Compassion, and Daily Living",
+      "verses": [
+        {
+          "verse": 1,
+          "sanskrit": "अथातो गृहधर्मं च वक्ष्यामि शृणुत द्विजाः । धर्मार्थकाममोक्षाणां मूलं गृह्यमुच्यते ॥",
+          "translation": "Now I shall expound the duties of the householder (Grihastha). Listen carefully: the householder order is declared to be the root and foundation of all four aims of human life: Dharma, Artha, Kama, and Moksha."
+        },
+        {
+          "verse": 12,
+          "sanskrit": "कृषिं कुर्वन्नरो नित्यं देवान्पितॄंश्च पूजयेत् । अतिथींश्च तथाऽऽतिथ्यं कुर्याद्धर्मपरायणः ॥",
+          "translation": "One engaged in work and agriculture must daily honor the Devas, satisfy the ancestors, welcome unexpected guests (Atithis), and live dedicated to righteous conduct and non-injury."
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "title": "Purification, Forgiveness and Universal Compassion",
+      "verses": [
+        {
+          "verse": 40,
+          "sanskrit": "अहिंसा परमो धर्मो ह्यहिंसा परमं तपः । अहिंसा परमं सत्यं यतो धर्मः प्रवर्तते ॥",
+          "translation": "Non-violence (Ahimsa) is the supreme Dharma; non-violence is the highest austerity; non-violence is the supreme truth from which all righteousness flourishes."
+        }
+      ]
+    }
+  ]
+}

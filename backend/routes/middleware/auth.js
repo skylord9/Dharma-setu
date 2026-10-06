@@ -8,6 +8,10 @@ import {
     requireOwnerOrRole,
     abacPolicies,
 } from '../../services/authorizationService.js';
+import { isTokenRevoked } from '../../services/authService.js';
+
+// SECURITY: Lock JWT verification to HS256 to prevent algorithm confusion attacks.
+const JWT_VERIFY_OPTIONS = { algorithms: ['HS256'] };
 
 const authenticate = (req, res, next) => {
     const token = req.headers.authorization?.split(' ')[1];
@@ -20,7 +24,13 @@ const authenticate = (req, res, next) => {
         if (!process.env.JWT_SECRET) {
             throw new Error('JWT_SECRET is not defined in environment variables');
         }
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = jwt.verify(token, process.env.JWT_SECRET, JWT_VERIFY_OPTIONS);
+
+        // SECURITY: Check if token has been revoked (e.g. via logout or rotation)
+        if (decoded.jti && isTokenRevoked(decoded.jti)) {
+            return errorResponse(res, 401, 'Token has been revoked');
+        }
+
         req.user = decoded;
         next();
     } catch (error) {

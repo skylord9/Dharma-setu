@@ -103,6 +103,16 @@ export const usersRepo = {
         return sanitizeUser(updated);
     },
 
+    async setPassword(id, hashedPassword) {
+        const updated = await db.update('users', id, { password: hashedPassword });
+        return sanitizeUser(updated);
+    },
+
+    async update(id, updates) {
+        const updated = await db.update('users', id, updates);
+        return sanitizeUser(updated);
+    },
+
     async deleteById(id) {
         return db.delete('users', id);
     },

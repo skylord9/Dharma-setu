@@ -28,9 +28,14 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=5000
-      - DATABASE_URL=postgresql://dharma_admin:secure_local_password@postgres-db:5432/dharmasetu
-      - JWT_SECRET=local_development_only_secret_override_not_for_prod_12345
-      - FRONTEND_URL=https://dharmasetu.com
+      # SECURITY: Secrets are injected from host environment, never hardcoded.
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-dharma_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres-db:5432/${POSTGRES_DB:-dharmasetu}
+      - JWT_SECRET=${JWT_SECRET:?JWT_SECRET is required}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET:-}
+      - WEBHOOK_SIGNING_SECRET=${WEBHOOK_SIGNING_SECRET:-}
+      - FRONTEND_URL=${FRONTEND_URL:-https://dharmasetu.com}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
     networks:
       - dharma-public
       - dharma-private
@@ -45,9 +50,10 @@ services:
     image: postgres:16-alpine
     container_name: dharma-postgres-db
     environment:
-      - POSTGRES_DB=dharmasetu
-      - POSTGRES_USER=dharma_admin
-      - POSTGRES_PASSWORD=secure_local_password
+      # SECURITY: Credentials from host environment, not hardcoded.
+      - POSTGRES_DB=${POSTGRES_DB:-dharmasetu}
+      - POSTGRES_USER=${POSTGRES_USER:-dharma_admin}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:

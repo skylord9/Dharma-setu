@@ -223,9 +223,11 @@ export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem,
 
             <div ref={chatContainerRef} className="flex-grow overflow-y-auto mb-4 p-4 relative z-10 custom-scrollbar">
                 {messages.map((msg, index) => (
-                    <div key={index} className={`flex items-start gap-3 my-4 animate-fade-in ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                    <div key={index} className={`flex items-start gap-3 my-4 animate-message-arrive ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                         {msg.role === 'guru' && (
-                            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#801C1C] to-[#4A0E0E] flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-amber-400/40 text-amber-300 text-sm">
+                            <div className={`w-9 h-9 rounded-full bg-gradient-to-br from-[#801C1C] to-[#4A0E0E] flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-amber-400/40 text-amber-300 text-sm transition-all ${
+                                isLoading && index === messages.length - 1 ? 'ring-2 ring-amber-400/70 animate-celestial-halo' : ''
+                            }`}>
                                 🪷
                             </div>
                         )}
@@ -258,12 +260,12 @@ export const AIGuru = ({ t, temple, book, pooja, pillar, onBookPooja, onBuyItem,
                     </div>
                 ))}
                 {isLoading && messages[messages.length - 1]?.role === 'user' && (
-                    <div className="flex justify-start animate-fade-in">
-                        <div className="max-w-sm p-4 rounded-[22px] rounded-bl-sm mb-2 bg-[#FAF5ED] border border-[#E8DFC9]">
-                            <div className="flex gap-2">
-                                <div className="w-2 h-2 rounded-full bg-[#8C6D35] animate-bounce" style={{ animationDelay: '0ms' }} />
-                                <div className="w-2 h-2 rounded-full bg-[#8C6D35] animate-bounce" style={{ animationDelay: '150ms' }} />
-                                <div className="w-2 h-2 rounded-full bg-[#8C6D35] animate-bounce" style={{ animationDelay: '300ms' }} />
+                    <div className="flex justify-start animate-message-arrive">
+                        <div className="max-w-sm p-3.5 rounded-[22px] rounded-bl-sm mb-2 bg-[#FAF5ED] border border-[#E8DFC9] shadow-xs">
+                            <div className="flex gap-2 items-center px-1 py-0.5">
+                                <div className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-amber-600 to-[#6B1717] animate-typing-dot" style={{ animationDelay: '0ms' }} />
+                                <div className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-amber-500 to-[#801C1C] animate-typing-dot" style={{ animationDelay: '180ms' }} />
+                                <div className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-yellow-500 to-amber-600 animate-typing-dot" style={{ animationDelay: '360ms' }} />
                             </div>
                         </div>
                     </div>

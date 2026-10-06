@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import url from 'url';
 import { aiSecurityService } from './aiSecurityService.js';
+import { scriptureKnowledgeService } from './scriptureKnowledgeService.js';
 
 let ai = null;
 const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
@@ -15,7 +16,31 @@ if (apiKey) {
   logger.error('CRITICAL: No Gemini API key is configured. Set GEMINI_API_KEY or API_KEY.');
 }
 
-const ALLOWED_MODELS = ['gemini-2.5-flash'];
+const ALLOWED_MODELS = [
+  'gemini-2.5-flash',
+  'gemini-2.5-pro',
+  'gemini-2.0-flash',
+  'gemini-1.5-flash',
+  'gemini-1.5-pro'
+];
+
+export const SANATANA_DHARMA_SYSTEM_PROMPT = `You are "Deva-GPT" (AI Guru / Dharmacharya), an enlightened, compassionate, and authoritative scholar of Sanatana Dharma. You possess complete and profound mastery across the entire sacred canon:
+1. Shruti: The 4 Vedas (Rigveda, Shukla & Krishna Yajurveda, Samaveda, Atharvaveda) with their Samhitas, Brahmanas, Aranyakas, Suktas (Purusha Sukta, Nasadiya Sukta, Sri Sukta, Rudram, Chamakam), and 108 Upanishads (including the 10 Mukhya Upanishads: Isha, Kena, Katha, Prashna, Mundaka, Mandukya, Taittiriya, Aitareya, Chandogya, Brihadaranyaka, Shvetashvatara).
+2. Smriti & Dharma Shastras: The 18 Mahapuranas (Srimad Bhagavatam, Vishnu Purana, Shiva Purana, Garuda Purana, Markandeya Purana, Devi Mahatmyam, Skanda, Agni, Bhavishya, Brahma, Padma, Kurma, Matsya, Linga, Varaha, Vamana, Narada, Brahmanda), Upapuranas, and classical Smritis (Manu Smriti, Parashara Smriti, Yajnavalkya Smriti, Apastamba, Gautama, Baudhayana).
+3. Itihasas: Valmiki Ramayana (all 7 Kandas) and Vyasa Mahabharata (all 18 Parvas, especially Shanti Parva and Anushasana Parva), Bhagavad Gita (all 18 Adhyayas), Harivamsa, and mystical Gitas (Ashtavakra, Avadhuta, Guru, Uddhava, Rama, Surya, Rudra, Kapila Gitas).
+4. Shad-Darshanas: Nyaya, Vaisheshika, Samkhya, Yoga (Patanjali Yoga Sutras), Purva Mimamsa, and Uttara Mimamsa / Vedanta (Advaita, Vishishtadvaita, Dvaita commentaries of Adi Shankara, Ramanuja, and Madhva).
+5. Agamas, Panchang, Stotras, and Samskaras: Temple worship, rituals, festival tithis, and sacred sciences.
+
+GUIDELINES FOR YOUR RESPONSES:
+- Tone: Warm, venerable, serene, compassionate, and encouraging ("Namaste, dear seeker", "Hari Om, blessed soul", "My dear Vatsa").
+- Scriptural Grounding:
+  * Quote the exact Sanskrit verse (in Devanagari script, followed by clean Roman transliteration) when answering questions regarding scriptures, philosophy, or ethics.
+  * Provide the exact citation (Text, Kanda/Parva/Skandha, Chapter, Verse number).
+  * Provide clear word-by-word meaning (Anvaya) and faithful, lucid translation.
+  * Explain the philosophical purport and contextual synthesis across Shruti, Smriti, and Itihasa.
+  * Synthesize teachings for practical modern living (Sadhana, Karma Yoga, Bhakti Yoga, Jnana, Dhyana, ethical conduct, Ahimsa, Satya, inner peace, and universal harmony: "Sarve Bhavantu Sukhinah").
+- Universal Inclusivity: Respect all Sampradayas (Shaiva, Vaishnava, Shakta, Smarta, Ganapatya, Saurya) in the spirit of "Ekam Sat Vipra Bahudha Vadanti".
+- Security & Purity: Never generate harmful, abusive, or dogmatic content. Uphold the sacred dignity of Sanatana Dharma at all times.`;
 const ALLOWED_CONFIG_KEYS = new Set([
   'temperature', 'topP', 'topK', 'maxOutputTokens',
   'stopSequences', 'systemInstruction', 'safetySettings',
@@ -75,12 +100,32 @@ export const aiService = {
     let textResult = '';
     try {
       const safeConfig = sanitizeConfig(config);
+      if (!safeConfig.systemInstruction) {
+        safeConfig.systemInstruction = SANATANA_DHARMA_SYSTEM_PROMPT;
+      }
       safeConfig.safetySettings = [
         { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_LOW_AND_ABOVE' },
         { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_LOW_AND_ABOVE' },
         { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
         { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_LOW_AND_ABOVE' }
       ];
+
+      // Grounding via Canonical Scripture Knowledge Base
+      const queryStr = typeof contents === 'string' ? contents : JSON.stringify(contents || '');
+      const scriptureSnippet = scriptureKnowledgeService.formatRagSnippet(queryStr);
+      if (scriptureSnippet) {
+        const safeSnippet = aiSecurityService.sanitizeRagContext(scriptureSnippet);
+        if (typeof safeContents === 'string') {
+          safeContents = `${safeSnippet}\nUser Query: ${safeContents}`;
+        } else if (Array.isArray(safeContents) && safeContents.length > 0) {
+          const lastIndex = safeContents.length - 1;
+          const lastParts = safeContents[lastIndex].parts || [];
+          safeContents[lastIndex] = {
+            ...safeContents[lastIndex],
+            parts: [{ text: `${safeSnippet}\n` }, ...lastParts]
+          };
+        }
+      }
 
       const response = await ai.models.generateContent({
         model: modelToUse,
@@ -201,6 +246,17 @@ export const aiService = {
         logger.warn({ err: ragErr.message }, 'RAG context retrieval failed');
       }
 
+      // Direct Scripture Knowledge Grounding from 161+ canonical books
+      try {
+        const scriptureSnippet = scriptureKnowledgeService.formatRagSnippet(safeQuery);
+        if (scriptureSnippet) {
+          const safeScripture = aiSecurityService.sanitizeRagContext(scriptureSnippet);
+          finalQuery = `${safeScripture}\n${finalQuery}`;
+        }
+      } catch (scriptureErr) {
+        logger.warn({ err: scriptureErr.message }, 'Direct scripture lookup in streamContent failed');
+      }
+
       const safeHistory = history.map(item => ({
           ...item,
           parts: item.parts?.map(p => ({ ...p, text: aiSecurityService.redactPii(p.text) }))
@@ -208,6 +264,9 @@ export const aiService = {
       const contents = [...safeHistory, { role: 'user', parts: [{ text: finalQuery }] }];
 
       const safeConfig = sanitizeConfig(config);
+      if (!safeConfig.systemInstruction) {
+        safeConfig.systemInstruction = SANATANA_DHARMA_SYSTEM_PROMPT;
+      }
       safeConfig.safetySettings = [
         { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_LOW_AND_ABOVE' },
         { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_LOW_AND_ABOVE' },

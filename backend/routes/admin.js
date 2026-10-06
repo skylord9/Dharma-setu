@@ -43,6 +43,16 @@ router.get('/activity-log', async (req, res, next) => {
     }
 });
 
+// GET security monitoring stats — tracks auth failures, rate limits, and alerts
+router.get('/security-stats', async (req, res, next) => {
+    try {
+        const { getSecurityStats } = await import('../middleware/securityMonitor.js');
+        return standardResponse(res, 200, getSecurityStats());
+    } catch (error) {
+        next(error);
+    }
+});
+
 // GET all bookings — uses repository for PG compatibility
 router.get('/bookings', async (req, res, next) => {
     try {

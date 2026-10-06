@@ -6,6 +6,7 @@ import { validateRequest } from '../middleware/validator.js';
 import logger from '../logger.js';
 import { authenticate } from '../middleware/auth.js';
 import { aiService } from '../services/aiService.js';
+import { scriptureKnowledgeService } from '../services/scriptureKnowledgeService.js';
 
 const router = express.Router();
 
@@ -40,7 +41,7 @@ router.use((req, _res, next) => {
     const token = authHeader.split(' ')[1];
     if (token && process.env.JWT_SECRET) {
       try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
         userId = decoded?.id || decoded?.userId || null;
         role = decoded?.role || 'user';
       } catch {
@@ -110,6 +111,21 @@ router.post('/stream', authenticate, aiStreamLimiter, async (req, res, next) => 
         }
       }
     );
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Public endpoint for direct scripture lookups across all 161+ sacred texts
+router.get('/scriptures/search', async (req, res, next) => {
+  try {
+    const q = req.query.q || '';
+    if (!q || typeof q !== 'string') {
+      return res.json({ matches: [], verses: [] });
+    }
+    const matchingFiles = scriptureKnowledgeService.findMatchingScriptureFiles(q);
+    const verses = scriptureKnowledgeService.getScriptureContext(q, 6) || [];
+    return res.json({ matches: matchingFiles, verses });
   } catch (error) {
     next(error);
   }

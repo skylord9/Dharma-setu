@@ -21,6 +21,7 @@
     "db:migrate": "node --env-file=.env backend/scripts/migrate.js",
     "db:seed": "node --env-file=.env backend/scripts/seed-from-json.js",
     "db:reset": "node --env-file=.env backend/scripts/migrate.js --reset",
+    "db:backup": "node --env-file=.env backend/scripts/db-backup.js",
     "test": "node --env-file=.env --test backend/tests/**/*.test.js",
     "ci:check": "npm run typecheck && npm run build && npm run test",
     "analyze": "vite build frontend --mode analyze"

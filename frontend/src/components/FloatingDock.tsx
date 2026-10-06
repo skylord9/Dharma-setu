@@ -145,6 +145,7 @@ export const FloatingDock = () => {
                 onClick={(e) => { triggerRipple(e, idx); item.action(); }}
                 className="relative flex flex-col items-center justify-end py-1.5 px-3 rounded-xl overflow-hidden"
                 whileTap={{ scale: 0.88 }}
+                whileHover={{ scale: 1.05 }}
                 transition={spring}
                 aria-label={item.label}
               >
@@ -215,13 +216,6 @@ export const FloatingDock = () => {
           })}
         </div>
       </div>
-
-      <style>{`
-        @keyframes dock-ripple {
-          0%   { transform: scale(0);   opacity: 0.7; }
-          100% { transform: scale(14);  opacity: 0; }
-        }
-      `}</style>
     </motion.div>
   );
 };

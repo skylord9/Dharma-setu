@@ -741,27 +741,34 @@ export const App = () => {
         </main>
       </div>
 
-      {/* Floating Yatra Plan Button */}
+      {/* Floating Yatra Plan Button with Tooltip */}
       {yatraPlan.length > 0 && view !== 'satsang' && (
-        <button
-          onClick={() => openModal('yatraPlan', {
-            plan: yatraPlan,
-            settings: yatraPlanSettings,
-            onRemove: removeFromYatraPlan,
-            onUpdate: updateYatraPlanItem,
-            onOpenPlanner: () => {
-              closeModal();
-              setView('yatraPlanner');
-            }
-          })}
-          className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[#801C1C] to-[#4A0E0E] text-white rounded-full shadow-xl flex items-center justify-center transform hover:scale-110 active:scale-95 transition-all duration-300 animate-fade-in-up border border-amber-300/40 cursor-pointer"
-          aria-label={`View Yatra Plan with ${yatraPlan.length} temples`}
-        >
-          <Icon name="compass" className="w-8 h-8" />
-          <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white">
-            {yatraPlan.length}
-          </span>
-        </button>
+        <div className="fixed bottom-36 sm:bottom-6 right-5 sm:right-28 z-40 group flex items-center">
+          <div className="mr-3 px-3 py-1.5 rounded-full bg-[#3B0F0F]/90 backdrop-blur-md text-amber-200 text-xs font-serif font-bold shadow-lg border border-amber-400/30 whitespace-nowrap opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none flex items-center gap-1.5">
+            <span>🧭</span>
+            <span>Sacred Yatra Plan ({yatraPlan.length})</span>
+          </div>
+
+          <button
+            onClick={() => openModal('yatraPlan', {
+              plan: yatraPlan,
+              settings: yatraPlanSettings,
+              onRemove: removeFromYatraPlan,
+              onUpdate: updateYatraPlanItem,
+              onOpenPlanner: () => {
+                closeModal();
+                setView('yatraPlanner');
+              }
+            })}
+            className="relative w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[#801C1C] to-[#4A0E0E] text-white rounded-full shadow-xl flex items-center justify-center transform hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-amber-300/50 cursor-pointer"
+            aria-label={`View Yatra Plan with ${yatraPlan.length} temples`}
+          >
+            <Icon name="compass" className="w-7 h-7 sm:w-8 sm:h-8 text-amber-300 group-hover:rotate-45 transition-transform duration-500" />
+            <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white shadow-xs">
+              {yatraPlan.length}
+            </span>
+          </button>
+        </div>
       )}
 
       {/* MODAL RENDERER */}
@@ -807,28 +814,53 @@ export const App = () => {
       {currentUser && <AmritCollector />}
       <FloatingDock />
 
-      {/* Daily Panchang Floating Button */}
+      {/* Daily Panchang Floating Button with Solar Radiance & Tooltip */}
       {view !== 'satsang' && (
-        <button
-          onClick={() => openModal('panchang')}
-          className="fixed bottom-[170px] right-6 z-20 w-16 h-16 bg-gradient-to-br from-primary to-saffron text-white rounded-full shadow-[0_0_20px_rgba(212,168,83,0.5)] flex items-center justify-center transform hover:scale-110 transition-all duration-300 animate-fade-in-up hover:shadow-[0_0_30px_rgba(212,168,83,0.8)] border border-primary/30 group"
-          aria-label="Daily Panchang"
-          style={{ animationDelay: '0.4s' }}
-        >
-          <Icon name="sun" className="w-8 h-8 group-hover:rotate-180 transition-transform duration-1000" />
-        </button>
+        <div className="fixed bottom-[170px] right-5 sm:right-6 z-30 group flex items-center">
+          {/* Tooltip on left */}
+          <div className="mr-3 px-3 py-1.5 rounded-full bg-[#3B0F0F]/90 backdrop-blur-md text-amber-200 text-xs font-serif font-bold shadow-lg border border-amber-400/30 whitespace-nowrap opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none flex items-center gap-1.5">
+            <span className="text-amber-400">☀️</span>
+            <span>Daily Vedic Panchang</span>
+          </div>
+
+          <button
+            onClick={() => openModal('panchang')}
+            className="relative w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[#D4AF37] via-[#E67E22] to-[#B85C00] text-white rounded-full shadow-[0_0_25px_rgba(212,175,55,0.5)] flex items-center justify-center transform hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-amber-200/60 cursor-pointer"
+            aria-label="Daily Panchang & Muhurat"
+          >
+            {/* Solar Aura Radiance Ring */}
+            <div className="absolute inset-0 rounded-full animate-ping opacity-25 bg-amber-400 pointer-events-none" style={{ animationDuration: '3s' }} />
+            <div className="absolute -inset-1 rounded-full border border-amber-400/40 pointer-events-none group-hover:border-amber-300 group-hover:scale-105 transition-all duration-500" />
+            
+            <Icon name="sun" className="w-7 h-7 sm:w-8 sm:h-8 text-white drop-shadow group-hover:rotate-180 transition-transform duration-1000" />
+          </button>
+        </div>
       )}
 
-      {/* Global AI Guru Floating Button */}
+      {/* Global AI Guru Floating Button with Cosmic Halo & Tooltip */}
       {view !== 'satsang' && (
-        <button
-          onClick={() => openModal('aiGuruChat')}
-          className="fixed bottom-24 right-6 z-20 w-16 h-16 bg-gradient-to-br from-accent to-lotus text-white rounded-full shadow-[0_0_20px_rgba(123,45,142,0.5)] flex items-center justify-center transform hover:scale-110 transition-all duration-300 animate-fade-in-up hover:shadow-[0_0_30px_rgba(123,45,142,0.8)] border border-accent/30 group"
-          aria-label="Open AI Guru"
-          style={{ animationDelay: '0.5s' }}
-        >
-          <Icon name="cosmic-logo" className="w-8 h-8 group-hover:animate-om-pulse" />
-        </button>
+        <div className="fixed bottom-24 right-5 sm:right-6 z-30 group flex items-center">
+          {/* Tooltip on left */}
+          <div className="mr-3 px-3 py-1.5 rounded-full bg-[#2A0E3D]/95 backdrop-blur-md text-amber-200 text-xs font-serif font-bold shadow-lg border border-purple-400/30 whitespace-nowrap opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none flex items-center gap-1.5">
+            <span className="text-amber-300">🪷</span>
+            <span>Ask Dharma-AI Guru</span>
+          </div>
+
+          <button
+            onClick={() => openModal('aiGuruChat')}
+            className="relative w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[#5C1A6E] via-[#801C1C] to-[#C4521A] text-white rounded-full shadow-[0_0_25px_rgba(180,83,9,0.5)] flex items-center justify-center transform hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-amber-300/60 cursor-pointer"
+            aria-label="Open Dharma-AI Guru"
+          >
+            {/* Breathing Aura Ring */}
+            <div className="absolute inset-0 rounded-full animate-pulse opacity-30 bg-purple-400 pointer-events-none" />
+            <div className="absolute -inset-1 rounded-full border border-amber-400/40 pointer-events-none group-hover:border-amber-300 group-hover:scale-105 transition-all duration-500" />
+
+            <Icon name="lotus" className="w-7 h-7 sm:w-8 sm:h-8 text-amber-200 drop-shadow group-hover:animate-om-pulse" />
+
+            {/* Sacred Live Indicator Bindu */}
+            <span className="absolute top-1 right-1 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white shadow-xs animate-pulse" title="Guru Online" />
+          </button>
+        </div>
       )}
       {/* Welcome Onboarding Flow */}
       {showWelcome && !showSplash && (

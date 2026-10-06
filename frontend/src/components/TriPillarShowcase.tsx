@@ -161,15 +161,16 @@ export const TriPillarShowcase = ({ onNavigate }: TriPillarShowcaseProps) => {
                             className="group relative cursor-pointer"
                         >
                             <div
-                                className={`relative rounded-[2rem] overflow-hidden border transition-all duration-700 ${
+                                className={`relative rounded-[2rem] overflow-hidden border transition-all duration-500 ease-out ${
                                     hoveredPillar === pillar.id 
-                                        ? 'border-[#D4AF37] shadow-2xl scale-[1.02]' 
+                                        ? 'border-[#D4AF37] shadow-2xl -translate-y-2' 
                                         : 'border-[#E8DFC9] shadow-md'
                                 }`}
                                 style={{
+                                    willChange: 'transform, box-shadow',
                                     background: `linear-gradient(160deg, #FFFDF9 0%, #FAF5ED 100%)`,
                                     boxShadow: hoveredPillar === pillar.id 
-                                        ? `0 20px 45px rgba(140,109,53,0.18), 0 0 30px ${pillar.glowColor.replace('0.4', '0.12')}` 
+                                        ? `0 24px 50px rgba(140,109,53,0.2), 0 0 35px ${pillar.glowColor.replace('0.4', '0.16')}` 
                                         : '0 8px 30px rgba(140,109,53,0.08)',
                                 }}
                             >

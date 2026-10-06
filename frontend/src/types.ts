@@ -122,6 +122,9 @@ export interface Sloka {
     text: string;
     translation: string;
     meaning: string;
+    transliteration?: string;
+    source?: string;
+    deity?: string;
 }
 
 export interface Pooja {

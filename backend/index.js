@@ -11,11 +11,13 @@ import compression from 'compression';
 import rateLimit from 'express-rate-limit';
 import { errorResponse } from './middleware/responseHandler.js';
 import logger from './logger.js';
+import { authenticate, authorize } from './middleware/auth.js';
 import db from './db.js';
 import { csrfProtection } from './middleware/csrf.js';
 
 import { traceMiddleware } from './middleware/tracing.js';
 import { metricsMiddleware, getMetricsSnapshot } from './middleware/metrics.js';
+import { recordSecurityEvent } from './middleware/securityMonitor.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -39,6 +41,7 @@ import postsRoute from './routes/posts.js';
 import sankalpasRoute from './routes/sankalpas.js';
 import notificationsRoute from './routes/notifications.js';
 import docsRoute from './routes/docs.js';
+import paymentsRoute from './routes/payments.js';
 
 // Create express app
 const app = express();
@@ -195,13 +198,17 @@ try {
 } catch { /* fallback to default */ }
 
 // Liveness probe — fast, no dependencies
+// SECURITY: Strip version and uptime in production to prevent information leakage.
 app.get('/api/health', (_req, res) => {
-    res.json({
+    const data = {
         status: 'healthy',
-        version: appVersion,
-        uptime: Math.floor(process.uptime()),
         timestamp: new Date().toISOString()
-    });
+    };
+    if (!isProduction) {
+        data.version = appVersion;
+        data.uptime = Math.floor(process.uptime());
+    }
+    res.json(data);
 });
 
 // Readiness probe — verifies the database is reachable. Use this for
@@ -211,25 +218,28 @@ app.get('/api/ready', async (_req, res) => {
         const { default: db } = await import('./db.js');
         const dbHealth = await db.healthCheck();
         const healthy = !!dbHealth?.healthy;
-        res.status(healthy ? 200 : 503).json({
+        const data = {
             status: healthy ? 'ready' : 'unavailable',
-            database: dbHealth,
-            uptime: Math.floor(process.uptime()),
             timestamp: new Date().toISOString(),
-        });
+        };
+        // Only expose internals in development
+        if (!isProduction) {
+            data.database = dbHealth;
+            data.uptime = Math.floor(process.uptime());
+        }
+        res.status(healthy ? 200 : 503).json(data);
     } catch (error) {
         res.status(503).json({
             status: 'unavailable',
-            error: error.message,
+            error: isProduction ? 'Service unavailable' : error.message,
             timestamp: new Date().toISOString(),
         });
     }
 });
 
-
-
-// Metrics endpoint — returns system performance, memory, request volume, and latency distribution
-app.get('/api/metrics', (_req, res) => {
+// Metrics endpoint — SECURITY: Protected behind admin authentication.
+// Returns system performance, memory, request volume, and latency distribution.
+app.get('/api/metrics', authenticate, authorize(['admin']), (_req, res) => {
     res.json(getMetricsSnapshot());
 });
 
@@ -248,6 +258,7 @@ app.use('/api/posts', postsRoute);
 app.use('/api/sankalpas', sankalpasRoute);
 app.use('/api/notifications', notificationsRoute);
 app.use('/api/docs', docsRoute);
+app.use('/api/payments', paymentsRoute);
 
 // Serve frontend build (for production)
 if (isProduction) {
@@ -287,6 +298,11 @@ app.use((err, req, res, next) => {
     // Handle JWT errors
     if (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError') {
         status = 401;
+    }
+
+    // Record security telemetry (401/403/429 alerts)
+    if (status === 401 || status === 403 || status === 429) {
+        recordSecurityEvent(req, status, err.message);
     }
 
     // Log at appropriate level

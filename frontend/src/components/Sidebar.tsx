@@ -7,6 +7,7 @@ import { NotificationBell } from './NotificationBell';
 import { useTheme } from '../contexts/ThemeContext';
 
 import { useModal } from '../contexts/ModalContext';
+import { DharmaLogo } from './DharmaLogo';
 
 interface SidebarProps {
     currentLang: Language;
@@ -214,9 +215,10 @@ const SidebarInner = ({
             <div className="p-5 flex items-center gap-3 flex-shrink-0 border-b border-[#E8DFC9] bg-[#FAF5ED]">
                 <div
                     onClick={() => { onSetView(''); setIsOpen(false); }}
-                    className="relative w-10 h-10 rounded-full bg-gradient-to-br from-[#801C1C] to-[#4A0E0E] flex items-center justify-center text-amber-300 shadow-md border border-amber-400/40 cursor-pointer flex-shrink-0"
+                    className="cursor-pointer flex-shrink-0"
+                    title="Dharma Setu — Home"
                 >
-                    <span className="text-xl">🪷</span>
+                    <DharmaLogo size="md" showGlow={true} />
                 </div>
 
                 <div className="min-w-0 flex-1 cursor-pointer" onClick={() => { onSetView(''); setIsOpen(false); }}>

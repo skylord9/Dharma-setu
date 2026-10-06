@@ -16,7 +16,7 @@ export const SacredShlokaBanner: React.FC<SacredShlokaBannerProps> = ({ onNaviga
                     className="w-full h-full object-cover object-bottom filter brightness-[0.4] saturate-[1.4]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1F0606] via-[#2E0B0B]/80 to-[#1F0606] mix-blend-multiply"></div>
-                <div className="absolute inset-0 bg-radial-gradient from-amber-500/20 via-transparent to-transparent pointer-events-none"></div>
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-amber-500/20 via-transparent to-transparent pointer-events-none"></div>
             </div>
 
             <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">

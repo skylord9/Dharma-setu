@@ -223,8 +223,8 @@ export const DailySacredMoment = ({
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="mt-4 pt-4 border-t border-amber-500/25 text-center"
+                    transition={{ duration: 0.35, ease: luxuryEase }}
+                    className="mt-4 pt-4 border-t border-amber-500/25 text-center overflow-hidden"
                   >
                     <p className="text-sm leading-relaxed text-stone-200">
                       {sloka.meaning}
@@ -248,9 +248,9 @@ export const DailySacredMoment = ({
             onClick={() => onTempleClick(featuredTemple)}
             className="w-full mb-6 cursor-pointer group"
           >
-            <div className="flex items-center justify-between p-3.5 rounded-2xl bg-amber-950/50 border border-amber-500/35 hover:border-amber-500/70 backdrop-blur-md transition-all duration-300 shadow-md">
+            <div className="flex items-center justify-between p-3.5 rounded-2xl bg-amber-950/50 border border-amber-500/35 hover:border-amber-500/70 backdrop-blur-md transition-all duration-300 shadow-md group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_25px_rgba(245,158,11,0.2)]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/25 border border-amber-500/40 flex items-center justify-center text-amber-400">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/25 border border-amber-500/40 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
                   <GopuramIcon size={20} />
                 </div>
                 <div>
@@ -261,7 +261,7 @@ export const DailySacredMoment = ({
                   <p className="text-[11px] text-stone-400">{featuredTemple.location}</p>
                 </div>
               </div>
-              <div className="text-xs font-semibold text-amber-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              <div className="text-xs font-semibold text-amber-400 flex items-center gap-1 group-hover:translate-x-1.5 transition-transform">
                 <span>View</span>
                 <Icon name="chevron-right" className="w-4 h-4" />
               </div>
@@ -273,10 +273,11 @@ export const DailySacredMoment = ({
         <motion.button
           onClick={onBeginPractice}
           className="w-full sm:w-auto px-9 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-sm shadow-[0_0_35px_rgba(245,158,11,0.5)] flex items-center justify-center gap-2.5 transition-all duration-300 active:scale-95 cursor-pointer relative overflow-hidden group"
-          whileHover={{ scale: 1.04 }}
+          whileHover={{ scale: 1.03, y: -2 }}
+          whileTap={{ scale: 0.96 }}
         >
           {/* Button Shimmer */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/35 to-transparent -skew-x-12 transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
           <DeepamIcon size={18} className="text-stone-950" />
           <span className="relative z-10">{practiceLabel}</span>
         </motion.button>
