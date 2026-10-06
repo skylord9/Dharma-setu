@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Icon } from './Icon';
+import { DharmaLoader } from './DharmaLoader';
 import type { I18nContent } from '../types';
 
 interface DocItem {
@@ -204,9 +205,8 @@ export const DocsView: React.FC<DocsViewProps> = ({ t, initialDocId }) => {
             {/* Document Cards Grid */}
             <main className="max-w-7xl mx-auto">
                 {loading ? (
-                    <div className="flex flex-col items-center justify-center py-20">
-                        <Icon name="lotus" className="w-10 h-10 text-[#6B1717] animate-spin mb-3" />
-                        <span className="text-sm font-serif text-[#7A5B43]">Loading documentation index...</span>
+                    <div className="flex justify-center items-center py-20">
+                        <DharmaLoader text="Loading Documentation Index..." subtext="शास्त्र संग्रह..." />
                     </div>
                 ) : filteredDocs.length === 0 ? (
                     <div className="text-center py-20 bg-[#FFFDF9] rounded-2xl border border-[#E8DFC9] p-8 max-w-md mx-auto">
@@ -315,7 +315,7 @@ export const DocsView: React.FC<DocsViewProps> = ({ t, initialDocId }) => {
                             <div className="flex-1 overflow-y-auto p-4 sm:p-8 space-y-4 bg-white/70">
                                 {docLoading ? (
                                     <div className="flex items-center justify-center py-20">
-                                        <Icon name="lotus" className="w-8 h-8 text-[#6B1717] animate-spin" />
+                                        <DharmaLoader text="Unrolling Document..." subtext="प्रलेखन वाचन..." />
                                     </div>
                                 ) : (
                                     <pre className="font-mono text-xs sm:text-sm text-[#3B0F0F] whitespace-pre-wrap leading-relaxed select-text font-normal p-4 bg-[#FFFDF9] rounded-2xl border border-[#E8DFC9]">

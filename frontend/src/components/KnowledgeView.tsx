@@ -4,6 +4,7 @@ import { I18nContent, Book, Language } from '../types';
 import * as api from '../services/apiService';
 import { useToast } from '../contexts/ToastContext';
 import { Icon } from './Icon';
+import { DharmaLoader } from './DharmaLoader';
 import { SLOKA_DATA } from '../constants';
 import { DharmaGuruPanel } from './DharmaGuruPanel';
 
@@ -490,9 +491,8 @@ export const KnowledgeView = ({ t, language }: { t: I18nContent, language: Langu
         {activeTab !== 'courses' && (
           <main className="max-w-4xl mx-auto space-y-6 pb-20">
             {isLoading ? (
-              <div className="flex flex-col items-center justify-center h-64 gap-4">
-                <Icon name="lotus" className="w-12 h-12 text-[#6B1717] animate-spin" />
-                <p className="text-[#8C6D35] font-serif italic">Unrolling the celestial scrolls...</p>
+              <div className="flex justify-center items-center py-20">
+                <DharmaLoader text="Unrolling Celestial Scrolls..." subtext="ज्ञान गंगा..." />
               </div>
             ) : (
               activeSections.map(section => (
@@ -514,7 +514,7 @@ export const KnowledgeView = ({ t, language }: { t: I18nContent, language: Langu
                       <button onClick={(e) => handleExplainSection(e, section.id, section.title)}
                         disabled={loadingExplanation === section.id}
                         className="px-4 py-2 rounded-full bg-[#FFFDF9] border border-[#D4AF37]/50 text-[#6B1717] hover:bg-[#6B1717] hover:text-white font-serif font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 shadow-xs">
-                        {loadingExplanation === section.id ? <Icon name="lotus" className="w-4 h-4 animate-spin" /> : <Icon name="cosmic-logo" className="w-4 h-4" />}
+                        {loadingExplanation === section.id ? <Icon name="lotus" className="w-4 h-4 sacred-emblem-breathe text-[#D4AF37]" /> : <Icon name="cosmic-logo" className="w-4 h-4" />}
                         Get AI Overview for {section.title}
                       </button>
                       {explanations[section.id] && (

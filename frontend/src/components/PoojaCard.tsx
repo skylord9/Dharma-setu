@@ -1,9 +1,9 @@
 import React from 'react';
 import type { Pooja, I18nContent } from '../types';
-import { useImageWithFallback } from '../hooks/useImageWithFallback';
 import { getItemFallbackImage } from '../hooks/useItemImage';
 import { Icon } from './Icon';
 import { useModal } from '../contexts/ModalContext';
+import { SacredImage } from './SacredImage';
 
 
 interface PoojaCardProps {
@@ -20,7 +20,6 @@ interface PoojaCardProps {
 
 export const PoojaCard = React.memo(({ pooja, t, onBook, onViewImage, onAskGuru, isAdmin, onEdit, onDelete, panditCount }: PoojaCardProps) => {
     const fallbackImg = getItemFallbackImage(pooja.name, 'pooja');
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(pooja.imageUrl, fallbackImg, pooja.name, 'pooja');
     const { openModal } = useModal();
 
     const handleEdit = (e: React.MouseEvent) => {
@@ -60,26 +59,23 @@ export const PoojaCard = React.memo(({ pooja, t, onBook, onViewImage, onAskGuru,
                     </button>
                 </div>
             )}
-            <div className="relative h-52 bg-[#2D0B0E] overflow-hidden">
-                {status === 'loading' && (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        <Icon name="lotus" className="w-8 h-8 text-[#D4AF37] animate-spin" />
-                    </div>
-                )}
-                <img
-                    src={imgSrc}
+            <div className="relative h-52 overflow-hidden">
+                <SacredImage
+                    src={pooja.imageUrl}
+                    fallbackSrc={fallbackImg}
                     alt={pooja.name}
-                    onLoad={onLoad}
-                    onError={onError}
+                    itemName={pooja.name}
+                    itemType="pooja"
                     onClick={onViewImage}
-                    className={`w-full h-full object-cover transition-all duration-700 group-hover:scale-105 cursor-pointer ${status === 'loading' ? 'opacity-0' : 'opacity-100'}`}
-                    referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2D0B0E]/90 via-[#2D0B0E]/20 to-transparent pointer-events-none" />
-                <div className="absolute bottom-4 left-4 right-4 text-[#FFFDF9] pointer-events-auto">
-                    <p className="text-[10px] uppercase tracking-widest font-bold text-[#F5E6C8] opacity-90 mb-1">{pooja.duration}</p>
-                    <h3 className="text-xl font-serif font-bold leading-tight drop-shadow-md text-[#FFFDF9]">{pooja.name}</h3>
-                </div>
+                    className="cursor-pointer group-hover:scale-105"
+                    containerClassName="w-full h-full"
+                >
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2D0B0E]/90 via-[#2D0B0E]/20 to-transparent pointer-events-none" />
+                    <div className="absolute bottom-4 left-4 right-4 text-[#FFFDF9] pointer-events-auto">
+                        <p className="text-[10px] uppercase tracking-widest font-bold text-[#F5E6C8] opacity-90 mb-1">{pooja.duration}</p>
+                        <h3 className="text-xl font-serif font-bold leading-tight drop-shadow-md text-[#FFFDF9]">{pooja.name}</h3>
+                    </div>
+                </SacredImage>
             </div>
             <div className="p-5 flex flex-col flex-grow bg-[#FFFDF9]">
                 <p className="text-[#5D4037] text-xs mb-5 line-clamp-3 flex-grow leading-relaxed mt-1">{pooja.description}</p>

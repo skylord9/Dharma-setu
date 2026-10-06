@@ -2,6 +2,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { I18nContent, Yatra, YatraTier, YatraBookingDetails, FamilyMember } from '../types';
 import { Icon } from './Icon';
+import { DharmaLoader } from './DharmaLoader';
 import * as api from '../services/apiService';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useToast } from '../contexts/ToastContext';
@@ -178,7 +179,7 @@ export const YatraBookingModal = ({ yatra, onClose, onConfirm, t }: YatraBooking
                     <div>
                         <label className="block text-sm font-bold text-orange-800 mb-2">{t.selectDepartureDate}</label>
                         {isDatesLoading ? (
-                             <div className="flex justify-center items-center h-24"><Icon name="lotus" className="w-8 h-8 animate-spin text-orange-500" /></div>
+                             <div className="flex justify-center items-center py-6"><DharmaLoader text="Fetching Sacred Dates..." subtext="शुभ मुहूर्त..." size="sm" /></div>
                         ) : (
                              <div className="grid grid-cols-2 gap-2">
                                 {availableDates.map(date => (

@@ -170,7 +170,7 @@ export const PanchangModal = ({ onClose, t, language }: PanchangModalProps) => {
                         <span>Daily Sloka of Wisdom</span>
                     </h3>
                     {loadingSloka ? (
-                        <div className="flex justify-center py-4"><Icon name="lotus" className="w-6 h-6 animate-spin text-amber-500" /></div>
+                        <div className="flex justify-center py-4"><Icon name="lotus" className="w-6 h-6 sacred-emblem-breathe text-amber-600" /></div>
                     ) : sloka ? (
                         <div className="space-y-2 text-center">
                             <p className="font-scripture text-base sm:text-lg text-[#3B0F0F] font-bold leading-relaxed">{sloka.sloka_devanagari}</p>

@@ -3,6 +3,7 @@ import { Book, I18nContent, BookContent, BookVerse, Language } from '../types';
 import * as api from '../services/apiService';
 import { useToast } from '../contexts/ToastContext';
 import { Icon } from './Icon';
+import { DharmaLoader } from './DharmaLoader';
 
 interface BookReaderProps {
     bookId: string;
@@ -74,9 +75,8 @@ export const BookReader = ({ bookId, t, language }: BookReaderProps) => {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen bg-[#FAF5ED] flex flex-col items-center justify-center gap-4">
-                <Icon name="lotus" className="w-16 h-16 text-[#6B1717] animate-spin" />
-                <div className="text-[#6B1717] font-serif italic text-lg animate-pulse">Unrolling sacred scrolls...</div>
+            <div className="min-h-screen bg-[#FAF5ED] flex flex-col items-center justify-center">
+                <DharmaLoader text="Unrolling Sacred Scripture..." subtext="पवित्र ग्रंथ उद्घाटना..." fullScreen={false} size="lg" />
             </div>
         );
     }

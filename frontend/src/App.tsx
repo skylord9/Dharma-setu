@@ -57,6 +57,7 @@ const ExploreView = React.lazy(() => import('./components/ExploreView').then(m =
 const DocsView = React.lazy(() => import('./components/DocsView').then(m => ({ default: m.DocsView })));
 
 import { SubscreenLoader, IshtaDevataModal } from './components/SubscreenLoader';
+import { DharmaLoader } from './components/DharmaLoader';
 
 // Lazy-loaded modals (opened on demand)
 const UploadTempleModal = React.lazy(() => import('./components/UploadTempleModal').then(m => ({ default: m.UploadTempleModal })));
@@ -113,23 +114,6 @@ export const App = () => {
   const { addNotification } = useNotifications();
 
   const [showDevataModal, setShowDevataModal] = useState(false);
-
-  // 6-second forced transition state requested by user
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const prevViewRef = useRef(view);
-
-  useEffect(() => {
-    if (view !== prevViewRef.current && view !== 'home') {
-      // Only force loader on "sub pages" as requested, skip for home if desired, 
-      // but applying to all navigation away from current view is safest.
-      setIsTransitioning(true);
-      const timer = setTimeout(() => {
-        setIsTransitioning(false);
-      }, 6000);
-      prevViewRef.current = view;
-      return () => clearTimeout(timer);
-    }
-  }, [view]);
 
   useEffect(() => {
     if (!showSplash && !showWelcome && localStorage.getItem('dharmasetu_ishta_devata') === null) {
@@ -713,26 +697,22 @@ export const App = () => {
         />
         <main id="main-content" className="flex-1 overflow-y-auto transition-colors duration-500 pb-24 bg-paper" aria-live="polite" aria-busy={userLoading}>
           {userLoading ? (
-            <div role="status" className="flex justify-center items-center h-full" aria-label={t.festivalsLoading}>
-              <Icon name="lotus" className="h-16 w-16 text-primary animate-spin" />
+            <div role="status" className="flex justify-center items-center h-full min-h-[60vh]" aria-label={t.festivalsLoading}>
+              <DharmaLoader text="Awakening Dharma Setu..." subtext="धर्मो रक्षति रक्षितः" size="lg" />
             </div>
           ) : (
             <ErrorBoundary>
               <Suspense fallback={<SubscreenLoader />}>
                   <AnimatePresence mode="wait">
                     <motion.div
-                      key={view + (id || '') + (isTransitioning ? '-loading' : '')}
+                      key={view + (id || '')}
                       initial={{ opacity: 0, scale: 0.98, y: 15, filter: 'blur(4px)' }}
                       animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
                       exit={{ opacity: 0, scale: 0.98, y: -15, filter: 'blur(4px)' }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                       className="h-full"
                     >
-                      {isTransitioning ? (
-                        <div onClick={() => setIsTransitioning(false)} className="cursor-pointer" title="Click to continue">
-                          <SubscreenLoader />
-                        </div>
-                      ) : renderView()}
+                      {renderView()}
                     </motion.div>
                   </AnimatePresence>
               </Suspense>

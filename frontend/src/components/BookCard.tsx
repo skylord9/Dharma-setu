@@ -3,7 +3,7 @@ import React from 'react';
 import type { Book, I18nContent } from '../types';
 import { Icon } from './Icon';
 import { PLACEHOLDER_IMAGE_URL } from '../constants';
-import { useImageWithFallback } from '../hooks/useImageWithFallback';
+import { SacredImage } from './SacredImage';
 
 interface BookCardProps {
     book: Book;
@@ -16,7 +16,6 @@ interface BookCardProps {
 }
 
 export const BookCard = ({ book, t, onSelectBook, isAdmin, onEdit, onDelete, onViewImage }: BookCardProps) => {
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(book.imageUrl, PLACEHOLDER_IMAGE_URL, book.name, 'book');
 
     const handleEdit = (e: React.MouseEvent) => {
         e.stopPropagation();
@@ -72,28 +71,24 @@ export const BookCard = ({ book, t, onSelectBook, isAdmin, onEdit, onDelete, onV
                 </div>
             )}
 
-            <div className="relative h-56 bg-stone-200">
-                {status !== 'loaded' && (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        {status === 'loading' && <Icon name="lotus" className="w-8 h-8 text-stone-500 animate-spin" />}
-                        {status === 'error' && <Icon name="alert-triangle" className="w-8 h-8 text-red-400" />}
-                    </div>
-                )}
-                <img
-                    src={imgSrc}
+            <div className="relative h-56 overflow-hidden">
+                <SacredImage
+                    src={book.imageUrl}
+                    fallbackSrc={PLACEHOLDER_IMAGE_URL}
                     alt={book.name}
-
-                    onLoad={onLoad}
-                    onError={onError}
+                    itemName={book.name}
+                    itemType="book"
                     onClick={handleImageClick}
-                    className={`w-full h-full object-cover transition-opacity duration-300 cursor-pointer ${status === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
-                />
-                <button
-                    onClick={handleImageClick}
-                    aria-label={`View image of ${book.name}`}
-                    className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 cursor-pointer">
-                    <Icon name="zoom-in" className="w-12 h-12 text-white" />
-                </button>
+                    className="cursor-pointer group-hover:scale-105"
+                    containerClassName="w-full h-full"
+                >
+                    <button
+                        onClick={handleImageClick}
+                        aria-label={`View image of ${book.name}`}
+                        className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 cursor-pointer">
+                        <Icon name="zoom-in" className="w-12 h-12 text-white" />
+                    </button>
+                </SacredImage>
             </div>
             <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-2xl font-bold text-text-base mb-2">{book.name}</h3>

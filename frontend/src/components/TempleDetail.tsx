@@ -16,9 +16,10 @@ import { CardAnimator } from './CardAnimator';
 import { useInView } from '../hooks/useInView';
 import { Icon } from './Icon';
 import { calculateDistance } from '../utils/geolocation';
-import { TempleCardSkeleton } from './TempleCardSkeleton';
 import { TempleCard } from './TempleCard';
+import { TempleCardSkeleton } from './TempleCardSkeleton';
 import { VerifiedBadge } from './VerifiedBadge';
+import { DharmaLoader } from './DharmaLoader';
 
 import { useYatraPlanner } from '../contexts/YatraPlannerContext';
 
@@ -203,7 +204,11 @@ export const TempleDetail = ({ templeId, t, language, onDarshanClick }: TempleDe
     };
 
     if (isLoading) {
-        return <div className="flex justify-center items-center h-full"><Icon name="lotus" className="h-16 w-16 text-primary animate-spin" /></div>;
+        return (
+            <div className="flex justify-center items-center h-full min-h-[60vh]">
+                <DharmaLoader text="Connecting to Sacred Temple..." subtext="दर्शनात् सर्वपापप्रणाशनम्" size="lg" />
+            </div>
+        );
     }
 
     if (error || !temple) {

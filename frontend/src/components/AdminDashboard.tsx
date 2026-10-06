@@ -7,27 +7,19 @@ import * as api from '../services/apiService';
 import { ActivityLogItem as ActivityLogItemComponent } from './ActivityLogItem';
 import { CrowdLevelIndicator } from './CrowdLevelIndicator';
 import { PLACEHOLDER_IMAGE_URL } from '../constants';
-import { useImageWithFallback } from '../hooks/useImageWithFallback';
+import { SacredImage } from './SacredImage';
 import { StatCard } from './StatCard';
 import { Icon } from './Icon';
 
 const PendingItemRow = React.memo(({ item, type }: { item: AdminTemple | Pandit; type: 'temple' | 'pandit' }) => {
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(item.imageUrl, PLACEHOLDER_IMAGE_URL);
     return (
-        <div className="relative w-full md:w-40 h-40 flex-shrink-0 bg-stone-200 rounded-md border-4 border-white shadow-sm">
-            {status !== 'loaded' && (
-                <div className="absolute inset-0 flex items-center justify-center">
-                    {status === 'loading' && <Icon name="lotus" className="w-8 h-8 text-stone-500 animate-spin" />}
-                    {status === 'error' && <Icon name="alert-triangle" className="w-8 h-8 text-red-400" />}
-                </div>
-            )}
-            <img
-                src={imgSrc}
+        <div className="relative w-full md:w-40 h-40 flex-shrink-0 rounded-xl overflow-hidden border border-[#E8DFC9] shadow-sm">
+            <SacredImage
+                src={item.imageUrl}
                 alt={item.name}
-
-                onLoad={onLoad}
-                onError={onError}
-                className={`w-full h-full object-cover rounded-sm transition-opacity duration-300 ${status === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
+                fallbackSrc={PLACEHOLDER_IMAGE_URL}
+                className="w-full h-full object-cover"
+                containerClassName="w-full h-full"
             />
         </div>
     );
@@ -35,21 +27,14 @@ const PendingItemRow = React.memo(({ item, type }: { item: AdminTemple | Pandit;
 PendingItemRow.displayName = 'PendingItemRow';
 
 const Thumbnail = React.memo(({ src, alt, onClick }: { src: string; alt: string; onClick: () => void }) => {
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(src, PLACEHOLDER_IMAGE_URL);
     return (
-        <button onClick={onClick} className="relative w-12 h-12 flex-shrink-0 focus:outline-none focus:ring-2 ring-primary rounded-md bg-stone-200">
-            {status !== 'loaded' && (
-                <div className="absolute inset-0 flex items-center justify-center">
-                    {status === 'loading' && <Icon name="lotus" className="w-5 h-5 text-stone-500 animate-spin" />}
-                </div>
-            )}
-            <img
-                src={imgSrc}
+        <button onClick={onClick} className="relative w-12 h-12 flex-shrink-0 focus:outline-none focus:ring-2 ring-primary rounded-lg overflow-hidden border border-[#E8DFC9] shadow-xs">
+            <SacredImage
+                src={src}
                 alt={alt}
-
-                onLoad={onLoad}
-                onError={onError}
-                className={`w-full h-full object-cover rounded-md border-2 border-white shadow-sm transition-opacity duration-300 ${status === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
+                fallbackSrc={PLACEHOLDER_IMAGE_URL}
+                className="w-full h-full object-cover"
+                containerClassName="w-full h-full"
             />
         </button>
     );

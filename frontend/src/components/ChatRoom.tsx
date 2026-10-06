@@ -7,6 +7,7 @@ import { useToast } from '../contexts/ToastContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useModal } from '../contexts/ModalContext';
 import { Icon } from './Icon';
+import { DharmaLoader } from './DharmaLoader';
 import { PLACEHOLDER_IMAGE_URL } from '../constants';
 
 interface ChatRoomProps {
@@ -175,12 +176,8 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
 
     if (isLoading) {
         return (
-            <div className="flex flex-col justify-center items-center h-full bg-[#FAF5ED] gap-4">
-                <div className="relative">
-                    <div className="absolute inset-0 bg-[#D4AF37]/20 rounded-full blur-2xl animate-pulse" />
-                    <Icon name="lotus" className="w-14 h-14 text-[#6B1717] animate-spin relative z-10" />
-                </div>
-                <p className="text-[#8C7A6B] text-sm font-serif tracking-widest uppercase">Entering sacred circle...</p>
+            <div className="flex justify-center items-center h-full min-h-[60vh] bg-[#FAF5ED]">
+                <DharmaLoader text="Entering Sacred Satsang Circle..." subtext="सत्संग संगम..." />
             </div>
         );
     }

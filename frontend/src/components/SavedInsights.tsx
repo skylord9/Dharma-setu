@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import * as api from '../services/apiService';
 import { Icon } from './Icon';
+import { DharmaLoader } from './DharmaLoader';
 import { I18nContent } from '../types';
 
 interface SavedInsightsProps {
@@ -66,8 +67,8 @@ export const SavedInsights = ({ t }: SavedInsightsProps) => {
             </header>
 
             {isLoading ? (
-                <div className="flex justify-center py-20">
-                    <Icon name="lotus" className="w-12 h-12 text-primary animate-spin" />
+                <div className="flex justify-center items-center py-20">
+                    <DharmaLoader text="Retrieving Saved Insights..." subtext="संस्मरण संकलन..." />
                 </div>
             ) : bookmarks.length === 0 ? (
                 <div className="bg-white rounded-3xl p-12 text-center border-2 border-dashed border-stone-200">

@@ -321,6 +321,117 @@
   animation: spin 12s linear infinite;
 }
 
+/* Gracefully smooth standard spin */
+.animate-spin {
+  animation: sacred-mandala-spin 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+}
+
+.animate-spin-graceful {
+  animation: sacred-mandala-spin 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ─── Sacred Loading Animation System ─── */
+@keyframes sacred-shimmer-slide {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes sacred-shimmer-wave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sacred-aura-pulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.85;
+  }
+}
+
+@keyframes sacred-emblem-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+    filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.75));
+  }
+}
+
+@keyframes sacred-mandala-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skeleton-bg, .sacred-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(235, 215, 185, 0.45) 0%,
+    rgba(245, 205, 115, 0.75) 50%,
+    rgba(235, 215, 185, 0.45) 100%
+  );
+  background-size: 200% 100%;
+  animation: sacred-shimmer-slide 2.2s infinite ease-in-out;
+}
+
+.skeleton-bg-darker {
+  background: linear-gradient(
+    90deg,
+    rgba(215, 185, 145, 0.55) 0%,
+    rgba(235, 175, 80, 0.9) 50%,
+    rgba(215, 185, 145, 0.55) 100%
+  );
+  background-size: 200% 100%;
+  animation: sacred-shimmer-slide 2.2s infinite ease-in-out;
+}
+
+.sacred-image-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.12) 35%,
+    rgba(245, 158, 11, 0.25) 50%,
+    rgba(212, 175, 55, 0.12) 65%,
+    transparent 100%
+  );
+  animation: sacred-shimmer-wave 2.2s infinite ease-in-out;
+}
+
+.sacred-aura-pulse {
+  animation: sacred-aura-pulse 3s infinite ease-in-out;
+}
+
+.sacred-emblem-breathe {
+  animation: sacred-emblem-breathe 2.8s infinite ease-in-out;
+}
+
+.animate-mandala-slow {
+  animation: sacred-mandala-spin 16s linear infinite;
+}
+
+.animate-mandala-reverse {
+  animation: sacred-mandala-spin 24s linear infinite reverse;
+}
+
 @keyframes marquee {
   0% {
     transform: translateX(0);

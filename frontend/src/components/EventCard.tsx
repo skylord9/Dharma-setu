@@ -2,10 +2,10 @@ import React from 'react';
 import { MajorEvent, I18nContent } from '../types';
 import { CrowdLevelIndicator } from './CrowdLevelIndicator';
 import { Icon } from './Icon';
-import { useImageWithFallback } from '../hooks/useImageWithFallback';
 import { getItemFallbackImage } from '../hooks/useItemImage';
 import { useToast } from '../contexts/ToastContext';
 import { useModal } from '../contexts/ModalContext';
+import { SacredImage } from './SacredImage';
 
 interface EventCardProps {
     event: MajorEvent;
@@ -19,7 +19,6 @@ interface EventCardProps {
 
 export const EventCard = React.memo(({ event, t, onSelectEvent, isAdmin, onEdit, onDelete, onViewImage }: EventCardProps) => {
     const fallbackImg = getItemFallbackImage(event.name, 'event');
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(event.imageUrl, fallbackImg);
     const { addToast } = useToast();
     const { openModal } = useModal();
 
@@ -44,22 +43,17 @@ export const EventCard = React.memo(({ event, t, onSelectEvent, isAdmin, onEdit,
             className="group flex flex-col md:flex-row cursor-pointer h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6B1717] rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] hover:border-[#D4AF37]/60 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 overflow-hidden"
         >
             {/* Image Column */}
-            <div className="md:w-5/12 relative overflow-hidden h-52 md:h-auto bg-[#2D0B0E] rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none flex-shrink-0">
-                {status === 'loading' && (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        <Icon name="lotus" className="w-8 h-8 text-[#D4AF37] animate-spin" />
-                    </div>
-                )}
-                <img
-                    src={imgSrc}
+            <div className="md:w-5/12 relative overflow-hidden h-52 md:h-auto rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none flex-shrink-0">
+                <SacredImage
+                    src={event.imageUrl}
+                    fallbackSrc={fallbackImg}
                     alt={event.name}
-                    onLoad={onLoad}
-                    onError={onError}
+                    itemName={event.name}
+                    itemType="event"
                     onClick={handleImageClick}
-                    className={`w-full h-full object-cover transform group-hover:scale-105 transition-all duration-500 ease-out cursor-pointer ${status === 'loading' ? 'opacity-0' : 'opacity-100'}`}
-                    referrerPolicy="no-referrer"
+                    className="cursor-pointer group-hover:scale-105"
+                    containerClassName="w-full h-full"
                 />
-                {/* Multi-direction gradient for text legibility */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2D0B0E]/80 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#2D0B0E]/40 pointer-events-none" />
 
                 {/* Zoom button */}

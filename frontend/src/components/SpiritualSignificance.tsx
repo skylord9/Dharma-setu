@@ -31,7 +31,7 @@ export const SpiritualSignificance = ({ temple }: SpiritualSignificanceProps) =>
             
             {isLoading ? (
                 <div className="flex items-center gap-3 text-text-muted py-4">
-                    <Icon name="lotus" className="w-6 h-6 animate-spin" />
+                    <Icon name="lotus" className="w-6 h-6 sacred-emblem-breathe text-amber-600" />
                     <span>Divya Guru is contemplating...</span>
                 </div>
             ) : error ? (

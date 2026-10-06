@@ -13,7 +13,7 @@ import { useModal } from '../contexts/ModalContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { Icon } from './Icon';
-
+import { DharmaLoader } from './DharmaLoader';
 import { useYatraPlanner } from '../contexts/YatraPlannerContext';
 
 interface SearchViewProps {
@@ -277,7 +277,7 @@ export const SearchView = ({ query, t, language }: SearchViewProps) => {
                  )}
                  {isLoading ? (
                      <div className="flex justify-center items-center py-20">
-                        <Icon name="lotus" className="w-12 h-12 text-primary animate-spin" />
+                        <DharmaLoader text="Searching Sacred Records..." subtext="खोज चल रही है..." />
                     </div>
                  ) : error ? (
                     <div className="text-center py-20 text-red-600">

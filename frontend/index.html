@@ -733,13 +733,106 @@
       animation: deity-breathe 6s infinite ease-in-out;
     }
 
-    /* Skeleton Loader */
-    .skeleton-bg {
-      background-color: rgba(255, 255, 255, 0.05);
+    /* Sacred Skeleton & Image Shimmer Animations */
+    @keyframes sacred-shimmer-slide {
+      0% {
+        background-position: -200% 0;
+      }
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    @keyframes sacred-shimmer-wave {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    @keyframes sacred-aura-pulse {
+      0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.35;
+      }
+      50% {
+        transform: scale(1.25);
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes sacred-emblem-breathe {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.8;
+        filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+        filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.75));
+      }
+    }
+
+    @keyframes sacred-mandala-spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .skeleton-bg, .sacred-skeleton {
+      background: linear-gradient(
+        90deg,
+        rgba(235, 215, 185, 0.45) 0%,
+        rgba(245, 205, 115, 0.75) 50%,
+        rgba(235, 215, 185, 0.45) 100%
+      );
+      background-size: 200% 100%;
+      animation: sacred-shimmer-slide 2.2s infinite ease-in-out;
     }
 
     .skeleton-bg-darker {
-      background-color: rgba(255, 255, 255, 0.08);
+      background: linear-gradient(
+        90deg,
+        rgba(215, 185, 145, 0.55) 0%,
+        rgba(235, 175, 80, 0.9) 50%,
+        rgba(215, 185, 145, 0.55) 100%
+      );
+      background-size: 200% 100%;
+      animation: sacred-shimmer-slide 2.2s infinite ease-in-out;
+    }
+
+    .sacred-image-shimmer {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(212, 175, 55, 0.12) 35%,
+        rgba(245, 158, 11, 0.25) 50%,
+        rgba(212, 175, 55, 0.12) 65%,
+        transparent 100%
+      );
+      animation: sacred-shimmer-wave 2.2s infinite ease-in-out;
+    }
+
+    .sacred-aura-pulse {
+      animation: sacred-aura-pulse 3s infinite ease-in-out;
+    }
+
+    .sacred-emblem-breathe {
+      animation: sacred-emblem-breathe 2.8s infinite ease-in-out;
+    }
+
+    .animate-mandala-slow {
+      animation: sacred-mandala-spin 16s linear infinite;
+    }
+
+    .animate-mandala-reverse {
+      animation: sacred-mandala-spin 24s linear infinite reverse;
     }
 
     /* Chakra Sanctuary */
@@ -1014,7 +1107,17 @@
 
 <body>
 
-  <div id="root"></div>
+  <div id="root">
+    <div style="min-height: 100vh; background: #FAF5ED; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Cinzel', 'Playfair Display', serif; color: #3B0F0F;">
+      <div style="position: relative; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+        <div style="position: absolute; inset: 0; border-radius: 50%; border: 2px dashed rgba(212,175,55,0.45); animation: spin 16s linear infinite;"></div>
+        <div style="position: absolute; inset: 10px; border-radius: 50%; border: 1px dotted rgba(212,175,55,0.35); animation: spin 24s linear infinite reverse;"></div>
+        <div style="font-size: 34px; filter: drop-shadow(0 0 14px rgba(245,158,11,0.6)); animation: breatheGlow 3s ease-in-out infinite;">🪔</div>
+      </div>
+      <div style="font-size: 18px; font-weight: 700; letter-spacing: 0.18em; color: #6B1717;">DHARMA SETU</div>
+      <div style="font-size: 13px; color: #8C6D35; font-style: italic; margin-top: 6px; letter-spacing: 0.15em;">धर्मो रक्षति रक्षितः</div>
+    </div>
+  </div>
   <script type="module" src="/src/index.tsx"></script>
 </body>
 

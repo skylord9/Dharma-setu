@@ -2,6 +2,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { I18nContent, Temple, DarshanTier, CrowdLevel, DarshanBookingDetails } from '../types';
 import { Icon } from './Icon';
+import { DharmaLoader } from './DharmaLoader';
 import { DARSHAN_TIERS, DARSHAN_TIME_SLOTS } from '../constants';
 import * as api from '../services/apiService';
 import { useFocusTrap } from '../hooks/useFocusTrap';
@@ -151,7 +152,7 @@ export const DarshanBookingModal = ({ temple, onClose, onConfirm, t }: DarshanBo
                 <button onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1))} className="p-2 rounded-full hover:bg-secondary/20">&rarr;</button>
             </div>
             {isAvailabilityLoading ? (
-                <div className="flex justify-center items-center h-48"><Icon name="lotus" className="w-8 h-8 animate-spin text-primary" /></div>
+                <div className="flex justify-center items-center py-12"><DharmaLoader text="Checking Darshan Slots..." subtext="दर्शन समय..." size="sm" /></div>
             ) : (
                 <div className="grid grid-cols-7 gap-1 text-center">
                     {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => <div key={d} className="font-bold text-xs text-text-muted">{d}</div>)}

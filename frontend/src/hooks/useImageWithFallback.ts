@@ -10,28 +10,34 @@ type ImageStatus = 'loading' | 'loaded' | 'error';
  * @param itemName The name of the item to generate a unique SVG for.
  * @param itemType The type of item (temple, pooja, event, etc).
  */
+const loadedImageCache = new Set<string>();
+
 export const useImageWithFallback = (defaultSrc: string, fallbackSrc: string, itemName: string = 'Spiritual Item', itemType: ItemImageType = 'general') => {
-  const [status, setStatus] = useState<ImageStatus>('loading');
-  const [currentSrc, setCurrentSrc] = useState(() => {
-    if (defaultSrc && defaultSrc.trim() !== '') return defaultSrc;
-    if (fallbackSrc && fallbackSrc.trim() !== '') return fallbackSrc;
-    return getItemFallbackImage(itemName, itemType);
-  });
+  const initialSrc = (defaultSrc && defaultSrc.trim() !== '') ? defaultSrc : ((fallbackSrc && fallbackSrc.trim() !== '') ? fallbackSrc : getItemFallbackImage(itemName, itemType));
+  const isPrecached = initialSrc.startsWith('data:') || loadedImageCache.has(initialSrc);
+
+  const [status, setStatus] = useState<ImageStatus>(isPrecached ? 'loaded' : 'loading');
+  const [currentSrc, setCurrentSrc] = useState(initialSrc);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    setStatus('loading');
-    setAttempt(0);
-    if (!defaultSrc || defaultSrc.trim() === '') {
-      setCurrentSrc(fallbackSrc && fallbackSrc.trim() !== '' ? fallbackSrc : getItemFallbackImage(itemName, itemType));
+    const target = (!defaultSrc || defaultSrc.trim() === '') 
+      ? (fallbackSrc && fallbackSrc.trim() !== '' ? fallbackSrc : getItemFallbackImage(itemName, itemType))
+      : defaultSrc;
+    
+    if (target.startsWith('data:') || loadedImageCache.has(target)) {
+      setStatus('loaded');
     } else {
-      setCurrentSrc(defaultSrc);
+      setStatus('loading');
     }
+    setAttempt(0);
+    setCurrentSrc(target);
   }, [defaultSrc, fallbackSrc, itemName, itemType]);
 
   const onLoad = useCallback(() => {
+    if (currentSrc) loadedImageCache.add(currentSrc);
     setStatus('loaded');
-  }, []);
+  }, [currentSrc]);
 
   const onError = useCallback(() => {
     setAttempt(prev => {

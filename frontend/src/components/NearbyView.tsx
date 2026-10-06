@@ -11,6 +11,7 @@ import { TempleMap } from './TempleMap';
 import { TempleCard } from './TempleCard';
 import { CardAnimator } from './CardAnimator';
 import { Icon } from './Icon';
+import { DharmaLoader } from './DharmaLoader';
 import { useToast } from '../contexts/ToastContext';
 
 interface NearbyViewProps {
@@ -143,9 +144,8 @@ export const NearbyView = ({ t, language, yatraPlan, isInYatraPlan, onToggleYatr
 
             case 'loading':
                 return (
-                    <div className="text-center py-20">
-                        <Icon name="lotus" className="w-12 h-12 text-orange-500 mx-auto animate-spin mb-4" />
-                        <p className="text-lg font-semibold text-orange-800">{t.findingYourLocation}</p>
+                    <div className="flex justify-center items-center py-20">
+                        <DharmaLoader text={t.findingYourLocation} subtext="स्थान संज्ञान..." />
                     </div>
                 );
 

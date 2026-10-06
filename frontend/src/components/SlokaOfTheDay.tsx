@@ -417,7 +417,7 @@ export const SlokaOfTheDay: React.FC<SlokaOfTheDayProps> = ({
 
                             {isExplaining ? (
                                 <div className="flex items-center justify-center gap-3 text-[#6B1717] py-8">
-                                    <Icon name="lotus" className="w-6 h-6 animate-spin text-amber-600" />
+                                    <Icon name="lotus" className="w-6 h-6 sacred-emblem-breathe text-amber-600" />
                                     <span className="text-xs tracking-widest uppercase font-serif font-bold">
                                         {selectedLang === Language.HI ? 'गुरुदेव ध्यानमग्न हैं...' : selectedLang === Language.TE ? 'గురువుగారు ధ్యానిస్తున్నారు...' : (t.guruThinking || 'Guru is Contemplating...')}
                                     </span>

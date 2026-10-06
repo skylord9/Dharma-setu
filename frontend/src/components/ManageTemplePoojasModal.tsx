@@ -3,6 +3,7 @@ import { I18nContent, Pooja, Temple, Language } from '../types';
 import * as api from '../services/apiService';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { Icon } from './Icon';
+import { DharmaLoader } from './DharmaLoader';
 import { useToast } from '../contexts/ToastContext';
 
 export interface ManageTemplePoojasModalProps {
@@ -81,7 +82,7 @@ export const ManageTemplePoojasModal = ({ temple, t, onClose, onConfirm }: Manag
 
                 <div className="flex-grow overflow-y-auto bg-white border-2 border-orange-200 rounded-lg p-4 space-y-2">
                     {isLoading ? (
-                        <div className="flex justify-center items-center h-full"><Icon name="lotus" className="w-8 h-8 animate-spin text-orange-500" /></div>
+                        <div className="flex justify-center items-center py-12"><DharmaLoader text="Loading Temple Poojas..." subtext="पूजा विवरण..." /></div>
                     ) : (
                         allPoojas.map(pooja => (
                             <div key={pooja.id} className="flex items-center p-2 rounded-md hover:bg-amber-100/50">

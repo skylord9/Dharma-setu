@@ -1,11 +1,11 @@
 import React from 'react';
 import type { Temple, I18nContent } from '../types';
-import { useImageWithFallback } from '../hooks/useImageWithFallback';
 import { getItemFallbackImage } from '../hooks/useItemImage';
 import { Icon } from './Icon';
 import { CrowdLevelIndicator } from './CrowdLevelIndicator';
 import { useModal } from '../contexts/ModalContext';
 import { VerifiedBadge } from './VerifiedBadge';
+import { SacredImage } from './SacredImage';
 
 interface TempleCardProps {
     temple: Temple & { distance?: number };
@@ -41,7 +41,6 @@ export const TempleCard = React.memo(({
     onSelectAlternative,
 }: TempleCardProps) => {
     const fallbackImg = getItemFallbackImage(temple.name, 'temple');
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(temple.imageUrl, fallbackImg, temple.name, 'temple');
     const { openModal } = useModal();
 
     const isHighCrowd = temple.crowdLevel === 'High' || temple.crowdLevel === 'Very High';
@@ -131,50 +130,47 @@ export const TempleCard = React.memo(({
             )}
 
             {/* Image Section */}
-            <div className="relative h-52 bg-[#2D0B0E] overflow-hidden">
-                {status === 'loading' && (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        <Icon name="lotus" className="w-8 h-8 text-[#D4AF37] animate-spin" />
-                    </div>
-                )}
-                <img
-                    src={imgSrc}
+            <div className="relative h-52 overflow-hidden">
+                <SacredImage
+                    src={temple.imageUrl}
+                    fallbackSrc={fallbackImg}
                     alt={temple.name}
-                    onLoad={onLoad}
-                    onError={onError}
+                    itemName={temple.name}
+                    itemType="temple"
                     onClick={handleImageClick}
-                    className={`w-full h-full object-cover transition-all duration-700 group-hover:scale-105 cursor-pointer ${status === 'loading' ? 'opacity-0' : 'opacity-100'}`}
-                    referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2D0B0E]/90 via-[#2D0B0E]/20 to-transparent pointer-events-none" />
+                    className="cursor-pointer group-hover:scale-105"
+                    containerClassName="w-full h-full"
+                >
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2D0B0E]/90 via-[#2D0B0E]/20 to-transparent pointer-events-none" />
 
-                {/* Crowd Level Badge */}
-                <div className="absolute top-3 left-3 z-[5]">
-                    <CrowdLevelIndicator level={temple.crowdLevel} size="small" />
-                </div>
-
-                {/* Verification Badge */}
-                {temple.verificationStatus && (
-                    <div className="absolute bottom-14 left-4 z-[5]">
-                        <VerifiedBadge status={temple.verificationStatus} compact />
+                    {/* Crowd Level Badge */}
+                    <div className="absolute top-3 left-3 z-[5]">
+                        <CrowdLevelIndicator level={temple.crowdLevel} size="small" />
                     </div>
-                )}
 
-                {/* Yatra Plan Toggle */}
-                {onToggleYatraPlan && (
-                    <button
-                        onClick={handleToggleYatra}
-                        className={`absolute top-3 right-3 z-[5] p-2 rounded-full backdrop-blur-md shadow-lg transition-all duration-300 ${
-                            isInYatraPlan
-                                ? 'bg-[#6B1717] text-white scale-110 border border-[#D4AF37]'
-                                : 'bg-[#2D0B0E]/70 text-[#FFFDF9]/90 hover:bg-[#2D0B0E] hover:text-white border border-[#D4AF37]/30'
-                        }`}
-                        aria-label={isInYatraPlan ? `Remove ${temple.name} from Yatra Plan` : `Add ${temple.name} to Yatra Plan`}
-                        title={isInYatraPlan ? 'Remove from Yatra Plan' : 'Add to Yatra Plan'}
-                    >
-                        <Icon name="map-pin" className="w-4 h-4" />
-                    </button>
-                )}
+                    {/* Verification Badge */}
+                    {temple.verificationStatus && (
+                        <div className="absolute bottom-14 left-4 z-[5]">
+                            <VerifiedBadge status={temple.verificationStatus} compact />
+                        </div>
+                    )}
+
+                    {/* Yatra Plan Toggle */}
+                    {onToggleYatraPlan && (
+                        <button
+                            onClick={handleToggleYatra}
+                            className={`absolute top-3 right-3 z-[5] p-2 rounded-full backdrop-blur-md shadow-lg transition-all duration-300 ${
+                                isInYatraPlan
+                                    ? 'bg-[#6B1717] text-white scale-110 border border-[#D4AF37]'
+                                    : 'bg-[#2D0B0E]/70 text-[#FFFDF9]/90 hover:bg-[#2D0B0E] hover:text-white border border-[#D4AF37]/30'
+                            }`}
+                            aria-label={isInYatraPlan ? `Remove ${temple.name} from Yatra Plan` : `Add ${temple.name} to Yatra Plan`}
+                            title={isInYatraPlan ? 'Remove from Yatra Plan' : 'Add to Yatra Plan'}
+                        >
+                            <Icon name="map-pin" className="w-4 h-4" />
+                        </button>
+                    )}
+                </SacredImage>
 
                 {/* Temple Name Overlay */}
                 <div className="absolute bottom-4 left-4 right-4 text-[#FFFDF9] pointer-events-auto">

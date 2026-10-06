@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { ModalType, I18nContent, Temple, Language, View } from '../types';
 import { Icon } from './Icon';
+import { DharmaLoader } from './DharmaLoader';
 import { motion, AnimatePresence } from 'motion/react';
 import { getTemples } from '../services/apiService';
 import { useToast } from '../contexts/ToastContext';
@@ -37,7 +38,7 @@ export const RestorationSanctuary = ({ t, language, onNavigate, onDonate, openMo
     if (loading) {
         return (
             <div className="min-h-0 bg-[#FAF5ED] flex items-center justify-center py-24">
-                <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#6B1717]"></div>
+                <DharmaLoader text="Connecting to Restoration Sanctuary..." subtext="पुनरुद्धार सेवा..." />
             </div>
         );
     }

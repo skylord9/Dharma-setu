@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { I18nContent, Language, Temple, RemoteSeva, Pandit, Sankalpa, ModalType, View } from '../types';
 import { Icon } from './Icon';
+import { DharmaLoader } from './DharmaLoader';
 import { motion, AnimatePresence } from 'motion/react';
 import * as api from '../services/apiService';
 import { useAuth } from '../contexts/AuthContext';
@@ -218,7 +219,7 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: D
 
     if (loading) return (
         <div className="min-h-screen bg-[#FAF5ED] flex items-center justify-center">
-            <div className="w-16 h-16 border-4 border-[#6B1717]/20 border-t-[#6B1717] rounded-full animate-spin" />
+            <DharmaLoader text="Ascending Divya Marga..." subtext="दिव्य मार्ग..." fullScreen={false} size="lg" />
         </div>
     );
 

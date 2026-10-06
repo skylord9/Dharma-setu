@@ -122,8 +122,17 @@ export const ImageDetailModal = ({ imageUrl, altText, onClose }: ImageDetailModa
                 >
                     {status !== 'loaded' && (
                         <div className="absolute inset-0 flex items-center justify-center">
-                            {status === 'loading' && <Icon name="lotus" className="w-16 h-16 text-[#D4AF37] animate-spin"/>}
-                            {status === 'error' && <Icon name="alert-triangle" className="w-16 h-16 text-red-500"/>}
+                            {status === 'loading' && (
+                                <div className="flex flex-col items-center gap-3">
+                                    <div className="relative flex items-center justify-center w-20 h-20">
+                                        <div className="absolute inset-0 rounded-full border border-dashed border-[#D4AF37]/50 animate-mandala-slow" />
+                                        <div className="absolute inset-2 rounded-full border border-dotted border-[#D4AF37]/40 animate-mandala-reverse" />
+                                        <Icon name="lotus" className="w-10 h-10 text-[#D4AF37] sacred-emblem-breathe relative z-10" />
+                                    </div>
+                                    <span className="text-xs font-serif text-[#D4AF37] tracking-widest uppercase">Revealing Darshan...</span>
+                                </div>
+                            )}
+                            {status === 'error' && <Icon name="alert-triangle" className="w-12 h-12 text-red-500"/>}
                         </div>
                     )}
                     <img 

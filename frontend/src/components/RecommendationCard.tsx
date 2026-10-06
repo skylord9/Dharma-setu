@@ -1,12 +1,12 @@
 
 import React from 'react';
 import { FeedItem, I18nContent } from '../types';
-import { useImageWithFallback } from '../hooks/useImageWithFallback';
 import { PLACEHOLDER_IMAGE_URL } from '../constants';
 import { useModal } from '../contexts/ModalContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { Icon } from './Icon';
+import { SacredImage } from './SacredImage';
 
 interface RecommendationCardProps {
     feedItem: FeedItem;
@@ -23,7 +23,6 @@ const typeConfig = {
 
 export const RecommendationCard = ({ feedItem, t, onViewImage }: RecommendationCardProps) => {
     const { item, reason, type } = feedItem;
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(item.imageUrl || '', PLACEHOLDER_IMAGE_URL);
     const config = typeConfig[type];
 
     const { openModal } = useModal();
@@ -75,19 +74,13 @@ export const RecommendationCard = ({ feedItem, t, onViewImage }: RecommendationC
             aria-label={`Recommendation for ${item.name}`}
             className="w-64 flex-shrink-0 rounded-2xl bg-[#FFFDF9] hover:shadow-md transform hover:-translate-y-1 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#6B1717] group overflow-hidden border border-[#E8DFC9] hover:border-[#D4AF37]/60"
         >
-            <div className="relative h-32 bg-[#2D0B0E] overflow-hidden">
-                {status !== 'loaded' && (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        {status === 'loading' && <Icon name="lotus" className="w-6 h-6 text-[#D4AF37] animate-spin" />}
-                        {status === 'error' && <Icon name="alert-triangle" className="w-6 h-6 text-red-400" />}
-                    </div>
-                )}
-                <img 
-                    src={imgSrc} 
+            <div className="relative h-32 overflow-hidden">
+                <SacredImage 
+                    src={item.imageUrl || ''} 
                     alt={item.name} 
-                    onLoad={onLoad}
-                    onError={onError}
-                    className={`w-full h-full object-cover transform group-hover:scale-105 transition-all duration-500 ${status === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
+                    fallbackSrc={PLACEHOLDER_IMAGE_URL}
+                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                    containerClassName="w-full h-full"
                 />
                  <button
                     onClick={handleImageClick}

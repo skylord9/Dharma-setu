@@ -14,23 +14,36 @@ export const SubscreenLoader: React.FC = () => {
       className="w-full flex-1 flex flex-col justify-center items-center py-16 px-4 select-none min-h-[50vh]"
       style={{ background: deity.background }}
     >
-      <div className="relative flex items-center justify-center mb-4">
-        {/* Pulsing ring */}
+      <div className="relative flex items-center justify-center w-24 h-24 mb-4">
+        {/* Soft Golden Ambient Aura */}
         <div
-          className="absolute w-16 h-16 rounded-full animate-ping opacity-25"
+          className="absolute inset-0 rounded-full blur-xl sacred-aura-pulse opacity-40"
           style={{ background: deity.accent }}
         />
-        {/* Deepam Flame Icon */}
-        <div className="relative z-10 text-amber-600 animate-pulse">
-          <DeepamIcon size={48} />
+
+        {/* Outer Sacred Ring (Tranquil, slow 16s majestic rotation) */}
+        <div
+          className="absolute inset-0 rounded-full border-2 border-dashed opacity-40 animate-mandala-slow"
+          style={{ borderColor: deity.accent }}
+        />
+
+        {/* Inner Counter-Rotating Orbit Ring */}
+        <div
+          className="absolute inset-2.5 rounded-full border border-dotted opacity-30 animate-mandala-reverse"
+          style={{ borderColor: deity.accent }}
+        />
+
+        {/* Deepam Flame Icon with gentle sacred breathing warmth */}
+        <div className="relative z-10 text-amber-600 sacred-emblem-breathe p-3 rounded-full bg-white/40 backdrop-blur-sm border border-amber-300/40 shadow-sm">
+          <DeepamIcon size={40} />
         </div>
       </div>
 
-      <p className="text-sm font-serif font-semibold text-stone-700 tracking-wide">
-        Loading sacred wisdom...
+      <p className="text-sm font-serif font-semibold text-stone-800 tracking-wider">
+        Connecting to the Sacred...
       </p>
 
-      <span className="text-xs font-serif italic text-stone-500 mt-1">
+      <span className="text-xs font-serif italic text-stone-600 mt-1 tracking-widest">
         {deity.devanagari} • {deity.name}
       </span>
     </div>

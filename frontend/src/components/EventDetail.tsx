@@ -10,6 +10,7 @@ import { CrowdLevelIndicator } from './CrowdLevelIndicator';
 import { PanditCard } from './PanditCard';
 import { PanditCardSkeleton } from './PanditCardSkeleton';
 import { Icon } from './Icon';
+import { DharmaLoader } from './DharmaLoader';
 import { PLACEHOLDER_IMAGE_URL } from '../constants';
 import { useImageWithFallback } from '../hooks/useImageWithFallback';
 
@@ -145,7 +146,11 @@ export const EventDetail = ({ eventId, t, language }: EventDetailProps) => {
     };
 
     if (isLoading) {
-        return <div className="flex justify-center items-center h-full"><Icon name="lotus" className="h-16 w-16 text-orange-500 animate-spin" /></div>;
+        return (
+            <div className="flex justify-center items-center h-full min-h-[60vh]">
+                <DharmaLoader text="Connecting to Sacred Event..." subtext="शुभं करोति कल्याणम्" size="lg" />
+            </div>
+        );
     }
 
     if (error || !event) {

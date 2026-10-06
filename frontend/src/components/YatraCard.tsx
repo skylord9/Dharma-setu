@@ -1,9 +1,9 @@
 
 import React, { useMemo } from 'react';
 import type { Yatra, I18nContent } from '../types';
-import { useImageWithFallback } from '../hooks/useImageWithFallback';
 import { getItemFallbackImage } from '../hooks/useItemImage';
 import { Icon } from './Icon';
+import { SacredImage } from './SacredImage';
 
 interface YatraCardProps {
     yatra: Yatra;
@@ -17,7 +17,6 @@ interface YatraCardProps {
 
 export const YatraCard = React.memo(({ yatra, t, onViewItinerary, onViewImage, isAdmin, onEdit, onDelete }: YatraCardProps) => {
     const fallbackImg = getItemFallbackImage(yatra.name, 'yatra');
-    const { imgSrc, status, onLoad, onError } = useImageWithFallback(yatra.imageUrl, fallbackImg, yatra.name, 'yatra');
 
     const startingPrice = useMemo(() => {
         if (!yatra.tiers || yatra.tiers.length === 0) return null;
@@ -78,26 +77,23 @@ export const YatraCard = React.memo(({ yatra, t, onViewItinerary, onViewImage, i
             )}
 
             {/* Image section */}
-            <div className="relative overflow-hidden h-52 bg-[#2D0B0E] flex-shrink-0">
-                {status === 'loading' && (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        <Icon name="lotus" className="w-8 h-8 text-[#D4AF37] animate-pulse" />
-                    </div>
-                )}
-                <img
-                    src={imgSrc}
+            <div className="relative overflow-hidden h-52 flex-shrink-0">
+                <SacredImage
+                    src={yatra.imageUrl}
+                    fallbackSrc={fallbackImg}
                     alt={yatra.name}
-                    onLoad={onLoad}
-                    onError={onError}
+                    itemName={yatra.name}
+                    itemType="yatra"
                     onClick={handleImageClick}
-                    className={`w-full h-full object-cover transform group-hover:scale-105 transition-all duration-700 ease-out cursor-pointer ${status === 'loading' ? 'opacity-0' : 'opacity-100'}`}
-                    referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2D0B0E]/90 via-[#2D0B0E]/20 to-transparent pointer-events-none" />
-                {/* Name overlay at bottom of image */}
-                <div className="absolute bottom-4 left-4 right-4 text-[#FFFDF9] pointer-events-none">
-                    <h3 className="text-xl font-serif font-bold leading-tight drop-shadow-md text-[#FFFDF9]">{yatra.name}</h3>
-                </div>
+                    className="cursor-pointer group-hover:scale-105"
+                    containerClassName="w-full h-full"
+                >
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2D0B0E]/90 via-[#2D0B0E]/20 to-transparent pointer-events-none" />
+                    {/* Name overlay at bottom of image */}
+                    <div className="absolute bottom-4 left-4 right-4 text-[#FFFDF9] pointer-events-none">
+                        <h3 className="text-xl font-serif font-bold leading-tight drop-shadow-md text-[#FFFDF9]">{yatra.name}</h3>
+                    </div>
+                </SacredImage>
             </div>
 
             {/* Card body */}

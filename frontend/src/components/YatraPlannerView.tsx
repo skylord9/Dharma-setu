@@ -13,6 +13,7 @@ import { Icon } from './Icon';
 import { YatraCard } from './YatraCard';
 import { YatraCardSkeleton } from './YatraCardSkeleton';
 import { CardAnimator } from './CardAnimator';
+import { DharmaLoader } from './DharmaLoader';
 
 import { useYatraPlanner } from '../contexts/YatraPlannerContext';
 
@@ -154,7 +155,7 @@ export const YatraPlannerView = ({ t, language }: YatraPlannerViewProps) => {
                             <div className="md:w-3/5 lg:w-2/3 h-1/2 md:h-full relative">
                                 {isLoadingTemples ? (
                                     <div className="absolute inset-0 flex justify-center items-center bg-[#FAF5ED]">
-                                        <Icon name="lotus" className="w-12 h-12 text-[#6B1717] animate-spin" />
+                                        <DharmaLoader text="Mapping Sacred Pilgrimages..." subtext="तीर्थ मानचित्रण..." />
                                     </div>
                                 ) : (
                                     <TempleMap 

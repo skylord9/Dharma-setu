@@ -46,7 +46,10 @@ export const SatvikTraceModal = ({ onClose }: { onClose: () => void }) => {
                     <div className="flex flex-col items-center justify-center py-8">
                         <div className={`w-48 h-48 border-4 border-dashed rounded-2xl flex items-center justify-center mb-6 transition-colors ${isScanning ? 'border-emerald-500 bg-emerald-50' : 'border-stone-300'}`}>
                             {isScanning ? (
-                                <Icon name="lotus" className="w-12 h-12 text-emerald-500 animate-spin" />
+                                <div className="relative flex items-center justify-center w-20 h-20">
+                                    <div className="absolute inset-0 rounded-full border border-dashed border-emerald-400/50 animate-mandala-slow" />
+                                    <Icon name="lotus" className="w-10 h-10 text-emerald-600 sacred-emblem-breathe relative z-10" />
+                                </div>
                             ) : (
                                 <Icon name="camera" className="w-24 h-24 text-stone-300" />
                             )}
