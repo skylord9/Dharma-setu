@@ -455,14 +455,14 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                     </button>
                 </div>
 
-                {/* Slogan: The Bridge Between Faith and Future */}
+                {/* Signature Slogan: The distance between you and the Divine is now zero */}
                 <motion.h2
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.25 }}
                     className="font-cormorant text-xl sm:text-3xl lg:text-4xl font-medium text-[#4A1515] mb-2 sm:mb-4 tracking-wide px-2"
                 >
-                    The Bridge Between Faith and Future
+                    The distance between you and the Divine is now zero
                 </motion.h2>
 
                 {/* Subtitle Matching Reference Image */}

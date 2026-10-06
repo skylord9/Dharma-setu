@@ -13,7 +13,7 @@ const STEPS = [
     {
         icon: 'cosmic-logo' as const,
         title: 'Welcome to Dharma Setu',
-        subtitle: 'Your digital bridge to sacred India',
+        subtitle: 'The distance between you and the Divine is now zero',
         description: 'Explore ancient temples, book poojas, join yatras, and grow spiritually — all from one place.',
         color: 'from-primary to-secondary',
     },
