@@ -49,16 +49,25 @@ setInterval(() => {
     }
 }, 10 * 60 * 1000).unref();
 
+const getJwtSecret = () => {
+    return process.env.JWT_SECRET || (process.env.NODE_ENV === 'test' ? 'ci-test-secret-32-chars-minimum-ok' : null);
+};
+
+const getJwtRefreshSecret = () => {
+    return process.env.JWT_REFRESH_SECRET || (process.env.NODE_ENV === 'test' ? 'ci-refresh-secret-32-chars-minimum' : null);
+};
+
 /**
  * Generate a JWT access token (short-lived, 15 min).
  */
 const signAccessToken = (user) => {
-    if (!process.env.JWT_SECRET) {
+    const secret = getJwtSecret();
+    if (!secret) {
         throw new AppError(500, 'JWT_SECRET is not defined in environment variables');
     }
     return jwt.sign(
         { id: user.id, email: user.email, role: user.role, jti: crypto.randomUUID() },
-        process.env.JWT_SECRET,
+        secret,
         { ...JWT_SIGN_OPTIONS, expiresIn: '15m' }
     );
 };
@@ -69,10 +78,11 @@ const signAccessToken = (user) => {
  * Returns null if JWT_REFRESH_SECRET is not configured.
  */
 const signRefreshToken = (user) => {
-    if (!process.env.JWT_REFRESH_SECRET) return null;
+    const refreshSecret = getJwtRefreshSecret();
+    if (!refreshSecret) return null;
     return jwt.sign(
         { id: user.id, jti: crypto.randomUUID() },
-        process.env.JWT_REFRESH_SECRET,
+        refreshSecret,
         { ...JWT_SIGN_OPTIONS, expiresIn: '7d' }
     );
 };
@@ -81,12 +91,13 @@ const signRefreshToken = (user) => {
  * Generate a short-lived temporary token for MFA verification (5 min).
  */
 const signMfaTempToken = (user) => {
-    if (!process.env.JWT_SECRET) {
+    const secret = getJwtSecret();
+    if (!secret) {
         throw new AppError(500, 'JWT_SECRET is not defined in environment variables');
     }
     return jwt.sign(
         { id: user.id, mfaTemp: true, jti: crypto.randomUUID() },
-        process.env.JWT_SECRET,
+        secret,
         { ...JWT_SIGN_OPTIONS, expiresIn: '5m' }
     );
 };
@@ -151,13 +162,14 @@ export const authService = {
         if (!tempToken) {
             throw new AuthenticationError('MFA session token required');
         }
-        if (!process.env.JWT_SECRET) {
+        const secret = getJwtSecret();
+        if (!secret) {
             throw new AppError(500, 'JWT_SECRET is not defined in environment variables');
         }
 
         let decoded;
         try {
-            decoded = jwt.verify(tempToken, process.env.JWT_SECRET, JWT_VERIFY_OPTIONS);
+            decoded = jwt.verify(tempToken, secret, JWT_VERIFY_OPTIONS);
         } catch {
             throw new AuthenticationError('MFA session expired or invalid');
         }
@@ -233,11 +245,12 @@ export const authService = {
             throw new AuthenticationError('Access token required');
         }
 
-        if (!process.env.JWT_SECRET) {
+        const secret = getJwtSecret();
+        if (!secret) {
             throw new AppError(500, 'JWT_SECRET is not defined in environment variables');
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET, JWT_VERIFY_OPTIONS);
+        const decoded = jwt.verify(token, secret, JWT_VERIFY_OPTIONS);
 
         // SECURITY: Check if this token has been revoked
         if (decoded.jti && isTokenRevoked(decoded.jti)) {
@@ -262,11 +275,12 @@ export const authService = {
             throw new AuthenticationError('Refresh token required');
         }
 
-        if (!process.env.JWT_REFRESH_SECRET) {
+        const refreshSecret = getJwtRefreshSecret();
+        if (!refreshSecret) {
             throw new AppError(500, 'JWT_REFRESH_SECRET is not defined in environment variables');
         }
 
-        const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET, JWT_VERIFY_OPTIONS);
+        const decoded = jwt.verify(refreshToken, refreshSecret, JWT_VERIFY_OPTIONS);
 
         // SECURITY: Check if this refresh token has already been used (replay attack)
         if (decoded.jti && isTokenRevoked(decoded.jti)) {

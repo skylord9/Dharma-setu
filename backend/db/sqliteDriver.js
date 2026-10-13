@@ -25,8 +25,15 @@ class SqliteDriver {
 
             this.db = new sqlite3.Database(this.dbPath);
 
-            // Enable WAL mode for concurrency and performance
+            // Configure busy timeout at SQLite engine level (wait up to 10s on locked table)
+            if (typeof this.db.configure === 'function') {
+                this.db.configure('busyTimeout', 10000);
+            }
+
+            // Enable WAL mode and pragmas for high concurrency and performance
+            await this._runQuery("PRAGMA busy_timeout = 10000;");
             await this._runQuery("PRAGMA journal_mode = WAL;");
+            await this._runQuery("PRAGMA synchronous = NORMAL;");
             await this._runQuery("PRAGMA foreign_keys = ON;");
 
             this.initialized = true;
@@ -37,31 +44,64 @@ class SqliteDriver {
         }
     }
 
-    _runQuery(sql, params = []) {
-        return new Promise((resolve, reject) => {
-            this.db.run(sql, params, function (err) {
-                if (err) reject(err);
-                else resolve(this);
-            });
-        });
+    async _runQuery(sql, params = [], retries = 5) {
+        for (let attempt = 0; attempt <= retries; attempt++) {
+            try {
+                return await new Promise((resolve, reject) => {
+                    this.db.run(sql, params, function (err) {
+                        if (err) reject(err);
+                        else resolve(this);
+                    });
+                });
+            } catch (err) {
+                const isBusy = err.code === 'SQLITE_BUSY' || (err.message && (err.message.includes('locked') || err.message.includes('busy')));
+                if (isBusy && attempt < retries) {
+                    await new Promise(r => setTimeout(r, 25 * (attempt + 1)));
+                    continue;
+                }
+                throw err;
+            }
+        }
     }
 
-    _allQuery(sql, params = []) {
-        return new Promise((resolve, reject) => {
-            this.db.all(sql, params, (err, rows) => {
-                if (err) reject(err);
-                else resolve(rows);
-            });
-        });
+    async _allQuery(sql, params = [], retries = 5) {
+        for (let attempt = 0; attempt <= retries; attempt++) {
+            try {
+                return await new Promise((resolve, reject) => {
+                    this.db.all(sql, params, (err, rows) => {
+                        if (err) reject(err);
+                        else resolve(rows);
+                    });
+                });
+            } catch (err) {
+                const isBusy = err.code === 'SQLITE_BUSY' || (err.message && (err.message.includes('locked') || err.message.includes('busy')));
+                if (isBusy && attempt < retries) {
+                    await new Promise(r => setTimeout(r, 25 * (attempt + 1)));
+                    continue;
+                }
+                throw err;
+            }
+        }
     }
 
-    _getQuery(sql, params = []) {
-        return new Promise((resolve, reject) => {
-            this.db.get(sql, params, (err, row) => {
-                if (err) reject(err);
-                else resolve(row);
-            });
-        });
+    async _getQuery(sql, params = [], retries = 5) {
+        for (let attempt = 0; attempt <= retries; attempt++) {
+            try {
+                return await new Promise((resolve, reject) => {
+                    this.db.get(sql, params, (err, row) => {
+                        if (err) reject(err);
+                        else resolve(row);
+                    });
+                });
+            } catch (err) {
+                const isBusy = err.code === 'SQLITE_BUSY' || (err.message && (err.message.includes('locked') || err.message.includes('busy')));
+                if (isBusy && attempt < retries) {
+                    await new Promise(r => setTimeout(r, 25 * (attempt + 1)));
+                    continue;
+                }
+                throw err;
+            }
+        }
     }
 
     _tableName(collection) {
@@ -91,14 +131,26 @@ class SqliteDriver {
 
     async _seedTable(table) {
         try {
-            const jsonPath = path.join(jsonDataDir, `${table}.json`);
+            const candidatePaths = [
+                path.join(jsonDataDir, `${table}.json`),
+                path.join(__dirname, '../database', `${table}.json`),
+                path.join(__dirname, '../../frontend/public/data', `${table}.json`),
+            ];
+
             let rawData;
-            try {
-                rawData = await fs.readFile(jsonPath, 'utf8');
-            } catch (err) {
-                if (err.code === 'ENOENT') return;
-                throw err;
+            for (const jsonPath of candidatePaths) {
+                try {
+                    const content = await fs.readFile(jsonPath, 'utf8');
+                    if (content && content.trim()) {
+                        rawData = content.charCodeAt(0) === 0xFEFF ? content.slice(1) : content;
+                        break;
+                    }
+                } catch (err) {
+                    if (err.code !== 'ENOENT') throw err;
+                }
             }
+
+            if (!rawData) return;
 
             const data = JSON.parse(rawData || '[]');
             if (Array.isArray(data)) {
