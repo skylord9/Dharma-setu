@@ -11,6 +11,7 @@ const __dirname = path.dirname(__filename);
 let syncPoojaQueue = Promise.resolve();
 
 async function syncPoojaToJsonFiles(updatedPooja) {
+    if (process.env.NODE_ENV === 'test') return;
     syncPoojaQueue = syncPoojaQueue.then(async () => {
         const targets = [
             path.resolve(__dirname, '../data/poojas.json'),

@@ -11,6 +11,7 @@ const __dirname = path.dirname(__filename);
 let syncYatraQueue = Promise.resolve();
 
 async function syncYatraToJsonFiles(updatedYatra) {
+    if (process.env.NODE_ENV === 'test') return;
     syncYatraQueue = syncYatraQueue.then(async () => {
         const targets = [
             path.resolve(__dirname, '../data/yatras.json'),

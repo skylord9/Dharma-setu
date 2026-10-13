@@ -13,6 +13,7 @@ const __dirname = path.dirname(__filename);
 let syncQueue = Promise.resolve();
 
 async function syncTempleToJsonFiles(updatedTemple) {
+    if (process.env.NODE_ENV === 'test') return;
     syncQueue = syncQueue.then(async () => {
         const targets = [
             path.resolve(__dirname, '../data/temples.json'),
