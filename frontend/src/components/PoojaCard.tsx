@@ -16,11 +16,23 @@ interface PoojaCardProps {
     onEdit?: () => void;
     onDelete?: () => void;
     panditCount?: number;
+    onChangeImage?: (pooja: Pooja) => void;
 }
 
-export const PoojaCard = React.memo(({ pooja, t, onBook, onViewImage, onAskGuru, isAdmin, onEdit, onDelete, panditCount }: PoojaCardProps) => {
-    const fallbackImg = getItemFallbackImage(pooja.name, 'pooja');
+export const PoojaCard = React.memo(({ pooja, t, onBook, onViewImage, onAskGuru, isAdmin, onEdit, onDelete, panditCount, onChangeImage }: PoojaCardProps) => {
+    const poojaName = pooja?.name || 'Sacred Pooja';
+    const fallbackImg = getItemFallbackImage(poojaName, 'pooja');
     const { openModal } = useModal();
+
+    const handleChangePhoto = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (onChangeImage) {
+            onChangeImage(pooja);
+        } else {
+            openModal('changePoojaImage', { pooja });
+        }
+    };
 
     const handleEdit = (e: React.MouseEvent) => {
         e.stopPropagation();
@@ -41,6 +53,18 @@ export const PoojaCard = React.memo(({ pooja, t, onBook, onViewImage, onAskGuru,
 
     return (
         <div className="group flex flex-col h-full relative overflow-hidden rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] hover:border-[#D4AF37]/60 shadow-sm hover:shadow-md hover:-translate-y-1.5 transition-all duration-300">
+            {/* Direct Image Change Access */}
+            <div className="absolute top-3 left-3 z-20">
+                <button
+                    onClick={handleChangePhoto}
+                    className="p-2 rounded-full backdrop-blur-md shadow-md bg-[#1F070A]/70 text-[#FFE8A3] hover:bg-[#6B1717] hover:text-white border border-[#D4AF37]/50 hover:border-[#D4AF37] transition-all duration-200 hover:scale-105"
+                    aria-label={`Change photo for ${poojaName}`}
+                    title="Change photo / Customize image"
+                >
+                    <Icon name="camera" className="w-3.5 h-3.5" />
+                </button>
+            </div>
+
             {isAdmin && (
                 <div className="absolute top-3 right-3 flex gap-2 z-10">
                     <button
@@ -96,22 +120,22 @@ export const PoojaCard = React.memo(({ pooja, t, onBook, onViewImage, onAskGuru,
                             className="btn-primary w-full text-[10px] uppercase tracking-widest py-2.5 rounded-full shadow-sm flex items-center justify-center gap-2"
                         >
                             <Icon name="bell" className="w-3 h-3" />
-                            {t.bookNow}
+                            {t?.bookNow || 'Book Now'}
                         </button>
 
                         <div className="grid grid-cols-2 gap-2">
                             <button
                                 onClick={handleSetTask}
                                 className="bg-[#FAF5ED] text-[#6B1717] font-bold text-[9px] uppercase tracking-widest py-2 rounded-xl hover:bg-[#6B1717] hover:text-white transition-all border border-[#E8DFC9] hover:border-[#6B1717] flex items-center justify-center gap-1.5 shadow-xs"
-                                title={t.setTask}
+                                title={t?.setTask || 'Daily Sadhana Task'}
                             >
                                 <Icon name="clock" className="w-3 h-3" />
-                                {t.setTask}
+                                {t?.setTask || 'Daily Sadhana Task'}
                             </button>
                             <button
                                 onClick={() => onAskGuru(pooja)}
                                 className="bg-[#FAF5ED] text-[#6B1717] font-bold text-[9px] uppercase tracking-widest py-2 rounded-xl hover:bg-[#6B1717] hover:text-white transition-all border border-[#E8DFC9] hover:border-[#6B1717] flex items-center justify-center gap-1.5 shadow-xs"
-                                title={`Ask Guru about ${pooja.name}`}
+                                title={`Ask Guru about ${poojaName}`}
                             >
                                 <Icon name="cosmic-logo" className="w-3 h-3" />
                                 Ask Guru

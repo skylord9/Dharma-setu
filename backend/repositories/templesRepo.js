@@ -14,4 +14,12 @@ export const templesRepo = {
     async listAll() {
         return db.read('temples');
     },
+
+    async update(id, updates) {
+        return db.update('temples', id, updates);
+    },
+
+    async insert(item) {
+        return db.insert('temples', item);
+    },
 };

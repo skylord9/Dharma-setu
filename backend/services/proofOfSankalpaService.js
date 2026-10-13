@@ -22,6 +22,9 @@ const CERT_PREFIX               = 'DS-CERT';
 
 // ── Haversine Distance (meters) ────────────────────────────────
 function haversineMeters(c1, c2) {
+    if (!c1 || !c2 || !Number.isFinite(c1.lat) || !Number.isFinite(c1.lng) || !Number.isFinite(c2.lat) || !Number.isFinite(c2.lng)) {
+        return Infinity;
+    }
     const R   = 6_371_000;             // Earth radius in metres
     const rad = Math.PI / 180;
     const dLat = (c2.lat - c1.lat) * rad;
@@ -32,7 +35,8 @@ function haversineMeters(c1, c2) {
         Math.cos(c1.lat * rad) * Math.cos(c2.lat * rad) *
         Math.sin(dLng / 2) ** 2;
 
-    return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    const clampedA = Math.max(0, Math.min(1, a));
+    return Math.round(2 * R * Math.atan2(Math.sqrt(clampedA), Math.sqrt(1 - clampedA)));
 }
 
 // ── SHA-256 Hash ───────────────────────────────────────────────

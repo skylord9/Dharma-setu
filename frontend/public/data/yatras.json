@@ -10,7 +10,7 @@
       "Kedarnath",
       "Badrinath"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1200&auto=format&fit=crop",
+    "imageUrl": "https://images.unsplash.com/photo-1544735716?batch=1",
     "tiers": [
       {
         "name": "Standard",
@@ -29,7 +29,8 @@
       }
     ],
     "durationDays": 12,
-    "groupSize": 20
+    "groupSize": 20,
+    "image": "https://images.unsplash.com/photo-1544735716?batch=1"
   },
   {
     "id": 2,

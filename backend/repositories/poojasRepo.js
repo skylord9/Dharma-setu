@@ -14,4 +14,8 @@ export const poojasRepo = {
     async listAll() {
         return db.read('poojas');
     },
+
+    async update(id, updates) {
+        return db.update('poojas', id, updates);
+    },
 };

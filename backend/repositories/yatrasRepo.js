@@ -14,4 +14,8 @@ export const yatrasRepo = {
     async listAll() {
         return db.read('yatras');
     },
+
+    async update(id, updates) {
+        return db.update('yatras', id, updates);
+    },
 };

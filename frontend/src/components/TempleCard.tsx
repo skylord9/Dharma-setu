@@ -20,8 +20,7 @@ interface TempleCardProps {
     isAdmin?: boolean;
     onEdit?: () => void;
     onDelete?: () => void;
-    alternativeTemple?: Temple | null;
-    onSelectAlternative?: (altTemple: Temple) => void;
+    onChangeImage?: (temple: Temple) => void;
 }
 
 export const TempleCard = React.memo(({
@@ -37,13 +36,21 @@ export const TempleCard = React.memo(({
     isAdmin,
     onEdit,
     onDelete,
-    alternativeTemple,
-    onSelectAlternative,
+    onChangeImage,
 }: TempleCardProps) => {
-    const fallbackImg = getItemFallbackImage(temple.name, 'temple');
+    const templeName = temple?.name || 'Sacred Temple';
+    const fallbackImg = getItemFallbackImage(templeName, 'temple');
     const { openModal } = useModal();
 
-    const isHighCrowd = temple.crowdLevel === 'High' || temple.crowdLevel === 'Very High';
+    const handleChangePhoto = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (onChangeImage) {
+            onChangeImage(temple);
+        } else {
+            openModal('changeTempleImage', { temple });
+        }
+    };
 
     const handleEdit = (e: React.MouseEvent) => {
         e.stopPropagation();
@@ -94,6 +101,8 @@ export const TempleCard = React.memo(({
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+        // Prevent key activation from bubbling up when user interacts with child buttons
+        if (e.target !== e.currentTarget) return;
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             onSelectTemple();
@@ -107,170 +116,171 @@ export const TempleCard = React.memo(({
             role="button"
             tabIndex={0}
             aria-label={`View details for ${temple.name}`}
-            className={`group flex flex-col h-full relative overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6B1717] hover:-translate-y-1.5 transition-all duration-300 rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] hover:border-[#D4AF37]/60 shadow-sm hover:shadow-md ${temple.verificationStatus === 'verified' ? 'card-verified' : ''}`}
+            className="group flex flex-col h-full relative rounded-3xl bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EC] to-[#F5EFE3] border border-[#EAE0CD]/80 hover:border-[#D4AF37]/70 shadow-[0_4px_24px_-4px_rgba(45,11,14,0.06)] hover:shadow-[0_20px_40px_-8px_rgba(107,23,23,0.18)] hover:-translate-y-2 transition-all duration-300 ease-out cursor-pointer overflow-hidden"
         >
+            {/* Top Golden Light Accent */}
+            <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37]/70 to-transparent z-10 opacity-60 group-hover:opacity-100 transition-opacity" />
+
             {/* Admin Controls */}
             {isAdmin && (
-                <div className="absolute top-3 right-3 flex gap-2 z-10">
+                <div className="absolute top-3 right-3 flex gap-2 z-20">
                     <button
                         onClick={handleEdit}
                         className="bg-[#6B1717]/90 text-white p-2 rounded-full hover:bg-[#6B1717] transition-colors shadow-lg backdrop-blur-md"
                         aria-label={`Edit ${temple.name}`}
                     >
-                        <Icon name="edit" className="w-4 h-4" />
+                        <Icon name="edit" className="w-3.5 h-3.5" />
                     </button>
                     <button
                         onClick={handleDelete}
                         className="bg-red-600/90 text-white p-2 rounded-full hover:bg-red-700 transition-colors shadow-lg backdrop-blur-md"
                         aria-label={`Delete ${temple.name}`}
                     >
-                        <Icon name="trash" className="w-4 h-4" />
+                        <Icon name="trash" className="w-3.5 h-3.5" />
                     </button>
                 </div>
             )}
 
-            {/* Image Section */}
-            <div className="relative h-52 overflow-hidden">
+            {/* Heroic Image Section */}
+            <div className="relative h-60 overflow-hidden bg-[#1F070A]">
                 <SacredImage
                     src={temple.imageUrl}
                     fallbackSrc={fallbackImg}
-                    alt={temple.name}
-                    itemName={temple.name}
+                    alt={templeName}
+                    itemName={templeName}
                     itemType="temple"
                     onClick={handleImageClick}
-                    className="cursor-pointer group-hover:scale-105"
+                    className="cursor-pointer group-hover:scale-[1.06] transition-transform duration-700 ease-out"
                     containerClassName="w-full h-full"
                 >
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#2D0B0E]/90 via-[#2D0B0E]/20 to-transparent pointer-events-none" />
+                    {/* Atmospheric Multi-stop Gradient Scrim */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1F070A] via-[#1F070A]/40 via-45% to-black/20 pointer-events-none" />
 
-                    {/* Crowd Level Badge */}
-                    <div className="absolute top-3 left-3 z-[5]">
-                        <CrowdLevelIndicator level={temple.crowdLevel} size="small" />
+                    {/* Top Row: Crowd Indicator, Photo Edit & Yatra Pin */}
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-[5] pointer-events-none">
+                        <div className="pointer-events-auto">
+                            <CrowdLevelIndicator level={temple.crowdLevel} size="small" />
+                        </div>
+                        <div className="flex items-center gap-1.5 pointer-events-auto">
+                            <button
+                                onClick={handleChangePhoto}
+                                className="p-2 rounded-full backdrop-blur-md shadow-md bg-[#1F070A]/60 text-[#FFE8A3] hover:bg-[#6B1717] hover:text-white border border-[#D4AF37]/50 hover:border-[#D4AF37] transition-all duration-200 hover:scale-105"
+                                aria-label={`Change photo for ${templeName}`}
+                                title="Change photo / Customize image"
+                            >
+                                <Icon name="camera" className="w-3.5 h-3.5" />
+                            </button>
+                            {onToggleYatraPlan && (
+                                <button
+                                    onClick={handleToggleYatra}
+                                    className={`p-2 rounded-full backdrop-blur-md shadow-md transition-all duration-300 ${
+                                        isInYatraPlan
+                                            ? 'bg-[#6B1717] text-white scale-110 border border-[#D4AF37]'
+                                            : 'bg-[#1F070A]/60 text-[#FFFDF9]/90 hover:bg-[#1F070A] hover:text-white border border-[#D4AF37]/30'
+                                    }`}
+                                    aria-label={isInYatraPlan ? `Remove ${templeName} from Yatra Plan` : `Add ${templeName} to Yatra Plan`}
+                                    title={isInYatraPlan ? 'Remove from Yatra Plan' : 'Add to Yatra Plan'}
+                                >
+                                    <Icon name="map-pin" className="w-3.5 h-3.5" />
+                                </button>
+                            )}
+                        </div>
                     </div>
 
                     {/* Verification Badge */}
                     {temple.verificationStatus && (
-                        <div className="absolute bottom-14 left-4 z-[5]">
+                        <div className="absolute bottom-16 left-4 z-[5]">
                             <VerifiedBadge status={temple.verificationStatus} compact />
                         </div>
                     )}
-
-                    {/* Yatra Plan Toggle */}
-                    {onToggleYatraPlan && (
-                        <button
-                            onClick={handleToggleYatra}
-                            className={`absolute top-3 right-3 z-[5] p-2 rounded-full backdrop-blur-md shadow-lg transition-all duration-300 ${
-                                isInYatraPlan
-                                    ? 'bg-[#6B1717] text-white scale-110 border border-[#D4AF37]'
-                                    : 'bg-[#2D0B0E]/70 text-[#FFFDF9]/90 hover:bg-[#2D0B0E] hover:text-white border border-[#D4AF37]/30'
-                            }`}
-                            aria-label={isInYatraPlan ? `Remove ${temple.name} from Yatra Plan` : `Add ${temple.name} to Yatra Plan`}
-                            title={isInYatraPlan ? 'Remove from Yatra Plan' : 'Add to Yatra Plan'}
-                        >
-                            <Icon name="map-pin" className="w-4 h-4" />
-                        </button>
-                    )}
                 </SacredImage>
 
-                {/* Temple Name Overlay */}
-                <div className="absolute bottom-4 left-4 right-4 text-[#FFFDF9] pointer-events-auto">
-                    <p className="text-[10px] uppercase tracking-widest font-bold text-[#F5E6C8] opacity-90 mb-1 flex items-center gap-1.5">
-                        <Icon name="om" className="w-3 h-3 text-[#D4AF37]" />
-                        {temple.deity}
-                    </p>
-                    <h3 className="text-xl font-serif font-bold leading-tight drop-shadow-md text-[#FFFDF9]">{temple.name}</h3>
+                {/* Sacred Text Overlay on Image */}
+                <div className="absolute bottom-3.5 left-4 right-4 text-[#FFFDF9] pointer-events-auto z-[6]">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#120406]/90 border border-[#D4AF37]/50 text-[10px] uppercase tracking-wider font-bold text-[#FFE8A3] mb-1.5 shadow-sm">
+                        <Icon name="om" className="w-2.5 h-2.5 text-[#D4AF37]" />
+                        <span>{temple.deity || 'Sanatana Shrine'}</span>
+                    </div>
+                    <h3 className="text-xl font-serif font-bold text-white leading-tight [text-shadow:0_1px_3px_rgba(0,0,0,0.95)] group-hover:text-amber-100 transition-colors">
+                        {templeName}
+                    </h3>
                 </div>
             </div>
 
             {/* Content Section */}
-            <div className="p-5 flex flex-col flex-grow bg-[#FFFDF9]">
-                {/* High Crowd Alternative Suggestion Banner */}
-                {isHighCrowd && alternativeTemple && (
-                    <div className="mb-3.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs">
-                        <div className="flex items-center gap-1.5 text-amber-900 font-bold mb-1">
-                            <Icon name="alert-triangle" className="w-3.5 h-3.5 text-amber-700 flex-shrink-0" />
-                            <span>High Crowd — Alternative Nearby:</span>
-                        </div>
-                        <div className="flex items-center justify-between gap-2 mt-1">
-                            <span className="font-medium text-[#3B0F0F] truncate">{alternativeTemple.name}</span>
-                            <button
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    onSelectAlternative?.(alternativeTemple);
-                                }}
-                                className="text-[10px] font-bold px-2 py-1 rounded bg-[#6B1717] text-white hover:bg-[#8B2500] transition-colors flex-shrink-0"
-                            >
-                                Switch Shrine
-                            </button>
-                        </div>
-                    </div>
-                )}
-
+            <div className="p-5 flex flex-col flex-grow justify-between gap-4">
                 {/* Location, Timings & Distance */}
-                <div className="flex flex-col gap-2 mb-4">
-                    <div className="flex items-center gap-2 text-[#6D4C41] text-xs">
-                        <Icon name="map-pin" className="w-3.5 h-3.5 text-[#6B1717] flex-shrink-0" />
-                        <span className="truncate">{temple.location}</span>
+                <div className="space-y-2">
+                    <div className="flex items-center gap-2 text-[#2D0B0E] text-xs">
+                        <Icon name="map-pin" className="w-3.5 h-3.5 text-[#8B2500] shrink-0" />
+                        <span className="truncate font-semibold">{temple.location || 'Bharat'}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-[#6D4C41] text-xs">
-                        <Icon name="clock" className="w-3.5 h-3.5 text-[#6B1717] flex-shrink-0" />
-                        <span className="truncate">{temple.darshanTimings}</span>
+                    <div className="flex items-center gap-2 text-[#4E2B1E] text-xs">
+                        <Icon name="clock" className="w-3.5 h-3.5 text-[#8B2500] shrink-0" />
+                        <span className="truncate font-medium">{temple.darshanTimings || 'Timings available on arrival'}</span>
                     </div>
                     {temple.distance !== undefined && temple.distance !== null && (
-                        <div className="flex items-center gap-2 text-[#8B2500] font-semibold text-xs bg-[#FAF5ED] px-2.5 py-1 rounded-lg border border-[#E8DFC9] w-fit">
-                            <Icon name="compass" className="w-3.5 h-3.5 text-[#8B2500] flex-shrink-0" />
-                            <span>{temple.distance} km away from your location</span>
+                        <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8B2500] bg-amber-500/15 px-2.5 py-0.5 rounded-full">
+                            <Icon name="compass" className="w-3 h-3 text-[#8B2500] shrink-0" />
+                            <span>
+                                {typeof temple.distance === 'number'
+                                    ? temple.distance < 10
+                                        ? temple.distance.toFixed(1)
+                                        : Math.round(temple.distance)
+                                    : temple.distance} km away from your location
+                            </span>
                         </div>
                     )}
                 </div>
 
                 {/* Tags */}
                 {temple.tags && temple.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mb-4">
+                    <div className="flex flex-wrap gap-1.5">
                         {temple.tags.slice(0, 3).map((tag, i) => (
-                            <span key={i} className="text-[10px] uppercase tracking-wider font-semibold text-[#6B1717] bg-[#FAF5ED] px-2.5 py-1 rounded-full border border-[#D4AF37]/30">
-                                {tag}
+                            <span
+                                key={i}
+                                className="text-[10px] uppercase tracking-wider font-medium text-[#6B1717] bg-[#F2EADB]/80 hover:bg-[#EBE0D2] px-2.5 py-0.5 rounded-full transition-colors"
+                            >
+                                #{tag}
                             </span>
                         ))}
                     </div>
                 )}
 
-                {/* Action Buttons */}
-                <div className="mt-auto space-y-2.5">
+                {/* Integrated Action Dock */}
+                <div className="pt-2 border-t border-[#EAE0CD]/60 flex items-center gap-2 mt-auto">
                     <button
                         onClick={handleBookDarshan}
-                        className="btn-primary w-full text-[10px] uppercase tracking-widest py-2.5 rounded-full shadow-sm flex items-center justify-center gap-2"
+                        className="flex-1 bg-gradient-to-r from-[#6B1717] via-[#8B2500] to-[#6B1717] text-white hover:brightness-110 active:scale-[0.98] transition-all font-serif font-bold text-[11px] uppercase tracking-wider py-2.5 px-3 rounded-full shadow-xs flex items-center justify-center gap-1.5"
                     >
-                        <Icon name="temple" className="w-3.5 h-3.5" />
-                        {t.bookDarshan}
+                        <Icon name="temple" className="w-3.5 h-3.5 text-amber-200" />
+                        <span>{t?.bookDarshan || 'Book Darshan'}</span>
                     </button>
 
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="flex items-center gap-1.5 shrink-0">
                         <button
                             onClick={handleVirtualDarshan}
-                            className="bg-[#FAF5ED] text-[#6B1717] font-bold text-[9px] uppercase tracking-widest py-2 rounded-xl hover:bg-[#6B1717] hover:text-white transition-all border border-[#E8DFC9] hover:border-[#6B1717] flex flex-col items-center justify-center gap-1 shadow-xs"
-                            aria-label={`Virtual Darshan of ${temple.name}`}
-                            title="VR Darshan"
+                            className="w-9 h-9 rounded-full bg-[#FAF5ED] hover:bg-[#6B1717] text-[#6B1717] hover:text-white border border-[#E8DFC9] hover:border-[#6B1717] transition-all flex items-center justify-center shadow-xs"
+                            aria-label={`Virtual Darshan of ${templeName}`}
+                            title="VR 360° Darshan"
                         >
                             <Icon name="eye" className="w-3.5 h-3.5" />
-                            <span>VR</span>
                         </button>
                         <button
                             onClick={handleSetTask}
-                            className="bg-[#FAF5ED] text-[#6B1717] font-bold text-[9px] uppercase tracking-widest py-2 rounded-xl hover:bg-[#6B1717] hover:text-white transition-all border border-[#E8DFC9] hover:border-[#6B1717] flex flex-col items-center justify-center gap-1 shadow-xs"
-                            title={t.setTask}
+                            className="w-9 h-9 rounded-full bg-[#FAF5ED] hover:bg-[#6B1717] text-[#6B1717] hover:text-white border border-[#E8DFC9] hover:border-[#6B1717] transition-all flex items-center justify-center shadow-xs"
+                            title={t?.setTask || 'Daily Sadhana Task'}
+                            aria-label={t?.setTask || 'Daily Sadhana Task'}
                         >
                             <Icon name="clock" className="w-3.5 h-3.5" />
-                            <span>{t.setTask}</span>
                         </button>
                         <button
                             onClick={handleAskGuru}
-                            className="bg-[#FAF5ED] text-[#6B1717] font-bold text-[9px] uppercase tracking-widest py-2 rounded-xl hover:bg-[#6B1717] hover:text-white transition-all border border-[#E8DFC9] hover:border-[#6B1717] flex flex-col items-center justify-center gap-1 shadow-xs"
-                            aria-label={`Ask Guru about ${temple.name}`}
-                            title="Ask Guru"
+                            className="w-9 h-9 rounded-full bg-[#FAF5ED] hover:bg-[#6B1717] text-[#6B1717] hover:text-white border border-[#E8DFC9] hover:border-[#6B1717] transition-all flex items-center justify-center shadow-xs"
+                            aria-label={`Ask Guru about ${templeName}`}
+                            title="Ask AI Guru"
                         >
                             <Icon name="cosmic-logo" className="w-3.5 h-3.5" />
-                            <span>Guru</span>
                         </button>
                     </div>
                 </div>
@@ -278,3 +288,4 @@ export const TempleCard = React.memo(({
         </div>
     );
 });
+

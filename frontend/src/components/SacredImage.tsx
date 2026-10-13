@@ -56,7 +56,6 @@ export const SacredImage: React.FC<SacredImageProps> = ({
         </div>
       )}
 
-      {/* ── Actual Image with silky fade-in & scale reveal ── */}
       <img
         src={imgSrc}
         alt={alt}
@@ -65,8 +64,8 @@ export const SacredImage: React.FC<SacredImageProps> = ({
         onError={onError}
         onClick={onClick}
         referrerPolicy="no-referrer"
-        className={`w-full h-full object-cover transition-all duration-700 ease-out ${
-          isLoaded ? 'opacity-100 scale-100 filter-none' : 'opacity-0 scale-[1.03] blur-[2px]'
+        className={`w-full h-full object-cover transition-opacity duration-300 ease-out ${
+          isLoaded ? 'opacity-100' : 'opacity-0'
         } ${className}`}
       />
 

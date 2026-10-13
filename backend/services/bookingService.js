@@ -38,31 +38,8 @@ const PRICE_LOOKUP = {
     mart:         { collection: 'products', priceField: 'price' },
 };
 
-/**
- * SSRF Protection: Validates that webhook URLs use HTTPS and do not point
- * to private, loopback, or cloud-metadata IP addresses.
- */
-const isSafeWebhookUrl = (urlStr) => {
-    try {
-        const parsed = new URL(urlStr);
-        // Require HTTPS protocol
-        if (parsed.protocol !== 'https:') return false;
-
-        const host = parsed.hostname.toLowerCase();
-        // Block loopback & unroutable addresses
-        if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '::1') return false;
-        // Block cloud metadata endpoint (AWS/GCP/Azure)
-        if (host === '169.254.169.254') return false;
-        // Block RFC-1918 private IPv4 ranges
-        if (host.startsWith('10.') || host.startsWith('192.168.')) return false;
-        const match172 = host.match(/^172\.(\d+)\./);
-        if (match172 && parseInt(match172[1], 10) >= 16 && parseInt(match172[1], 10) <= 31) return false;
-
-        return true;
-    } catch {
-        return false;
-    }
-};
+import { isSafeWebhookUrl } from '../utils/ssrfProtection.js';
+export { isSafeWebhookUrl };
 
 /**
  * Verifies the client-submitted cost against the actual price stored in the

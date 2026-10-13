@@ -25,11 +25,41 @@ router.get('/', validateRequest(paginationSchema, 'query'), async (req, res, nex
     }
 });
 
+const isSafeImageScheme = (value, helpers) => {
+    if (!value) return value;
+    const str = String(value).trim();
+    const lower = str.toLowerCase();
+    if (lower.startsWith('javascript:') || lower.startsWith('data:text/html') || lower.includes('<script')) {
+        return helpers.error('any.invalid');
+    }
+    if (!str.startsWith('http://') && !str.startsWith('https://') && !str.startsWith('data:image/')) {
+        return helpers.error('any.invalid');
+    }
+    if (lower.includes('169.254.169.254') || lower.includes('metadata.google.internal')) {
+        return helpers.error('any.invalid');
+    }
+    return str;
+};
+
+const updateImageSchema = joi.object({
+    imageUrl: joi.string().trim().custom(isSafeImageScheme, 'Safe image protocol validation').required()
+});
+
 // GET pooja by ID
 router.get('/:id', validateRequest(idParamSchema, 'params'), async (req, res, next) => {
     try {
         const pooja = await poojaService.getPoojaById(req.params.id);
         return standardResponse(res, 200, pooja);
+    } catch (error) {
+        next(error);
+    }
+});
+
+// PUT update pooja image
+router.put('/:id/image', validateRequest(idParamSchema, 'params'), validateRequest(updateImageSchema), async (req, res, next) => {
+    try {
+        const updated = await poojaService.updatePoojaImage(req.params.id, req.body.imageUrl);
+        return standardResponse(res, 200, updated, 'Pooja image updated successfully');
     } catch (error) {
         next(error);
     }

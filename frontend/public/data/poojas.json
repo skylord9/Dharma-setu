@@ -5,7 +5,7 @@
     "description": "A paramount Vedic ritual to honor Lord Rudra, a fierce form of Shiva. This powerful pooja involves the ceremonial bathing of the Shiva Lingam with sacred substances like milk, yogurt, honey, and holy water, accompanied by the continuous chanting of the Shri Rudram.",
     "cost": 2500,
     "duration": "Approx 1.5 hours",
-    "imageUrl": "/images/deities/deity_shiva.png",
+    "imageUrl": "https://images.unsplash.com/photo-1608889825205?batch=1",
     "serviceType": "Temple",
     "templeIds": [
       1,
@@ -18,7 +18,8 @@
     "benefits": "Cleansing of sins, removal of negative energies, bestows peace, prosperity, and spiritual growth.",
     "samagri": "Milk, Curd, Ghee, Honey, Sugar, Holy Water (Ganga Jal), Bilva Patra, Dhatura, Flowers.",
     "procedure": "The pooja begins with Ganesh Puja and Sankalpa. The Shiva Lingam is then bathed with the five nectars (Panchamrit) while chanting the powerful Rudram hymns. Offerings of Bilva Patra, Dhatura, and flowers are made. The ceremony concludes with aarti and distribution of prasad.",
-    "isOnline": true
+    "isOnline": true,
+    "image": "https://images.unsplash.com/photo-1608889825205?batch=1"
   },
   {
     "id": 2,

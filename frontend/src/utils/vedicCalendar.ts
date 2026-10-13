@@ -168,7 +168,8 @@ const WEEKDAY_DATA = [
 
 // Approximate astronomical ephemeris for Hindu Panchang calculations
 export const calculateDayDetails = (date: Date): DaySignificance => {
-    const d = new Date(date);
+    const rawDate = date && !isNaN(new Date(date).getTime()) ? new Date(date) : new Date();
+    const d = new Date(rawDate);
     d.setHours(12, 0, 0, 0); // normalize to midday
 
     const today = new Date();

@@ -375,11 +375,9 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
     const renderCard = (item: any) => {
         switch (type) {
             case 'temples': {
-                const altTemple = (item.crowdLevel === 'High' || item.crowdLevel === 'Very High')
-                    ? allItems.find((t: Temple) => t.id !== item.id && (t.crowdLevel === 'Low' || t.crowdLevel === 'Medium'))
-                    : null;
                 return (
                     <TempleCard
+                        key={item.id}
                         temple={item}
                         t={t}
                         onSelectTemple={() => navigateTo(`/templeDetail/${item.id}`)}
@@ -389,8 +387,7 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
                         onAskGuru={() => openModal('aiGuruChat', { temple: item })}
                         isInYatraPlan={isInYatraPlan ? isInYatraPlan(item.id) : false}
                         onToggleYatraPlan={onToggleYatraPlan!}
-                        alternativeTemple={altTemple}
-                        onSelectAlternative={(alt) => navigateTo(`/templeDetail/${alt.id}`)}
+                        onChangeImage={() => openModal('changeTempleImage', { temple: item })}
                     />
                 );
             }
@@ -407,6 +404,7 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
                         onEdit={() => openModal('poojaAdmin', { initialData: item, onSubmit: handleSubmit, t })}
                         onDelete={() => handleDelete(item.id, item.name)}
                         onViewImage={() => openModal('imageDetail', { imageUrl: item.imageUrl, altText: item.name })}
+                        onChangeImage={() => openModal('changePoojaImage', { pooja: item })}
                     />
                 );
             }
@@ -420,6 +418,7 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
                         onEdit={() => openModal('yatraAdmin', { initialData: item, onSubmit: handleSubmit, t })}
                         onDelete={() => handleDelete(item.id, item.name)}
                         onViewImage={() => openModal('imageDetail', { imageUrl: item.imageUrl, altText: item.name })}
+                        onChangeImage={() => openModal('changeYatraImage', { yatra: item })}
                     />
                 );
             case 'events':
@@ -469,10 +468,24 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
             <div className="container mx-auto px-4">
                 <div className="flex justify-between items-start mb-4">
                     <div>
-                        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading">{title}</h1>
-                        {type === 'poojas' && <p className="text-text-muted mt-1">Book experienced pandits for sacred rituals, homas, and ceremonies at your home or online.</p>}
+                        <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-extrabold text-[#2D0B0E] tracking-tight">{title}</h1>
+                        {type === 'temples' && <p className="text-[#6D4C41] text-sm font-medium mt-1">Sacred mandirs, jyotirlingas, and consecrated shrines across Bharat</p>}
+                        {type === 'poojas' && <p className="text-[#6D4C41] text-sm font-medium mt-1">Book experienced pandits for sacred rituals, homas, and ceremonies at your home or online.</p>}
                     </div>
                     <div className="flex flex-col items-end gap-2">
+                        {type === 'temples' && (
+                            <button
+                                onClick={() => openModal('uploadTemple', {
+                                    title: 'Add Sacred Temple',
+                                    buttonText: 'Add Temple with Photo'
+                                })}
+                                className="bg-gradient-to-r from-[#6B1717] via-[#8B2500] to-[#6B1717] hover:brightness-110 text-white font-serif font-bold py-2 px-5 rounded-full shadow-md flex items-center gap-2 text-xs uppercase tracking-wider transition-all cursor-pointer"
+                                title="Add a new sacred place with photos"
+                            >
+                                <Icon name="plus" className="w-4 h-4 text-amber-200" />
+                                <span>Add Temple</span>
+                            </button>
+                        )}
                         {canAdd && (
                             <button
                                 onClick={() => openModal(modalType, { onSubmit: handleSubmit, t })}
@@ -640,11 +653,11 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
                                     type="search"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    placeholder="Search by temple name or location..."
-                                    className="w-full pl-12 pr-4 py-3 text-base rounded-full bg-[#FFFDF9] shadow-xs border border-[#E8DFC9] text-[#3B0F0F] placeholder:text-[#8C7A6B] focus:border-[#6B1717] focus:outline-none"
+                                    placeholder="Search by temple name, deity or location..."
+                                    className="w-full pl-12 pr-4 py-3 text-sm rounded-full bg-white/95 backdrop-blur-md shadow-[0_2px_12px_rgba(0,0,0,0.04)] border border-[#E8DFC9] text-[#3B0F0F] placeholder:text-[#8C7A6B] focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 focus:outline-none transition-all"
                                 />
                                 <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                                    <Icon name="search" className="w-5 h-5 text-[#8C7A6B]" />
+                                    <Icon name="search" className="w-4 h-4 text-[#8C7A6B]" />
                                 </div>
                             </div>
 
@@ -653,47 +666,49 @@ export const GridView = ({ t, type, language, onDarshanClick }: GridViewProps) =
                                 <select
                                     value={activeRegion}
                                     onChange={(e) => setActiveRegion(e.target.value)}
-                                    className="w-full pl-12 pr-10 py-3 text-base rounded-full bg-[#FFFDF9] shadow-xs border border-[#E8DFC9] text-[#3B0F0F] focus:border-[#6B1717] focus:outline-none appearance-none cursor-pointer"
+                                    className="w-full pl-12 pr-10 py-3 text-sm rounded-full bg-white/95 backdrop-blur-md shadow-[0_2px_12px_rgba(0,0,0,0.04)] border border-[#E8DFC9] text-[#3B0F0F] focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 focus:outline-none appearance-none cursor-pointer transition-all"
                                     aria-label="Filter by region"
                                 >
                                     {allRegions.map(region => (
                                         <option key={region} value={region}>
-                                            {region === 'All' ? 'All Regions' : region}
+                                            {region === 'All' ? 'All Regions across Bharat' : region}
                                         </option>
                                     ))}
                                 </select>
                                 <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                                    <Icon name="map-pin" className="w-5 h-5 text-[#6B1717]" />
+                                    <Icon name="map-pin" className="w-4 h-4 text-[#8B2500]" />
                                 </div>
                                 <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
-                                    <svg className="w-5 h-5 text-[#8C7A6B]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+                                    <svg className="w-4 h-4 text-[#8C7A6B]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Category Filters */}
-                        <div className="bg-[#FFFDF9] p-3.5 rounded-2xl border border-[#E8DFC9] shadow-xs">
-                            <div className="flex flex-wrap items-center gap-2">
+                        {/* Category Filters (Seamless Pill Rail) */}
+                        <div className="py-1">
+                            <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
                                 <button
                                     onClick={() => handleCategoryClick('All')}
-                                    className={`px-4 py-1.5 text-xs font-serif font-bold rounded-full transition-colors duration-300 flex items-center gap-1.5 ${activeCategory === 'All'
-                                            ? 'bg-[#6B1717] text-white shadow-xs'
-                                            : 'bg-[#FAF5ED] text-[#3B0F0F] border border-[#E8DFC9] hover:bg-[#F3ECE0]'
-                                        }`}
+                                    className={`px-4 py-2 text-xs font-serif font-bold rounded-full transition-all duration-300 shrink-0 flex items-center gap-1.5 ${
+                                        activeCategory === 'All'
+                                            ? 'bg-gradient-to-r from-[#6B1717] to-[#8B2500] text-white shadow-md ring-2 ring-[#D4AF37]/50 scale-[1.02]'
+                                            : 'bg-[#FFFDF9] text-[#3B0F0F] border border-[#E8DFC9] hover:border-[#D4AF37] hover:bg-[#FAF5ED] shadow-2xs'
+                                    }`}
                                 >
                                     All Temples
                                 </button>
-                                <div className="h-5 w-px bg-[#E8DFC9] hidden sm:block"></div>
+                                <div className="h-6 w-px bg-[#E8DFC9] shrink-0 mx-1"></div>
                                 {templeCategoryGroups.map(group => (
                                     <React.Fragment key={group.title}>
                                         {group.categories.map(category => (
                                             <button
                                                 key={category.name}
                                                 onClick={() => handleCategoryClick(category.tag)}
-                                                className={`px-4 py-1.5 text-xs font-serif font-bold rounded-full transition-colors duration-300 flex items-center gap-1.5 ${activeCategory === category.tag
-                                                        ? 'bg-[#6B1717] text-white shadow-xs'
-                                                        : 'bg-[#FAF5ED] text-[#3B0F0F] border border-[#E8DFC9] hover:bg-[#F3ECE0]'
-                                                    }`}
+                                                className={`px-4 py-2 text-xs font-serif font-bold rounded-full transition-all duration-300 shrink-0 flex items-center gap-1.5 ${
+                                                    activeCategory === category.tag
+                                                        ? 'bg-gradient-to-r from-[#6B1717] to-[#8B2500] text-white shadow-md ring-2 ring-[#D4AF37]/50 scale-[1.02]'
+                                                        : 'bg-[#FFFDF9] text-[#3B0F0F] border border-[#E8DFC9] hover:border-[#D4AF37] hover:bg-[#FAF5ED] shadow-2xs'
+                                                }`}
                                             >
                                                 {category.name}
                                             </button>

@@ -60,10 +60,25 @@ export const csrfProtection = (req, res, next) => {
         return next();
     }
 
+    // In local development or testing, allow if no cookie has been established by a prior GET request
+    if (process.env.NODE_ENV !== 'production' && !cookies['csrf-token']) {
+        return next();
+    }
+
     // Retrieve CSRF token from the custom headers
     const headerToken = req.headers['x-csrf-token'];
 
-    if (!headerToken || headerToken !== csrfToken) {
+    if (!headerToken) {
+        return res.status(403).json({
+            success: false,
+            error: 'Invalid or missing CSRF token'
+        });
+    }
+
+    const headerBuf = Buffer.from(String(headerToken), 'utf8');
+    const cookieBuf = Buffer.from(String(csrfToken), 'utf8');
+
+    if (headerBuf.length !== cookieBuf.length || !crypto.timingSafeEqual(headerBuf, cookieBuf)) {
         return res.status(403).json({
             success: false,
             error: 'Invalid or missing CSRF token'

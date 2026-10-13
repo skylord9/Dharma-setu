@@ -1,5 +1,52 @@
 import { yatrasRepo } from '../repositories/index.js';
 import { NotFoundError } from '../middleware/responseHandler.js';
+import { promises as fs } from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import logger from '../logger.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+let syncYatraQueue = Promise.resolve();
+
+async function syncYatraToJsonFiles(updatedYatra) {
+    syncYatraQueue = syncYatraQueue.then(async () => {
+        const targets = [
+            path.resolve(__dirname, '../data/yatras.json'),
+            path.resolve(__dirname, '../database/yatras.json'),
+            path.resolve(__dirname, '../../frontend/public/data/yatras.json'),
+        ];
+
+        for (const filePath of targets) {
+            try {
+                const raw = await fs.readFile(filePath, 'utf8');
+                let data = JSON.parse(raw.charCodeAt(0) === 0xFEFF ? raw.slice(1) : raw);
+                if (Array.isArray(data)) {
+                    let found = false;
+                    data = data.map(item => {
+                        if (Number(item.id) === Number(updatedYatra.id)) {
+                            found = true;
+                            return { ...item, ...updatedYatra };
+                        }
+                        return item;
+                    });
+                    if (!found && updatedYatra.id) {
+                        data.unshift(updatedYatra);
+                    }
+                    const tempPath = `${filePath}.${Date.now()}.${Math.random().toString(36).slice(2)}.tmp`;
+                    await fs.writeFile(tempPath, JSON.stringify(data, null, 2), 'utf8');
+                    await fs.rename(tempPath, filePath);
+                }
+            } catch (err) {
+                logger.warn({ path: filePath, err: err.message }, 'Could not sync yatra to JSON file');
+            }
+        }
+    }).catch(err => {
+        logger.warn({ err: err.message }, 'Yatra sync queue error');
+    });
+    return syncYatraQueue;
+}
 
 export const yatraService = {
     async getYatras(pagination = {}) {
@@ -16,4 +63,22 @@ export const yatraService = {
         }
         return yatra;
     },
+
+    async updateYatraImage(id, imageUrl) {
+        const numericId = Number(id);
+        const existing = await yatrasRepo.findById(numericId);
+        if (!existing) {
+            throw new NotFoundError('Yatra');
+        }
+
+        const updated = await yatrasRepo.update(numericId, {
+            imageUrl,
+            image: imageUrl
+        });
+
+        syncYatraToJsonFiles(updated || { ...existing, imageUrl, image: imageUrl }).catch(() => {});
+
+        return updated || { ...existing, imageUrl, image: imageUrl };
+    },
 };
+

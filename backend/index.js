@@ -320,23 +320,19 @@ app.use((err, req, res, next) => {
     errorResponse(res, status, message, !isProduction ? (details || err.stack) : details);
 });
 
-// Start server only when not running in test suite
-let server;
-const isTest = process.env.NODE_ENV === 'test' || process.argv.some(arg => arg.includes('test'));
-if (!isTest) {
-    server = app.listen(PORT, () => {
-        logger.info(`\n🔱 Dharma Setu Server running on port ${PORT}`);
-        logger.info(`   Mode: ${isProduction ? 'PRODUCTION' : 'DEVELOPMENT'}`);
-        logger.info(`   API:  http://localhost:${PORT}/api\n`);
-    });
-
-    process.on('SIGTERM', () => shutdown('SIGTERM'));
-    process.on('SIGINT', () => shutdown('SIGINT'));
-}
-
 // Graceful shutdown
+let isShuttingDown = false;
 const shutdown = async (signal) => {
+    if (isShuttingDown) return;
+    isShuttingDown = true;
+
     logger.info(`${signal} received. Shutting down gracefully...`);
+    const forceTimeout = setTimeout(() => {
+        logger.error('Forced shutdown after timeout.');
+        process.exit(1);
+    }, 10000);
+    forceTimeout.unref();
+
     if (server) {
         server.close(async () => {
             try {
@@ -351,12 +347,30 @@ const shutdown = async (signal) => {
             logger.info('Server closed.');
             process.exit(0);
         });
+    } else {
+        process.exit(0);
     }
-    // Force close after 10s
-    setTimeout(() => {
-        logger.error('Forced shutdown after timeout.');
-        process.exit(1);
-    }, 10000);
 };
+
+// Start server only when not running in test suite
+let server;
+const isTest = process.env.NODE_ENV === 'test' || process.argv.some(arg => arg.includes('test'));
+if (!isTest) {
+    server = app.listen(PORT, () => {
+        logger.info(`\n🔱 Dharma Setu Server running on port ${PORT}`);
+        logger.info(`   Mode: ${isProduction ? 'PRODUCTION' : 'DEVELOPMENT'}`);
+        logger.info(`   API:  http://localhost:${PORT}/api\n`);
+    });
+
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.on('SIGINT', () => shutdown('SIGINT'));
+    process.on('unhandledRejection', (reason, promise) => {
+        logger.error({ reason, promise }, 'Unhandled Rejection at Promise');
+    });
+    process.on('uncaughtException', (error) => {
+        logger.error({ err: error.message, stack: error.stack }, 'Uncaught Exception thrown');
+        shutdown('UNCAUGHT_EXCEPTION');
+    });
+}
 
 export default app;

@@ -38,7 +38,6 @@ export const chatService = {
 
     async getRooms() {
         const rooms = await chatsRepo.getRooms();
-        const messages = await chatsRepo.getMessagesByRoom(null, { limit: Infinity });
         cleanStalePresence();
 
         // We need all messages for stats, so fetch from raw source
@@ -75,8 +74,8 @@ export const chatService = {
     },
 
     async getMessages(roomId, { before, limit }) {
-        const parsedLimit = Math.min(parseInt(limit) || 50, 100);
-        const parsedBefore = before ? parseInt(before) : null;
+        const parsedLimit = Math.max(1, Math.min(parseInt(limit, 10) || 50, 100));
+        const parsedBefore = before ? parseInt(before, 10) : null;
         return chatsRepo.getMessagesByRoom(roomId, { before: parsedBefore, limit: parsedLimit });
     },
 

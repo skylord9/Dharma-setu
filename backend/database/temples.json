@@ -1,10 +1,1037 @@
 [
   {
+    "name": "Pollution Shrine",
+    "location": "Himalayas",
+    "history": "",
+    "imageUrl": "",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1453
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1452
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1451
+  },
+  {
+    "name": "Pollution Shrine",
+    "location": "Himalayas",
+    "history": "",
+    "imageUrl": "",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1450
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1449
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1448
+  },
+  {
+    "name": "Pollution Shrine",
+    "location": "Himalayas",
+    "history": "",
+    "imageUrl": "",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1447
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1446
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1445
+  },
+  {
+    "name": "Pollution Shrine",
+    "location": "Himalayas",
+    "history": "",
+    "imageUrl": "",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1444
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1443
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1442
+  },
+  {
+    "name": "Pollution Shrine",
+    "location": "Himalayas",
+    "history": "",
+    "imageUrl": "",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1441
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1440
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1439
+  },
+  {
+    "name": "Pollution Shrine",
+    "location": "Himalayas",
+    "history": "",
+    "imageUrl": "",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1438
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1437
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1436
+  },
+  {
+    "name": "Pollution Shrine",
+    "location": "Himalayas",
+    "history": "",
+    "imageUrl": "",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1435
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1434
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1433
+  },
+  {
+    "name": "Pollution Shrine",
+    "location": "Himalayas",
+    "history": "",
+    "imageUrl": "",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1432
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1431
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1430
+  },
+  {
+    "name": "Pollution Shrine",
+    "location": "Himalayas",
+    "history": "",
+    "imageUrl": "",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1429
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1428
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1427
+  },
+  {
+    "name": "Golden Temple",
+    "location": "Amritsar, Punjab",
+    "history": "Sacred Harmandir Sahib",
+    "imageUrl": "https://images.unsplash.com/photo-1514222709107-a180c68d72b4",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "4:00 AM - 10:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1426
+  },
+  {
+    "name": "Pollution Shrine",
+    "location": "Himalayas",
+    "history": "",
+    "imageUrl": "",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1425
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1424
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1423
+  },
+  {
+    "name": "Pollution Shrine",
+    "location": "Himalayas",
+    "history": "",
+    "imageUrl": "",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1422
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1421
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1420
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1419
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1418
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1417
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1416
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1415
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1414
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1413
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1412
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1411
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1410
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1409
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1408
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1407
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1406
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1405
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1404
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1403
+  },
+  {
+    "name": "Kashi Vishwanath Corridor",
+    "location": "Varanasi, Uttar Pradesh",
+    "history": "Sacred Jyotirlinga on the banks of holy Ganga.",
+    "imageUrl": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "4:00 AM - 11:00 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 1402
+  },
+  {
     "id": 14,
     "name": "Akshardham Temple",
     "location": "Delhi",
     "history": "A modern architectural marvel, Akshardham is a spiritual-cultural campus dedicated to showcasing Hindu and Indian culture, spirituality, and architecture. The complex displays millennia of traditional Hindu and Indian culture, spirituality, and architecture.",
-    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
+    "imageUrl": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
     "lat": 28.6127,
     "lng": 77.2773,
     "crowdLevel": "Very High",
@@ -19,7 +1046,8 @@
     ],
     "estimatedCost": 1500,
     "estimatedDays": 1,
-    "featuredOrder": 20
+    "featuredOrder": 20,
+    "image": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop"
   },
   {
     "id": 126,
@@ -46,7 +1074,7 @@
     "name": "Amarnath Cave Temple",
     "location": "Anantnag, Jammu and Kashmir",
     "history": "One of the most revered Hindu shrines, the Amarnath Cave is dedicated to Lord Shiva. The cave, situated at an altitude of 3,888m, houses an ice stalagmite that waxes and wanes with the moon's phases, and is considered a 'swayambhu' lingam of Shiva.",
-    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
+    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1200&auto=format&fit=crop",
     "lat": 34.2155,
     "lng": 75.5037,
     "crowdLevel": "High",
@@ -59,7 +1087,8 @@
     ],
     "estimatedCost": 7000,
     "estimatedDays": 4,
-    "featuredOrder": 15
+    "featuredOrder": 15,
+    "image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1200&auto=format&fit=crop"
   },
   {
     "id": 133,
@@ -262,7 +1291,7 @@
     "name": "Golden Temple (Harmandir Sahib)",
     "location": "Amritsar, Punjab",
     "history": "The holiest Gurdwara and the most important pilgrimage site of Sikhism. It is an open house of worship for all people, from all walks of life and faiths. The temple is surrounded by a sacred pool (sarovar) and has a stunning golden dome.",
-    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
     "lat": 31.62,
     "lng": 74.8765,
     "crowdLevel": "Very High",
@@ -275,7 +1304,8 @@
     ],
     "estimatedCost": 1800,
     "estimatedDays": 1,
-    "featuredOrder": 42
+    "featuredOrder": 42,
+    "image": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop"
   },
   {
     "id": 112,
@@ -653,7 +1683,7 @@
     "name": "Mahakaleshwar Temple",
     "location": "Ujjain, Madhya Pradesh",
     "history": "Mahakaleshwar Temple in Ujjain, Madhya Pradesh, stands as one of Hinduism's most sacred shrines, revered as one of the twelve Jyotirlingas of Lord Shiva. It is the only 'dakshinamurti' (south-facing) idol, a unique feature believed to enhance its spiritual potency. The temple is renowned for its Bhasma Aarti, a pre-dawn ritual where the deity is anointed with sacred ash, symbolizing life and death's eternal cycle.",
-    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1000&auto=format&fit=crop",
+    "imageUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
     "lat": 23.1813,
     "lng": 75.7663,
     "crowdLevel": "Very High",
@@ -670,7 +1700,8 @@
     "circuitOrder": {
       "jyotirlinga": 3
     },
-    "featuredOrder": 1
+    "featuredOrder": 1,
+    "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
   },
   {
     "id": 7,

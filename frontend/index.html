@@ -39,9 +39,9 @@
     :root {
       --font-sans: 'Inter', sans-serif;
       --font-serif: 'Playfair Display', serif;
-      --font-heading: 'Orbitron', 'Inter', sans-serif;
+      --font-heading: 'Cinzel', 'Playfair Display', serif;
       --font-kid-friendly: 'Baloo 2', cursive;
-      --font-futuristic: 'Orbitron', 'Inter', sans-serif;
+      --font-futuristic: 'Cinzel', 'Playfair Display', serif;
 
       /* Default Theme: Neo-Vedic Dark Cosmos */
       --color-primary-val: 245 158 11;
@@ -157,6 +157,9 @@
       font-family: var(--font-sans);
       color: rgb(var(--color-text-base-val));
       background-color: rgb(var(--color-main-bg-val));
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
     .font-heading {

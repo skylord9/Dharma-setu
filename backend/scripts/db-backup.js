@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { exec } from 'child_process';
+import { exec, execFile } from 'child_process';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import logger from '../logger.js';
@@ -27,7 +27,7 @@ export const createBackup = async () => {
         // PostgreSQL Backup via pg_dump
         const sqlPath = path.join(BACKUP_DIR, `postgres_backup_${timestamp}.sql`);
         return new Promise((resolve, reject) => {
-            exec(`pg_dump "${dbUrl}" > "${sqlPath}"`, (error) => {
+            execFile('pg_dump', [dbUrl, '-f', sqlPath], (error) => {
                 if (error) {
                     logger.error({ error: error.message }, '[Maintenance] PostgreSQL backup failed');
                     return reject(error);

@@ -873,7 +873,102 @@ export const getPanditCountForEvent = async (eventId: number): Promise<number> =
     return pandits.length;
 }
 
+// CSRF helper
+function getCsrfHeader(): Record<string, string> {
+    if (typeof document === 'undefined') return {};
+    const match = document.cookie.match(new RegExp('(^| )csrf-token=([^;]+)'));
+    const token = match ? decodeURIComponent(match[2]) : '';
+    return token ? { 'X-CSRF-Token': token } : {};
+}
+
 // Temple Actions
+export const updateTempleImage = async (id: number, imageUrl: string): Promise<Temple> => {
+    const response = await fetch(`/api/temples/${id}/image`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', ...getCsrfHeader() },
+        body: JSON.stringify({ imageUrl }),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Failed to update temple image');
+    }
+
+    try {
+        const currentTemples = await dataCache.get<Temple>('temples', '/data/temples.json');
+        const updatedTemples = currentTemples.map(t => t.id === id ? { ...t, imageUrl } : t);
+        dataCache.set('temples', updatedTemples);
+    } catch {
+        dataCache.invalidate('temples');
+    }
+
+    return result.data;
+};
+
+export const updatePoojaImage = async (id: number, imageUrl: string): Promise<Pooja> => {
+    const response = await fetch(`/api/poojas/${id}/image`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', ...getCsrfHeader() },
+        body: JSON.stringify({ imageUrl }),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Failed to update pooja image');
+    }
+
+    try {
+        const currentPoojas = await dataCache.get<Pooja>('poojas', '/data/poojas.json');
+        const updatedPoojas = currentPoojas.map(p => p.id === id ? { ...p, imageUrl } : p);
+        dataCache.set('poojas', updatedPoojas);
+    } catch {
+        dataCache.invalidate('poojas');
+    }
+
+    return result.data;
+};
+
+export const updateYatraImage = async (id: number, imageUrl: string): Promise<Yatra> => {
+    const response = await fetch(`/api/yatras/${id}/image`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', ...getCsrfHeader() },
+        body: JSON.stringify({ imageUrl }),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Failed to update yatra image');
+    }
+
+    try {
+        const currentYatras = await dataCache.get<Yatra>('yatras', '/data/yatras.json');
+        const updatedYatras = currentYatras.map(y => y.id === id ? { ...y, imageUrl } : y);
+        dataCache.set('yatras', updatedYatras);
+    } catch {
+        dataCache.invalidate('yatras');
+    }
+
+    return result.data;
+};
+
+export const addDirectTemple = async (templeData: Partial<Temple>): Promise<Temple> => {
+    const response = await fetch('/api/temples', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...getCsrfHeader() },
+        body: JSON.stringify(templeData),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Failed to add temple');
+    }
+
+    try {
+        const currentTemples = await dataCache.get<Temple>('temples', '/data/temples.json');
+        dataCache.set('temples', [result.data, ...currentTemples]);
+    } catch {
+        dataCache.invalidate('temples');
+    }
+
+    return result.data;
+};
+
 export const updateTemple = (id: number, data: Partial<Temple>, token: string) => genericApiUpdate('temples', { ...data, id }, token);
 export const addTempleDirectly = (data: Partial<Temple>, token: string) => genericApiAdd('temples', data, token);
 export const deleteTemple = (id: number, token: string) => genericApiDelete('temples', id, token);

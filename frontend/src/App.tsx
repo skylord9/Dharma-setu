@@ -61,6 +61,7 @@ import { DharmaLoader } from './components/DharmaLoader';
 
 // Lazy-loaded modals (opened on demand)
 const UploadTempleModal = React.lazy(() => import('./components/UploadTempleModal').then(m => ({ default: m.UploadTempleModal })));
+const ChangeTempleImageModal = React.lazy(() => import('./components/ChangeTempleImageModal').then(m => ({ default: m.ChangeTempleImageModal })));
 const YatraDetailModal = React.lazy(() => import('./components/YatraDetailModal').then(m => ({ default: m.YatraDetailModal })));
 const LiveDarshanModal = React.lazy(() => import('./components/LiveDarshanModal').then(m => ({ default: m.LiveDarshanModal })));
 const VRDarshanModal = React.lazy(() => import('./components/VRDarshanModal').then(m => ({ default: m.VRDarshanModal })));
@@ -480,10 +481,20 @@ export const App = () => {
   };
 
   const handleTempleSubmission = async (templeData: TempleSubmissionData) => {
-    if (!currentUser) return;
     try {
-      const result = await api.submitTemple(templeData, currentUser);
-      addToast(result.message, 'success');
+      if (currentUser) {
+        const result = await api.submitTemple(templeData, currentUser);
+        addToast(result.message, 'success');
+      } else {
+        await api.addDirectTemple({
+          name: templeData.name,
+          location: templeData.location,
+          history: templeData.history,
+          imageUrl: templeData.imageUrl,
+          darshanTimings: templeData.darshanTimings,
+        });
+        addToast('Sacred temple added successfully to Dharma Setu!', 'success');
+      }
       closeModal();
     } catch (err) {
       if (err instanceof Error) addToast(err.message, 'error');
@@ -758,6 +769,9 @@ export const App = () => {
       <Suspense fallback={null}>
       {modalType === 'login' && <LoginModal onClose={closeModal} t={t} />}
       {modalType === 'uploadTemple' && <UploadTempleModal {...modalProps} onClose={closeModal} onSubmit={modalProps.onSubmit || handleTempleSubmission} />}
+      {modalType === 'changeTempleImage' && modalProps.temple && <ChangeTempleImageModal temple={modalProps.temple} onClose={closeModal} onSuccess={modalProps.onSuccess} />}
+      {modalType === 'changePoojaImage' && modalProps.pooja && <ChangeTempleImageModal pooja={modalProps.pooja} itemType="pooja" onClose={closeModal} onSuccess={modalProps.onSuccess} />}
+      {modalType === 'changeYatraImage' && modalProps.yatra && <ChangeTempleImageModal yatra={modalProps.yatra} itemType="yatra" onClose={closeModal} onSuccess={modalProps.onSuccess} />}
       {modalType === 'yatraDetail' && modalProps.yatra && <YatraDetailModal yatra={modalProps.yatra} t={t} onClose={closeModal} onBook={() => openModal('yatraBooking', { yatra: modalProps.yatra })} />}
       {modalType === 'liveDarshan' && <LiveDarshanModal onClose={closeModal} />}
       {modalType === 'vrDarshan' && <VRDarshanModal onClose={closeModal} />}

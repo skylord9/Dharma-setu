@@ -4,7 +4,7 @@ const NUMERIC = (v) => (v === null || v === undefined ? v : Number(v));
 
 const sanitizeUser = (user) => {
     if (!user) return null;
-    const { password: _, ...rest } = user;
+    const { password: _, mfaSecret: __, ...rest } = user;
     return {
         id: NUMERIC(rest.id),
         name: rest.name,
@@ -16,12 +16,14 @@ const sanitizeUser = (user) => {
         authProvider: rest.authProvider || 'local',
         following: Array.isArray(rest.following) ? rest.following.map(NUMERIC) : [],
         followers: Array.isArray(rest.followers) ? rest.followers.map(NUMERIC) : [],
+        mfaEnabled: Boolean(rest.mfaEnabled),
+        passwordChangedAt: rest.passwordChangedAt || null,
         createdAt: rest.createdAt,
     };
 };
 
 /**
- * Returns the raw user record WITH the password hash.
+ * Returns the raw user record WITH the password hash and MFA secret.
  * Only authService should ever use this — everywhere else should call
  * the sanitizing findByEmail / findById.
  */
@@ -39,6 +41,9 @@ const toRawUser = (user) => {
         authProvider: user.authProvider || 'local',
         following: Array.isArray(user.following) ? user.following.map(NUMERIC) : [],
         followers: Array.isArray(user.followers) ? user.followers.map(NUMERIC) : [],
+        mfaEnabled: Boolean(user.mfaEnabled),
+        mfaSecret: user.mfaSecret || null,
+        passwordChangedAt: user.passwordChangedAt || null,
         createdAt: user.createdAt,
     };
 };

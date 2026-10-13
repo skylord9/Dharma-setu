@@ -55,6 +55,16 @@ const readStoredToken = (): string | null => {
     }
 };
 
+const readCookie = (name: string): string | null => {
+    try {
+        if (typeof document === 'undefined' || !document.cookie) return null;
+        const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+        return match ? decodeURIComponent(match[1]) : null;
+    } catch {
+        return null;
+    }
+};
+
 const buildHeaders = (
     init: RequestInit['headers'],
     body: unknown,
@@ -73,6 +83,14 @@ const buildHeaders = (
             headers.set('Authorization', `Bearer ${token}`);
         } else if (auth === 'required') {
             throw new ApiError('Authentication required', 401);
+        }
+    }
+
+    // Attach CSRF token automatically if present in browser cookies
+    if (!headers.has('X-CSRF-Token')) {
+        const csrfToken = readCookie('csrf-token');
+        if (csrfToken) {
+            headers.set('X-CSRF-Token', csrfToken);
         }
     }
 

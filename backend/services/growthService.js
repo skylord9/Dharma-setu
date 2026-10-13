@@ -1,5 +1,4 @@
 import crypto from 'crypto';
-import db from '../db.js';
 import { growthRepo } from '../repositories/index.js';
 import { ValidationError, AuthorizationError } from '../middleware/responseHandler.js';
 
@@ -67,16 +66,18 @@ export const growthService = {
             throw new AuthorizationError('Access denied');
         }
 
-        const allGrowth = await db.read('spiritual_growth');
-        let userData = allGrowth.find(d => Number(d.userId) === userId);
+        let userData = await growthRepo.findByUserId(userId);
 
         if (!userData) {
-            return processGrowthData(createTemplate(userId), userId);
+            const template = createTemplate(userId);
+            const saved = await growthRepo.upsert(userId, template);
+            return processGrowthData(saved || template, userId);
         }
 
         const processed = processGrowthData(userData, userId);
-        // Persist any daily task resets
-        await db.write('spiritual_growth', allGrowth);
+        if (userData.lastUpdate !== processed.lastUpdate) {
+            await growthRepo.upsert(userId, processed);
+        }
         return processed;
     },
 
@@ -92,12 +93,10 @@ export const growthService = {
             throw new ValidationError('taskType is required');
         }
 
-        const allGrowth = await db.read('spiritual_growth');
-        let userData = allGrowth.find(d => Number(d.userId) === userId);
+        let userData = await growthRepo.findByUserId(userId);
 
         if (!userData) {
             userData = createTemplate(userId);
-            allGrowth.push(userData);
         }
 
         // Ensure daily tasks are fresh
@@ -130,7 +129,7 @@ export const growthService = {
             userData.streak = (userData.streak || 0) + 1;
         }
 
-        await db.write('spiritual_growth', allGrowth);
-        return { data: processGrowthData(userData, userId), xpGain, alreadyCompleted: false };
+        const updated = await growthRepo.upsert(userId, userData);
+        return { data: processGrowthData(updated || userData, userId), xpGain, alreadyCompleted: false };
     },
 };

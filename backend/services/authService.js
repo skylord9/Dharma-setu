@@ -371,7 +371,10 @@ export const authService = {
 
         // Hash the new password and update
         const hashedPassword = await bcrypt.hash(newPassword, 12);
-        await usersRepo.update(user.id, { password: hashedPassword });
+        await usersRepo.update(user.id, {
+            password: hashedPassword,
+            passwordChangedAt: new Date().toISOString()
+        });
 
         // SECURITY: Invalidate the reset token (single-use)
         resetTokenStore.delete(tokenHash);
@@ -410,7 +413,10 @@ export const authService = {
         }
 
         const hashedPassword = await bcrypt.hash(newPassword, 12);
-        await usersRepo.update(userId, { password: hashedPassword });
+        await usersRepo.update(userId, {
+            password: hashedPassword,
+            passwordChangedAt: new Date().toISOString()
+        });
 
         logger.info({ userId }, 'Password changed successfully');
 

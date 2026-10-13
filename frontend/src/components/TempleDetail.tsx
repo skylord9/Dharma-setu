@@ -229,6 +229,18 @@ export const TempleDetail = ({ templeId, t, language, onDarshanClick }: TempleDe
                 >
                     <Icon name="zoom-in" className="w-16 h-16 text-white/80 drop-shadow-[0_0_15px_rgba(255,255,255,0.8)]" />
                 </button>
+                {/* Floating Change Photo Button in Hero */}
+                <button
+                    onClick={() => openModal('changeTempleImage', {
+                        temple,
+                        onSuccess: (updated: Temple) => setTemple(updated)
+                    })}
+                    aria-label={`Change photo for ${temple.name}`}
+                    className="absolute top-6 right-6 z-20 flex items-center gap-2 bg-[#120406]/85 hover:bg-[#6B1717] text-[#FFE8A3] hover:text-white px-4 py-2 rounded-full border border-[#D4AF37]/60 backdrop-blur-md shadow-lg transition-all text-xs font-bold cursor-pointer"
+                >
+                    <Icon name="camera" className="w-4 h-4 text-[#D4AF37]" />
+                    <span>Change Photo</span>
+                </button>
                 <div className="absolute inset-0 bg-gradient-to-t from-bg-start-val via-transparent to-black/30"></div>
 
                 {/* Subtle divine light ray effect */}
@@ -244,12 +256,25 @@ export const TempleDetail = ({ templeId, t, language, onDarshanClick }: TempleDe
                             <Icon name="chevron-left" className="h-5 w-5 mr-2" />
                             {t.backToTemples}
                         </button>
-                        {currentUser?.role === 'admin' && (
-                            <button onClick={onEdit} className="mb-6 flex items-center gap-2 bg-blue-600 text-white font-bold py-2 px-4 rounded-full text-sm hover:bg-blue-700 transition-colors">
-                                <Icon name="edit" className="w-4 h-4" />
-                                <span>{t.editTemple}</span>
+                        <div className="flex items-center gap-2 mb-6">
+                            <button
+                                onClick={() => openModal('changeTempleImage', {
+                                    temple,
+                                    onSuccess: (updated: Temple) => setTemple(updated)
+                                })}
+                                className="flex items-center gap-2 bg-[#6B1717] text-white font-bold py-2 px-4 rounded-full text-sm hover:bg-[#8B2500] border border-[#D4AF37]/50 shadow-sm transition-colors cursor-pointer"
+                                title="Change or customize temple photo"
+                            >
+                                <Icon name="camera" className="w-4 h-4 text-amber-300" />
+                                <span>Change Photo</span>
                             </button>
-                        )}
+                            {currentUser?.role === 'admin' && (
+                                <button onClick={onEdit} className="flex items-center gap-2 bg-blue-600 text-white font-bold py-2 px-4 rounded-full text-sm hover:bg-blue-700 transition-colors">
+                                    <Icon name="edit" className="w-4 h-4" />
+                                    <span>{t.editTemple}</span>
+                                </button>
+                            )}
+                        </div>
                     </div>
                     <div className="flex flex-col md:flex-row md:items-center gap-3 mb-2">
                         <h1 className="text-4xl md:text-6xl font-bold font-heading">{temple.name}</h1>

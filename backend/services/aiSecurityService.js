@@ -20,6 +20,7 @@ const PII_PATTERNS = {
     email: /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,
     phone: /(\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g,
     aadhaar: /\b\d{4}\s\d{4}\s\d{4}\b/g,
+    pan: /\b[A-Z]{5}[0-9]{4}[A-Z]\b/gi,
     creditCard: /\b(?:\d[ -]*?){13,16}\b/g,
     secrets: /(sk-proj-[a-zA-Z0-9-_]{40,}|AIzaSy[a-zA-Z0-9-_]{33,40})/g
 };
@@ -75,6 +76,7 @@ export const aiSecurityService = {
         let scrubbed = text;
         scrubbed = scrubbed.replace(PII_PATTERNS.creditCard, '[REDACTED CARD]');
         scrubbed = scrubbed.replace(PII_PATTERNS.aadhaar, '[REDACTED AADHAAR]');
+        scrubbed = scrubbed.replace(PII_PATTERNS.pan, '[REDACTED PAN]');
         scrubbed = scrubbed.replace(PII_PATTERNS.secrets, '[REDACTED KEY]');
         scrubbed = scrubbed.replace(PII_PATTERNS.email, '[REDACTED EMAIL]');
         scrubbed = scrubbed.replace(PII_PATTERNS.phone, '[REDACTED PHONE]');

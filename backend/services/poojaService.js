@@ -1,5 +1,52 @@
 import { poojasRepo } from '../repositories/index.js';
 import { NotFoundError } from '../middleware/responseHandler.js';
+import { promises as fs } from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import logger from '../logger.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+let syncPoojaQueue = Promise.resolve();
+
+async function syncPoojaToJsonFiles(updatedPooja) {
+    syncPoojaQueue = syncPoojaQueue.then(async () => {
+        const targets = [
+            path.resolve(__dirname, '../data/poojas.json'),
+            path.resolve(__dirname, '../database/poojas.json'),
+            path.resolve(__dirname, '../../frontend/public/data/poojas.json'),
+        ];
+
+        for (const filePath of targets) {
+            try {
+                const raw = await fs.readFile(filePath, 'utf8');
+                let data = JSON.parse(raw.charCodeAt(0) === 0xFEFF ? raw.slice(1) : raw);
+                if (Array.isArray(data)) {
+                    let found = false;
+                    data = data.map(item => {
+                        if (Number(item.id) === Number(updatedPooja.id)) {
+                            found = true;
+                            return { ...item, ...updatedPooja };
+                        }
+                        return item;
+                    });
+                    if (!found && updatedPooja.id) {
+                        data.unshift(updatedPooja);
+                    }
+                    const tempPath = `${filePath}.${Date.now()}.${Math.random().toString(36).slice(2)}.tmp`;
+                    await fs.writeFile(tempPath, JSON.stringify(data, null, 2), 'utf8');
+                    await fs.rename(tempPath, filePath);
+                }
+            } catch (err) {
+                logger.warn({ path: filePath, err: err.message }, 'Could not sync pooja to JSON file');
+            }
+        }
+    }).catch(err => {
+        logger.warn({ err: err.message }, 'Pooja sync queue error');
+    });
+    return syncPoojaQueue;
+}
 
 export const poojaService = {
     async getPoojas(pagination = {}) {
@@ -16,4 +63,22 @@ export const poojaService = {
         }
         return pooja;
     },
+
+    async updatePoojaImage(id, imageUrl) {
+        const numericId = Number(id);
+        const existing = await poojasRepo.findById(numericId);
+        if (!existing) {
+            throw new NotFoundError('Pooja');
+        }
+
+        const updated = await poojasRepo.update(numericId, {
+            imageUrl,
+            image: imageUrl
+        });
+
+        syncPoojaToJsonFiles(updated || { ...existing, imageUrl, image: imageUrl }).catch(() => {});
+
+        return updated || { ...existing, imageUrl, image: imageUrl };
+    },
 };
+

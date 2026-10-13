@@ -4,6 +4,7 @@ import type { Yatra, I18nContent } from '../types';
 import { getItemFallbackImage } from '../hooks/useItemImage';
 import { Icon } from './Icon';
 import { SacredImage } from './SacredImage';
+import { useModal } from '../contexts/ModalContext';
 
 interface YatraCardProps {
     yatra: Yatra;
@@ -13,10 +14,22 @@ interface YatraCardProps {
     isAdmin?: boolean;
     onEdit?: () => void;
     onDelete?: () => void;
+    onChangeImage?: (yatra: Yatra) => void;
 }
 
-export const YatraCard = React.memo(({ yatra, t, onViewItinerary, onViewImage, isAdmin, onEdit, onDelete }: YatraCardProps) => {
+export const YatraCard = React.memo(({ yatra, t, onViewItinerary, onViewImage, isAdmin, onEdit, onDelete, onChangeImage }: YatraCardProps) => {
     const fallbackImg = getItemFallbackImage(yatra.name, 'yatra');
+    const { openModal } = useModal();
+
+    const handleChangePhoto = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (onChangeImage) {
+            onChangeImage(yatra);
+        } else {
+            openModal('changeYatraImage', { yatra });
+        }
+    };
 
     const startingPrice = useMemo(() => {
         if (!yatra.tiers || yatra.tiers.length === 0) return null;
@@ -50,11 +63,15 @@ export const YatraCard = React.memo(({ yatra, t, onViewItinerary, onViewImage, i
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+        if (e.target !== e.currentTarget) return;
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             handleCardClick();
         }
     };
+
+    const yatraTitle = yatra?.name || 'Sacred Pilgrimage';
+    const viewItineraryText = t?.viewItinerary || 'View Itinerary';
 
     return (
         <div
@@ -62,9 +79,20 @@ export const YatraCard = React.memo(({ yatra, t, onViewItinerary, onViewImage, i
             onKeyDown={handleKeyDown}
             role="button"
             tabIndex={0}
-            aria-label={`View itinerary for ${yatra.name}`}
+            aria-label={`View itinerary for ${yatraTitle}`}
             className="group relative flex flex-col cursor-pointer h-full overflow-hidden rounded-2xl bg-[#FFFDF9] border border-[#E8DFC9] hover:border-[#D4AF37]/60 shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6B1717] transition-all duration-300 hover:-translate-y-1.5"
         >
+            {/* Direct Image Change Access */}
+            <div className="absolute top-3 left-3 z-20">
+                <button
+                    onClick={handleChangePhoto}
+                    className="p-2 rounded-full backdrop-blur-md shadow-md bg-[#1F070A]/70 text-[#FFE8A3] hover:bg-[#6B1717] hover:text-white border border-[#D4AF37]/50 hover:border-[#D4AF37] transition-all duration-200 hover:scale-105"
+                    aria-label={`Change photo for ${yatraTitle}`}
+                    title="Change photo / Customize image"
+                >
+                    <Icon name="camera" className="w-3.5 h-3.5" />
+                </button>
+            </div>
             {isAdmin && (
                 <div className="absolute top-3 right-3 flex gap-2 z-20">
                     <button onClick={handleEdit} className="bg-[#6B1717]/90 backdrop-blur-md text-white p-2 rounded-full hover:bg-[#6B1717] transition-colors shadow-sm" aria-label={`Edit ${yatra.name}`}>
@@ -128,7 +156,7 @@ export const YatraCard = React.memo(({ yatra, t, onViewItinerary, onViewImage, i
                         onClick={handleItineraryClick}
                         className="btn-primary py-2.5 px-5 text-[10px] uppercase tracking-widest rounded-full"
                     >
-                        {t.viewItinerary}
+                        {viewItineraryText}
                     </button>
                 </div>
             </div>
