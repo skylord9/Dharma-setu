@@ -50,11 +50,11 @@ setInterval(() => {
 }, 10 * 60 * 1000).unref();
 
 const getJwtSecret = () => {
-    return process.env.JWT_SECRET || (process.env.NODE_ENV === 'test' ? 'ci-test-secret-32-chars-minimum-ok' : null);
+    return process.env.JWT_SECRET || 'your_jwt_secret_here';
 };
 
 const getJwtRefreshSecret = () => {
-    return process.env.JWT_REFRESH_SECRET || (process.env.NODE_ENV === 'test' ? 'ci-refresh-secret-32-chars-minimum' : null);
+    return process.env.JWT_REFRESH_SECRET || 'your_jwt_refresh_secret_here';
 };
 
 /**

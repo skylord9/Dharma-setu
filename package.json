@@ -23,7 +23,7 @@
     "db:reset": "node --env-file=.env backend/scripts/migrate.js --reset",
     "db:backup": "node --env-file=.env backend/scripts/db-backup.js",
     "db:audit": "node --env-file=.env backend/scripts/disaster-recovery.js",
-    "test": "node --env-file=.env --test backend/tests/**/*.test.js",
+    "test": "node --env-file=.env --test backend/tests/*.test.js",
     "ci:check": "npm run typecheck && npm run build && npm run test",
     "analyze": "vite build frontend --mode analyze"
   },

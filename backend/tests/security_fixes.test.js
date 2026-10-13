@@ -51,9 +51,10 @@ test('Security Fixes - Refresh Token Rotation & Replay Attack Prevention', async
             role: 'user',
         });
     }
+    const refreshSecret = process.env.JWT_REFRESH_SECRET || 'your_jwt_refresh_secret_here';
     const initialRefresh = jwt.sign(
         { id: user.id, email: user.email, role: user.role, jti: crypto.randomUUID() },
-        process.env.JWT_REFRESH_SECRET,
+        refreshSecret,
         { algorithm: 'HS256', expiresIn: '7d' }
     );
 
@@ -73,9 +74,10 @@ test('Security Fixes - Refresh Token Rotation & Replay Attack Prevention', async
 test('Security Fixes - Token Revocation on Logout', async () => {
     const user = { id: 7771, email: 'logout_test@dharmasetu.org', role: 'user' };
     const jti = crypto.randomUUID();
+    const secret = process.env.JWT_SECRET || 'your_jwt_secret_here';
     const token = jwt.sign(
         { id: user.id, email: user.email, role: user.role, jti },
-        process.env.JWT_SECRET,
+        secret,
         { algorithm: 'HS256', expiresIn: '15m' }
     );
 

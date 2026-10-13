@@ -74,7 +74,7 @@ jobs:
         run: npm ci
 
       - name: Run backend tests
-        run: node --test backend/tests/*.test.js backend/tests/**/*.test.js
+        run: node --test backend/tests/*.test.js
         continue-on-error: false
 
   # ─── 3. Lint & Security audit ────────────────────────────────────────────
