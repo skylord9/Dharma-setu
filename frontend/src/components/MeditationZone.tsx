@@ -46,7 +46,7 @@ const DAY_WISE_DATA: DayWise[] = [
     { day: 'Monday', deity: 'Shiva', theme: 'Trident & Moon', gradient: 'from-[#3B0F0F] to-[#5A1515]', iconBg: 'bg-[#6B1717]/10', symbol: '🔱' },
     { day: 'Tuesday', deity: 'Hanuman', theme: 'Mace & Fire', gradient: 'from-[#7A2000] to-[#992B00]', iconBg: 'bg-[#992B00]/10', symbol: '🚩' },
     { day: 'Wednesday', deity: 'Ganesha', theme: 'Modak & Lotus', gradient: 'from-[#6E3C00] to-[#8C4D00]', iconBg: 'bg-[#8C4D00]/10', symbol: '🐘' },
-    { day: 'Thursday', deity: 'Vishnu', theme: 'Chakra & Gold', gradient: 'from-[#5C4500] to-[#7A5C00]', iconBg: 'bg-[#7A5C00]/10', symbol: '🪙' },
+    { day: 'Thursday', deity: 'Vishnu', theme: 'Chakra & Gold', gradient: 'from-[#5C4500] to-[#7A5C00]', iconBg: 'bg-[#7A5C00]/10', symbol: '🐚' },
     { day: 'Friday', deity: 'Lakshmi', theme: 'Lotus & Pink', gradient: 'from-[#6B1740] to-[#8A1E53]', iconBg: 'bg-[#8A1E53]/10', symbol: '🌸' },
     { day: 'Saturday', deity: 'Shani', theme: 'Dark & Deep', gradient: 'from-[#2B2340] to-[#3B3058]', iconBg: 'bg-[#3B3058]/10', symbol: '🪐' },
     { day: 'Sunday', deity: 'Surya', theme: 'Golden Sun', gradient: 'from-[#784000] to-[#965200]', iconBg: 'bg-[#965200]/10', symbol: '☀️' },
@@ -72,12 +72,16 @@ const DEITY_DATA = [
     { deity: 'Vishnu', emoji: '🐚', gradient: 'from-[#102A45] to-[#193F66]', label: 'Narayana Chants' },
     { deity: 'Hanuman', emoji: '🚩', gradient: 'from-[#701E03] to-[#912806]', label: 'Hanuman Meditation' },
     { deity: 'Lakshmi', emoji: '🌸', gradient: 'from-[#6B173B] to-[#8C1E4E]', label: 'Prosperity Meditation' },
+    { deity: 'Surya', emoji: '☀️', gradient: 'from-[#784000] to-[#965200]', label: 'Surya Energy' },
+    { deity: 'Saraswati', emoji: '🪕', gradient: 'from-[#543005] to-[#784508]', label: 'Saraswati Wisdom' },
+    { deity: 'Shani', emoji: '🪐', gradient: 'from-[#2B2340] to-[#3B3058]', label: 'Shani Shanti' },
+    { deity: 'Universal', emoji: '🕉️', gradient: 'from-[#3B1700] to-[#5C2400]', label: 'Cosmic & Ambient' },
 ];
 
 const FESTIVAL_PLAYLISTS: FestivalPlaylist[] = [
     { id: 'shivratri', name: 'Maha Shivratri', emoji: '🔱', gradient: 'from-[#2D1836] to-[#4A2659]', tracks: [1, 4, 7, 18] },
-    { id: 'diwali', name: 'Diwali Bhajans', emoji: '🪔', gradient: 'from-[#6B3B00] to-[#8C4E00]', tracks: [12, 15, 11] },
-    { id: 'navratri', name: 'Navratri Devi Chants', emoji: '🦁', gradient: 'from-[#6B1414] to-[#8C1B1B]', tracks: [9, 5] },
+    { id: 'diwali', name: 'Diwali Bhajans', emoji: '🪔', gradient: 'from-[#6B3B00] to-[#8C4E00]', tracks: [12, 11, 15] },
+    { id: 'navratri', name: 'Navratri Devi Chants', emoji: '🦁', gradient: 'from-[#6B1414] to-[#8C1B1B]', tracks: [9, 12, 16] },
     { id: 'janmashtami', name: 'Krishna Janmashtami', emoji: '🪈', gradient: 'from-[#0B3550] to-[#124B70]', tracks: [2, 8] },
     { id: 'ramnavami', name: 'Ram Navami', emoji: '🏹', gradient: 'from-[#6B2F00] to-[#8C3F00]', tracks: [15, 5] },
     { id: 'ganesh', name: 'Ganesh Chaturthi', emoji: '🐘', gradient: 'from-[#6B4000] to-[#8C5500]', tracks: [10] },
@@ -151,6 +155,7 @@ export const MeditationZone = ({ t: _t }: MeditationZoneProps) => {
 
     // Search
     const [searchQuery, setSearchQuery] = useState('');
+    const [showAllTracks, setShowAllTracks] = useState(false);
 
     // Initialize audio engine
     useEffect(() => {
@@ -270,6 +275,20 @@ export const MeditationZone = ({ t: _t }: MeditationZoneProps) => {
         scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     }, []);
 
+    const playPreviousTrack = useCallback(() => {
+        if (!currentTrack || tracks.length === 0) return;
+        const currentIndex = tracks.findIndex(t => t.id === currentTrack.id);
+        const prevIndex = currentIndex > 0 ? currentIndex - 1 : tracks.length - 1;
+        playTrack(tracks[prevIndex]);
+    }, [currentTrack, tracks, playTrack]);
+
+    const playNextTrack = useCallback(() => {
+        if (!currentTrack || tracks.length === 0) return;
+        const currentIndex = tracks.findIndex(t => t.id === currentTrack.id);
+        const nextIndex = currentIndex < tracks.length - 1 ? currentIndex + 1 : 0;
+        playTrack(tracks[nextIndex]);
+    }, [currentTrack, tracks, playTrack]);
+
     const getTimeRecommendation = useMemo((): MeditationTrack | null => {
         const hour = new Date().getHours();
         const timeOfDay = hour < 12 ? 'morning' : 'night';
@@ -316,9 +335,17 @@ export const MeditationZone = ({ t: _t }: MeditationZoneProps) => {
 
     // --- Track Card ---
     const TrackCard = ({ track, compact = false }: { track: MeditationTrack; compact?: boolean }) => (
-        <motion.button
+        <motion.div
+            role="button"
+            tabIndex={0}
             onClick={() => playTrack(track)}
-            className={`group relative overflow-hidden rounded-2xl border border-[#E8DFC9] bg-[#FFFDF9] hover:border-[#D4AF37] hover:shadow-md transition-all duration-300 text-left cursor-pointer ${compact ? 'flex items-center gap-3 p-3' : 'p-0 flex flex-col'}`}
+            onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    playTrack(track);
+                }
+            }}
+            className={`group relative overflow-hidden rounded-2xl border border-[#E8DFC9] bg-[#FFFDF9] hover:border-[#D4AF37] hover:shadow-md transition-all duration-300 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 ${compact ? 'flex items-center gap-3 p-3' : 'p-0 flex flex-col'}`}
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.99 }}
         >
@@ -331,8 +358,10 @@ export const MeditationZone = ({ t: _t }: MeditationZoneProps) => {
                     </div>
                     <div className="flex items-center gap-2 flex-shrink-0">
                         <button
+                            type="button"
                             onClick={(e) => { e.stopPropagation(); toggleFavorite(track.id); }}
                             className="p-1.5 rounded-full hover:bg-[#FAF5ED] transition-colors cursor-pointer"
+                            aria-label={favorites.includes(track.id) ? 'Remove favorite' : 'Add favorite'}
                         >
                             <Icon name={favorites.includes(track.id) ? 'heart-filled' : 'heart'} className={`w-4 h-4 ${favorites.includes(track.id) ? 'text-rose-600' : 'text-[#9E8E7A]'}`} />
                         </button>
@@ -352,8 +381,10 @@ export const MeditationZone = ({ t: _t }: MeditationZoneProps) => {
                         </div>
                         <div className="absolute top-3 right-3 flex gap-2">
                             <button
+                                type="button"
                                 onClick={(e) => { e.stopPropagation(); toggleFavorite(track.id); }}
                                 className="w-8 h-8 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center hover:bg-black/60 transition-colors cursor-pointer"
+                                aria-label={favorites.includes(track.id) ? 'Remove favorite' : 'Add favorite'}
                             >
                                 <Icon name={favorites.includes(track.id) ? 'heart-filled' : 'heart'} className={`w-4 h-4 ${favorites.includes(track.id) ? 'text-rose-400' : 'text-white/80'}`} />
                             </button>
@@ -370,7 +401,7 @@ export const MeditationZone = ({ t: _t }: MeditationZoneProps) => {
                     </div>
                 </>
             )}
-        </motion.button>
+        </motion.div>
     );
 
     // --- Section Header ---
@@ -448,16 +479,27 @@ export const MeditationZone = ({ t: _t }: MeditationZoneProps) => {
 
                     {/* Controls */}
                     <div className="flex items-center gap-6 mb-6">
-                        <button className="p-3 rounded-full hover:bg-white/10 transition-colors text-white/70 hover:text-white cursor-pointer">
+                        <button
+                            type="button"
+                            onClick={playPreviousTrack}
+                            aria-label="Previous Track"
+                            className="p-3 rounded-full hover:bg-white/10 active:scale-95 transition-all text-white/70 hover:text-white cursor-pointer"
+                        >
                             <Icon name="chevron-left" className="w-6 h-6" />
                         </button>
                         <button
+                            type="button"
                             onClick={() => setIsPlaying(!isPlaying)}
-                            className="w-16 h-16 rounded-full bg-gradient-to-br from-[#6B1717] to-[#8B2020] border border-[#D4AF37]/60 flex items-center justify-center shadow-[0_0_30px_rgba(107,23,23,0.7)] hover:scale-105 transition-transform cursor-pointer"
+                            className="w-16 h-16 rounded-full bg-gradient-to-br from-[#6B1717] to-[#8B2020] border border-[#D4AF37]/60 flex items-center justify-center shadow-[0_0_30px_rgba(107,23,23,0.7)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
                         >
                             <Icon name={isPlaying ? 'pause' : 'play'} className={`w-7 h-7 text-white ${!isPlaying ? 'ml-1' : ''}`} />
                         </button>
-                        <button className="p-3 rounded-full hover:bg-white/10 transition-colors text-white/70 hover:text-white cursor-pointer">
+                        <button
+                            type="button"
+                            onClick={playNextTrack}
+                            aria-label="Next Track"
+                            className="p-3 rounded-full hover:bg-white/10 active:scale-95 transition-all text-white/70 hover:text-white cursor-pointer"
+                        >
                             <Icon name="chevron-right" className="w-6 h-6" />
                         </button>
                     </div>
@@ -590,9 +632,20 @@ export const MeditationZone = ({ t: _t }: MeditationZoneProps) => {
                         } else {
                             setTimerSecondsLeft(timerMinutes * 60);
                             setTimerActive(true);
-                            setIsPlaying(true);
                             if (timerMode === 'bell') {
                                 audioEngineRef.current?.playSingingBowl();
+                            } else if (timerMode === 'mantra') {
+                                if (currentTrack) {
+                                    setIsPlaying(true);
+                                } else {
+                                    const defaultTrack = tracks[0] || null;
+                                    if (defaultTrack) {
+                                        setCurrentTrack(defaultTrack);
+                                        setIsPlaying(true);
+                                    } else {
+                                        audioEngineRef.current?.playTrackDrone('Universal', ['inner-peace']);
+                                    }
+                                }
                             }
                         }
                     }}
@@ -874,14 +927,29 @@ export const MeditationZone = ({ t: _t }: MeditationZoneProps) => {
 
                     {/* === ALL TRACKS === */}
                     <section>
-                        <p className="text-xs text-[#6B1717] uppercase tracking-widest font-serif font-bold mb-3">🎶 All Tracks</p>
+                        <div className="flex items-center justify-between mb-3">
+                            <p className="text-xs text-[#6B1717] uppercase tracking-widest font-serif font-bold">🎶 All Tracks ({tracks.length})</p>
+                            {tracks.length > 6 && (
+                                <button
+                                    type="button"
+                                    onClick={() => setShowAllTracks(!showAllTracks)}
+                                    className="text-xs text-[#6B1717] hover:text-[#851D1D] font-serif font-semibold underline underline-offset-4 cursor-pointer"
+                                >
+                                    {showAllTracks ? 'Show less ↑' : `Show all ${tracks.length} ↓`}
+                                </button>
+                            )}
+                        </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {tracks.slice(0, 6).map(t => <TrackCard key={t.id} track={t} />)}
+                            {(showAllTracks ? tracks : tracks.slice(0, 6)).map(t => <TrackCard key={t.id} track={t} />)}
                         </div>
                         {tracks.length > 6 && (
                             <div className="mt-6 text-center">
-                                <button className="px-6 py-2.5 rounded-full bg-[#FFFDF9] border border-[#E8DFC9] text-[#6B1717] hover:bg-[#FAF5ED] font-serif text-xs font-semibold shadow-xs transition-all cursor-pointer">
-                                    View all {tracks.length} tracks →
+                                <button
+                                    type="button"
+                                    onClick={() => setShowAllTracks(!showAllTracks)}
+                                    className="px-6 py-2.5 rounded-full bg-[#FFFDF9] border border-[#E8DFC9] text-[#6B1717] hover:bg-[#FAF5ED] font-serif text-xs font-semibold shadow-xs transition-all cursor-pointer hover:border-[#D4AF37]"
+                                >
+                                    {showAllTracks ? 'Show less tracks ↑' : `View all ${tracks.length} tracks ↓`}
                                 </button>
                             </div>
                         )}

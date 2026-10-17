@@ -10,7 +10,7 @@
       "stress-relief"
     ],
     "duration": "30:00",
-    "imageUrl": "/images/deities/deity_shiva.png",
+    "imageUrl": "/assets/shiva-meditating.png",
     "audioUrl": "/audio/om-namah-shivaya.mp3",
     "isFeatured": true,
     "timeOfDay": "morning"
@@ -49,8 +49,8 @@
   },
   {
     "id": 4,
-    "title": "Shiva Flute Meditation",
-    "artist": "Himalayan Sounds",
+    "title": "Rudra Veena – Himalayan Shiva Dhyana",
+    "artist": "Himalayan Nada Ensemble",
     "deity": "Shiva",
     "category": "instrumental",
     "purpose": [
@@ -59,8 +59,8 @@
       "deep-sleep"
     ],
     "duration": "40:00",
-    "imageUrl": "/images/deities/deity_shiva.png",
-    "audioUrl": "/audio/shiva-flute.mp3",
+    "imageUrl": "/images/temples/kedarnath_himalayas.jpg",
+    "audioUrl": "/audio/shiva-rudra-veena.mp3",
     "isFeatured": false,
     "timeOfDay": "night"
   },
@@ -92,7 +92,7 @@
       "stress-relief"
     ],
     "duration": "60:00",
-    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/temple_night.jpg",
     "audioUrl": "/audio/om-432hz.mp3",
     "isFeatured": true,
     "timeOfDay": "night"
@@ -108,14 +108,14 @@
       "inner-peace"
     ],
     "duration": "35:00",
-    "imageUrl": "/images/deities/deity_shiva.png",
+    "imageUrl": "/images/temples/temple_vr_sanctum.jpg",
     "audioUrl": "/audio/rudram.mp3",
     "isFeatured": false,
     "timeOfDay": "morning"
   },
   {
     "id": 8,
-    "title": "Krishna Flute – Sleep Meditation",
+    "title": "Krishna Bansuri – Sleep Meditation",
     "artist": "Vrindavan Sounds",
     "deity": "Krishna",
     "category": "instrumental",
@@ -124,7 +124,7 @@
       "stress-relief"
     ],
     "duration": "50:00",
-    "imageUrl": "/images/deities/deity_krishna.png",
+    "imageUrl": "/images/deities/deity_radha.png",
     "audioUrl": "/audio/krishna-flute.mp3",
     "isFeatured": false,
     "timeOfDay": "night"
@@ -205,7 +205,7 @@
       "deep-sleep"
     ],
     "duration": "60:00",
-    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/temples/kedarnath_himalayas.jpg",
     "audioUrl": "/audio/himalayan-ambient.mp3",
     "isFeatured": false,
     "timeOfDay": "night"
@@ -221,7 +221,7 @@
       "stress-relief"
     ],
     "duration": "45:00",
-    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/temple_sunset.jpg",
     "audioUrl": "/audio/temple-bells-river.mp3",
     "isFeatured": false,
     "timeOfDay": "morning"
@@ -261,7 +261,7 @@
   },
   {
     "id": 17,
-    "title": "Breathing Meditation Guide",
+    "title": "Pranayama Breathing Meditation",
     "artist": "Dharma Setu Guides",
     "deity": "Universal",
     "category": "guided",
@@ -271,7 +271,7 @@
       "focus"
     ],
     "duration": "15:00",
-    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/hero_bg_4k.png",
     "audioUrl": "/audio/breathing-guide.mp3",
     "isFeatured": false,
     "timeOfDay": "morning"
@@ -290,6 +290,40 @@
     "imageUrl": "/images/deities/deity_shiva.png",
     "audioUrl": "/audio/mrityunjaya.mp3",
     "isFeatured": false,
+    "timeOfDay": "morning"
+  },
+  {
+    "id": 19,
+    "title": "Shani Shanti Mantra – Karmic Peace",
+    "artist": "Vedic Scholars Ensemble",
+    "deity": "Shani",
+    "category": "mantra",
+    "purpose": [
+      "inner-peace",
+      "stress-relief",
+      "anxiety-relief"
+    ],
+    "duration": "24:00",
+    "imageUrl": "/images/temple_night.jpg",
+    "audioUrl": "/audio/shani-mantra.mp3",
+    "isFeatured": false,
+    "timeOfDay": "night"
+  },
+  {
+    "id": 20,
+    "title": "Aditya Hridaya Stotram – Solar Vitality",
+    "artist": "Sacred Vedic Chants",
+    "deity": "Surya",
+    "category": "mantra",
+    "purpose": [
+      "morning-energy",
+      "positive-energy",
+      "focus"
+    ],
+    "duration": "21:00",
+    "imageUrl": "/images/temple_afternoon.jpg",
+    "audioUrl": "/audio/aditya-hridaya.mp3",
+    "isFeatured": true,
     "timeOfDay": "morning"
   }
 ]
