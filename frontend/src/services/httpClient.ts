@@ -174,6 +174,10 @@ async function performRequest<T>(
                 throw new ApiError(message, response.status, detail);
             }
 
+            if (options.rawResponse) {
+                return payload as T;
+            }
+
             // Unwrap standard envelope { success, data, error }
             if (isPlainObject(payload) && Object.prototype.hasOwnProperty.call(payload, 'success')) {
                 if ((payload as any).success === false) {
@@ -183,7 +187,7 @@ async function performRequest<T>(
                         (payload as any).details
                     );
                 }
-                return (payload as any).data as T;
+                return ((payload as any).data !== undefined ? (payload as any).data : payload) as T;
             }
 
             return payload as T;

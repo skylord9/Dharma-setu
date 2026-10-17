@@ -45,7 +45,7 @@ const getTTL = (key: string) =>
 const LS_PREFIX = 'ds-cache-';
 
 /** Cache schema version — bump to bust all stale keys */
-const CACHE_VERSION = 'v9';
+const CACHE_VERSION = 'v11';
 
 const STORAGE_SIZE_LIMIT_BYTES = 200_000;   // 200 KB per key
 const MAX_CHAT_MESSAGES        = 500;

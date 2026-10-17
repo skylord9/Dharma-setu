@@ -26,7 +26,7 @@ export const DharmaLogo: React.FC<DharmaLogoProps> = ({
   animate = true,
   className = '',
   onClick,
-  variant = 'official',
+  variant = 'vector',
 }) => {
   const [imageError, setImageError] = useState(false);
   const pixelSize = customSize || sizeMap[size] || 44;

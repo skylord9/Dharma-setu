@@ -23,7 +23,7 @@
     "description": "A breathtaking daily ritual on the banks of the sacred Ganges river. Priests perform an elaborate 'aarti' with large fire lamps, chants, and incense, creating a deeply spiritual and mesmerizing atmosphere.",
     "dates": "Daily at Sunset",
     "location": "Varanasi & Haridwar",
-    "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1200&auto=format&fit=crop",
+    "imageUrl": "/images/temple_sunset.jpg",
     "crowdLevel": "High"
   },
   {
@@ -32,7 +32,7 @@
     "description": "An annual pilgrimage to the holy Amarnath Cave in the Himalayas, a revered shrine of Lord Shiva. The journey involves a challenging trek to witness the naturally formed ice lingam.",
     "dates": "July - August (Annual)",
     "location": "Pahalgam, Jammu & Kashmir",
-    "imageUrl": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1200&auto=format&fit=crop",
+    "imageUrl": "/assets/temples/amarnath.png",
     "crowdLevel": "High"
   },
   {
@@ -41,7 +41,7 @@
     "description": "A grand ten-day celebration of Navaratri at the ancient seat of Adi Shankaracharya. Features intricate poojas, cultural performances, and discourses by the Jagadguru.",
     "dates": "Varies (Sep - Oct)",
     "location": "Sringeri, Karnataka",
-    "imageUrl": "/images/temple_sunset.jpg",
+    "imageUrl": "/images/deities/deity_saraswati.png",
     "crowdLevel": "High"
   },
   {
@@ -50,7 +50,7 @@
     "description": "A global event of meditation, music, and wisdom celebrating Mahashivratri at the Art of Living International Center, led by Sri Sri Ravi Shankar.",
     "dates": "Varies (Feb - Mar)",
     "location": "Bengaluru, Karnataka",
-    "imageUrl": "/images/temple_sunset.jpg",
+    "imageUrl": "/images/deities/deity_shiva.png",
     "crowdLevel": "Very High"
   }
 ]

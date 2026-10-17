@@ -4,6 +4,7 @@ import { calculateDistance, fuzzySearch } from '../utils/geolocation';
 import { dataCache, DATA_UPDATED_EVENT } from './dataCache';
 import { parseDurationToMinutes } from '../utils/bookingUtils';
 import { explainScripture as explainScriptureAI } from './aiService';
+import { httpClient } from './httpClient';
 
 export { DATA_UPDATED_EVENT }; // Re-export for components that use it
 
@@ -71,79 +72,38 @@ export const getPandits = (language: Language, eventId?: number): Promise<Pandit
     });
 };
 export const getPendingTemples = async (token: string): Promise<AdminTemple[]> => {
-    const response = await fetch('/api/admin/pending-temples', {
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to fetch pending temples.");
-    return result.data;
+    return httpClient.get<AdminTemple[]>('/api/admin/pending-temples', { token });
 };
 
 export const getPendingPandits = async (token: string): Promise<Pandit[]> => {
-    const response = await fetch('/api/admin/pending-pandits', {
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to fetch pending pandits.");
-    return result.data;
+    return httpClient.get<Pandit[]>('/api/admin/pending-pandits', { token });
 };
 
 export const getUsersList = async (token?: string): Promise<User[]> => {
     if (!token) throw new Error("Authentication token required for user listing.");
-    const response = await fetch('/api/admin/users', {
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to fetch Users.");
-    return result.data;
+    return httpClient.get<User[]>('/api/admin/users', { token });
 };
 
 export const getActivityLog = async (token: string): Promise<ActivityLogItem[]> => {
-    const response = await fetch('/api/admin/activity-log', {
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to fetch activity log.");
-    return result.data;
+    return httpClient.get<ActivityLogItem[]>('/api/admin/activity-log', { token });
 };
+
 export const getBookings = async (token: string): Promise<Booking[]> => {
-    const response = await fetch('/api/admin/bookings', {
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to fetch bookings.");
-    return result.data;
+    return httpClient.get<Booking[]>('/api/admin/bookings', { token });
 };
 
 export const getUserBookings = async (userId: number, token: string): Promise<Booking[]> => {
-    const response = await fetch(`/api/bookings/user/${userId}`, {
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to fetch your bookings.");
-    return result.data;
+    return httpClient.get<Booking[]>(`/api/bookings/user/${userId}`, { token });
 };
 
 export const cancelBooking = async (bookingId: number, token: string, reason?: string): Promise<Booking> => {
-    const response = await fetch(`/api/bookings/${bookingId}/cancel`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ reason })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to cancel booking.");
-    return result.data.booking;
+    const data = await httpClient.put<{ booking: Booking }>(`/api/bookings/${bookingId}/cancel`, { reason }, { token });
+    return data.booking;
 };
 
 export const rescheduleBooking = async (bookingId: number, token: string, bookingDate: string, timeSlot?: string): Promise<Booking> => {
-    const response = await fetch(`/api/bookings/${bookingId}/reschedule`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ bookingDate, timeSlot })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to reschedule booking.");
-    return result.data.booking;
+    const data = await httpClient.put<{ booking: Booking }>(`/api/bookings/${bookingId}/reschedule`, { bookingDate, timeSlot }, { token });
+    return data.booking;
 };
 
 // Sankalpa (Remote Seva) API
@@ -151,46 +111,24 @@ export const createSankalpa = async (data: {
     sevaId: number; devoteeName: string; gotra: string; rashi?: string; nakshatra?: string;
     address: string; pincode: string; phone: string; date: string; panditId: number;
 }, token: string): Promise<Sankalpa> => {
-    const response = await fetch('/api/sankalpas', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify(data)
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to create sankalpa.");
-    return result.data.sankalpa;
+    const res = await httpClient.post<{ sankalpa: Sankalpa }>('/api/sankalpas', data, { token });
+    return res.sankalpa;
 };
 
 export const getUserSankalpas = async (token: string): Promise<Sankalpa[]> => {
-    const response = await fetch('/api/sankalpas/user', {
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to fetch sankalpas.");
-    return result.data;
+    return httpClient.get<Sankalpa[]>('/api/sankalpas/user', { token });
 };
 
 export const getAllSankalpas = async (token: string): Promise<Sankalpa[]> => {
-    const response = await fetch('/api/sankalpas/all', {
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to fetch sankalpas.");
-    return result.data;
+    return httpClient.get<Sankalpa[]>('/api/sankalpas/all', { token });
 };
 
 export const updateSankalpaStatus = async (
     sankalpaId: string, status: string, token: string,
     extras?: { proofVideoUrl?: string; trackingId?: string; panditNotes?: string }
 ): Promise<Sankalpa> => {
-    const response = await fetch(`/api/sankalpas/${encodeURIComponent(sankalpaId)}/status`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ status, ...extras })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to update sankalpa.");
-    return result.data.sankalpa;
+    const res = await httpClient.put<{ sankalpa: Sankalpa }>(`/api/sankalpas/${encodeURIComponent(sankalpaId)}/status`, { status, ...extras }, { token });
+    return res.sankalpa;
 };
 
 export const getPoojasByTempleId = async (templeId: number, language: Language): Promise<Pooja[]> => {
@@ -250,18 +188,8 @@ export const getNearbyTemples = async (templeId: number, userLat: number, userLn
 };
 
 export const verifyToken = async (token: string): Promise<User> => {
-    const response = await fetch('/api/auth/verify', {
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-
-    // Read JSON once to handle standardized response { success, data, error }
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-        throw new Error(result.error || "Invalid token");
-    }
-
-    return result.data.user;
+    const result = await httpClient.get<{ user: User }>('/api/auth/verify', { token });
+    return result.user;
 };
 
 export const getTestimonials = (): Promise<Testimonial[]> => {
@@ -430,12 +358,7 @@ const getSpiritualGrowthTemplate = (userId: number): SpiritualGrowthData => ({
 export const getSpiritualGrowth = async (userId: number, token?: string): Promise<SpiritualGrowthData> => {
     if (!token) return getSpiritualGrowthTemplate(userId);
     try {
-        const response = await fetch(`/api/growth/${userId}`, {
-            headers: { 'Authorization': `Bearer ${token}` }
-        });
-        const result = await response.json();
-        if (!response.ok || !result.success) return getSpiritualGrowthTemplate(userId);
-        return result.data;
+        return await httpClient.get<SpiritualGrowthData>(`/api/growth/${userId}`, { token });
     } catch {
         return getSpiritualGrowthTemplate(userId);
     }
@@ -448,11 +371,7 @@ export const logActivity = async (
 ): Promise<void> => {
     if (!user || !user.token) return; // Can't log without auth
     try {
-        await fetch('/api/users/activity', {
-            method: 'POST',
-            headers: { 'Authorization': `Bearer ${user.token}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ type, message })
-        });
+        await httpClient.post('/api/users/activity', { type, message }, { token: user.token });
     } catch {
         // Activity logging is non-critical; don't throw
     }
@@ -465,21 +384,14 @@ export const bookDarshan = async (temple: Temple, details: DarshanBookingDetails
     if (!temple || !user || !token) throw new Error("Authentication and temple data required.");
     if (!details || !details.date || !details.tier) throw new Error("Invalid booking details.");
 
-    const response = await fetch('/api/bookings', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            type: 'darshan',
-            itemId: temple.id,
-            itemName: temple.name,
-            cost: details.tier.cost,
-            details: { ...details, date: details.date?.toISOString() },
-            tierName: details.tier.name
-        })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to book Darshan.");
-    return result; // return the entire envelope where result.message exists
+    return httpClient.post<{ message: string }>('/api/bookings', {
+        type: 'darshan',
+        itemId: temple.id,
+        itemName: temple.name,
+        cost: details.tier.cost,
+        details: { ...details, date: details.date?.toISOString() },
+        tierName: details.tier.name
+    }, { token, rawResponse: true });
 };
 
 export const bookPooja = async (details: PoojaBookingDetails, user: User, token: string): Promise<{ message: string }> => {
@@ -490,22 +402,15 @@ export const bookPooja = async (details: PoojaBookingDetails, user: User, token:
 
     const totalCost = details.pooja.cost + (details.pandit?.cost || 0);
     const durationMinutes = parseDurationToMinutes(details.pooja.duration);
-    const response = await fetch('/api/bookings', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            type: 'pooja',
-            itemId: details.pooja.id,
-            itemName: details.pooja.name,
-            cost: totalCost,
-            details: { ...details, date: details.date?.toISOString() },
-            tierName: details.temple?.name,
-            duration: durationMinutes
-        })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to book Pooja.");
-    return result;
+    return httpClient.post<{ message: string }>('/api/bookings', {
+        type: 'pooja',
+        itemId: details.pooja.id,
+        itemName: details.pooja.name,
+        cost: totalCost,
+        details: { ...details, date: details.date?.toISOString() },
+        tierName: details.temple?.name,
+        duration: durationMinutes
+    }, { token, rawResponse: true });
 };
 
 export const bookYatra = async (details: YatraBookingDetails, user: User, token: string): Promise<{ message: string }> => {
@@ -514,32 +419,19 @@ export const bookYatra = async (details: YatraBookingDetails, user: User, token:
     if (!details || !details.yatra || !details.tier || details.numberOfPersons <= 0) throw new Error("Invalid yatra booking details.");
 
     const cost = details.tier.cost * details.numberOfPersons;
-    const response = await fetch('/api/bookings', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            type: 'yatra',
-            itemId: details.yatra.id,
-            itemName: details.yatra.name,
-            cost,
-            details: { ...details, date: details.date?.toISOString() },
-            tierName: details.tier.name
-        })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to book Yatra.");
-    return result;
+    return httpClient.post<{ message: string }>('/api/bookings', {
+        type: 'yatra',
+        itemId: details.yatra.id,
+        itemName: details.yatra.name,
+        cost,
+        details: { ...details, date: details.date?.toISOString() },
+        tierName: details.tier.name
+    }, { token, rawResponse: true });
 };
 
 export const submitYatraQuoteRequest = async (details: YatraQuoteRequest, user: User): Promise<{ message: string }> => {
     if (!user || !user.token) throw new Error('Authentication required.');
-    const response = await fetch('/api/users/yatra-quote', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${user.token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(details)
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to submit quote request.');
+    const result = await httpClient.post<{ message?: string }>('/api/users/yatra-quote', details, { token: user.token, rawResponse: true });
     return { message: result.message || 'Your custom yatra plan has been submitted! Our partners will contact you shortly.' };
 };
 
@@ -547,21 +439,15 @@ export const bookPandit = async (pandit: Pandit, contextItem: { name: string }, 
     if (!user || !user.token) throw new Error("Authentication required to book a Pandit.");
     if (!pandit || !details || !details.date || !details.timeSlot) throw new Error("Incomplete Pandit booking details.");
 
-    const response = await fetch('/api/bookings', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${user.token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            type: 'pandit',
-            itemId: pandit.id,
-            itemName: pandit.name,
-            cost: pandit.cost,
-            details: { ...details, date: details.date?.toISOString() },
-            tierName: contextItem.name,
-            duration: 60
-        })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to book pandit.');
+    const result = await httpClient.post<{ message?: string }>('/api/bookings', {
+        type: 'pandit',
+        itemId: pandit.id,
+        itemName: pandit.name,
+        cost: pandit.cost,
+        details: { ...details, date: details.date?.toISOString() },
+        tierName: contextItem.name,
+        duration: 60
+    }, { token: user.token, rawResponse: true });
     return { message: result.message || `Pandit ${pandit.name} booked successfully for ${contextItem.name}!` };
 };
 
@@ -570,43 +456,25 @@ export const makeDonation = async (amount: number, purpose: DonationOption, user
     if (amount < 11) throw new Error("Minimum donation amount is ₹11 for processing reasons.");
     if (!purpose) throw new Error("Invalid donation purpose.");
 
-    const response = await fetch('/api/bookings', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${user.token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            type: 'donation',
-            itemId: purpose.id,
-            itemName: purpose.title,
-            cost: amount,
-            details: {},
-            tierName: temple?.name
-        })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to process donation.');
+    const result = await httpClient.post<{ message?: string }>('/api/bookings', {
+        type: 'donation',
+        itemId: purpose.id,
+        itemName: purpose.title,
+        cost: amount,
+        details: {},
+        tierName: temple?.name
+    }, { token: user.token, rawResponse: true });
     return { message: result.message || 'Thank you for your generous donation!' };
 };
 
 export const submitTemple = async (templeData: TempleSubmissionData, user: User): Promise<{ message: string }> => {
     if (!user || !user.token) throw new Error('Authentication required.');
-    const response = await fetch('/api/users/submit-temple', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${user.token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(templeData)
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to submit temple.');
+    const result = await httpClient.post<{ message?: string }>('/api/users/submit-temple', templeData, { token: user.token, rawResponse: true });
     return { message: result.message || 'Temple submitted for review. Thank you for your contribution!' };
 };
 
 export const updatePoojaAssociationsForTemple = async (templeId: number, selectedPoojaIds: number[], token: string): Promise<{ message: string }> => {
-    const response = await fetch(`/api/admin/temples/${templeId}/pooja-associations`, {
-        method: 'PUT',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ selectedPoojaIds })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to update pooja associations.');
+    const result = await httpClient.put<{ message?: string }>(`/api/admin/temples/${templeId}/pooja-associations`, { selectedPoojaIds }, { token, rawResponse: true });
     return { message: result.message || 'Pooja associations updated successfully!' };
 };
 
@@ -616,59 +484,19 @@ export const checkAndResetStreak = async (userId: number, token?: string): Promi
 
 export const completeSpiritualTask = async (userId: number, taskType: TaskType, token?: string): Promise<SpiritualGrowthData> => {
     if (!token) throw new Error('Authentication required.');
-    const response = await fetch(`/api/growth/${userId}/complete-task`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ taskType })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to complete task.');
-    return result.data;
+    return httpClient.post<SpiritualGrowthData>(`/api/growth/${userId}/complete-task`, { taskType }, { token });
 };
 
 export const loginUser = async (email: string, pass: string): Promise<{ user: User }> => {
-    const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password: pass })
-    });
-
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-        throw new Error(result.error || result.details?.[0]?.message || "Login failed");
-    }
-
-    return result.data;
+    return httpClient.post<{ user: User }>('/api/auth/login', { email, password: pass }, { auth: 'none' });
 };
 
 export const registerUser = async (name: string, email: string, pass: string): Promise<{ user: User }> => {
-    const response = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, password: pass })
-    });
-
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-        throw new Error(result.error || result.details?.[0]?.message || "Registration failed");
-    }
-
-    return result.data;
+    return httpClient.post<{ user: User }>('/api/auth/register', { name, email, password: pass }, { auth: 'none' });
 };
 
 export const loginWithGoogle = async (credential: string): Promise<{ user: User; token: string }> => {
-    const response = await fetch('/api/auth/google', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ credential })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) {
-        throw new Error(result.error || 'Google login failed');
-    }
-    return result.data;
+    return httpClient.post<{ user: User; token: string }>('/api/auth/google', { credential }, { auth: 'none' });
 };
 
 export const loginWithProvider = async (provider: 'google' | 'facebook'): Promise<{ user: User }> => {
@@ -676,23 +504,11 @@ export const loginWithProvider = async (provider: 'google' | 'facebook'): Promis
 };
 
 export const updateUserProfile = async (userId: number, updates: Partial<User>, token: string): Promise<{ user: User }> => {
-    const response = await fetch('/api/users/profile', {
-        method: 'PUT',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(updates)
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to update profile.");
-    return result.data;
+    return httpClient.put<{ user: User }>('/api/users/profile', updates, { token });
 };
 
 export const deleteUser = async (userId: number, token: string): Promise<{ message: string }> => {
-    const response = await fetch(`/api/users/${userId}`, {
-        method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!response.ok) throw new Error("Failed to delete account.");
-    return response.json();
+    return httpClient.delete<{ message: string }>(`/api/users/${userId}`, { token, rawResponse: true });
 };
 
 export const getLifetimeStats = async (userId: number, token: string): Promise<LifetimeStats> => {
@@ -768,12 +584,7 @@ export const getPersonalizedFeed = async (user: User, language: Language, token:
 export const getUserPreferences = async (userId: number, token?: string): Promise<UserPreferences['preferences']> => {
     if (!token) return {};
     try {
-        const response = await fetch(`/api/users/preferences/${userId}`, {
-            headers: { 'Authorization': `Bearer ${token}` }
-        });
-        const result = await response.json();
-        if (!response.ok || !result.success) return {};
-        return result.data;
+        return await httpClient.get<UserPreferences['preferences']>(`/api/users/preferences/${userId}`, { token });
     } catch {
         return {};
     }
@@ -781,46 +592,22 @@ export const getUserPreferences = async (userId: number, token?: string): Promis
 
 export const updateUserChantImage = async (userId: number, chantId: number, imageData: string, token?: string): Promise<UserPreferences> => {
     if (!token) throw new Error('Authentication required.');
-    const response = await fetch('/api/users/preferences', {
-        method: 'PUT',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chantId, imageData })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to update preferences.');
-    return result.data;
+    return httpClient.put<UserPreferences>('/api/users/preferences', { chantId, imageData }, { token });
 };
 
 // --- ADMIN CRUD ACTIONS (Real API) ---
 const genericApiAdd = async (entityName: string, itemData: any, token: string): Promise<{ message: string }> => {
-    const response = await fetch(`/api/admin/${entityName}`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(itemData)
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || `Failed to add ${entityName}.`);
+    const result = await httpClient.post<{ message?: string }>(`/api/admin/${entityName}`, itemData, { token, rawResponse: true });
     return { message: result.message || `${entityName} added successfully.` };
 };
 
 const genericApiUpdate = async (entityName: string, itemData: any, token: string): Promise<{ message: string }> => {
-    const response = await fetch(`/api/admin/${entityName}/${itemData.id}`, {
-        method: 'PUT',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(itemData)
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || `Failed to update ${entityName}.`);
+    const result = await httpClient.put<{ message?: string }>(`/api/admin/${entityName}/${itemData.id}`, itemData, { token, rawResponse: true });
     return { message: result.message || `${entityName} updated successfully.` };
 };
 
 const genericApiDelete = async (entityName: string, itemId: number, token: string): Promise<{ message: string }> => {
-    const response = await fetch(`/api/admin/${entityName}/${itemId}`, {
-        method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || `Failed to delete ${entityName}.`);
+    const result = await httpClient.delete<{ message?: string }>(`/api/admin/${entityName}/${itemId}`, { token, rawResponse: true });
     return { message: result.message || `${entityName} deleted successfully.` };
 };
 
@@ -849,12 +636,7 @@ export const addEvent = (data: Partial<MajorEvent>, token: string) => genericApi
 export const updateEvent = (data: Partial<MajorEvent> & { id: number }, token: string) => genericApiUpdate('events', data, token);
 export const deleteEvent = async (id: number, token: string) => {
     // Cascade delete: Also removes associated pandits on the backend
-    const response = await fetch(`/api/admin/events/${id}/cascade`, {
-        method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to delete event.');
+    const result = await httpClient.delete<{ message?: string }>(`/api/admin/events/${id}/cascade`, { token, rawResponse: true });
     return { message: result.message || 'Event deleted successfully.' };
 };
 
@@ -871,27 +653,11 @@ export const deletePandit = (id: number, token: string) => genericApiDelete('pan
 export const getPanditCountForEvent = async (eventId: number): Promise<number> => {
     const pandits = await getPandits(Language.EN, eventId);
     return pandits.length;
-}
-
-// CSRF helper
-function getCsrfHeader(): Record<string, string> {
-    if (typeof document === 'undefined') return {};
-    const match = document.cookie.match(new RegExp('(^| )csrf-token=([^;]+)'));
-    const token = match ? decodeURIComponent(match[2]) : '';
-    return token ? { 'X-CSRF-Token': token } : {};
-}
+};
 
 // Temple Actions
 export const updateTempleImage = async (id: number, imageUrl: string): Promise<Temple> => {
-    const response = await fetch(`/api/temples/${id}/image`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', ...getCsrfHeader() },
-        body: JSON.stringify({ imageUrl }),
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) {
-        throw new Error(result.error || 'Failed to update temple image');
-    }
+    const data = await httpClient.put<Temple>(`/api/temples/${id}/image`, { imageUrl });
 
     try {
         const currentTemples = await dataCache.get<Temple>('temples', '/data/temples.json');
@@ -901,19 +667,11 @@ export const updateTempleImage = async (id: number, imageUrl: string): Promise<T
         dataCache.invalidate('temples');
     }
 
-    return result.data;
+    return data;
 };
 
 export const updatePoojaImage = async (id: number, imageUrl: string): Promise<Pooja> => {
-    const response = await fetch(`/api/poojas/${id}/image`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', ...getCsrfHeader() },
-        body: JSON.stringify({ imageUrl }),
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) {
-        throw new Error(result.error || 'Failed to update pooja image');
-    }
+    const data = await httpClient.put<Pooja>(`/api/poojas/${id}/image`, { imageUrl });
 
     try {
         const currentPoojas = await dataCache.get<Pooja>('poojas', '/data/poojas.json');
@@ -923,19 +681,11 @@ export const updatePoojaImage = async (id: number, imageUrl: string): Promise<Po
         dataCache.invalidate('poojas');
     }
 
-    return result.data;
+    return data;
 };
 
 export const updateYatraImage = async (id: number, imageUrl: string): Promise<Yatra> => {
-    const response = await fetch(`/api/yatras/${id}/image`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', ...getCsrfHeader() },
-        body: JSON.stringify({ imageUrl }),
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) {
-        throw new Error(result.error || 'Failed to update yatra image');
-    }
+    const data = await httpClient.put<Yatra>(`/api/yatras/${id}/image`, { imageUrl });
 
     try {
         const currentYatras = await dataCache.get<Yatra>('yatras', '/data/yatras.json');
@@ -945,28 +695,20 @@ export const updateYatraImage = async (id: number, imageUrl: string): Promise<Ya
         dataCache.invalidate('yatras');
     }
 
-    return result.data;
+    return data;
 };
 
 export const addDirectTemple = async (templeData: Partial<Temple>): Promise<Temple> => {
-    const response = await fetch('/api/temples', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...getCsrfHeader() },
-        body: JSON.stringify(templeData),
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) {
-        throw new Error(result.error || 'Failed to add temple');
-    }
+    const data = await httpClient.post<Temple>('/api/temples', templeData);
 
     try {
         const currentTemples = await dataCache.get<Temple>('temples', '/data/temples.json');
-        dataCache.set('temples', [result.data, ...currentTemples]);
+        dataCache.set('temples', [data, ...currentTemples]);
     } catch {
         dataCache.invalidate('temples');
     }
 
-    return result.data;
+    return data;
 };
 
 export const updateTemple = (id: number, data: Partial<Temple>, token: string) => genericApiUpdate('temples', { ...data, id }, token);
@@ -975,67 +717,30 @@ export const deleteTemple = (id: number, token: string) => genericApiDelete('tem
 
 // Other Admin Actions
 export const processTempleSubmission = async (templeId: number, status: 'approved' | 'rejected', token: string): Promise<{ message: string }> => {
-    const response = await fetch('/api/admin/process-temple', {
-        method: 'POST',
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ templeId, status })
-    });
-    if (!response.ok) throw new Error("Failed to process temple submission.");
-    return response.json();
+    return httpClient.post<{ message: string }>('/api/admin/process-temple', { templeId, status }, { token, rawResponse: true });
 };
 
 export const updateTempleCrowdLevel = async (templeId: number, newLevel: CrowdLevel, token: string): Promise<{ message: string }> => {
-    const response = await fetch(`/api/admin/temples/${templeId}/crowd`, {
-        method: 'PUT',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ crowdLevel: newLevel })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to update crowd level.');
+    const result = await httpClient.put<{ message?: string }>(`/api/admin/temples/${templeId}/crowd`, { crowdLevel: newLevel }, { token, rawResponse: true });
     return { message: result.message || 'Crowd level updated.' };
 };
 
 export const getAdminStats = async (token: string): Promise<any> => {
-    const response = await fetch('/api/admin/stats', {
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || "Failed to fetch admin stats.");
-    return result.data;
+    return httpClient.get<any>('/api/admin/stats', { token });
 };
 
 export const updateUserRole = async (userId: number, role: Role, token: string): Promise<{ message: string }> => {
-    const response = await fetch(`/api/admin/users/${userId}/role`, {
-        method: 'PUT',
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ role })
-    });
-    if (!response.ok) throw new Error("Failed to update user role.");
-    return response.json();
+    return httpClient.put<{ message: string }>(`/api/admin/users/${userId}/role`, { role }, { token, rawResponse: true });
 };
 
 export const deleteUserByAdmin = async (userId: number, token: string): Promise<{ message: string }> => {
-    const response = await fetch(`/api/admin/users/${userId}`, {
-        method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!response.ok) throw new Error("Failed to delete user.");
-    return response.json();
+    return httpClient.delete<{ message: string }>(`/api/admin/users/${userId}`, { token, rawResponse: true });
 };
 
 // Satsang / Community Hub - Real API calls
 export const getChatRooms = async (): Promise<ChatRoom[]> => {
     try {
-        const response = await fetch('/api/chats/satsang/rooms');
-        const result = await response.json();
-        if (!response.ok || !result.success) throw new Error('Failed to fetch rooms');
-        return result.data;
+        return await httpClient.get<ChatRoom[]>('/api/chats/satsang/rooms');
     } catch {
         // Fallback to static data if API is down
         return dataCache.get('chat_rooms', '/data/chat_rooms.json');
@@ -1044,10 +749,7 @@ export const getChatRooms = async (): Promise<ChatRoom[]> => {
 
 export const getChatMessages = async (roomId: number): Promise<ChatMessage[]> => {
     try {
-        const response = await fetch(`/api/chats/satsang/rooms/${roomId}/messages`);
-        const result = await response.json();
-        if (!response.ok || !result.success) throw new Error('Failed to fetch messages');
-        return result.data;
+        return await httpClient.get<ChatMessage[]>(`/api/chats/satsang/rooms/${roomId}/messages`);
     } catch {
         // Fallback: filter from static seed data
         const allMessages = await dataCache.get<ChatMessage>('chat_messages', '/data/chat_messages.json');
@@ -1056,24 +758,15 @@ export const getChatMessages = async (roomId: number): Promise<ChatMessage[]> =>
 };
 
 export const getNewMessagesSince = async (roomId: number, lastId: number): Promise<ChatMessage[]> => {
-    const response = await fetch(`/api/chats/satsang/rooms/${roomId}/messages/since/${lastId}`);
-    const result = await response.json();
-    if (!response.ok || !result.success) return [];
-    return result.data;
+    try {
+        return await httpClient.get<ChatMessage[]>(`/api/chats/satsang/rooms/${roomId}/messages/since/${lastId}`);
+    } catch {
+        return [];
+    }
 };
 
 export const postChatMessage = async (roomId: number, text: string, user: User): Promise<ChatMessage> => {
-    const response = await fetch(`/api/chats/satsang/rooms/${roomId}/messages`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${user.token}`,
-        },
-        body: JSON.stringify({ text }),
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to send message');
-    return result.data;
+    return httpClient.post<ChatMessage>(`/api/chats/satsang/rooms/${roomId}/messages`, { text }, { token: user.token });
 };
 
 export interface OnlineUser {
@@ -1084,16 +777,7 @@ export interface OnlineUser {
 
 export const sendPresenceHeartbeat = async (roomId: number, token: string): Promise<OnlineUser[]> => {
     try {
-        const response = await fetch(`/api/chats/satsang/rooms/${roomId}/presence`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`,
-            },
-        });
-        const result = await response.json();
-        if (!response.ok || !result.success) return [];
-        return result.data;
+        return await httpClient.post<OnlineUser[]>(`/api/chats/satsang/rooms/${roomId}/presence`, {}, { token });
     } catch {
         return [];
     }
@@ -1101,10 +785,7 @@ export const sendPresenceHeartbeat = async (roomId: number, token: string): Prom
 
 export const leaveRoom = async (roomId: number, token: string): Promise<void> => {
     try {
-        await fetch(`/api/chats/satsang/rooms/${roomId}/presence`, {
-            method: 'DELETE',
-            headers: { 'Authorization': `Bearer ${token}` },
-        });
+        await httpClient.delete(`/api/chats/satsang/rooms/${roomId}/presence`, { token });
     } catch { /* ignore */ }
 };
 
@@ -1112,10 +793,7 @@ export const leaveRoom = async (roomId: number, token: string): Promise<void> =>
 
 export const getPosts = async (): Promise<Post[]> => {
     try {
-        const response = await fetch('/api/posts');
-        const result = await response.json();
-        if (!response.ok || !result.success) return [];
-        return result.data;
+        return await httpClient.get<Post[]>('/api/posts');
     } catch {
         return [];
     }
@@ -1128,114 +806,67 @@ export const getUserById = async (userId: number, token: string): Promise<User |
 
 export const createPost = async (caption: string, imageUrl: string, user: User): Promise<{ message: string }> => {
     if (!user || !user.token) throw new Error('Authentication required.');
-    const response = await fetch('/api/posts', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${user.token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ caption, imageUrl })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to create post.');
+    const result = await httpClient.post<{ message?: string }>('/api/posts', { caption, imageUrl }, { token: user.token, rawResponse: true });
     return { message: result.message || 'Post created successfully!' };
 };
 
 export const toggleLikePost = async (postId: number, userId: number, token?: string): Promise<{ message: string }> => {
     if (!token) throw new Error('Authentication required.');
-    const response = await fetch(`/api/posts/${postId}/like`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to toggle like.');
+    const result = await httpClient.post<{ message?: string }>(`/api/posts/${postId}/like`, {}, { token, rawResponse: true });
     return { message: result.message || 'Done' };
 };
 
 export const toggleFollowUser = async (currentUserId: number, targetUserId: number, token: string): Promise<{ message: string }> => {
-    const response = await fetch(`/api/users/follow/${targetUserId}`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!response.ok) throw new Error("Failed to toggle follow.");
-    return response.json();
+    return httpClient.post<{ message: string }>(`/api/users/follow/${targetUserId}`, {}, { token, rawResponse: true });
 };
 
 // Pandit Registration
 export const submitPanditRegistration = async (data: Omit<Pandit, 'id' | 'status' | 'rating'>, token?: string): Promise<{ message: string }> => {
     if (!token) throw new Error('Authentication required.');
-    const response = await fetch('/api/users/submit-pandit', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.error || 'Failed to submit registration.');
+    const result = await httpClient.post<{ message?: string }>('/api/users/submit-pandit', data, { token, rawResponse: true });
     return { message: result.message || 'Your application has been submitted for review. We will contact you shortly.' };
 };
 
 export const approvePandit = async (panditId: number, token: string): Promise<{ message: string }> => {
-    const response = await fetch(`/api/admin/approve-pandit/${panditId}`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!response.ok) throw new Error("Failed to approve pandit.");
-    return response.json();
+    return httpClient.post<{ message: string }>(`/api/admin/approve-pandit/${panditId}`, {}, { token, rawResponse: true });
 };
 
 // --- Chat History & Bookmarks ---
 
 export const getChatHistory = async (userId: number, token: string): Promise<any[]> => {
-    const response = await fetch(`/api/chats/history/${userId}`, {
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!response.ok) return [];
-    return response.json();
+    try {
+        return await httpClient.get<any[]>(`/api/chats/history/${userId}`, { token, rawResponse: true });
+    } catch {
+        return [];
+    }
 };
 
 export const saveChatHistory = async (messages: any[], token: string): Promise<void> => {
-    await fetch('/api/chats/history', {
-        method: 'POST',
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ messages })
-    });
+    try {
+        await httpClient.post('/api/chats/history', { messages }, { token });
+    } catch { /* ignore */ }
 };
 
 export const getBookmarks = async (userId: number, token: string): Promise<any[]> => {
-    const response = await fetch(`/api/chats/bookmarks/${userId}`, {
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!response.ok) return [];
-    return response.json();
+    try {
+        return await httpClient.get<any[]>(`/api/chats/bookmarks/${userId}`, { token, rawResponse: true });
+    } catch {
+        return [];
+    }
 };
 
 export const saveBookmark = async (text: string, context: string, token: string): Promise<any> => {
-    const response = await fetch('/api/chats/bookmarks', {
-        method: 'POST',
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ text, context })
-    });
-    if (!response.ok) throw new Error("Failed to save bookmark.");
-    return response.json();
+    return httpClient.post<any>('/api/chats/bookmarks', { text, context }, { token, rawResponse: true });
 };
 
 export const deleteBookmark = async (id: number, token: string): Promise<void> => {
-    await fetch(`/api/chats/bookmarks/${id}`, {
-        method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
+    try {
+        await httpClient.delete(`/api/chats/bookmarks/${id}`, { token });
+    } catch { /* ignore */ }
 };
 
 export const rejectPandit = async (panditId: number, token: string): Promise<{ message: string }> => {
-    const response = await fetch(`/api/admin/reject-pandit/${panditId}`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!response.ok) throw new Error("Failed to reject pandit.");
-    return response.json();
+    return httpClient.post<{ message: string }>(`/api/admin/reject-pandit/${panditId}`, {}, { token, rawResponse: true });
 };
 
 export const explainScripture = (topic: string): Promise<string> => {

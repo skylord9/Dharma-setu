@@ -90,8 +90,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       } else {
         saveUserToStorage(user, sessionStorage);
       }
-    } catch (error) {
-      throw error;
     } finally {
       setIsLoading(false);
     }
@@ -105,8 +103,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setCurrentUser(user);
       // Signup defaults to "remember me" for a better first-time experience
       saveUserToStorage(user, localStorage);
-    } catch (error) {
-      throw error;
     } finally {
       setIsLoading(false);
     }
@@ -119,8 +115,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setCurrentUser(user);
       // Social login also defaults to "remember me"
       saveUserToStorage(user, localStorage);
-    } catch (error) {
-      throw error;
     } finally {
       setIsLoading(false);
     }
@@ -133,8 +127,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       const user = { ...response.user, token: response.token };
       setCurrentUser(user);
       saveUserToStorage(user, localStorage);
-    } catch (error) {
-      throw error;
     } finally {
       setIsLoading(false);
     }
@@ -155,8 +147,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         saveUserToStorage(nextUser, sessionStorage);
       }
 
-    } catch (error) {
-      throw error;
     } finally {
       setIsLoading(false);
     }
@@ -168,8 +158,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     try {
       await api.deleteUser(currentUser.id, currentUser.token);
       logout(); // Clear session after successful deletion
-    } catch (error) {
-      throw error;
     } finally {
       setIsLoading(false);
     }

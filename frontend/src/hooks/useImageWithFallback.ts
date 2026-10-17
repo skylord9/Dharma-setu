@@ -12,20 +12,38 @@ type ImageStatus = 'loading' | 'loaded' | 'error';
  */
 const loadedImageCache = new Set<string>();
 
+const isValidSpiritualImage = (src?: string | null): boolean => {
+  if (!src || typeof src !== 'string' || src.trim() === '') return false;
+  const s = src.trim();
+  // Reject 1-pixel test base64 dots
+  if (s.startsWith('data:image') && s.length < 300) return false;
+  // Reject broken batch mocks
+  if (s.includes('?batch=')) return false;
+  // Reject modern concrete office building photo
+  if (s.includes('photo-1609766857041-ed402ea8069a')) return false;
+  return true;
+};
+
 export const useImageWithFallback = (defaultSrc: string, fallbackSrc: string, itemName: string = 'Spiritual Item', itemType: ItemImageType = 'general') => {
-  const initialSrc = (defaultSrc && defaultSrc.trim() !== '') ? defaultSrc : ((fallbackSrc && fallbackSrc.trim() !== '') ? fallbackSrc : getItemFallbackImage(itemName, itemType));
-  const isPrecached = initialSrc.startsWith('data:') || loadedImageCache.has(initialSrc);
+  const getInitial = () => {
+    if (isValidSpiritualImage(defaultSrc)) return defaultSrc;
+    if (isValidSpiritualImage(fallbackSrc)) return fallbackSrc;
+    return getItemFallbackImage(itemName, itemType);
+  };
+
+  const initialSrc = getInitial();
+  const isPrecached = initialSrc.startsWith('data:image/svg+xml') || loadedImageCache.has(initialSrc);
 
   const [status, setStatus] = useState<ImageStatus>(isPrecached ? 'loaded' : 'loading');
   const [currentSrc, setCurrentSrc] = useState(initialSrc);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    const target = (!defaultSrc || defaultSrc.trim() === '') 
-      ? (fallbackSrc && fallbackSrc.trim() !== '' ? fallbackSrc : getItemFallbackImage(itemName, itemType))
-      : defaultSrc;
+    const target = isValidSpiritualImage(defaultSrc)
+      ? defaultSrc
+      : (isValidSpiritualImage(fallbackSrc) ? fallbackSrc : getItemFallbackImage(itemName, itemType));
     
-    if (target.startsWith('data:') || loadedImageCache.has(target)) {
+    if (target.startsWith('data:image/svg+xml') || loadedImageCache.has(target)) {
       setStatus('loaded');
     } else {
       setStatus('loading');

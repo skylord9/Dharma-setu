@@ -8,6 +8,8 @@ import { useAuth } from './contexts/AuthContext';
 import { useToast } from './contexts/ToastContext';
 import { useModal } from './contexts/ModalContext';
 import { useHashRouter } from './hooks/useHashRouter';
+import { useTaskManager } from './hooks/useTaskManager';
+import { useYatraPlan } from './hooks/useYatraPlan';
 import { useTheme } from './contexts/ThemeContext';
 import { useNotifications } from './contexts/NotificationContext';
 
@@ -24,10 +26,7 @@ import { NetworkStatus } from './components/NetworkStatus';
 import { Home } from './components/Home';
 import { WelcomeFlow } from './components/WelcomeFlow';
 
-// Eagerly loaded modals (commonly opened)
-import { LoginModal } from './components/LoginModal';
-import { ConfirmationModal } from './components/ConfirmationModal';
-import { BookingConfirmationModal } from './components/BookingConfirmationModal';
+import { ModalRenderer } from './components/ModalRenderer';
 
 // Lazy-loaded page views
 const GridView = React.lazy(() => import('./components/GridView').then(m => ({ default: m.GridView })));
@@ -59,41 +58,6 @@ const DocsView = React.lazy(() => import('./components/DocsView').then(m => ({ d
 import { SubscreenLoader, IshtaDevataModal } from './components/SubscreenLoader';
 import { DharmaLoader } from './components/DharmaLoader';
 
-// Lazy-loaded modals (opened on demand)
-const UploadTempleModal = React.lazy(() => import('./components/UploadTempleModal').then(m => ({ default: m.UploadTempleModal })));
-const ChangeTempleImageModal = React.lazy(() => import('./components/ChangeTempleImageModal').then(m => ({ default: m.ChangeTempleImageModal })));
-const YatraDetailModal = React.lazy(() => import('./components/YatraDetailModal').then(m => ({ default: m.YatraDetailModal })));
-const LiveDarshanModal = React.lazy(() => import('./components/LiveDarshanModal').then(m => ({ default: m.LiveDarshanModal })));
-const VRDarshanModal = React.lazy(() => import('./components/VRDarshanModal').then(m => ({ default: m.VRDarshanModal })));
-const EcoInnovationModal = React.lazy(() => import('./components/EcoInnovationModal').then(m => ({ default: m.EcoInnovationModal })));
-const DarshanBookingModal = React.lazy(() => import('./components/DarshanBookingModal').then(m => ({ default: m.DarshanBookingModal })));
-const PoojaBookingModal = React.lazy(() => import('./components/PoojaBookingModal').then(m => ({ default: m.PoojaBookingModal })));
-const PanditBookingModal = React.lazy(() => import('./components/PanditBookingModal').then(m => ({ default: m.PanditBookingModal })));
-const DonationModal = React.lazy(() => import('./components/DonationModal').then(m => ({ default: m.DonationModal })));
-const CrowdAlertModal = React.lazy(() => import('./components/CrowdAlertModal').then(m => ({ default: m.CrowdAlertModal })));
-const PanditModal = React.lazy(() => import('./components/PanditModal').then(m => ({ default: m.PanditModal })));
-const BookModal = React.lazy(() => import('./components/BookModal').then(m => ({ default: m.BookModal })));
-const EventModal = React.lazy(() => import('./components/EventModal').then(m => ({ default: m.EventModal })));
-const FestivalModal = React.lazy(() => import('./components/FestivalModal').then(m => ({ default: m.FestivalModal })));
-const ImageDetailModal = React.lazy(() => import('./components/ImageDetailModal').then(m => ({ default: m.ImageDetailModal })));
-const PoojaModal = React.lazy(() => import('./components/PoojaModal').then(m => ({ default: m.PoojaModal })));
-const YatraModal = React.lazy(() => import('./components/YatraModal').then(m => ({ default: m.YatraModal })));
-const UserModal = React.lazy(() => import('./components/UserModal').then(m => ({ default: m.UserModal })));
-const ManageTemplePoojasModal = React.lazy(() => import('./components/ManageTemplePoojasModal').then(m => ({ default: m.ManageTemplePoojasModal })));
-const MeditationModal = React.lazy(() => import('./components/MeditationModal').then(m => ({ default: m.MeditationModal })));
-const YatraBookingModal = React.lazy(() => import('./components/YatraBookingModal').then(m => ({ default: m.YatraBookingModal })));
-const AIGuruModal = React.lazy(() => import('./components/AIGuruModal').then(m => ({ default: m.AIGuruModal })));
-const YatraQuoteModal = React.lazy(() => import('./components/YatraQuoteModal').then(m => ({ default: m.YatraQuoteModal })));
-const UserProfileModal = React.lazy(() => import('./components/UserProfileModal').then(m => ({ default: m.UserProfileModal })));
-const YatraPlannerModal = React.lazy(() => import('./components/YatraPlannerModal').then(m => ({ default: m.YatraPlannerModal })));
-const PostCreationModal = React.lazy(() => import('./components/PostCreationModal').then(m => ({ default: m.PostCreationModal })));
-const PanditRegistrationModal = React.lazy(() => import('./components/PanditRegistrationModal').then(m => ({ default: m.PanditRegistrationModal })));
-const TaskModal = React.lazy(() => import('./components/ReminderModal').then(m => ({ default: m.TaskModal })));
-const CategoryModal = React.lazy(() => import('./components/CategoryModal').then(m => ({ default: m.CategoryModal })));
-const AIShopper = React.lazy(() => import('./components/AIShopper').then(m => ({ default: m.AIShopper })));
-const SatvikTraceModal = React.lazy(() => import('./components/SatvikTraceModal').then(m => ({ default: m.SatvikTraceModal })));
-const PanchangModal = React.lazy(() => import('./components/PanchangModal').then(m => ({ default: m.PanchangModal })));
-const CommandPaletteModal = React.lazy(() => import('./components/CommandPaletteModal').then(m => ({ default: m.CommandPaletteModal })));
 
 
 interface PanditBookingDetails {
@@ -104,7 +68,7 @@ interface PanditBookingDetails {
 export const App = () => {
   const [language, setLanguage] = React.useState<Language>(Language.EN);
   const { currentUser, userLoading, logout } = useAuth();
-  const { modalType, modalProps, openModal, closeModal } = useModal();
+  const { modalProps, openModal, closeModal } = useModal();
   const { addToast } = useToast();
   const { view, id } = useHashRouter();
 
@@ -122,198 +86,23 @@ export const App = () => {
     }
   }, [showSplash, showWelcome]);
 
-  const [tasks, setTasks] = useState<Task[]>(() => {
-    try {
-      const saved = localStorage.getItem('dharma-setu-tasks');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const {
+    tasks,
+    categories,
+    handleSetTask,
+    addCategory,
+    updateCategory,
+  } = useTaskManager();
 
-  const [categories, setCategories] = useState<Category[]>(() => {
-    try {
-      const saved = localStorage.getItem('dharma-setu-categories');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const {
+    yatraPlan,
+    yatraPlanSettings,
+    toggleInYatraPlan,
+    removeFromYatraPlan,
+    updateYatraPlanItem,
+    isInYatraPlan,
+  } = useYatraPlan();
 
-  const [notificationPermission, setNotificationPermission] = useState<'granted' | 'denied' | 'default'>('default');
-  const [userLocation, setUserLocation] = useState<{ latitude: number; longitude: number } | null>(null);
-
-  useEffect(() => {
-    if ('Notification' in window) {
-      setNotificationPermission(Notification.permission);
-    }
-  }, []);
-
-  useEffect(() => {
-    const fetchLocation = async () => {
-      try {
-        const coords = await getUserLocation();
-        setUserLocation(coords);
-      } catch (error) {
-        console.warn("Could not fetch user location for sanctuary:", error);
-      }
-    };
-    fetchLocation();
-  }, []);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('dharma-setu-tasks', JSON.stringify(tasks));
-    } catch (error) {
-      addToast("Could not save tasks.", "error");
-    }
-  }, [tasks, addToast]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('dharma-setu-categories', JSON.stringify(categories));
-    } catch (error) {
-      addToast("Could not save categories.", "error");
-    }
-  }, [categories, addToast]);
-
-  const requestNotificationPermission = async () => {
-    if (!('Notification' in window)) {
-      addToast("This browser does not support desktop notifications.", "info");
-      return 'denied';
-    }
-    const permission = await Notification.requestPermission();
-    setNotificationPermission(permission);
-    if (permission === 'granted') {
-      addToast("Notification permission granted!", "success");
-    } else {
-      addToast("Notification permission denied.", "info");
-    }
-    return permission;
-  };
-
-  const handleSetTask = async (taskData: Omit<Task, 'id'>) => {
-    let permission = notificationPermission;
-    if (permission === 'default') {
-      permission = await requestNotificationPermission();
-    }
-    if (permission !== 'granted') {
-      addToast("Please enable notifications in your browser settings to receive alerts.", "info");
-    }
-    const newTask: Task = { ...taskData, id: Date.now() };
-    setTasks(prev => [...prev, newTask]);
-    addToast(`Task set for ${taskData.itemName}.`, 'success');
-  };
-
-  const handleDeleteTask = (id: number) => {
-    setTasks(prev => prev.filter(r => r.id !== id));
-    addToast("Task deleted.", "info");
-  };
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const now = new Date().getTime();
-      const dueTasks = tasks.filter(r => new Date(r.dateTime).getTime() <= now);
-
-      if (dueTasks.length > 0 && notificationPermission === 'granted') {
-        dueTasks.forEach(task => {
-          new Notification(`Task Due: ${task.itemName}`, {
-            body: task.note || `It's time for your scheduled event.`,
-            icon: '/favicon.svg',
-            tag: String(task.id) // Use a tag to prevent duplicate notifications if checker runs fast
-          });
-        });
-        // Remove triggered tasks
-        setTasks(currentTasks => currentTasks.filter(r => !dueTasks.some(due => due.id === r.id)));
-      }
-    }, 30000); // Check every 30 seconds
-
-    return () => clearInterval(interval);
-  }, [tasks, notificationPermission]);
-
-  const addCategory = (category: Omit<Category, 'id'>) => {
-    const newCategory = { ...category, id: Date.now() };
-    setCategories(prev => [...prev, newCategory]);
-    addToast(`Category "${category.name}" created.`, 'success');
-    closeModal();
-  };
-
-  const updateCategory = (category: Category) => {
-    setCategories(prev => prev.map(c => c.id === category.id ? category : c));
-    addToast(`Category "${category.name}" updated.`, 'success');
-    closeModal();
-  };
-
-  const deleteCategory = (id: number) => {
-    setTasks(prev => prev.map(task => task.categoryId === id ? { ...task, categoryId: undefined } : task));
-    setCategories(prev => prev.filter(c => c.id !== id));
-    addToast("Category deleted.", "info");
-  };
-
-  const [yatraPlan, setYatraPlan] = React.useState<YatraPlanItem[]>(() => {
-    try {
-      const savedPlan = localStorage.getItem('yatraPlan');
-      if (!savedPlan) return [];
-      let parsedPlan = JSON.parse(savedPlan);
-      // Migration logic: check if it's the old Temple[] format
-      if (parsedPlan.length > 0 && parsedPlan[0].temple === undefined && parsedPlan[0].name !== undefined) {
-        parsedPlan = parsedPlan.map((temple: Temple) => ({ // Don't return here, just transform
-          temple: temple,
-          visitDate: new Date().toISOString().split('T')[0],
-          travelMode: 'Car' as TravelMode
-        }));
-      }
-
-      // Ensure all items have a priority property for backward compatibility
-      return parsedPlan.map((item: any) => ({
-        ...item,
-        priority: item.priority || 'Medium',
-      }));
-
-    } catch {
-      return [];
-    }
-  });
-
-  const [yatraPlanSettings, setYatraPlanSettings] = useState<YatraPlanSettings>(() => {
-    try {
-      const saved = localStorage.getItem('dharma-setu-yatra-settings');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (typeof parsed.startDate !== 'string') {
-          parsed.startDate = new Date().toISOString().split('T')[0];
-        }
-        return parsed;
-      }
-    } catch { }
-    return {
-      numberOfPersons: 1,
-      familyMembers: [],
-      accommodationTier: 'Comfort (3-star Hotels)',
-      foodPreference: 'Satvik',
-      transportMode: 'Shared AC Coach',
-      startDate: new Date().toISOString().split('T')[0],
-      budget: 50000,
-    };
-  });
-
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('yatraPlan', JSON.stringify(yatraPlan));
-    } catch (error) {
-      console.error("Failed to save yatra plan to localStorage", error);
-      addToast("Could not save your Yatra plan. Your browser storage might be full.", "error");
-    }
-  }, [yatraPlan, addToast]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('dharma-setu-yatra-settings', JSON.stringify(yatraPlanSettings));
-    } catch (error) {
-      addToast("Could not save your Yatra settings.", "error");
-    }
-  }, [yatraPlanSettings, addToast]);
 
   const t = useMemo(() => I18N_DATA[language], [language]);
 
@@ -366,41 +155,6 @@ export const App = () => {
     addToast("You've been logged out.", 'info');
   };
 
-  // --- Yatra Plan Handlers ---
-  const toggleInYatraPlan = useCallback((temple: Temple) => {
-    setYatraPlan(prevPlan => {
-      const isInPlan = prevPlan.some(item => item.temple.id === temple.id);
-      if (isInPlan) {
-        addToast(`${temple.name} removed from your Yatra.`, 'info');
-        return prevPlan.filter(item => item.temple.id !== temple.id);
-      } else {
-        addToast(`${temple.name} added to your Yatra!`, 'success');
-        const newItem: YatraPlanItem = {
-          temple,
-          visitDate: new Date().toISOString().split('T')[0],
-          travelMode: 'Car',
-          priority: 'Medium'
-        };
-        return [...prevPlan, newItem];
-      }
-    });
-  }, [addToast]);
-
-  const removeFromYatraPlan = useCallback((templeId: number) => {
-    setYatraPlan(prevPlan => prevPlan.filter(item => item.temple.id !== templeId));
-  }, []);
-
-  const updateYatraPlanItem = useCallback((templeId: number, updates: Partial<Omit<YatraPlanItem, 'temple'>>) => {
-    setYatraPlan(prevPlan =>
-      prevPlan.map(item =>
-        item.temple.id === templeId ? { ...item, ...updates } : item
-      )
-    );
-  }, []);
-
-  const isInYatraPlan = useCallback((templeId: number): boolean => {
-    return yatraPlan.some(item => item.temple.id === templeId);
-  }, [yatraPlan]);
 
   // --- Modal Handlers ---
   const handleDarshanBooking = async (details: DarshanBookingDetails) => {
@@ -766,47 +520,23 @@ export const App = () => {
       )}
 
       {/* MODAL RENDERER */}
-      <Suspense fallback={null}>
-      {modalType === 'login' && <LoginModal onClose={closeModal} t={t} />}
-      {modalType === 'uploadTemple' && <UploadTempleModal {...modalProps} onClose={closeModal} onSubmit={modalProps.onSubmit || handleTempleSubmission} />}
-      {modalType === 'changeTempleImage' && modalProps.temple && <ChangeTempleImageModal temple={modalProps.temple} onClose={closeModal} onSuccess={modalProps.onSuccess} />}
-      {modalType === 'changePoojaImage' && modalProps.pooja && <ChangeTempleImageModal pooja={modalProps.pooja} itemType="pooja" onClose={closeModal} onSuccess={modalProps.onSuccess} />}
-      {modalType === 'changeYatraImage' && modalProps.yatra && <ChangeTempleImageModal yatra={modalProps.yatra} itemType="yatra" onClose={closeModal} onSuccess={modalProps.onSuccess} />}
-      {modalType === 'yatraDetail' && modalProps.yatra && <YatraDetailModal yatra={modalProps.yatra} t={t} onClose={closeModal} onBook={() => openModal('yatraBooking', { yatra: modalProps.yatra })} />}
-      {modalType === 'liveDarshan' && <LiveDarshanModal onClose={closeModal} />}
-      {modalType === 'vrDarshan' && <VRDarshanModal onClose={closeModal} />}
-      {modalType === 'darshanBooking' && modalProps.temple && <DarshanBookingModal temple={modalProps.temple} t={t} onClose={closeModal} onConfirm={handleDarshanBooking} />}
-      {modalType === 'poojaBooking' && modalProps.pooja && <PoojaBookingModal pooja={modalProps.pooja} temple={modalProps.temple} t={t} onClose={closeModal} onConfirm={handlePoojaBooking} />}
-      {modalType === 'yatraBooking' && modalProps.yatra && <YatraBookingModal yatra={modalProps.yatra} t={t} onClose={closeModal} onConfirm={handleYatraBooking} />}
-      {modalType === 'panditBooking' && modalProps.pandit && modalProps.event && <PanditBookingModal pandit={modalProps.pandit} event={modalProps.event} t={t} onClose={closeModal} onConfirm={handlePanditBooking} />}
-      {modalType === 'donation' && <DonationModal temple={modalProps.temple} t={t} onClose={closeModal} onConfirm={handleDonation} />}
-      {modalType === 'crowdAlert' && modalProps.originalTemple && modalProps.alternativeTemple && <CrowdAlertModal {...modalProps} t={t} isOpen={modalType === 'crowdAlert'} onClose={closeModal} />}
-      {modalType === 'panditAdmin' && <PanditModal {...modalProps} t={t} onClose={closeModal} />}
-      {modalType === 'bookAdmin' && <BookModal {...modalProps} onClose={closeModal} t={t} />}
-      {modalType === 'eventAdmin' && <EventModal {...modalProps} onClose={closeModal} t={t} />}
-      {modalType === 'festivalAdmin' && <FestivalModal {...modalProps} onClose={closeModal} t={t} />}
-      {modalType === 'poojaAdmin' && <PoojaModal {...modalProps} onClose={closeModal} t={t} />}
-      {modalType === 'yatraAdmin' && <YatraModal {...modalProps} onClose={closeModal} t={t} />}
-      {modalType === 'userAdmin' && modalProps.initialData && <UserModal {...modalProps} onClose={closeModal} t={t} />}
-      {modalType === 'confirmation' && modalProps.onConfirm && <ConfirmationModal {...modalProps} isOpen={modalType === 'confirmation'} onClose={closeModal} />}
-      {modalType === 'imageDetail' && modalProps.imageUrl && <ImageDetailModal imageUrl={modalProps.imageUrl} altText={modalProps.altText || 'Image'} onClose={closeModal} />}
-      {modalType === 'manageTemplePoojas' && modalProps.temple && <ManageTemplePoojasModal temple={modalProps.temple} t={t} onClose={closeModal} onConfirm={handleUpdatePoojaAssociations} />}
-      {modalType === 'meditation' && <MeditationModal t={t} onClose={closeModal} onComplete={handleCompleteMeditation} />}
-      {modalType === 'bookingConfirmation' && modalProps.details && <BookingConfirmationModal {...modalProps} onClose={closeModal} t={t} />}
-      {modalType === 'aiGuruChat' && <AIGuruModal {...modalProps} onClose={closeModal} t={t} />}
-      {modalType === 'yatraQuote' && modalProps.details && <YatraQuoteModal {...modalProps} onClose={closeModal} onSubmit={handleYatraQuoteRequest} t={t} />}
-      {modalType === 'userProfile' && modalProps.user && <UserProfileModal user={modalProps.user} onClose={closeModal} t={t} />}
-      {modalType === 'yatraPlan' && modalProps.plan && <YatraPlannerModal {...modalProps} onClose={closeModal} t={t} />}
-      {modalType === 'postCreation' && <PostCreationModal onClose={closeModal} t={t} />}
-      {modalType === 'panditRegistration' && <PanditRegistrationModal onClose={closeModal} t={t} />}
-      {modalType === 'task' && modalProps.item && <TaskModal {...modalProps} categories={categories} onClose={closeModal} onConfirm={handleSetTask} />}
-      {modalType === 'category' && <CategoryModal {...modalProps} onClose={closeModal} onSubmit={'id' in (modalProps.initialData || {}) ? updateCategory : addCategory} />}
-      {modalType === 'aiShopper' && <AIShopper onClose={closeModal} />}
-      {modalType === 'satvikTrace' && <SatvikTraceModal onClose={closeModal} />}
-      {modalType === 'ecoInnovation' && <EcoInnovationModal onClose={closeModal} t={t} />}
-      {modalType === 'panchang' && <PanchangModal language={language} onClose={closeModal} t={t} />}
-      {modalType === 'commandPalette' && <CommandPaletteModal onClose={closeModal} language={language} />}
-      </Suspense>
+      <ModalRenderer
+        t={t}
+        language={language}
+        categories={categories}
+        onDarshanBooking={handleDarshanBooking}
+        onPoojaBooking={handlePoojaBooking}
+        onYatraBooking={handleYatraBooking}
+        onYatraQuoteRequest={handleYatraQuoteRequest}
+        onPanditBooking={handlePanditBooking}
+        onDonation={handleDonation}
+        onTempleSubmission={handleTempleSubmission}
+        onUpdatePoojaAssociations={handleUpdatePoojaAssociations}
+        onCompleteMeditation={handleCompleteMeditation}
+        onSetTask={handleSetTask}
+        onAddCategory={addCategory}
+        onUpdateCategory={updateCategory}
+      />
 
       {currentUser && <AmritCollector />}
       <FloatingDock />

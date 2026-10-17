@@ -15,9 +15,14 @@ interface ChangeTempleImageModalProps {
 
 const PRESET_TEMPLE_IMAGES = [
     {
-        title: 'Golden Gopuram Sanctum',
+        title: 'Meenakshi Temple Gopuram',
         tag: 'Dravidian Splendor',
-        url: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop'
+        url: '/images/temples/meenakshi_gopuram.jpg'
+    },
+    {
+        title: 'Kedarnath Himalayan Temple',
+        tag: 'Uttarakhand Peaks',
+        url: '/images/temples/kedarnath_himalayas.jpg'
     },
     {
         title: 'Holy Deepam & Aarti',
@@ -108,7 +113,7 @@ const PRESET_YATRA_IMAGES = [
     {
         title: 'Sacred Holy Teertham',
         tag: 'Pilgrimage Waters',
-        url: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop'
+        url: '/images/temples/puri_jagannath.jpg'
     },
     {
         title: 'Kailash Peak Radiance',
@@ -467,7 +472,7 @@ export const ChangeTempleImageModal: React.FC<ChangeTempleImageModalProps> = ({
                                     onError={(e) => {
                                         const target = e.target as HTMLImageElement;
                                         target.onerror = null;
-                                        target.src = initialUrl || 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop';
+                                        target.src = initialUrl || '/images/temples/meenakshi_gopuram.jpg';
                                     }}
                                 />
                             ) : (
