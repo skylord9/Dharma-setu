@@ -75,11 +75,7 @@ export const Home = ({
         let isCancelled = false;
         getDailySloka(language).then(data => {
             if (!isCancelled) {
-                setDailySloka({
-                    text: data.sloka_devanagari,
-                    translation: data.sloka_transliteration,
-                    meaning: data.meaning,
-                });
+                setDailySloka(data);
             }
         }).catch(err => {
             console.error("Failed to fetch daily sloka, using fallback.", err);

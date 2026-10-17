@@ -1042,14 +1042,15 @@ export const explainScripture = async (topic: string): Promise<string> => {
 
 // --- Utility functions using local data ---
 
-export const getDailySloka = async (language: Language): Promise<{ sloka_devanagari: string; sloka_transliteration: string; meaning: string; }> => {
+export const getDailySloka = async (language: Language): Promise<Sloka & { sloka_devanagari: string; sloka_transliteration: string; }> => {
     const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 1000 / 60 / 60 / 24);
-    const slokas = SLOKA_DATA[language];
+    const slokas = SLOKA_DATA[language] || SLOKA_DATA[Language.EN];
     const sloka = slokas[dayOfYear % slokas.length];
 
     return {
+        ...sloka,
         sloka_devanagari: sloka.text,
-        sloka_transliteration: sloka.translation,
+        sloka_transliteration: sloka.transliteration || sloka.translation,
         meaning: sloka.meaning,
     };
 };

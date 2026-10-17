@@ -61,15 +61,26 @@ export function useTTS() {
         utterance.rate = options?.rate ?? 0.9;
         utterance.pitch = options?.pitch ?? 1.0;
 
-        // Try to find a high-quality voice for the target language (like Google's cloud voices if available)
+        // High-quality voice matching (prefer Natural, Google, Indian voices)
         if (voices.length > 0) {
-            const targetLang = utterance.lang.toLowerCase();
-            const bestVoice = 
-                voices.find(v => v.lang.toLowerCase().includes(targetLang) && v.name.includes('Google')) ||
-                voices.find(v => v.lang.toLowerCase().includes(targetLang));
-                
+            const targetLang = (options?.lang || 'en-US').toLowerCase();
+            const isIndianRequest = targetLang.includes('hi') || targetLang.includes('te') || targetLang.includes('in');
+
+            const bestVoice =
+                // 1. Exact language match with Natural/Online/Google
+                voices.find(v => v.lang.toLowerCase().includes(targetLang) && (v.name.includes('Natural') || v.name.includes('Online') || v.name.includes('Google'))) ||
+                // 2. Any exact language match (Hindi/Telugu/Indian)
+                voices.find(v => v.lang.toLowerCase().includes(targetLang)) ||
+                // 3. Indian Hindi/Regional voices if looking for Indian chant
+                (isIndianRequest ? voices.find(v => v.lang.toLowerCase().includes('hi') || v.name.toLowerCase().includes('hindi') || v.name.includes('Swara') || v.name.includes('Hemant')) : null) ||
+                // 4. Indian English voice as natural cultural fallback
+                (isIndianRequest ? voices.find(v => v.lang.toLowerCase().includes('en-in') || v.name.toLowerCase().includes('india')) : null) ||
+                // 5. Any high quality Google voice
+                voices.find(v => v.name.includes('Google'));
+
             if (bestVoice) {
                 utterance.voice = bestVoice;
+                // If using an English voice for Devanagari text, Romanized text will be spoken
             }
         }
 

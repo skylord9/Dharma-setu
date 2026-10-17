@@ -125,6 +125,9 @@ export interface Sloka {
     transliteration?: string;
     source?: string;
     deity?: string;
+    youtubeId?: string;
+    youtubeTitle?: string;
+    audioUrl?: string;
 }
 
 export interface Pooja {
