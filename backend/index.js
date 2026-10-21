@@ -9,6 +9,8 @@ import { readFileSync } from 'fs';
 import helmet from 'helmet';
 import compression from 'compression';
 import rateLimit from 'express-rate-limit';
+import cluster from 'node:cluster';
+import os from 'node:os';
 import { errorResponse } from './middleware/responseHandler.js';
 import logger from './logger.js';
 import { authenticate, authorize } from './middleware/auth.js';
@@ -125,7 +127,7 @@ app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: isProduction ? 200 : 500,
+    limit: isProduction ? 3000 : 5000, // 3000 req/15min (~200 req/min per IP) to comfortably bare 1k+ viewers/min
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     message: { success: false, error: 'Too many requests. Please try again later.' },
@@ -183,9 +185,13 @@ app.use('/data', (req, res, next) => {
         return res.status(403).json({ error: 'Access to this resource is restricted' });
     }
 
+    // CDN & Browser Cache-Control headers for static data (5 min browser, 30 min CDN, stale-while-revalidate 1 day)
+    if (isProduction) {
+        res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400');
+    }
     next();
 }, express.static(path.join(__dirname, '../frontend/public/data'), {
-    maxAge: isProduction ? '1d' : 0,
+    maxAge: isProduction ? '5m' : 0,
     etag: true,
 }));
 
@@ -263,12 +269,28 @@ app.use('/api/payments', paymentsRoute);
 // Serve frontend build (for production)
 if (isProduction) {
     const distPath = path.join(__dirname, '../dist');
-    app.use(express.static(distPath, { maxAge: '7d' }));
-    // SPA fallback - serve index.html for all non-API routes
+    // Content-hashed assets (JS, CSS, fonts) can be cached immutably for 1 year
+    app.use('/assets', express.static(path.join(distPath, 'assets'), {
+        maxAge: '1y',
+        immutable: true,
+    }));
+
+    // Other static files (PWA manifest, service worker, icons)
+    app.use(express.static(distPath, {
+        maxAge: '1d',
+        setHeaders: (res, filePath) => {
+            if (filePath.endsWith('index.html') || filePath.endsWith('sw.js')) {
+                res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+            }
+        }
+    }));
+
+    // SPA fallback - serve index.html for all non-API routes with no-cache
     app.get('*splat', (req, res, next) => {
         if (req.path.startsWith('/api/') || req.path.startsWith('/data/')) {
             return next();
         }
+        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
         res.sendFile(path.join(distPath, 'index.html'));
     });
 }
@@ -355,9 +377,21 @@ const shutdown = async (signal) => {
 // Start server only when not running in test suite
 let server;
 const isTest = process.env.NODE_ENV === 'test' || process.argv.some(arg => arg.includes('test'));
-if (!isTest) {
+const useCluster = process.env.CLUSTER_MODE === 'true' && !isTest;
+
+if (useCluster && cluster.isPrimary) {
+    const numCPUs = Math.min(os.availableParallelism ? os.availableParallelism() : os.cpus().length, 8);
+    logger.info(`\n🔱 Dharma Setu Primary Cluster ${process.pid} running. Forking ${numCPUs} worker processes...`);
+    for (let i = 0; i < numCPUs; i++) {
+        cluster.fork();
+    }
+    cluster.on('exit', (worker, code, signal) => {
+        logger.warn(`Worker ${worker.process.pid} exited (${signal || code}). Respawning worker...`);
+        cluster.fork();
+    });
+} else if (!isTest) {
     server = app.listen(PORT, () => {
-        logger.info(`\n🔱 Dharma Setu Server running on port ${PORT}`);
+        logger.info(`\n🔱 Dharma Setu Server running on port ${PORT} [PID ${process.pid}]`);
         logger.info(`   Mode: ${isProduction ? 'PRODUCTION' : 'DEVELOPMENT'}`);
         logger.info(`   API:  http://localhost:${PORT}/api\n`);
     });

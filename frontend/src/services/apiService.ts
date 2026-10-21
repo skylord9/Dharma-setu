@@ -30,14 +30,7 @@ async function fetchAndMerge<T extends { id: number }>(
     }
 
     try {
-        const response = await fetch(`/data/${key}.${language}.json`);
-        if (!response.ok) {
-            console.warn(`Translation file for '${key}' in language '${language}' not found. Falling back to English.`);
-            return baseData;
-        }
-
-        const langText = await response.text();
-        const langData = JSON.parse(langText.charCodeAt(0) === 0xFEFF ? langText.slice(1) : langText);
+        const langData = await dataCache.get<T>(`${key}.${language}`, `/data/${key}.${language}.json`);
         // Create a map for efficient lookups of translations.
         const langMap = new Map(langData.map((item: T) => [item.id, item]));
 

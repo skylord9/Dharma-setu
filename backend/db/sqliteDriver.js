@@ -35,6 +35,9 @@ class SqliteDriver {
             await this._runQuery("PRAGMA journal_mode = WAL;");
             await this._runQuery("PRAGMA synchronous = NORMAL;");
             await this._runQuery("PRAGMA foreign_keys = ON;");
+            await this._runQuery("PRAGMA cache_size = -64000;"); // 64MB memory page cache
+            await this._runQuery("PRAGMA temp_store = MEMORY;"); // Store temp tables in RAM
+            await this._runQuery("PRAGMA mmap_size = 268435456;"); // 256MB memory-mapped I/O
 
             this.initialized = true;
             logger.info({ dbPath: this.dbPath }, 'SQLite Database initialized successfully');

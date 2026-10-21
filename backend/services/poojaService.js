@@ -49,20 +49,29 @@ async function syncPoojaToJsonFiles(updatedPooja) {
     return syncPoojaQueue;
 }
 
+import { apiCache } from './cacheService.js';
+
 export const poojaService = {
     async getPoojas(pagination = {}) {
-        const query = {};
-        if (pagination.limit) query.limit = parseInt(pagination.limit);
-        if (pagination.offset) query.offset = parseInt(pagination.offset);
-        return poojasRepo.find(query);
+        const cacheKey = `poojas:${pagination.limit || 'all'}:${pagination.offset || 0}`;
+
+        return apiCache.getOrFetch(cacheKey, async () => {
+            const query = {};
+            if (pagination.limit) query.limit = parseInt(pagination.limit);
+            if (pagination.offset) query.offset = parseInt(pagination.offset);
+            return poojasRepo.find(query);
+        });
     },
 
     async getPoojaById(id) {
-        const pooja = await poojasRepo.findById(id);
-        if (!pooja) {
-            throw new NotFoundError('Pooja');
-        }
-        return pooja;
+        const cacheKey = `pooja:${id}`;
+        return apiCache.getOrFetch(cacheKey, async () => {
+            const pooja = await poojasRepo.findById(id);
+            if (!pooja) {
+                throw new NotFoundError('Pooja');
+            }
+            return pooja;
+        });
     },
 
     async updatePoojaImage(id, imageUrl) {
@@ -76,6 +85,11 @@ export const poojaService = {
             imageUrl,
             image: imageUrl
         });
+
+        // Invalidate pooja caches immediately
+        apiCache.invalidate(`pooja:${numericId}`);
+        apiCache.invalidate('poojas:all:0');
+        apiCache.invalidate(new RegExp(`^poojas:`));
 
         syncPoojaToJsonFiles(updated || { ...existing, imageUrl, image: imageUrl }).catch(() => {});
 

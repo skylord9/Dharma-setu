@@ -1,22 +1,43 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 
-const PARTICLE_COUNT = 20;
-const ORBS = [
+const DESKTOP_PARTICLE_COUNT = 16;
+const MOBILE_PARTICLE_COUNT = 6;
+
+const DESKTOP_ORBS = [
   { size: '60%', x: '-15%', y: '-15%', color1: 'rgba(212,175,55,0.08)', color2: 'rgba(234,88,12,0.04)', delay: 0, dur: 22 },
   { size: '70%', x: '45%',  y: '25%',  color1: 'rgba(184,134,11,0.06)', color2: 'rgba(212,175,55,0.04)', delay: 4, dur: 28 },
   { size: '50%', x: '15%',  y: '65%',  color1: 'rgba(107,23,23,0.04)',  color2: 'rgba(212,175,55,0.05)', delay: 8, dur: 25 },
 ];
 
+const MOBILE_ORBS = [
+  { size: '75%', x: '-10%', y: '-10%', color1: 'rgba(212,175,55,0.06)', color2: 'rgba(234,88,12,0.03)', delay: 0, dur: 30 },
+];
+
 export const AnimatedBackground = () => {
   const [isDesktop, setIsDesktop] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 768px)');
-    setIsDesktop(media.matches);
+    const desktopMedia = window.matchMedia('(min-width: 768px)');
+    const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    if (!media.matches) return;
+    setIsDesktop(desktopMedia.matches);
+    setPrefersReducedMotion(motionMedia.matches);
+
+    const onDesktopChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    const onMotionChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+
+    desktopMedia.addEventListener('change', onDesktopChange);
+    motionMedia.addEventListener('change', onMotionChange);
+
+    if (!desktopMedia.matches || motionMedia.matches) {
+      return () => {
+        desktopMedia.removeEventListener('change', onDesktopChange);
+        motionMedia.removeEventListener('change', onMotionChange);
+      };
+    }
 
     let raf: number;
     const onMove = (e: MouseEvent) => {
@@ -32,23 +53,29 @@ export const AnimatedBackground = () => {
     window.addEventListener('mousemove', onMove, { passive: true });
     return () => {
       window.removeEventListener('mousemove', onMove);
+      desktopMedia.removeEventListener('change', onDesktopChange);
+      motionMedia.removeEventListener('change', onMotionChange);
       cancelAnimationFrame(raf);
     };
   }, []);
 
+  const particleCount = prefersReducedMotion ? 0 : (isDesktop ? DESKTOP_PARTICLE_COUNT : MOBILE_PARTICLE_COUNT);
+
   const particles = useMemo(
     () =>
-      Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
+      Array.from({ length: particleCount }, (_, i) => ({
         i,
-        size: Math.random() * 3 + 1,
+        size: Math.random() * 2.5 + 1,
         dur: Math.random() * 18 + 14,
         delay: -(Math.random() * 18),
         left: Math.random() * 100,
         type: Math.random(),
-        opacity: Math.random() * 0.5 + 0.15,
+        opacity: Math.random() * 0.45 + 0.15,
       })),
-    []
+    [particleCount]
   );
+
+  const activeOrbs = isDesktop ? DESKTOP_ORBS : MOBILE_ORBS;
 
   return (
     <div
@@ -84,7 +111,7 @@ export const AnimatedBackground = () => {
       </div>
 
       {/* Nebula-colored Plasma Orbs */}
-      {ORBS.map((orb, i) => (
+      {activeOrbs.map((orb, i) => (
         <motion.div
           key={i}
           className="absolute rounded-full pointer-events-none"
@@ -94,15 +121,19 @@ export const AnimatedBackground = () => {
             left: orb.x,
             top: orb.y,
             background: `radial-gradient(circle, ${orb.color1} 0%, ${orb.color2} 40%, transparent 70%)`,
-            filter: 'blur(80px)',
-            willChange: 'transform, opacity',
+            filter: isDesktop ? 'blur(80px)' : 'blur(40px)',
+            willChange: prefersReducedMotion ? 'auto' : 'transform, opacity',
           }}
-          animate={{
-            x: isDesktop ? [0, 25 + i * 8, 0] : 0,
-            y: isDesktop ? [0, -(20 + i * 6), 0] : 0,
-            scale: [1, 1.08, 1],
-            opacity: [0.5, 0.85, 0.5],
-          }}
+          animate={
+            prefersReducedMotion
+              ? { opacity: 0.6 }
+              : {
+                  x: isDesktop ? [0, 25 + i * 8, 0] : 0,
+                  y: isDesktop ? [0, -(20 + i * 6), 0] : 0,
+                  scale: [1, 1.06, 1],
+                  opacity: [0.5, 0.8, 0.5],
+                }
+          }
           transition={{
             duration: orb.dur,
             repeat: Infinity,

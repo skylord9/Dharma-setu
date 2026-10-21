@@ -1,5 +1,4 @@
 import React, { useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { motion, useInView } from 'motion/react';
 import { useModal } from '../contexts/ModalContext';
 import { Icon } from './Icon';
@@ -45,8 +44,10 @@ interface ExploreItem {
 }
 
 export const ExploreView: React.FC<ExploreViewProps> = ({ t }) => {
-  const navigate = useNavigate();
   const { openModal } = useModal();
+  const navigateHash = (path: string) => {
+    window.location.hash = path;
+  };
   const gridRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const isGridVisible = useInView(gridRef, { once: true, amount: 0.1 });
@@ -224,7 +225,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({ t }) => {
             <ExploreCard
               key={item.title}
               item={item}
-              onClick={() => item.action ? item.action() : item.path && navigate(item.path)}
+              onClick={() => item.action ? item.action() : item.path && navigateHash(item.path)}
             />
           ))}
         </motion.div>

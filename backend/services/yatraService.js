@@ -49,20 +49,29 @@ async function syncYatraToJsonFiles(updatedYatra) {
     return syncYatraQueue;
 }
 
+import { apiCache } from './cacheService.js';
+
 export const yatraService = {
     async getYatras(pagination = {}) {
-        const query = {};
-        if (pagination.limit) query.limit = parseInt(pagination.limit);
-        if (pagination.offset) query.offset = parseInt(pagination.offset);
-        return yatrasRepo.find(query);
+        const cacheKey = `yatras:${pagination.limit || 'all'}:${pagination.offset || 0}`;
+
+        return apiCache.getOrFetch(cacheKey, async () => {
+            const query = {};
+            if (pagination.limit) query.limit = parseInt(pagination.limit);
+            if (pagination.offset) query.offset = parseInt(pagination.offset);
+            return yatrasRepo.find(query);
+        });
     },
 
     async getYatraById(id) {
-        const yatra = await yatrasRepo.findById(id);
-        if (!yatra) {
-            throw new NotFoundError('Yatra');
-        }
-        return yatra;
+        const cacheKey = `yatra:${id}`;
+        return apiCache.getOrFetch(cacheKey, async () => {
+            const yatra = await yatrasRepo.findById(id);
+            if (!yatra) {
+                throw new NotFoundError('Yatra');
+            }
+            return yatra;
+        });
     },
 
     async updateYatraImage(id, imageUrl) {
@@ -76,6 +85,11 @@ export const yatraService = {
             imageUrl,
             image: imageUrl
         });
+
+        // Invalidate yatra caches immediately
+        apiCache.invalidate(`yatra:${numericId}`);
+        apiCache.invalidate('yatras:all:0');
+        apiCache.invalidate(new RegExp(`^yatras:`));
 
         syncYatraToJsonFiles(updated || { ...existing, imageUrl, image: imageUrl }).catch(() => {});
 

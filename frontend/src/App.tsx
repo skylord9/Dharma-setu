@@ -474,10 +474,10 @@ export const App = () => {
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={view + (id || '')}
-                      initial={{ opacity: 0, scale: 0.98, y: 15, filter: 'blur(4px)' }}
-                      animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
-                      exit={{ opacity: 0, scale: 0.98, y: -15, filter: 'blur(4px)' }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                       className="h-full"
                     >
                       {renderView()}
@@ -491,8 +491,8 @@ export const App = () => {
 
       {/* Floating Yatra Plan Button with Tooltip */}
       {yatraPlan.length > 0 && view !== 'satsang' && (
-        <div className="fixed bottom-36 sm:bottom-6 right-5 sm:right-28 z-40 group flex items-center">
-          <div className="mr-3 px-3 py-1.5 rounded-full bg-[#3B0F0F]/90 backdrop-blur-md text-amber-200 text-xs font-serif font-bold shadow-lg border border-amber-400/30 whitespace-nowrap opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none flex items-center gap-1.5">
+        <div className="fixed bottom-24 left-4 sm:left-auto sm:bottom-6 sm:right-28 z-40 group flex items-center">
+          <div className="mr-3 px-3 py-1.5 rounded-full bg-[#3B0F0F]/90 backdrop-blur-md text-amber-200 text-xs font-serif font-bold shadow-lg border border-amber-400/30 whitespace-nowrap opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none hidden sm:flex items-center gap-1.5">
             <span>🧭</span>
             <span>Sacred Yatra Plan ({yatraPlan.length})</span>
           </div>
@@ -543,9 +543,9 @@ export const App = () => {
 
       {/* Daily Panchang Floating Button with Solar Radiance & Tooltip */}
       {view !== 'satsang' && (
-        <div className="fixed bottom-[170px] right-5 sm:right-6 z-30 group flex items-center">
+        <div className="fixed bottom-44 right-4 sm:right-6 sm:bottom-[170px] z-30 group flex items-center">
           {/* Tooltip on left */}
-          <div className="mr-3 px-3 py-1.5 rounded-full bg-[#3B0F0F]/90 backdrop-blur-md text-amber-200 text-xs font-serif font-bold shadow-lg border border-amber-400/30 whitespace-nowrap opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none flex items-center gap-1.5">
+          <div className="mr-3 px-3 py-1.5 rounded-full bg-[#3B0F0F]/90 backdrop-blur-md text-amber-200 text-xs font-serif font-bold shadow-lg border border-amber-400/30 whitespace-nowrap opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none hidden sm:flex items-center gap-1.5">
             <span className="text-amber-400">☀️</span>
             <span>Daily Vedic Panchang</span>
           </div>
@@ -566,9 +566,9 @@ export const App = () => {
 
       {/* Global AI Guru Floating Button with Cosmic Halo & Tooltip */}
       {view !== 'satsang' && (
-        <div className="fixed bottom-24 right-5 sm:right-6 z-30 group flex items-center">
+        <div className="fixed bottom-24 right-4 sm:right-6 z-30 group flex items-center">
           {/* Tooltip on left */}
-          <div className="mr-3 px-3 py-1.5 rounded-full bg-[#2A0E3D]/95 backdrop-blur-md text-amber-200 text-xs font-serif font-bold shadow-lg border border-purple-400/30 whitespace-nowrap opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none flex items-center gap-1.5">
+          <div className="mr-3 px-3 py-1.5 rounded-full bg-[#2A0E3D]/95 backdrop-blur-md text-amber-200 text-xs font-serif font-bold shadow-lg border border-purple-400/30 whitespace-nowrap opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none hidden sm:flex items-center gap-1.5">
             <span className="text-amber-300">🪷</span>
             <span>Ask Dharma-AI Guru</span>
           </div>

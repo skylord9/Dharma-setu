@@ -7,12 +7,14 @@ import logger from '../logger.js';
 class CacheService {
     constructor() {
         this.cache = new Map();
+        this.inFlight = new Map();
         this.hits = 0;
         this.misses = 0;
     }
 
     /**
-     * Get or fetch cache entry with TTL
+     * Get or fetch cache entry with TTL and thundering herd / stampede protection.
+     * Concurrent requests for the same key await the single in-flight promise.
      * @param {string} key - Cache key
      * @param {Function} fetcher - Async data provider if cache miss
      * @param {number} ttlSeconds - Time-to-live in seconds (default: 300s / 5min)
@@ -26,10 +28,24 @@ class CacheService {
             return entry.data;
         }
 
+        // Stampede protection: piggyback on existing in-flight promise
+        if (this.inFlight.has(key)) {
+            return this.inFlight.get(key);
+        }
+
         this.misses++;
-        const freshData = await fetcher();
-        this.cache.set(key, { data: freshData, timestamp: now });
-        return freshData;
+        const fetchPromise = (async () => {
+            try {
+                const freshData = await fetcher();
+                this.cache.set(key, { data: freshData, timestamp: Date.now() });
+                return freshData;
+            } finally {
+                this.inFlight.delete(key);
+            }
+        })();
+
+        this.inFlight.set(key, fetchPromise);
+        return fetchPromise;
     }
 
     /**
@@ -38,10 +54,17 @@ class CacheService {
     invalidate(keyOrPattern) {
         if (typeof keyOrPattern === 'string') {
             this.cache.delete(keyOrPattern);
+            this.inFlight.delete(keyOrPattern);
         } else if (keyOrPattern instanceof RegExp) {
             for (const key of this.cache.keys()) {
                 if (keyOrPattern.test(key)) {
                     this.cache.delete(key);
+                    this.inFlight.delete(key);
+                }
+            }
+            for (const key of this.inFlight.keys()) {
+                if (keyOrPattern.test(key)) {
+                    this.inFlight.delete(key);
                 }
             }
         }
@@ -52,6 +75,7 @@ class CacheService {
      */
     clear() {
         this.cache.clear();
+        this.inFlight.clear();
         logger.info('[CacheService] Cache cleared');
     }
 

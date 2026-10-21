@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+
 import { I18nContent, Book, Language } from '../types';
 import * as api from '../services/apiService';
 import { useToast } from '../contexts/ToastContext';
@@ -195,7 +195,6 @@ const ChevronDownSVG = ({ isOpen }: { isOpen: boolean }) => (
 // ─── COMPONENT ──────────────────────────────────────────────────────────────
 
 export const KnowledgeView = ({ t, language }: { t: I18nContent, language: Language }) => {
-  const navigate = useNavigate();
   const [books, setBooks] = useState<Book[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
