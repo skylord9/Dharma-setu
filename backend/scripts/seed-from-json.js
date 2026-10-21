@@ -26,7 +26,7 @@ const publicDataDir = path.join(backendDir, '..', 'frontend', 'public', 'data');
 
 const STATIC_FROM_PUBLIC = new Set([
     'temples', 'poojas', 'yatras', 'events', 'festivals', 'books',
-    'pandits', 'remote_sevas', 'chat_rooms',
+    'pandits', 'remote_sevas', 'chat_rooms', 'posts',
 ]);
 
 async function readJsonIfExists(filePath) {

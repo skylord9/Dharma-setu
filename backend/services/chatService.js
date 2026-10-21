@@ -31,6 +31,8 @@ function sanitizeText(text) {
         .replace(/'/g, '&#x27;');
 }
 
+import { moderationService } from './moderationService.js';
+
 export const chatService = {
     // ==========================================
     // SATSANG COMMUNITY CHAT
@@ -73,13 +75,35 @@ export const chatService = {
         });
     },
 
+    async createRoom({ name, description, category, icon, tags, type }, user) {
+        if (!name || typeof name !== 'string' || name.trim().length < 3) {
+            throw new ValidationError('Circle name must be at least 3 characters long');
+        }
+        if (!description || typeof description !== 'string' || description.trim().length < 10) {
+            throw new ValidationError('Circle description must be at least 10 characters long');
+        }
+
+        moderationService.assertClean(name, 'room');
+        moderationService.assertClean(description, 'room');
+
+        return chatsRepo.createRoom({
+            name: sanitizeText(name.trim()),
+            description: sanitizeText(description.trim()),
+            category: category || 'General',
+            icon: icon || 'users-group',
+            tags: Array.isArray(tags) ? tags.map(t => String(t).trim().replace(/^#/, '')) : ['Dharma'],
+            type: type || 'public',
+            createdBy: user.id
+        });
+    },
+
     async getMessages(roomId, { before, limit }) {
         const parsedLimit = Math.max(1, Math.min(parseInt(limit, 10) || 50, 100));
         const parsedBefore = before ? parseInt(before, 10) : null;
         return chatsRepo.getMessagesByRoom(roomId, { before: parsedBefore, limit: parsedLimit });
     },
 
-    async sendMessage(roomId, text, user) {
+    async sendMessage(roomId, text, user, replyTo = null) {
         if (!text || typeof text !== 'string' || text.trim().length === 0) {
             throw new ValidationError('Message text is required');
         }
@@ -93,6 +117,9 @@ export const chatService = {
             throw new NotFoundError('Chat room');
         }
 
+        // Check content moderation
+        moderationService.assertClean(text, 'chat');
+
         const newMessage = {
             id: crypto.randomUUID(),
             roomId,
@@ -101,6 +128,12 @@ export const chatService = {
             userAvatar: user.avatarUrl || null,
             timestamp: new Date().toISOString(),
             text: sanitizeText(text.trim()),
+            replyTo: replyTo && replyTo.text ? {
+                id: replyTo.id,
+                userName: replyTo.userName || 'Seeker',
+                text: sanitizeText(String(replyTo.text).slice(0, 100))
+            } : null,
+            reactions: {}
         };
 
         await chatsRepo.insertMessage(newMessage);
@@ -113,6 +146,18 @@ export const chatService = {
         });
 
         return newMessage;
+    },
+
+    async toggleReaction(roomId, messageId, emoji, user) {
+        const allowedEmojis = ['🙏', '🕉️', '🪷', '❤️', '🌺'];
+        if (!allowedEmojis.includes(emoji)) {
+            throw new ValidationError('Invalid reaction emoji');
+        }
+        const reactions = await chatsRepo.toggleReaction(roomId, messageId, emoji, user.id);
+        if (!reactions) {
+            throw new NotFoundError('Message');
+        }
+        return reactions;
     },
 
     heartbeat(roomId, user) {

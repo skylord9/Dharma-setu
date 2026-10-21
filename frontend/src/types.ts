@@ -42,11 +42,16 @@ export interface Comment {
 export interface Post {
     id: number;
     userId: number;
-    imageUrl: string;
+    imageUrl?: string;
+    videoUrl?: string;
+    mediaType?: 'image' | 'video' | 'text';
+    category?: 'darshan' | 'discussion' | 'question' | 'bhakti' | 'reels';
+    tags?: string[];
     caption: string;
     timestamp: string;
     likes: number[]; // Array of user IDs
     comments: Comment[];
+    author?: User;
 }
 
 export interface User {
@@ -549,13 +554,19 @@ export interface ChatRoom {
 }
 
 export interface ChatMessage {
-    id: number;
+    id: number | string;
     roomId: number;
     userId: number;
     userName: string;
     userAvatar?: string | null;
     timestamp: string;
     text: string;
+    replyTo?: {
+        id: number | string;
+        userName: string;
+        text: string;
+    } | null;
+    reactions?: Record<string, number[]>; // emoji -> array of user IDs
 }
 
 export type PriorityLevel = 'High' | 'Medium' | 'Low';

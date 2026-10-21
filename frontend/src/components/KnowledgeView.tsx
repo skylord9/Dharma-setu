@@ -259,7 +259,7 @@ export const KnowledgeView = ({ t, language }: { t: I18nContent, language: Langu
     return courses;
   }, [courseFilter, searchQuery]);
 
-  const navigateTo = (path: string) => { navigate(path); };
+  const navigateTo = (path: string) => { window.location.hash = path; };
 
   const startCourse = (courseId: string) => {
     const progress = { ...courseProgress, [courseId]: Math.min((courseProgress[courseId] || 0) + 1, 100) };

@@ -1,1 +1,86 @@
-[]
+[
+  {
+    "id": 1,
+    "userId": 1,
+    "userName": "Acharya Ramanathan",
+    "userAvatar": "/images/pandits/pandit_1.jpg",
+    "imageUrl": "/images/temples/kedarnath_himalayas.jpg",
+    "videoUrl": "",
+    "mediaType": "image",
+    "category": "darshan",
+    "tags": ["Kedarnath", "Himalayas", "HarHarMahadev", "Bhakti"],
+    "caption": "ॐ नमः शिवाय! Divine morning darshan of Shri Kedarnath Dham nestled among the snow-clad peaks of Garhwal. May Mahadev bless all seekers on their spiritual path with inner peace and strength. 🔱🏔️",
+    "timestamp": "2026-03-20T06:30:00.000Z",
+    "likes": [1, 3],
+    "comments": [
+      {
+        "id": 101,
+        "userId": 3,
+        "userName": "venkat",
+        "text": "Har Har Mahadev! Seeking blessings for our family pilgrimage this month 🙏",
+        "timestamp": "2026-03-20T07:15:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "userId": 3,
+    "userName": "venkat",
+    "userAvatar": "",
+    "imageUrl": "/images/temples/puri_jagannath.jpg",
+    "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-mystical-smoke-in-the-dark-42416-large.mp4",
+    "mediaType": "video",
+    "category": "reels",
+    "tags": ["GangaAarti", "Reels", "Varanasi", "Divinity"],
+    "caption": "Experience the sacred resonance of Evening Ganga Aarti at Dashashwamedh Ghat. The synchronized bells, conch shells, and camphor flames awaken the soul. Jai Gange Mata! 🪔🌊",
+    "timestamp": "2026-03-20T18:45:00.000Z",
+    "likes": [1],
+    "comments": [
+      {
+        "id": 102,
+        "userId": 1,
+        "userName": "Acharya Ramanathan",
+        "text": "The divine energy of Mother Ganga is palpable here. Beautiful capture! 🌺",
+        "timestamp": "2026-03-20T19:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "userId": 1,
+    "userName": "Acharya Ramanathan",
+    "userAvatar": "/images/pandits/pandit_1.jpg",
+    "imageUrl": "",
+    "videoUrl": "",
+    "mediaType": "text",
+    "category": "question",
+    "tags": ["BhagavadGita", "Sadhana", "DharmaCharcha"],
+    "caption": "Spiritual Inquiry: In Chapter 12 of the Bhagavad Gita, Arjuna asks Sri Krishna whether meditation upon the Unmanifest (Nirguna) or devotion to the Manifest Form (Saguna) is superior. How can a modern devotee integrate both paths in daily sadhana without confusion?",
+    "timestamp": "2026-03-21T09:00:00.000Z",
+    "likes": [3],
+    "comments": [
+      {
+        "id": 103,
+        "userId": 3,
+        "userName": "venkat",
+        "text": "Sri Krishna clarifies that while the path of the Unmanifest is exceedingly arduous for the embodied soul, surrender through pure Bhakti naturally cleanses the chitta so Jnana emerges spontaneously.",
+        "timestamp": "2026-03-21T10:15:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "userId": 3,
+    "userName": "venkat",
+    "userAvatar": "",
+    "imageUrl": "/images/temples/meenakshi_gopuram.jpg",
+    "videoUrl": "",
+    "mediaType": "image",
+    "category": "darshan",
+    "tags": ["MeenakshiAmman", "Madurai", "DravidianHeritage", "Shakti"],
+    "caption": "Breathtaking sacred towers of Sri Meenakshi Sundareswarar Temple, Madurai. Every carved deity tells thousands of years of devotion, sacred geometry, and civilizational pride. Devi protect us all! 🪷🔱",
+    "timestamp": "2026-03-21T11:30:00.000Z",
+    "likes": [1, 3],
+    "comments": []
+  }
+]

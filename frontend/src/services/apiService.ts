@@ -1,4 +1,4 @@
-import { Temple, Pooja, Yatra, User, AdminTemple, Book, NearbyTemple, Testimonial, ActivityLogItem, Booking, DarshanTier, MajorEvent, Pandit, DonationOption, BookContent, CrowdLevel, Festival, TempleSubmissionData, SearchResults, Role, DarshanBookingDetails, PoojaBookingDetails, SpiritualGrowthData, LifetimeStats, DailyTask, TaskType, FeedItem, UserPreferences, YatraTier, YatraBookingDetails, Language, CustomYatraBookingDetails, YatraQuoteRequest, ChatRoom, ChatMessage, SearchFilters, Post, RemoteSeva, Sankalpa, Product } from '../types';
+import { Temple, Pooja, Yatra, User, AdminTemple, Book, NearbyTemple, Testimonial, ActivityLogItem, Booking, DarshanTier, MajorEvent, Pandit, DonationOption, BookContent, CrowdLevel, Festival, TempleSubmissionData, SearchResults, Role, DarshanBookingDetails, PoojaBookingDetails, SpiritualGrowthData, LifetimeStats, DailyTask, TaskType, FeedItem, UserPreferences, YatraTier, YatraBookingDetails, Language, CustomYatraBookingDetails, YatraQuoteRequest, ChatRoom, ChatMessage, SearchFilters, Post, Comment as PostComment, RemoteSeva, Sankalpa, Product } from '../types';
 import { TESTIMONIALS_DATA } from '../constants';
 import { calculateDistance, fuzzySearch } from '../utils/geolocation';
 import { dataCache, DATA_UPDATED_EVENT } from './dataCache';
@@ -758,8 +758,37 @@ export const getNewMessagesSince = async (roomId: number, lastId: number): Promi
     }
 };
 
-export const postChatMessage = async (roomId: number, text: string, user: User): Promise<ChatMessage> => {
-    return httpClient.post<ChatMessage>(`/api/chats/satsang/rooms/${roomId}/messages`, { text }, { token: user.token });
+export const postChatMessage = async (
+    roomId: number,
+    text: string,
+    user: User,
+    replyTo?: { id: number | string; userName: string; text: string } | null
+): Promise<ChatMessage> => {
+    return httpClient.post<ChatMessage>(
+        `/api/chats/satsang/rooms/${roomId}/messages`,
+        { text, replyTo: replyTo || undefined },
+        { token: user.token }
+    );
+};
+
+export const toggleMessageReaction = async (
+    roomId: number,
+    messageId: number | string,
+    emoji: string,
+    token: string
+): Promise<Record<string, number[]>> => {
+    return httpClient.post<Record<string, number[]>>(
+        `/api/chats/satsang/rooms/${roomId}/messages/${messageId}/react`,
+        { emoji },
+        { token }
+    );
+};
+
+export const createChatRoom = async (
+    roomData: { name: string; description: string; category?: string; icon?: string; tags?: string[]; type?: string },
+    token: string
+): Promise<ChatRoom> => {
+    return httpClient.post<ChatRoom>('/api/chats/satsang/rooms', roomData, { token });
 };
 
 export interface OnlineUser {
@@ -797,10 +826,50 @@ export const getUserById = async (userId: number, token: string): Promise<User |
     return users.find(u => u.id === userId);
 };
 
-export const createPost = async (caption: string, imageUrl: string, user: User): Promise<{ message: string }> => {
+export interface CreatePostPayload {
+    caption: string;
+    imageUrl?: string;
+    videoUrl?: string;
+    mediaType?: 'image' | 'video' | 'text';
+    category?: 'darshan' | 'discussion' | 'question' | 'bhakti' | 'reels';
+    tags?: string[];
+}
+
+export const createPost = async (
+    captionOrPayload: string | CreatePostPayload,
+    imageUrlOrUser: string | User,
+    maybeUser?: User
+): Promise<{ message: string; post?: Post }> => {
+    let payload: CreatePostPayload;
+    let user: User | undefined;
+
+    if (typeof captionOrPayload === 'string') {
+        payload = {
+            caption: captionOrPayload,
+            imageUrl: typeof imageUrlOrUser === 'string' ? imageUrlOrUser : undefined,
+            mediaType: 'image',
+            category: 'darshan'
+        };
+        user = maybeUser;
+    } else {
+        payload = captionOrPayload;
+        user = imageUrlOrUser as User;
+    }
+
     if (!user || !user.token) throw new Error('Authentication required.');
-    const result = await httpClient.post<{ message?: string }>('/api/posts', { caption, imageUrl }, { token: user.token, rawResponse: true });
-    return { message: result.message || 'Post created successfully!' };
+    const result = await httpClient.post<{ message?: string; post?: Post }>('/api/posts', payload, { token: user.token, rawResponse: true });
+    return { message: result.message || 'Post created successfully!', post: result.post };
+};
+
+export const addPostComment = async (postId: number, text: string, token: string): Promise<PostComment> => {
+    if (!token) throw new Error('Authentication required.');
+    return httpClient.post<PostComment>(`/api/posts/${postId}/comments`, { text }, { token });
+};
+
+export const deletePost = async (postId: number, token: string): Promise<{ message: string }> => {
+    if (!token) throw new Error('Authentication required.');
+    const result = await httpClient.delete<{ message?: string }>(`/api/posts/${postId}`, { token, rawResponse: true });
+    return { message: result.message || 'Post deleted' };
 };
 
 export const toggleLikePost = async (postId: number, userId: number, token?: string): Promise<{ message: string }> => {

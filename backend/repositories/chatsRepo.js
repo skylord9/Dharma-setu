@@ -9,6 +9,26 @@ export const chatsRepo = {
         return db.read('chat_rooms');
     },
 
+    async createRoom(roomData) {
+        const rooms = await db.read('chat_rooms');
+        const nextId = rooms.length > 0 ? Math.max(...rooms.map(r => Number(r.id) || 0)) + 1 : 1;
+        const newRoom = {
+            id: nextId,
+            name: roomData.name,
+            description: roomData.description,
+            icon: roomData.icon || 'users-group',
+            category: roomData.category || 'General',
+            tags: Array.isArray(roomData.tags) ? roomData.tags : [],
+            type: roomData.type || 'public',
+            membersCount: 1,
+            lastActive: 'Just now',
+            createdBy: roomData.createdBy,
+            createdAt: new Date().toISOString()
+        };
+        await db.insert('chat_rooms', newRoom);
+        return newRoom;
+    },
+
     // --- Satsang Messages ---
 
     async getMessagesByRoom(roomId, { before = null, limit = 50 } = {}) {
@@ -27,6 +47,24 @@ export const chatsRepo = {
 
     async insertMessage(message) {
         return db.insert('satsang_messages', message);
+    },
+
+    async toggleReaction(roomId, messageId, emoji, userId) {
+        const messages = await db.read('satsang_messages');
+        const msg = messages.find(m => String(m.id) === String(messageId) && m.roomId === Number(roomId));
+        if (!msg) return null;
+        if (!msg.reactions) msg.reactions = {};
+        if (!Array.isArray(msg.reactions[emoji])) msg.reactions[emoji] = [];
+
+        const idx = msg.reactions[emoji].indexOf(userId);
+        if (idx > -1) {
+            msg.reactions[emoji].splice(idx, 1);
+            if (msg.reactions[emoji].length === 0) delete msg.reactions[emoji];
+        } else {
+            msg.reactions[emoji].push(userId);
+        }
+        await db.update('satsang_messages', msg.id, { reactions: msg.reactions });
+        return msg.reactions;
     },
 
     // --- AI Guru Chat History ---

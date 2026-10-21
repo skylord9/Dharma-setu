@@ -8,8 +8,13 @@ const sanitizePost = (post) => {
         id: NUMERIC(post.id),
         userId: NUMERIC(post.userId),
         userName: post.userName,
+        userAvatar: post.userAvatar || null,
         imageUrl: post.imageUrl ?? '',
+        videoUrl: post.videoUrl ?? '',
+        mediaType: post.mediaType || (post.videoUrl ? 'video' : (post.imageUrl ? 'image' : 'text')),
         caption: post.caption,
+        category: post.category || 'darshan',
+        tags: Array.isArray(post.tags) ? post.tags : [],
         likes: Array.isArray(post.likes) ? post.likes.map(NUMERIC) : [],
         comments: Array.isArray(post.comments) ? post.comments : [],
         timestamp: post.timestamp,
@@ -47,4 +52,31 @@ export const postsRepo = {
         await db.update('posts', post.id, { likes: [...likes] });
         return { liked: !liked };
     },
+
+    async addComment(postId, comment) {
+        const post = await this.findById(postId);
+        if (!post) return null;
+        const comments = Array.isArray(post.comments) ? [...post.comments] : [];
+        const newComment = {
+            id: Date.now(),
+            userId: Number(comment.userId),
+            userName: comment.userName || 'Seeker',
+            userAvatar: comment.userAvatar || null,
+            text: comment.text,
+            timestamp: new Date().toISOString()
+        };
+        comments.push(newComment);
+        await db.update('posts', post.id, { comments });
+        return newComment;
+    },
+
+    async delete(postId, userId, isAdmin = false) {
+        const post = await this.findById(postId);
+        if (!post) return false;
+        if (!isAdmin && post.userId !== Number(userId)) {
+            return false;
+        }
+        await db.delete('posts', post.id);
+        return true;
+    }
 };

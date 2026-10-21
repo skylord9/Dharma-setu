@@ -123,7 +123,7 @@ export const ModalRenderer = ({
       {modalType === 'yatraQuote' && modalProps.details && <YatraQuoteModal {...modalProps} onClose={closeModal} onSubmit={onYatraQuoteRequest} t={t} />}
       {modalType === 'userProfile' && modalProps.user && <UserProfileModal user={modalProps.user} onClose={closeModal} t={t} />}
       {modalType === 'yatraPlan' && modalProps.plan && <YatraPlannerModal {...modalProps} onClose={closeModal} t={t} />}
-      {modalType === 'postCreation' && <PostCreationModal onClose={closeModal} t={t} />}
+      {modalType === 'postCreation' && <PostCreationModal {...modalProps} onClose={closeModal} t={t} />}
       {modalType === 'panditRegistration' && <PanditRegistrationModal onClose={closeModal} t={t} />}
       {modalType === 'task' && modalProps.item && <TaskModal {...modalProps} categories={categories} onClose={closeModal} onConfirm={onSetTask} />}
       {modalType === 'category' && <CategoryModal {...modalProps} onClose={closeModal} onSubmit={'id' in (modalProps.initialData || {}) ? onUpdateCategory : onAddCategory} />}
