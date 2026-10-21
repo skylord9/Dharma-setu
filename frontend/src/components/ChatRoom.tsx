@@ -8,6 +8,7 @@ import { useModal } from '../contexts/ModalContext';
 import { Icon } from './Icon';
 import { DharmaLoader } from './DharmaLoader';
 import { PLACEHOLDER_IMAGE_URL } from '../constants';
+import { wsClient } from '../services/websocketClient';
 
 interface ChatRoomProps {
     roomId: number;
@@ -35,6 +36,7 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
     const [showMembers, setShowMembers] = useState(false);
     const [activeReactionMsgId, setActiveReactionMsgId] = useState<number | string | null>(null);
     const [replyingTo, setReplyingTo] = useState<{ id: number | string; userName: string; text: string } | null>(null);
+    const [typingUsers, setTypingUsers] = useState<string[]>([]);
 
     const { currentUser } = useAuth();
     const { addToast } = useToast();
@@ -43,6 +45,7 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
     const chatContainerRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
     const lastMessageIdRef = useRef<number>(0);
+    const typingTimeoutRef = useRef<any>(null);
 
     // Track latest message ID for incremental polling
     const updateLastMessageId = useCallback((msgs: ChatMessage[]) => {
@@ -60,35 +63,49 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
     useEffect(() => {
         let isCancelled = false;
 
-        const pollNewMessages = async () => {
-            if (document.hidden || lastMessageIdRef.current === 0) return;
-            try {
-                const newMsgs = await api.getNewMessagesSince(roomId, lastMessageIdRef.current);
-                if (!isCancelled && newMsgs.length > 0) {
-                    setMessages(prev => {
-                        const existingIds = new Set(prev.map(m => String(m.id)));
-                        const trulyNew = newMsgs.filter(m => !existingIds.has(String(m.id)));
-                        if (trulyNew.length === 0) return prev;
-                        const updated = [...prev, ...trulyNew];
-                        updateLastMessageId(trulyNew);
-                        return updated;
-                    });
-                }
-            } catch {
-                // Silent polling failure
-            }
-        };
+        // 1. Initialize Real-Time WebSocket Connection (WhatsApp/Telegram-grade)
+        wsClient.connect(currentUser?.token);
+        wsClient.joinRoom(roomId);
 
-        const sendHeartbeat = async () => {
-            if (!currentUser?.token) return;
-            try {
-                const online = await api.sendPresenceHeartbeat(roomId, currentUser.token);
-                if (!isCancelled) setOnlineUsers(online);
-            } catch {
-                // Silent fail
+        const unsubMsg = wsClient.onMessage((msg) => {
+            if (msg.roomId === roomId && !isCancelled) {
+                setMessages(prev => {
+                    const exists = prev.some(m => String(m.id) === String(msg.id));
+                    if (exists) return prev;
+                    return [...prev, msg];
+                });
+                updateLastMessageId([msg]);
             }
-        };
+        });
 
+        const unsubReaction = wsClient.onReaction((msgId, reactions) => {
+            if (!isCancelled) {
+                setMessages(prev => prev.map(m => String(m.id) === String(msgId) ? { ...m, reactions } : m));
+            }
+        });
+
+        const unsubTyping = wsClient.onTyping((userId, userName, isTyping) => {
+            if (userId !== currentUser?.id && !isCancelled) {
+                setTypingUsers(prev => {
+                    if (isTyping && !prev.includes(userName)) return [...prev, userName];
+                    if (!isTyping) return prev.filter(u => u !== userName);
+                    return prev;
+                });
+            }
+        });
+
+        const unsubPresence = wsClient.onPresence((count) => {
+            if (!isCancelled) {
+                setOnlineUsers(prev => {
+                    if (prev.length === 0 && count > 0) {
+                        return Array.from({ length: count }, (_, i) => ({ id: i + 1, name: `Devotee ${i + 1}` }));
+                    }
+                    return prev;
+                });
+            }
+        });
+
+        // 2. Initial Data fetch via HTTP
         const fetchInitialData = async () => {
             setIsLoading(true);
             try {
@@ -118,13 +135,32 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
         };
 
         fetchInitialData();
-        const pollInterval = setInterval(pollNewMessages, 2500);
-        const heartbeatInterval = setInterval(sendHeartbeat, 10000);
+
+        // 3. Resilient Fallback Polling (in case WebSocket is blocked by corporate firewall)
+        const pollInterval = setInterval(async () => {
+            if (document.hidden || lastMessageIdRef.current === 0 || wsClient.isConnected()) return;
+            try {
+                const newMsgs = await api.getNewMessagesSince(roomId, lastMessageIdRef.current);
+                if (!isCancelled && newMsgs.length > 0) {
+                    setMessages(prev => {
+                        const existingIds = new Set(prev.map(m => String(m.id)));
+                        const trulyNew = newMsgs.filter(m => !existingIds.has(String(m.id)));
+                        if (trulyNew.length === 0) return prev;
+                        updateLastMessageId(trulyNew);
+                        return [...prev, ...trulyNew];
+                    });
+                }
+            } catch { /* Silent */ }
+        }, 4000);
 
         return () => {
             isCancelled = true;
+            unsubMsg();
+            unsubReaction();
+            unsubTyping();
+            unsubPresence();
             clearInterval(pollInterval);
-            clearInterval(heartbeatInterval);
+            wsClient.leaveRoom(roomId);
             if (currentUser?.token) {
                 api.leaveRoom(roomId, currentUser.token);
             }
@@ -520,6 +556,17 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
                     </div>
                 )}
 
+                {/* Live Typing Indicator (WhatsApp/Telegram Style) */}
+                {typingUsers.length > 0 && (
+                    <div className="mb-2 px-3 py-1 bg-[#FAF5ED] rounded-xl text-xs text-[#6B1717] font-serif flex items-center gap-2 animate-fade-in border border-[#E8DFC9]">
+                        <span className="flex h-2 w-2 relative">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#6B1717] opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#6B1717]"></span>
+                        </span>
+                        <span className="italic">{typingUsers.join(', ')} {typingUsers.length === 1 ? 'is' : 'are'} typing...</span>
+                    </div>
+                )}
+
                 {/* Quick Vedic Chants Scroll Row */}
                 <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-2 mb-1">
                     <span className="text-[10px] uppercase font-serif font-bold tracking-wider text-[#D4AF37] whitespace-nowrap pl-1">
@@ -559,7 +606,14 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
                                 ref={inputRef}
                                 type="text"
                                 value={newMessage}
-                                onChange={(e) => setNewMessage(e.target.value)}
+                                onChange={(e) => {
+                                    setNewMessage(e.target.value);
+                                    wsClient.sendTyping(true);
+                                    if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+                                    typingTimeoutRef.current = setTimeout(() => {
+                                        wsClient.sendTyping(false);
+                                    }, 2000);
+                                }}
                                 placeholder="Type a respectful message or spiritual inquiry..."
                                 className="w-full px-4 py-3 bg-[#FAF5ED] border border-[#E8DFC9] rounded-full focus:ring-2 focus:ring-[#6B1717]/20 focus:border-[#6B1717] focus:bg-[#FFFDF9] outline-none transition-all text-[#3B0F0F] placeholder:text-[#8C7A6B] text-sm shadow-inner"
                                 disabled={isSending}

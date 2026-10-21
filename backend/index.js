@@ -44,6 +44,7 @@ import sankalpasRoute from './routes/sankalpas.js';
 import notificationsRoute from './routes/notifications.js';
 import docsRoute from './routes/docs.js';
 import paymentsRoute from './routes/payments.js';
+import { websocketService } from './services/websocketService.js';
 
 // Create express app
 const app = express();
@@ -395,6 +396,7 @@ if (useCluster && cluster.isPrimary) {
         logger.info(`   Mode: ${isProduction ? 'PRODUCTION' : 'DEVELOPMENT'}`);
         logger.info(`   API:  http://localhost:${PORT}/api\n`);
     });
+    websocketService.init(server);
 
     process.on('SIGTERM', () => shutdown('SIGTERM'));
     process.on('SIGINT', () => shutdown('SIGINT'));
