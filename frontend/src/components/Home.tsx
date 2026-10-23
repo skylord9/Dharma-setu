@@ -488,20 +488,17 @@ export const Home = ({
                     />
                 </div>
 
-                {/* 14. Sacred Shloka Banner: "धर्मो रक्षति रक्षितः" */}
-                <SacredShlokaBanner onNavigate={navigateTo} />
-
-                {/* 15. Seva Section & Temple Renovation */}
+                {/* 14. Seva Section & Temple Renovation */}
                 <Section id="seva" title={t.sevaTitle} icon={<Icon name="heart-hand" className="w-8 h-8" />}>
                     <DonationCard t={t} onDonate={() => handleLoginOrAction(() => openModal('donation'))} />
                 </Section>
 
-                {/* 16. Sacred Festivals Calendar */}
+                {/* 15. Sacred Festivals Calendar */}
                 <Section id="festivals" title={t.festivalsTitle} icon={<Icon name="calendar" className="w-8 h-8" />}>
                     <FestivalCalendar t={t} />
                 </Section>
 
-                {/* 17. Words from Devotees (Testimonials - Only rendered when genuine testimonials exist) */}
+                {/* 16. Words from Devotees (Testimonials - Only rendered when genuine testimonials exist) */}
                 {data.testimonials && data.testimonials.length > 0 && (
                     <Section id="testimonials" title="Words from Devotees" icon={<Icon name="users-group" className="w-8 h-8" />}>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
@@ -513,6 +510,9 @@ export const Home = ({
                         </div>
                     </Section>
                 )}
+
+                {/* 17. Sacred Maha Shloka Finale: "धर्मो रक्षति रक्षितः" */}
+                <SacredShlokaBanner onNavigate={navigateTo} />
             </div>
 
             {/* 18. Sacred Footer */}

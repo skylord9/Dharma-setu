@@ -10,7 +10,7 @@
       "Kedarnath",
       "Badrinath"
     ],
-    "imageUrl": "/images/temples/kedarnath_himalayas.jpg",
+    "imageUrl": "https://images.unsplash.com/photo-1544735716?batch=1",
     "tiers": [
       {
         "name": "Standard",

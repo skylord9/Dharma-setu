@@ -30,7 +30,7 @@
     ],
     "durationDays": 12,
     "groupSize": 20,
-    "image": "https://images.unsplash.com/photo-1544735716?batch=1"
+    "image": "/images/temples/kedarnath_himalayas.jpg"
   },
   {
     "id": 2,
@@ -50,7 +50,7 @@
       "Kedarnath",
       "Grishneshwar"
     ],
-    "imageUrl": "/assets/temples/bhimashankar.png",
+    "imageUrl": "/images/temples/mahakaleshwar_ujjain.jpg",
     "tiers": [
       {
         "name": "Standard",
@@ -69,7 +69,8 @@
       }
     ],
     "durationDays": 21,
-    "groupSize": 15
+    "groupSize": 15,
+    "image": "/images/temples/mahakaleshwar_ujjain.jpg"
   },
   {
     "id": 3,
@@ -80,7 +81,7 @@
       "Katra",
       "Vaishno Devi Bhawan"
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Vaishno_Devi_Temple.jpg",
+    "imageUrl": "/images/temples/vaishno_devi.jpg",
     "tiers": [
       {
         "name": "Standard",
@@ -99,7 +100,8 @@
       }
     ],
     "durationDays": 4,
-    "groupSize": 30
+    "groupSize": 30,
+    "image": "/images/temples/vaishno_devi.jpg"
   },
   {
     "id": 4,
@@ -112,7 +114,7 @@
       "Thanjavur",
       "Trivandrum"
     ],
-    "imageUrl": "/images/temples/meenakshi_gopuram.jpg",
+    "imageUrl": "/images/temples/kashi_vishwanath.jpg",
     "tiers": [
       {
         "name": "Classic",
@@ -131,7 +133,8 @@
       }
     ],
     "durationDays": 8,
-    "groupSize": 25
+    "groupSize": 25,
+    "image": "/images/temples/kashi_vishwanath.jpg"
   },
   {
     "id": 5,
@@ -144,7 +147,7 @@
       "Jwala Ji, Himachal",
       "Harsiddhi, Ujjain"
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Kamakhya_Temple.jpg",
+    "imageUrl": "/images/temples/kamakhya_temple.jpg",
     "tiers": [
       {
         "name": "Devotional",
@@ -163,7 +166,8 @@
       }
     ],
     "durationDays": 14,
-    "groupSize": 18
+    "groupSize": 18,
+    "image": "/images/temples/kamakhya_temple.jpg"
   },
   {
     "id": 6,
@@ -176,7 +180,7 @@
       "Thiruvallikeni Parthasarathy",
       "Alagar Kovil, Madurai"
     ],
-    "imageUrl": "/assets/temples/arunachala.png",
+    "imageUrl": "/images/temples/meenakshi_gopuram.jpg",
     "tiers": [
       {
         "name": "Standard",
@@ -195,7 +199,8 @@
       }
     ],
     "durationDays": 10,
-    "groupSize": 22
+    "groupSize": 22,
+    "image": "/images/temples/meenakshi_gopuram.jpg"
   },
   {
     "id": 7,
@@ -208,7 +213,7 @@
       "Srikalahasti (Air)",
       "Chidambaram Nataraja (Ether)"
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Srikalahasti_temple_1.jpg",
+    "imageUrl": "/assets/temples/arunachala.png",
     "tiers": [
       {
         "name": "Standard",
@@ -227,7 +232,8 @@
       }
     ],
     "durationDays": 7,
-    "groupSize": 20
+    "groupSize": 20,
+    "image": "/assets/temples/arunachala.png"
   },
   {
     "id": 8,
@@ -240,7 +246,7 @@
       "Barsana & Nandgaon",
       "Dwarka (Kingdom)"
     ],
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Krishna_Janmabhoomi_Temple_Mathura.jpg",
+    "imageUrl": "/images/temples/dwarkadhish_temple.jpg",
     "tiers": [
       {
         "name": "Standard",
@@ -254,6 +260,7 @@
       }
     ],
     "durationDays": 7,
-    "groupSize": 25
+    "groupSize": 25,
+    "image": "/images/temples/dwarkadhish_temple.jpg"
   }
 ]

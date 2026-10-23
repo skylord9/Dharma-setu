@@ -101,6 +101,16 @@ export const SLOKA_DATA: Record<Language, Sloka[]> = {
             deity: "Mata Annapoorna",
             youtubeId: "2qM7F1_5rYk",
             youtubeTitle: "Annapoorne Sadapoorne – Sacred Annapoorna Stotram"
+        },
+        {
+            text: "धर्मो रक्षति रक्षितः ।\nधर्म एव हतो हन्ति तस्माद्धर्मो न हन्तव्यः ॥",
+            transliteration: "Dharmo Rakṣati Rakṣitaḥ |\nDharma Eva Hato Hanti Tasmād Dharmo Na Hantavyaḥ ||",
+            translation: "Dharma protects those who protect it. Dharma, when destroyed, destroys; therefore, Dharma should never be compromised.",
+            meaning: "The supreme ethical compass of Sanatana Dharma. When we uphold righteousness, cosmic harmony, and truth, Dharma itself acts as an invincible shield around our lives.",
+            source: "Mahabharata (Vana Parva 313.128) / Manusmriti 8.15",
+            deity: "Dharma (Universal Cosmic Order)",
+            youtubeId: "uo3FMhFgWJg",
+            youtubeTitle: "Dharmo Rakshati Rakshitah – Sacred Sanatana Chanting"
         }
     ],
     [Language.HI]: [
@@ -203,6 +213,16 @@ export const SLOKA_DATA: Record<Language, Sloka[]> = {
             deity: "माँ अन्नपूर्णा",
             youtubeId: "2qM7F1_5rYk",
             youtubeTitle: "अन्नपूर्णे सदापूर्णे – पावन अन्नपूर्णा स्तोत्रम्"
+        },
+        {
+            text: "धर्मो रक्षति रक्षितः ।\nधर्म एव हतो हन्ति तस्माद्धर्मो न हन्तव्यः ॥",
+            transliteration: "धर्मो रक्षति रक्षितः ।\nधर्म एव हतो हन्ति तस्माद्धर्मो न हन्तव्यः ॥",
+            translation: "धर्म उसकी रक्षा करता है जो धर्म की रक्षा करता है। नष्ट किया हुआ धर्म नष्ट करने वाले का नाश कर देता है; इसलिए धर्म का कभी हनन नहीं करना चाहिए।",
+            meaning: "सनातन धर्म का यह परम सिद्धांत सिखाता है कि जब हम सत्य, सदाचार और कर्तव्य की रक्षा करते हैं, तो धर्म स्वयं एक अभेद्य कवच बनकर हमारी रक्षा करता है।",
+            source: "महाभारत (वन पर्व ३१३.१२८) / मनुस्मृति ८.१५",
+            deity: "धर्म (सर्वोच्च वैश्विक व्यवस्था)",
+            youtubeId: "uo3FMhFgWJg",
+            youtubeTitle: "धर्मो रक्षति रक्षितः – पावन सनातन श्लोक"
         }
     ],
     [Language.TE]: [
@@ -305,6 +325,16 @@ export const SLOKA_DATA: Record<Language, Sloka[]> = {
             deity: "శ్రీ అన్నపూర్ణా దేవి",
             youtubeId: "2qM7F1_5rYk",
             youtubeTitle: "అన్నపూర్ణే సదాపూర్ణే – అన్నపూర్ణా స్తోత్ర దివ్య గానం"
+        },
+        {
+            text: "ధర్మో రక్షతి రక్షితః ।\nధర్మ ఏవ హతో హంతి తస్మాద్ధర్మో న హంతవ్యః ॥",
+            transliteration: "Dharmo Rakṣati Rakṣitaḥ |\nDharma Eva Hato Hanti Tasmād Dharmo Na Hantavyaḥ ||",
+            translation: "ధర్మాన్ని రక్షించే వారిని ధర్మమే రక్షిస్తుంది. నశింపజేసిన ధర్మం నాశనాన్ని కలిగిస్తుంది; కాబట్టి ధర్మాన్ని ఎప్పుడూ విడవకూడదు, నాశనం చేయకూడదు.",
+            meaning: "సనాతన ధర్మం యొక్క మహోన్నత సూత్రం. సత్యం, ధర్మం మరియు కర్తవ్య నిర్వహణను కాపాడితే, ఆ ధర్మమే మనకు అండగా నిలిచి రక్షిస్తుంది.",
+            source: "మహాభారతం (వన పర్వం) / మనుస్మృతి 8.15",
+            deity: "ధర్మం (విశ్వ ధర్మ వ్యవస్థ)",
+            youtubeId: "uo3FMhFgWJg",
+            youtubeTitle: "ధర్మో రక్షతి రక్షితః – దివ్య సనాతన శ్లోకం"
         }
     ]
 };

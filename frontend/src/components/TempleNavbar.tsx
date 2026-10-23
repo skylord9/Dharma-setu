@@ -106,11 +106,9 @@ export const TempleNavbar: React.FC<TempleNavbarProps> = ({ onNavigate }) => {
                             <button
                                 onClick={handleRingBell}
                                 title="Ring the Sacred Brass Temple Bell (Plays Authentic Chime)"
-                                className={`p-2.5 rounded-full bg-[#F3EAD8] hover:bg-[#EBDDC5] text-[#8D6E63] hover:text-[#6B1717] border border-[#DFCBB0] shadow-sm transition-all relative group cursor-pointer ${
-                                    isBellRinging ? 'animate-bell-ring text-amber-600 ring-2 ring-amber-400/60' : 'hover:scale-105 active:scale-95'
-                                }`}
+                                className="p-2.5 rounded-full bg-[#F3EAD8] hover:bg-[#EBDDC5] text-[#8D6E63] hover:text-[#6B1717] border border-[#DFCBB0] shadow-sm transition-all relative group cursor-pointer hover:scale-105 active:scale-95"
                             >
-                                <span className="text-lg">🔔</span>
+                                <span className={`text-lg inline-block ${isBellRinging ? 'animate-bell-ring' : ''}`}>🔔</span>
                                 <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#3E1212] text-[#FFF8E7] text-[10px] px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md z-50">
                                     Ring Bell
                                 </span>

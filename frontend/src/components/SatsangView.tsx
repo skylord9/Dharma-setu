@@ -7,6 +7,19 @@ import { useModal } from '../contexts/ModalContext';
 import { Icon } from './Icon';
 import { CardAnimator } from './CardAnimator';
 import { PostCard } from './PostCard';
+import { templeAudio } from '../utils/templeAudio';
+
+const SANSKRIT_CATEGORY_NAMES: Record<string, string> = {
+    General: '॥ धर्म सभा ॥',
+    Practice: '॥ साधना पीठ ॥',
+    Devotion: '॥ भक्ति संगम ॥',
+    Knowledge: '॥ ज्ञान मण्डल ॥',
+    Seva: '॥ गो सेवा & परोपकार ॥',
+    Action: '॥ मन्दिर रक्षण ॥',
+    Local: '॥ क्षेत्रीय मन्दिर ॥',
+    Youth: '॥ युवा धर्म ॥',
+    Family: '॥ गृहस्थ धर्म ॥',
+};
 
 const CATEGORY_ICONS: Record<string, string> = {
     All: 'om',
@@ -123,11 +136,14 @@ const SatsangCard = ({ room, t, index }: { room: ChatRoomType; t: I18nContent; i
 
                     {/* Join Button */}
                     <button
-                        onClick={() => navigateTo(`/satsang/${room.id}`)}
+                        onClick={() => {
+                            templeAudio.playTempleBell();
+                            navigateTo(`/satsang/${room.id}`);
+                        }}
                         className="mt-auto w-full py-2.5 rounded-full font-serif font-semibold tracking-wide text-xs bg-[#6B1717] hover:bg-[#851D1D] text-white shadow-xs hover:shadow transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
                     >
-                        <Icon name="chat" className="w-4 h-4" />
-                        Join Circle
+                        <span className="text-amber-300 font-bold">ॐ</span>
+                        <span>प्रवेशम् कुरु (Enter Sanctum)</span>
                     </button>
                 </div>
             </div>
@@ -341,6 +357,8 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
     const [activeCategory, setActiveCategory] = useState('All');
     const [feedCategory, setFeedCategory] = useState<'all' | 'darshan' | 'reels' | 'question' | 'bhakti'>('all');
     const [isCreateCircleOpen, setIsCreateCircleOpen] = useState(false);
+    const [isBellRinging, setIsBellRinging] = useState(false);
+    const [isDiyaLit, setIsDiyaLit] = useState(false);
 
     const { currentUser } = useAuth();
     const { addToast } = useToast();
@@ -482,9 +500,57 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
                     </span>
                 </h1>
 
-                <p className="text-sm sm:text-base max-w-2xl mx-auto text-[#5C3A21] font-serif leading-relaxed mb-6">
+                <p className="text-sm sm:text-base max-w-2xl mx-auto text-[#5C3A21] font-serif leading-relaxed mb-4">
                     {t.satsangDesc}
                 </p>
+
+                {/* Sacred Vedic Shloka Plaque */}
+                <div className="relative max-w-2xl mx-auto mb-6 p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-[#FFFDF9] via-[#FAF5ED] to-[#FFFDF9] border-2 border-[#D4AF37]/50 shadow-md">
+                    <div className="flex items-center justify-between gap-4">
+                        <button
+                            onClick={() => {
+                                setIsBellRinging(true);
+                                templeAudio.playTempleBell();
+                                addToast('🔔 घण्टानाद — Divine temple bell rung!', 'info');
+                                setTimeout(() => setIsBellRinging(false), 1350);
+                            }}
+                            className="relative p-3 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 shadow-xs hover:scale-110 active:scale-95 transition-all cursor-pointer flex items-center justify-center"
+                            title="Ring Sacred Temple Bell (घण्टानाद)"
+                        >
+                            {isBellRinging && (
+                                <span className="absolute -inset-1.5 rounded-full border border-amber-400 animate-bell-resonance pointer-events-none" />
+                            )}
+                            <span className={`text-xl inline-block ${isBellRinging ? 'animate-bell-ring' : ''}`}>🔔</span>
+                        </button>
+                        <div className="text-center flex-1">
+                            <span className="text-[10px] uppercase font-serif tracking-widest text-[#8C6D53] font-bold block mb-1">
+                                ॥ श्रीमद् आदि शंकराचार्य — भज गोविन्दम् ॥
+                            </span>
+                            <p className="font-serif font-bold text-sm sm:text-base text-[#3B0F0F] leading-snug">
+                                सत्संगत्वे निःसङ्गत्वं निःसङ्गत्वे निर्मोहत्वम् ।<br />
+                                निर्मोहत्वे निश्चलतत्त्वं निश्चलतत्त्वे जीवन्मुक्तिः ॥
+                            </p>
+                            <p className="text-[11px] text-[#7A5B43] font-serif italic mt-1">
+                                "Through holy Satsang, detachment blossoms; through detachment, illusion dissolves, leading directly to Liberation."
+                            </p>
+                        </div>
+                        <button
+                            onClick={() => {
+                                setIsDiyaLit(true);
+                                templeAudio.playDiyaLight();
+                                addToast('🪔 दीपज्योतिः नमस्तुते — Holy light offered!', 'success');
+                                setTimeout(() => setIsDiyaLit(false), 1400);
+                            }}
+                            className="relative p-3 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 shadow-xs hover:scale-110 active:scale-95 transition-all cursor-pointer flex items-center justify-center"
+                            title="Light Sacred Aarti Diya (दीपदान)"
+                        >
+                            {isDiyaLit && (
+                                <span className="absolute -inset-2 rounded-full animate-aarti-aura pointer-events-none" />
+                            )}
+                            <span className={`text-xl inline-block ${isDiyaLit ? 'animate-diya-bloom' : 'animate-diya-flame'}`}>🪔</span>
+                        </button>
+                    </div>
+                </div>
 
                 {/* Primary Mode Switcher Tabs */}
                 <div className="flex items-center justify-center gap-2 max-w-md mx-auto p-1.5 bg-[#FFFDF9] rounded-full border border-[#E8DFC9] shadow-sm mb-6">

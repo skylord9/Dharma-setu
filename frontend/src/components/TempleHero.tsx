@@ -279,24 +279,19 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                 <div
                     onClick={handleRingBell}
                     title="Click to ring the sacred bronze bell"
-                    className={`cursor-pointer group flex flex-col items-center transition-transform ${
-                        isBellRinging ? 'animate-bell-ring' : 'animate-bell-sway'
-                    }`}
+                    className="cursor-pointer group flex flex-col items-center"
                 >
                     {/* Brass Chain with Links */}
-                    <div className="w-1.5 h-16 lg:h-20 bg-gradient-to-b from-[#8C6D35] via-[#D4AF37] to-[#8C6D35] rounded-full shadow-sm relative">
+                    <div className="w-1.5 h-16 lg:h-20 bg-gradient-to-b from-[#8C6D35] via-[#D4AF37] to-[#8C6D35] rounded-full shadow-sm relative animate-bell-sway">
                         <div className="absolute inset-0 bg-repeat-y bg-[radial-gradient(circle_at_center,_#FFF8E7_1px,_transparent_2px)] bg-[size:4px_6px] opacity-70"></div>
                     </div>
 
                     {/* Brass Bell Body with Concentric Acoustic Resonance Waves */}
-                    <div className="relative -mt-1">
+                    <div className={`relative -mt-1 origin-top ${isBellRinging ? 'animate-bell-ring' : ''}`}>
                         {isBellRinging && (
                             <>
                                 <div className="absolute -inset-3 rounded-full border-2 border-amber-400/90 animate-bell-resonance pointer-events-none" />
-                                <div className="absolute -inset-6 rounded-full border border-amber-300/60 animate-bell-resonance pointer-events-none" style={{ animationDelay: '0.25s' }} />
-                                <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-amber-500 font-bold animate-ping pointer-events-none">
-                                    ॐ
-                                </div>
+                                <div className="absolute -inset-6 rounded-full border border-amber-300/60 animate-bell-resonance pointer-events-none" style={{ animationDelay: '0.2s' }} />
                             </>
                         )}
                         <div className="w-12 h-14 lg:w-14 lg:h-16 bg-gradient-to-b from-[#F2C94C] via-[#D4AF37] to-[#8C6218] rounded-t-full rounded-b-xl shadow-2xl border border-amber-200/50 flex flex-col items-center justify-end pb-1 group-hover:brightness-110 transition-all">
@@ -319,22 +314,17 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                     title="Click to offer sacred deepam"
                     className="mt-8 lg:mt-10 cursor-pointer group flex flex-col items-center relative"
                 >
-                    <div className="relative mb-0.5">
+                    <div className="relative mb-0.5 flex items-center justify-center">
                         {/* Golden Radiance Aura behind the flame */}
-                        <div className="absolute -inset-3 bg-amber-400/25 rounded-full blur-md animate-glow-pulse pointer-events-none" />
-
-                        <div className="relative w-4 h-7 lg:w-5 lg:h-8 bg-gradient-to-t from-orange-600 via-amber-400 to-yellow-100 rounded-full animate-diya-flame diya-radiance">
-                            <div className="w-1.5 h-3 bg-white rounded-full mx-auto mt-2 blur-[0.5px]"></div>
-                        </div>
+                        <div className={`absolute -inset-3 bg-amber-400/25 rounded-full blur-md pointer-events-none transition-all duration-500 ${showBlessingBurst ? 'scale-150 bg-amber-400/50 blur-lg' : ''}`} />
 
                         {showBlessingBurst && (
-                            <div className="absolute -inset-6 flex items-center justify-center pointer-events-none">
-                                <div className="absolute inset-0 rounded-full bg-amber-400/30 animate-blessing-burst" />
-                                <span className="absolute text-yellow-300 text-sm animate-ping">✨</span>
-                                <span className="absolute text-amber-400 text-lg animate-ping" style={{ animationDelay: '0.15s' }}>🪔</span>
-                                <span className="absolute text-yellow-200 text-xs animate-ping" style={{ animationDelay: '0.3s' }}>🌟</span>
-                            </div>
+                            <div className="absolute -inset-4 rounded-full animate-aarti-aura pointer-events-none" />
                         )}
+
+                        <div className={`relative w-4 h-7 lg:w-5 lg:h-8 bg-gradient-to-t from-orange-600 via-amber-400 to-yellow-100 rounded-full diya-radiance ${showBlessingBurst ? 'animate-diya-bloom' : 'animate-diya-flame'}`}>
+                            <div className="w-1.5 h-3 bg-white rounded-full mx-auto mt-2 blur-[0.5px]"></div>
+                        </div>
                     </div>
 
                     <div className="w-14 lg:w-16 h-4 lg:h-5 bg-gradient-to-b from-[#F2C94C] to-[#8C6218] rounded-b-full rounded-t-sm shadow-xl border border-amber-300/40 flex items-center justify-center group-hover:brightness-110 transition-all">
@@ -435,11 +425,12 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                     <button
                         type="button"
                         onClick={handleRingBell}
-                        className={`px-4 py-2 rounded-full bg-white/95 border border-amber-300/80 shadow-md text-xs font-serif font-bold text-[#542D08] flex items-center gap-2 active:scale-95 transition-all cursor-pointer ${
-                            isBellRinging ? 'animate-bell-ring ring-2 ring-amber-400 bg-amber-50' : ''
-                        }`}
+                        className="px-4 py-2 rounded-full bg-white/95 border border-amber-300/80 shadow-md text-xs font-serif font-bold text-[#542D08] flex items-center gap-2 active:scale-95 transition-all cursor-pointer relative"
                     >
-                        <span className="text-sm">🔔</span>
+                        {isBellRinging && (
+                            <span className="absolute -inset-1 rounded-full border border-amber-400 animate-bell-resonance pointer-events-none" />
+                        )}
+                        <span className={`text-sm inline-block ${isBellRinging ? 'animate-bell-ring' : ''}`}>🔔</span>
                         <span>{isBellRinging ? 'Ringing...' : 'Ring Temple Bell'}</span>
                     </button>
                     <button
@@ -447,11 +438,11 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                         onClick={handleLightDiya}
                         className="px-4 py-2 rounded-full bg-white/95 border border-amber-300/80 shadow-md text-xs font-serif font-bold text-[#542D08] flex items-center gap-2 active:scale-95 transition-all relative overflow-hidden cursor-pointer"
                     >
-                        <span className="text-sm">🪔</span>
-                        <span>Light Diya {diyaLitCount > 1 ? `(${diyaLitCount})` : ''}</span>
                         {showBlessingBurst && (
-                            <span className="absolute right-1 text-amber-500 animate-ping">✨</span>
+                            <span className="absolute inset-0 rounded-full animate-aarti-aura pointer-events-none" />
                         )}
+                        <span className={`text-sm inline-block ${showBlessingBurst ? 'animate-diya-bloom' : 'animate-diya-flame'}`}>🪔</span>
+                        <span>Light Diya {diyaLitCount > 1 ? `(${diyaLitCount})` : ''}</span>
                     </button>
                 </div>
 

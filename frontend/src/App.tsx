@@ -121,11 +121,6 @@ export const App = () => {
     }
   }, [view]);
 
-  useEffect(() => {
-    if (view === 'satsang' && !currentUser && !userLoading) {
-      addToast("Please log in to join the Satsang.", "info");
-    }
-  }, [view, currentUser, userLoading, addToast]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -367,9 +362,6 @@ export const App = () => {
       case 'yatraPlanner':
         return <YatraPlannerView t={t} language={language} />;
       case 'satsang':
-        if (!currentUser) {
-          return <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
-        }
         if (id) {
           const roomId = parseInt(id, 10);
           return !isNaN(roomId) ? <ChatRoom roomId={roomId} t={t} /> : <SatsangView t={t} />;

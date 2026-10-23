@@ -20,6 +20,7 @@ import { TempleCard } from './TempleCard';
 import { TempleCardSkeleton } from './TempleCardSkeleton';
 import { VerifiedBadge } from './VerifiedBadge';
 import { DharmaLoader } from './DharmaLoader';
+import { templeAudio } from '../utils/templeAudio';
 
 import { useYatraPlanner } from '../contexts/YatraPlannerContext';
 
@@ -39,6 +40,10 @@ export const TempleDetail = ({ templeId, t, language, onDarshanClick }: TempleDe
     const [error, setError] = useState<string | null>(null);
     const [nearbyTemples, setNearbyTemples] = useState<Temple[]>([]);
     const [isNearbyLoading, setIsNearbyLoading] = useState(true);
+    const [isBellRinging, setIsBellRinging] = useState(false);
+    const [diyaCount, setDiyaCount] = useState(1);
+    const [isDiyaBlooming, setIsDiyaBlooming] = useState(false);
+    const [petals, setPetals] = useState<Array<{ id: number; left: number; emoji: string; size: number }>>([]);
 
     const { currentUser } = useAuth();
     const { openModal, closeModal } = useModal();
@@ -203,6 +208,35 @@ export const TempleDetail = ({ templeId, t, language, onDarshanClick }: TempleDe
         });
     };
 
+    const handleRingBell = () => {
+        setIsBellRinging(true);
+        templeAudio.playTempleBell();
+        addToast(`🔔 मङ्गल घण्टानाद: Auspicious Ashtadhatu bell offered at ${temple?.name || 'the sacred sanctum'}!`, 'success');
+        setTimeout(() => setIsBellRinging(false), 1400);
+    };
+
+    const handleOfferDiya = () => {
+        setDiyaCount(prev => prev + 1);
+        setIsDiyaBlooming(true);
+        templeAudio.playDiyaLight();
+        addToast(`🪔 दीपदानम्: Auspicious Diya #${diyaCount + 1} offered! "दीपो ज्योतिः परं ब्रह्म दीपो ज्योतिर्जनार्दनः"`, 'success');
+        setTimeout(() => setIsDiyaBlooming(false), 1400);
+    };
+
+    const handleOfferPushpanjali = () => {
+        templeAudio.playDiyaLight();
+        addToast(`🪷 पुष्प समर्पणम्: Sacred flowers offered at the lotus feet of the deity at ${temple?.name || 'the temple'}!`, 'success');
+        const flowers = ['🪷', '🌺', '🌸', '🌼', '🌹', '🌿'];
+        const newPetals = Array.from({ length: 18 }).map((_, i) => ({
+            id: Date.now() + i,
+            left: Math.random() * 95,
+            emoji: flowers[Math.floor(Math.random() * flowers.length)],
+            size: Math.random() * 14 + 18,
+        }));
+        setPetals(newPetals);
+        setTimeout(() => setPetals([]), 2800);
+    };
+
     if (isLoading) {
         return (
             <div className="flex justify-center items-center h-full min-h-[60vh]">
@@ -329,6 +363,76 @@ export const TempleDetail = ({ templeId, t, language, onDarshanClick }: TempleDe
                             <Icon name="heart-hand" className="w-5 h-5 relative z-10" />
                             <span className="relative z-10">{t.donateToTemple}</span>
                         </button>
+                    </div>
+
+                    {/* Living Garbhagriha Ritual Sanctuary / Upachara Offerings */}
+                    <div className="mb-8 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 via-[#FAF5ED] to-orange-500/10 border border-amber-400/40 shadow-xs relative overflow-hidden">
+                        {/* Falling Flower Petals Shower */}
+                        {petals.map(petal => (
+                            <div
+                                key={petal.id}
+                                className="absolute pointer-events-none animate-fall select-none z-30"
+                                style={{
+                                    left: `${petal.left}%`,
+                                    top: '-20px',
+                                    fontSize: `${petal.size}px`,
+                                    animationDuration: '2.5s',
+                                }}
+                            >
+                                {petal.emoji}
+                            </div>
+                        ))}
+
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <div className="flex items-center gap-2">
+                                    <span className="text-amber-600 font-serif font-bold text-sm tracking-wide">॥ प्रत्यक्ष सेवा ॥</span>
+                                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-[#801C1C] border border-amber-300/40">Garbhagriha Ritual</span>
+                                </div>
+                                <h4 className="font-serif font-bold text-[#3B0F0F] text-base sm:text-lg mt-0.5">
+                                    Offer Sacred Upacharas to {temple.name}
+                                </h4>
+                                <p className="text-xs text-[#8D6E63] font-serif">
+                                    Ring the sacred Ashtadhatu bell, offer holy deepam, and shower blessed flowers at the sanctum sanctorum.
+                                </p>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2.5">
+                                <button
+                                    onClick={handleRingBell}
+                                    title="Ring Ashtadhatu Temple Bell"
+                                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-serif font-bold transition-all shadow-xs cursor-pointer border ${
+                                        isBellRinging
+                                            ? 'bg-amber-500 text-stone-950 border-amber-400 scale-105 ring-2 ring-amber-300'
+                                            : 'bg-white hover:bg-amber-50 text-[#6B1717] border-amber-300 hover:border-amber-400 active:scale-95'
+                                    }`}
+                                >
+                                    <span className={`text-base ${isBellRinging ? 'animate-bell-ring' : ''}`}>🔔</span>
+                                    <span>घण्टा वादनम्</span>
+                                </button>
+
+                                <button
+                                    onClick={handleOfferDiya}
+                                    title="Offer Sacred Brass Diya"
+                                    className="relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-serif font-bold bg-white hover:bg-amber-50 text-[#6B1717] border border-amber-300 hover:border-amber-400 transition-all shadow-xs cursor-pointer active:scale-95 group"
+                                >
+                                    {isDiyaBlooming && (
+                                        <span className="absolute -inset-1 rounded-xl animate-aarti-aura pointer-events-none" />
+                                    )}
+                                    <span className={`text-base inline-block ${isDiyaBlooming ? 'animate-diya-bloom' : 'animate-diya-flame'}`}>🪔</span>
+                                    <span>दीपदानम् ({diyaCount})</span>
+                                </button>
+
+                                <button
+                                    onClick={handleOfferPushpanjali}
+                                    title="Shower Sacred Flowers"
+                                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-serif font-bold bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-400 text-stone-950 border border-amber-300 transition-all shadow-xs cursor-pointer active:scale-95"
+                                >
+                                    <span className="text-base">🪷</span>
+                                    <span>पुष्प समर्पणम्</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
                     <div className="prose prose-lg max-w-none text-text-base" dangerouslySetInnerHTML={{ __html: cleanHistory }} />

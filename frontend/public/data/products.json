@@ -7,9 +7,10 @@
     "desc": "Auto-suggested samagri for daily rituals.",
     "type": "kit",
     "relevance": 9,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/smart_puja_kit.jpg",
     "detailedDesc": "Contains haldi, kumkum, akshata, camphor, incense sticks, and a small brass diya. Perfect for everyday home puja.",
-    "tag": "Best Seller"
+    "tag": "Best Seller",
+    "image": "/images/products/smart_puja_kit.jpg"
   },
   {
     "id": 2,
@@ -19,9 +20,10 @@
     "desc": "Lab-tested purity delivered to your doorstep.",
     "type": "essential",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/pure_a2_ghee.jpg",
     "detailedDesc": "100% pure A2 cow ghee made using the traditional bilona method. Ideal for deepam and naivedyam.",
-    "tag": "Top Rated"
+    "tag": "Top Rated",
+    "image": "/images/products/pure_a2_ghee.jpg"
   },
   {
     "id": 3,
@@ -31,9 +33,10 @@
     "desc": "100% natural, chemical-free formulation.",
     "type": "essential",
     "relevance": 7,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/kumkum_and_camphor.jpg",
     "detailedDesc": "Sourced from organic farms. The camphor burns completely without leaving any black residue.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/kumkum_and_camphor.jpg"
   },
   {
     "id": 4,
@@ -43,9 +46,10 @@
     "desc": "Complete kit with idol, patri, and all samagri.",
     "type": "kit",
     "relevance": 10,
-    "imageUrl": "/images/deities/deity_krishna.png",
+    "imageUrl": "/images/products/satyanarayana_vratham_kit.jpg",
     "detailedDesc": "Includes a beautiful photo frame, navagraha vastram, kalasham, and 40+ items required for the vratham.",
-    "tag": "Divine Pick"
+    "tag": "Divine Pick",
+    "image": "/images/products/satyanarayana_vratham_kit.jpg"
   },
   {
     "id": 5,
@@ -55,9 +59,10 @@
     "desc": "Everything for a perfect housewarming ceremony.",
     "type": "kit",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/griha_pravesham_kit.jpg",
     "detailedDesc": "A comprehensive kit featuring homa samagri, navaratnas, panchaloha, and a detailed instruction manual.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/griha_pravesham_kit.jpg"
   },
   {
     "id": 6,
@@ -67,9 +72,10 @@
     "desc": "Specific wood, grains & samagri for 9 planets.",
     "type": "kit",
     "relevance": 7,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/navadhanya_grains.jpg",
     "detailedDesc": "Contains 9 types of samidha (wood), 9 types of grains (navadhanya), and specific vastrams for each graha.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/navadhanya_grains.jpg"
   },
   {
     "id": 7,
@@ -79,9 +85,10 @@
     "desc": "Hand-rolled, charcoal-free incense sticks.",
     "type": "essential",
     "relevance": 6,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/premium_agarbatti.jpg",
     "detailedDesc": "A set of 4 fragrances: Sandalwood, Jasmine, Rose, and Lavender. Long-lasting and soothing.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/premium_agarbatti.jpg"
   },
   {
     "id": 8,
@@ -91,9 +98,10 @@
     "desc": "Heavy brass traditional oil lamps, hand-crafted.",
     "type": "accessory",
     "relevance": 5,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/brass_diya_pair.jpg",
     "detailedDesc": "Exquisitely crafted 6-inch brass diyas. Heavy base ensures stability. Perfect for daily aarti.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/brass_diya_pair.jpg"
   },
   {
     "id": 9,
@@ -103,9 +111,10 @@
     "desc": "Authentic 5 Mukhi Rudraksha from Nepal.",
     "type": "accessory",
     "relevance": 6,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/rudraksha_mala.jpg",
     "detailedDesc": "Lab-certified authentic 5-mukhi rudraksha beads strung in traditional red thread with a sumeru bead.",
-    "tag": "Authenticated"
+    "tag": "Authenticated",
+    "image": "/images/products/rudraksha_mala.jpg"
   },
   {
     "id": 10,
@@ -115,9 +124,10 @@
     "desc": "Monthly pickup of home floral waste. Keep rivers clean.",
     "type": "eco",
     "relevance": 10,
-    "imageUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/eco_compost.jpg",
     "detailedDesc": "We collect your used pooja flowers and organic waste weekly to upcycle them into compost and incense.",
-    "tag": "Eco Hero"
+    "tag": "Eco Hero",
+    "image": "/images/products/eco_compost.jpg"
   },
   {
     "id": 11,
@@ -127,9 +137,10 @@
     "desc": "Compost from upcycled temple flowers.",
     "type": "eco",
     "relevance": 9,
-    "imageUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/eco_compost.jpg",
     "detailedDesc": "Premium organic compost made entirely from sacred flowers offered at local temples. Perfect for your home garden.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/eco_compost.jpg"
   },
   {
     "id": 12,
@@ -139,9 +150,10 @@
     "desc": "Eco-friendly ash & cow dung fuel briquettes.",
     "type": "eco",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/eco_compost.jpg",
     "detailedDesc": "Sustainable, slow-burning briquettes made from Vedic homa bhasma and cow dung. Ideal for dhoop and purification.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/eco_compost.jpg"
   },
   {
     "id": 13,
@@ -151,9 +163,10 @@
     "desc": "Farm-fresh organic mangoes without chemicals.",
     "type": "Organic Produce",
     "relevance": 9,
-    "imageUrl": "/images/temples/jagannath_mahaprasad.jpg",
+    "imageUrl": "/images/products/alphonso_mangoes.jpg",
     "detailedDesc": "Carbide-free, naturally ripened organic Alphonso mangoes sourced directly from certified farms.",
-    "tag": "Seasonal"
+    "tag": "Seasonal",
+    "image": "/images/products/alphonso_mangoes.jpg"
   },
   {
     "id": 14,
@@ -163,9 +176,10 @@
     "desc": "Traditional hand-rolled charcoal-free dhoop.",
     "type": "Dhoop & Incense",
     "relevance": 10,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/premium_agarbatti.jpg",
     "detailedDesc": "Made from pure desi cow dung, herbs, and resins. Purifies the air and creates a peaceful atmosphere.",
-    "tag": "Pure"
+    "tag": "Pure",
+    "image": "/images/products/premium_agarbatti.jpg"
   },
   {
     "id": 15,
@@ -175,9 +189,10 @@
     "desc": "100% natural fermented citrus enzyme.",
     "type": "Bio Enzymes",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/eco_compost.jpg",
     "detailedDesc": "Safe, non-toxic, and biodegradable cleaner made from fruit peels. Great for floors and surfaces.",
-    "tag": "Eco-Friendly"
+    "tag": "Eco-Friendly",
+    "image": "/images/products/eco_compost.jpg"
   },
   {
     "id": 16,
@@ -189,7 +204,8 @@
     "relevance": 7,
     "imageUrl": "/images/deities/deity_radha.png",
     "detailedDesc": "Beautifully detailed Radha Krishna painting by local artists. Brings divine vibrations to your living room.",
-    "tag": "Artist's Choice"
+    "tag": "Artist's Choice",
+    "image": "/images/deities/deity_radha.png"
   },
   {
     "id": 17,
@@ -201,7 +217,8 @@
     "relevance": 10,
     "imageUrl": "/images/deities/deity_ganesh.png",
     "detailedDesc": "Heavy brass Ganesha murthi with fine detailing. Perfect for your home shrine or as a gift.",
-    "tag": "Divine"
+    "tag": "Divine",
+    "image": "/images/deities/deity_ganesh.png"
   },
   {
     "id": 18,
@@ -211,9 +228,10 @@
     "desc": "Healthy snacks made with ragi and bajra.",
     "type": "Organic Snacks",
     "relevance": 9,
-    "imageUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/millet_cookies.jpg",
     "detailedDesc": "Gluten-free, sugar-free cookies made from ancient grains. High in fiber and energy.",
-    "tag": "Healthy"
+    "tag": "Healthy",
+    "image": "/images/products/millet_cookies.jpg"
   },
   {
     "id": 19,
@@ -223,9 +241,10 @@
     "desc": "Unpolished, high-fiber nutritious rice.",
     "type": "Staples",
     "relevance": 10,
-    "imageUrl": "https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/sona_masuri_rice.jpg",
     "detailedDesc": "Directly sourced from organic farmers. Low glycemic index and rich in vitamins.",
-    "tag": "Pantry Essential"
+    "tag": "Pantry Essential",
+    "image": "/images/products/sona_masuri_rice.jpg"
   },
   {
     "id": 20,
@@ -235,9 +254,10 @@
     "desc": "Pesticide-free protein-rich pulses.",
     "type": "Staples",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/organic_toor_dal.jpg",
     "detailedDesc": "Traditional variety grown without synthetic fertilizers. Retains all natural nutrients.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/organic_toor_dal.jpg"
   },
   {
     "id": 21,
@@ -247,9 +267,10 @@
     "desc": "Pure, unrefined heart-healthy oil.",
     "type": "Oils",
     "relevance": 9,
-    "imageUrl": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/groundnut_oil.jpg",
     "detailedDesc": "Extracted using traditional wooden ghani at low temperature. Retains original aroma and nutrition.",
-    "tag": "Top Quality"
+    "tag": "Top Quality",
+    "image": "/images/products/groundnut_oil.jpg"
   },
   {
     "id": 22,
@@ -259,9 +280,10 @@
     "desc": "Complete materials for Sudarshana Homa.",
     "type": "Homa Kits",
     "relevance": 10,
-    "imageUrl": "/images/deities/deity_narsimha.png",
+    "imageUrl": "/images/products/smart_puja_kit.jpg",
     "detailedDesc": "Includes Sudarshana Yantra, special herbs, ghee, samidha, and all necessary materials for the homa.",
-    "tag": "Bestseller"
+    "tag": "Bestseller",
+    "image": "/images/products/smart_puja_kit.jpg"
   },
   {
     "id": 23,
@@ -271,9 +293,10 @@
     "desc": "Sacred kit for wealth and prosperity.",
     "type": "Pooja Kits",
     "relevance": 9,
-    "imageUrl": "/images/deities/deity_lakshmi.png",
+    "imageUrl": "/images/products/smart_puja_kit.jpg",
     "detailedDesc": "Features a Lakshmi Kubera photo, gold-plated coins, lotus seeds, and specific items for Dhanalakshmi pooja.",
-    "tag": "Prosperity"
+    "tag": "Prosperity",
+    "image": "/images/products/smart_puja_kit.jpg"
   },
   {
     "id": 24,
@@ -283,9 +306,10 @@
     "desc": "Powerful kit for health and longevity.",
     "type": "Homa Kits",
     "relevance": 10,
-    "imageUrl": "/images/deities/deity_shiva.png",
+    "imageUrl": "/images/products/smart_puja_kit.jpg",
     "detailedDesc": "Contains Mrityunjaya Yantra, special medicinal herbs, Durva grass, and 108 types of samagri.",
-    "tag": "Powerful"
+    "tag": "Powerful",
+    "image": "/images/products/smart_puja_kit.jpg"
   },
   {
     "id": 25,
@@ -295,9 +319,10 @@
     "desc": "Traditional brass vessel for sacred water.",
     "type": "Temple Needs",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/panchapatra_udharani.jpg",
     "detailedDesc": "Pure brass panchapatra set used for storing and offering Achamanam water during pooja.",
-    "tag": "Essential"
+    "tag": "Essential",
+    "image": "/images/products/panchapatra_udharani.jpg"
   },
   {
     "id": 26,
@@ -307,9 +332,10 @@
     "desc": "Heavy resonate brass bell for rituals.",
     "type": "Temple Needs",
     "relevance": 9,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/temple_bell.jpg",
     "detailedDesc": "Hand-cast brass bell with a deep, long-lasting resonate sound. Ideal for home temples.",
-    "tag": "High Quality"
+    "tag": "High Quality",
+    "image": "/images/products/temple_bell.jpg"
   },
   {
     "id": 27,
@@ -319,9 +345,10 @@
     "desc": "Elegant silver-plated plate for camphor aarti.",
     "type": "Temple Needs",
     "relevance": 7,
-    "imageUrl": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/smart_puja_kit.jpg",
     "detailedDesc": "Beautifully engraved silver-plated plate with a handle. Durable and easy to clean.",
-    "tag": "Elegant"
+    "tag": "Elegant",
+    "image": "/images/products/smart_puja_kit.jpg"
   },
   {
     "id": 28,
@@ -331,9 +358,10 @@
     "desc": "Authentic Mysore sandalwood for paste.",
     "type": "Pooja Materials",
     "relevance": 10,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/smart_puja_kit.jpg",
     "detailedDesc": "Premium quality sandalwood sticks. Rub on a stone to create pure, fragrant paste for deities.",
-    "tag": "Authentic"
+    "tag": "Authentic",
+    "image": "/images/products/smart_puja_kit.jpg"
   },
   {
     "id": 29,
@@ -343,9 +371,10 @@
     "desc": "Sacred ash from authentic Vedic Yagnas.",
     "type": "Pooja Materials",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/kumkum_and_camphor.jpg",
     "detailedDesc": "Pure vibhuti collected from traditional homas. Used for application on forehead and purification.",
-    "tag": "Sacred"
+    "tag": "Sacred",
+    "image": "/images/products/kumkum_and_camphor.jpg"
   },
   {
     "id": 30,
@@ -355,9 +384,10 @@
     "desc": "Traditional 9 grains for planet deities.",
     "type": "Pooja Materials",
     "relevance": 9,
-    "imageUrl": "https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/navadhanya_grains.jpg",
     "detailedDesc": "Complete set of 9 organic grains representing the nine celestial bodies in Vedic astrology.",
-    "tag": "Essential"
+    "tag": "Essential",
+    "image": "/images/products/navadhanya_grains.jpg"
   },
   {
     "id": 31,
@@ -367,9 +397,10 @@
     "desc": "Edible grade pure wood-pressed oil.",
     "type": "Oils",
     "relevance": 10,
-    "imageUrl": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/coconut_oil.jpg",
     "detailedDesc": "Multi-purpose cold-pressed coconut oil. Ideal for cooking, deepam, and hair care.",
-    "tag": "Pure"
+    "tag": "Pure",
+    "image": "/images/products/coconut_oil.jpg"
   },
   {
     "id": 32,
@@ -379,9 +410,10 @@
     "desc": "Spicy, aromatic whole black peppercorns.",
     "type": "Staples",
     "relevance": 7,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/black_pepper.jpg",
     "detailedDesc": "Naturally grown and sun-dried black pepper. Rich in piperine and minerals.",
-    "tag": "Organic"
+    "tag": "Organic",
+    "image": "/images/products/black_pepper.jpg"
   },
   {
     "id": 33,
@@ -391,9 +423,10 @@
     "desc": "Solid brass vessel for sacred rituals.",
     "type": "Temple Needs",
     "relevance": 9,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/satyanarayana_vratham_kit.jpg",
     "detailedDesc": "Classic brass kalash used for inviting divine energy during poojas and ceremonies.",
-    "tag": "Traditional"
+    "tag": "Traditional",
+    "image": "/images/products/satyanarayana_vratham_kit.jpg"
   },
   {
     "id": 34,
@@ -403,8 +436,9 @@
     "desc": "Brass dhoop holder with wooden handle.",
     "type": "Temple Needs",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/brass_diya_pair.jpg",
     "detailedDesc": "Authentic dhoop burner with a safety handle. Spreads fragrance evenly throughout the house.",
-    "tag": "Artisan"
+    "tag": "Artisan",
+    "image": "/images/products/brass_diya_pair.jpg"
   }
 ]

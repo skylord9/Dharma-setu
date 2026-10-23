@@ -42,7 +42,7 @@ const messageReactionParamsSchema = joi.object({
 });
 
 const messageReactionBodySchema = joi.object({
-    emoji: joi.string().valid('🙏', '🕉️', '🪷', '❤️', '🌺').required()
+    emoji: joi.string().valid('🙏', '🕉️', '🪷', '❤️', '🌺', '🪔', '🚩', '🔱').required()
 });
 
 const userIdParamsSchema = joi.object({

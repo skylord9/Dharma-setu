@@ -1,5 +1,64 @@
 [
   {
+    "name": "Pollution Shrine",
+    "location": "Himalayas",
+    "history": "",
+    "imageUrl": "",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "Divine",
+    "tags": [
+      "sacred",
+      "temple"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 637
+  },
+  {
+    "name": "श्री सोमनाथ ज्योतिर्लिंग मंदिर",
+    "location": "प्रभास पाटन, वेरावल, गुजरात",
+    "history": "द्वादश ज्योतिर्लिंगों में सर्वप्रथम ज्योतिर्लिंग अत्यंत पावन तीर्थ स्थल।",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:00 PM",
+    "deity": "भगवान शिव (सोमेश्वर)",
+    "tags": [
+      "jyotirlinga",
+      "somnath",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 636
+  },
+  {
+    "name": "Brihadisvara Temple Tanjore",
+    "location": "Thanjavur, Tamil Nadu",
+    "history": "Magnificent Chola dynasty temple dedicated to Lord Shiva.",
+    "imageUrl": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=1200&auto=format&fit=crop",
+    "lat": 20,
+    "lng": 78,
+    "crowdLevel": "Medium",
+    "darshanTimings": "6:00 AM - 8:30 PM",
+    "deity": "Lord Shiva",
+    "tags": [
+      "chola",
+      "unesco",
+      "shiva"
+    ],
+    "estimatedCost": 1000,
+    "estimatedDays": 1,
+    "verificationStatus": "community",
+    "id": 635
+  },
+  {
     "id": 10,
     "name": "Kedarnath Temple",
     "location": "Kedarnath, Uttarakhand",
@@ -71,7 +130,7 @@
     "name": "Akshardham Temple",
     "location": "Delhi",
     "history": "A modern architectural marvel, Akshardham is a spiritual-cultural campus dedicated to showcasing Hindu and Indian culture, spirituality, and architecture. The complex displays millennia of traditional Hindu and Indian culture, spirituality, and architecture.",
-    "imageUrl": "/assets/temples/akshardham.png",
+    "imageUrl": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
     "lat": 28.6127,
     "lng": 77.2773,
     "crowdLevel": "Very High",
@@ -163,7 +222,7 @@
     "name": "Mahakaleshwar Temple",
     "location": "Ujjain, Madhya Pradesh",
     "history": "Mahakaleshwar Temple in Ujjain, Madhya Pradesh, stands as one of Hinduism's most sacred shrines, revered as one of the twelve Jyotirlingas of Lord Shiva. It is the only 'dakshinamurti' (south-facing) idol, a unique feature believed to enhance its spiritual potency. The temple is renowned for its Bhasma Aarti, a pre-dawn ritual where the deity is anointed with sacred ash, symbolizing life and death's eternal cycle.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Mahakaleshwar_Temple_Ujjain.jpg",
+    "imageUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
     "lat": 23.1813,
     "lng": 75.7663,
     "crowdLevel": "Very High",

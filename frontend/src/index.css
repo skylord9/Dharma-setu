@@ -1294,89 +1294,138 @@ nav {
   font-family: 'Cormorant Garamond', 'Playfair Display', serif;
 }
 
-/* Temple Bell Sway */
+/* Authentic Indian Temple Bell Physics & Animations */
 @keyframes temple-bell-sway {
-  0%, 100% { transform: rotate(0deg) translateZ(0); }
-  25% { transform: rotate(3.5deg) translateZ(0); }
-  75% { transform: rotate(-3.5deg) translateZ(0); }
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(2.5deg); }
+  75% { transform: rotate(-2.5deg); }
 }
 
 .animate-bell-sway {
-  transform-origin: top center;
-  animation: temple-bell-sway 4.5s ease-in-out infinite;
+  display: inline-block;
+  transform-origin: 50% 0%;
+  animation: temple-bell-sway 5s ease-in-out infinite;
   will-change: transform;
 }
 
-@keyframes bell-ring-active {
-  0% { transform: rotate(0deg) translateZ(0); }
-  12% { transform: rotate(26deg) translateZ(0); }
-  24% { transform: rotate(-22deg) translateZ(0); }
-  36% { transform: rotate(17deg) translateZ(0); }
-  48% { transform: rotate(-13deg) translateZ(0); }
-  60% { transform: rotate(9deg) translateZ(0); }
-  72% { transform: rotate(-6deg) translateZ(0); }
-  84% { transform: rotate(3.5deg) translateZ(0); }
-  92% { transform: rotate(-1.5deg) translateZ(0); }
-  100% { transform: rotate(0deg) translateZ(0); }
+@keyframes temple-bell-chime-swing {
+  0% { transform: rotate(0deg); }
+  12% { transform: rotate(24deg); }
+  26% { transform: rotate(-20deg); }
+  40% { transform: rotate(15deg); }
+  54% { transform: rotate(-11deg); }
+  68% { transform: rotate(7deg); }
+  80% { transform: rotate(-4deg); }
+  90% { transform: rotate(2deg); }
+  100% { transform: rotate(0deg); }
 }
 
 .animate-bell-ring {
-  transform-origin: top center;
-  animation: bell-ring-active 1.4s cubic-bezier(0.28, 0.84, 0.42, 1) both;
+  display: inline-block !important;
+  transform-origin: 50% 0% !important;
+  animation: temple-bell-chime-swing 1.35s cubic-bezier(0.33, 0.82, 0.45, 1) both;
   will-change: transform;
 }
 
-/* Diya Flame Flicker — Teardrop morphing with radiant heat aura */
-@keyframes diya-flame {
-  0%, 100% {
-    transform: scale(1) skewX(0deg) translateZ(0);
-    filter: drop-shadow(0 0 14px rgba(255, 170, 0, 0.95)) drop-shadow(0 0 28px rgba(255, 85, 0, 0.75));
-  }
-  20% {
-    transform: scale(1.06, 0.95) skewX(2deg) translateZ(0);
-    filter: drop-shadow(0 0 19px rgba(255, 195, 40, 1)) drop-shadow(0 0 35px rgba(255, 100, 0, 0.85));
-  }
-  40% {
-    transform: scale(0.96, 1.05) skewX(-1.5deg) translateZ(0);
-    filter: drop-shadow(0 0 12px rgba(255, 150, 0, 0.9)) drop-shadow(0 0 25px rgba(230, 70, 0, 0.7));
+@keyframes bell-resonance-rings {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+    border-color: rgba(245, 158, 11, 0.9);
   }
   60% {
-    transform: scale(1.04, 0.97) skewX(1.8deg) translateZ(0);
-    filter: drop-shadow(0 0 18px rgba(255, 185, 30, 0.98)) drop-shadow(0 0 30px rgba(255, 95, 0, 0.8));
+    opacity: 0.45;
   }
-  80% {
-    transform: scale(0.98, 1.02) skewX(-1deg) translateZ(0);
-    filter: drop-shadow(0 0 15px rgba(255, 175, 20, 0.92)) drop-shadow(0 0 27px rgba(240, 80, 0, 0.72));
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+    border-color: rgba(212, 175, 55, 0);
+  }
+}
+
+.animate-bell-resonance {
+  animation: bell-resonance-rings 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Authentic Sacred Aarti Diya Flame & Illumination */
+@keyframes diya-flame-organic {
+  0%, 100% {
+    transform: scale(1, 1) skewX(0deg);
+    filter: drop-shadow(0 0 10px rgba(255, 170, 0, 0.9)) drop-shadow(0 0 20px rgba(255, 80, 0, 0.65));
+  }
+  20% {
+    transform: scale(1.05, 0.96) skewX(2deg);
+    filter: drop-shadow(0 0 14px rgba(255, 190, 40, 1)) drop-shadow(0 0 26px rgba(255, 100, 0, 0.8));
+  }
+  40% {
+    transform: scale(0.96, 1.05) skewX(-1.8deg);
+    filter: drop-shadow(0 0 9px rgba(255, 150, 20, 0.85)) drop-shadow(0 0 18px rgba(230, 70, 0, 0.6));
+  }
+  65% {
+    transform: scale(1.04, 0.98) skewX(1.5deg);
+    filter: drop-shadow(0 0 15px rgba(255, 200, 50, 0.95)) drop-shadow(0 0 28px rgba(255, 110, 0, 0.75));
+  }
+  85% {
+    transform: scale(0.98, 1.02) skewX(-1deg);
+    filter: drop-shadow(0 0 11px rgba(255, 170, 30, 0.88)) drop-shadow(0 0 22px rgba(240, 85, 0, 0.68));
   }
 }
 
 .animate-diya-flame {
-  transform-origin: bottom center;
-  animation: diya-flame 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  display: inline-block;
+  transform-origin: 50% 90%;
+  animation: diya-flame-organic 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
   will-change: transform, filter;
 }
 
-@keyframes diya-blessing-burst {
+/* Surging Diya Light when devotee offers Deepam */
+@keyframes diya-light-bloom {
   0% {
-    transform: scale(0.6) rotate(0deg);
-    opacity: 1;
-    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 1));
+    transform: scale(1);
+    filter: drop-shadow(0 0 6px rgba(255, 170, 0, 0.6));
   }
-  50% {
-    transform: scale(1.8) rotate(45deg);
-    opacity: 0.8;
-    filter: drop-shadow(0 0 30px rgba(255, 170, 0, 0.9));
+  28% {
+    transform: scale(1.38);
+    filter: drop-shadow(0 0 26px rgba(255, 215, 0, 1)) drop-shadow(0 0 45px rgba(255, 120, 0, 0.95));
+  }
+  60% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 18px rgba(255, 195, 30, 0.9)) drop-shadow(0 0 32px rgba(255, 95, 0, 0.75));
   }
   100% {
-    transform: scale(2.4) rotate(90deg);
-    opacity: 0;
-    filter: drop-shadow(0 0 40px rgba(255, 100, 0, 0));
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px rgba(255, 170, 0, 0.8));
   }
 }
 
-.animate-blessing-burst {
-  animation: diya-blessing-burst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  will-change: transform, opacity, filter;
+.animate-diya-bloom {
+  display: inline-block !important;
+  transform-origin: 50% 85% !important;
+  animation: diya-light-bloom 1.4s ease-out forwards;
+  will-change: transform, filter;
+}
+
+/* Radiant Golden Halo Pulse when Diya is lit */
+@keyframes golden-aarti-aura {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.95;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.45) 0%, rgba(245, 158, 11, 0.25) 50%, transparent 75%);
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-aarti-aura {
+  animation: golden-aarti-aura 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
 }
 
 /* Incense Smoke Float */
@@ -1750,6 +1799,39 @@ nav {
     transform: scale(14) translateZ(0);
     opacity: 0;
   }
+}
+
+/* ── Sacred Pushpanjali Falling Petals & Altar Animation ── */
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(45vh) rotate(180deg) translateX(25px);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg) translateX(-25px);
+    opacity: 0;
+  }
+}
+
+.animate-fall {
+  animation: fall linear forwards;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
 }
 
 /* ── Accessibility: Respect Reduced Motion Preferences ── */

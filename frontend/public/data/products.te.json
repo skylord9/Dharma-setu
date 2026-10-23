@@ -7,9 +7,10 @@
     "desc": "రోజువారీ ఆచారాల కోసం ఆటో-సజెస్ట్ చేయబడిన సామాగ్రి.",
     "type": "kit",
     "relevance": 9,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/smart_puja_kit.jpg",
     "detailedDesc": "ఇందులో పసుపు, కుంకుమ, అక్షతలు, కర్పూరం, అగర్బత్తులు మరియు ఒక చిన్న ఇత్తడి దీపం ఉంటాయి. ప్రతిరోజూ ఇంట్లో చేసే పూజలకు సరిపోతుంది.",
-    "tag": "అత్యధికంగా అమ్ముడవుతున్నది"
+    "tag": "అత్యధికంగా అమ్ముడవుతున్నది",
+    "image": "/images/products/smart_puja_kit.jpg"
   },
   {
     "id": 2,
@@ -19,9 +20,10 @@
     "desc": "ల్యాబ్-టెస్టెడ్ స్వచ్ఛమైన నెయ్యి మీ ఇంటి వద్దకే.",
     "type": "essential",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/pure_a2_ghee.jpg",
     "detailedDesc": "సాంప్రదాయ బిలోనా పద్ధతిని ఉపయోగించి తయారు చేసిన 100% స్వచ్ఛమైన A2 ఆవు నెయ్యి. దీపం మరియు నైవేద్యం కోసం అనువైనది.",
-    "tag": "టాప్ రేటెడ్"
+    "tag": "టాప్ రేటెడ్",
+    "image": "/images/products/pure_a2_ghee.jpg"
   },
   {
     "id": 3,
@@ -31,9 +33,10 @@
     "desc": "100% సహజమైన, రసాయన రహిత ఫార్ములేషన్.",
     "type": "essential",
     "relevance": 7,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/kumkum_and_camphor.jpg",
     "detailedDesc": "సేంద్రియ పొలాల నుండి సేకరించబడింది. కర్పూరం ఎటువంటి నల్లటి అవశేషాలు లేకుండా పూర్తిగా కాలిపోతుంది.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/kumkum_and_camphor.jpg"
   },
   {
     "id": 4,
@@ -43,9 +46,10 @@
     "desc": "ఫోటో, పత్రి మరియు అన్ని సామాగ్రితో కూడిన పూర్తి కిట్.",
     "type": "kit",
     "relevance": 10,
-    "imageUrl": "/images/deities/deity_krishna.png",
+    "imageUrl": "/images/products/satyanarayana_vratham_kit.jpg",
     "detailedDesc": "ఇందులో అందమైన ఫోటో ఫ్రేమ్, నవగ్రహ వస్త్రం, కలశం మరియు వ్రతం కోసం అవసరమైన 40+ వస్తువులు ఉన్నాయి.",
-    "tag": "దైవిక ఎంపిక"
+    "tag": "దైవిక ఎంపిక",
+    "image": "/images/products/satyanarayana_vratham_kit.jpg"
   },
   {
     "id": 5,
@@ -55,9 +59,10 @@
     "desc": "పరిపూర్ణమైన గృహప్రవేశ వేడుక కోసం కావలసినవన్నీ.",
     "type": "kit",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/griha_pravesham_kit.jpg",
     "detailedDesc": "హోమ సామాగ్రి, నవరత్నాలు, పంచలోహాలు మరియు వివరణాత్మక సూచనల మాన్యువల్‌తో కూడిన సమగ్ర కిట్.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/griha_pravesham_kit.jpg"
   },
   {
     "id": 6,
@@ -67,9 +72,10 @@
     "desc": "9 గ్రహాల కోసం ప్రత్యేకమైన సమిధలు, ధాన్యాలు & సామాగ్రి.",
     "type": "kit",
     "relevance": 7,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/navadhanya_grains.jpg",
     "detailedDesc": "9 రకాల సమిధలు (కట్టెలు), 9 రకాల ధాన్యాలు (నవధాన్యాలు) మరియు ప్రతి గ్రహానికి సంబంధించిన ప్రత్యేక వస్త్రాలు ఉంటాయి.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/navadhanya_grains.jpg"
   },
   {
     "id": 7,
@@ -79,9 +85,10 @@
     "desc": "చేతితో తయారు చేసిన, చార్‌కోల్ లేని అగర్బత్తులు.",
     "type": "essential",
     "relevance": 6,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/premium_agarbatti.jpg",
     "detailedDesc": "4 సువాసనల సెట్: చందనం, మల్లె, గులాబీ మరియు లావెండర్. ఎక్కువ సేపు సువాసననిస్తుంది.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/premium_agarbatti.jpg"
   },
   {
     "id": 8,
@@ -91,9 +98,10 @@
     "desc": "చేతితో తయారు చేసిన సాంప్రదాయ ఇత్తడి దీపాలు.",
     "type": "accessory",
     "relevance": 5,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/brass_diya_pair.jpg",
     "detailedDesc": "అద్భుతంగా తయారు చేయబడిన 6 అంగుళాల ఇత్తడి దీపాలు. భారీ ఆధారం స్థిరత్వాన్ని ఇస్తుంది. రోజువారీ హారతికి సరైనది.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/brass_diya_pair.jpg"
   },
   {
     "id": 9,
@@ -103,9 +111,10 @@
     "desc": "నేపాల్ నుండి సేకరించిన ప్రామాణికమైన 5 ముఖీ రుద్రాక్షలు.",
     "type": "accessory",
     "relevance": 6,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/rudraksha_mala.jpg",
     "detailedDesc": "ల్యాబ్-సర్టిఫైడ్ ప్రామాణికమైన 5-ముఖీ రుద్రాక్షలు సాంప్రదాయ ఎరుపు దారంలో సుమేరు పూసతో అల్లబడ్డాయి.",
-    "tag": "ధృవీకరించబడింది"
+    "tag": "ధృవీకరించబడింది",
+    "image": "/images/products/rudraksha_mala.jpg"
   },
   {
     "id": 10,
@@ -115,9 +124,10 @@
     "desc": "ఇంటి పూజా పూల వ్యర్థాల సేకరణ. నదులను శుభ్రంగా ఉంచండి.",
     "type": "eco",
     "relevance": 10,
-    "imageUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/eco_compost.jpg",
     "detailedDesc": "మేము మీ ఉపయోగించిన పూజా పూలను మరియు సేంద్రియ వ్యర్థాలను వారం వారం సేకరించి వాటిని ఎరువుగా మరియు అగర్బత్తులుగా మారుస్తాము.",
-    "tag": "ఎకో హీరో"
+    "tag": "ఎకో హీరో",
+    "image": "/images/products/eco_compost.jpg"
   },
   {
     "id": 11,
@@ -127,9 +137,10 @@
     "desc": "ఆలయ పూల నుండి తయారు చేసిన సేంద్రియ ఎరువు.",
     "type": "eco",
     "relevance": 9,
-    "imageUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/eco_compost.jpg",
     "detailedDesc": "స్థానిక దేవాలయాలలో సమర్పించిన పవిత్ర పూలతో తయారు చేసిన ప్రీమియం సేంద్రియ ఎరువు. మీ ఇంటి తోటకి సరిగ్గా సరిపోతుంది.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/eco_compost.jpg"
   },
   {
     "id": 12,
@@ -139,9 +150,10 @@
     "desc": "పర్యావరణ అనుకూలమైన భస్మం మరియు ఆవు పేడతో చేసిన ఇంధనం.",
     "type": "eco",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/eco_compost.jpg",
     "detailedDesc": "వైదిక హోమ భస్మం మరియు ఆవు పేడతో తయారు చేసిన బ్రిక్స్. ధూపం మరియు శుద్ధి కోసం అనువైనవి.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/eco_compost.jpg"
   },
   {
     "id": 13,
@@ -151,9 +163,10 @@
     "desc": "రసాయనాలు లేని పొలం నుండి నేరుగా వచ్చిన మామిడి పండ్లు.",
     "type": "Organic Produce",
     "relevance": 9,
-    "imageUrl": "/images/temples/jagannath_mahaprasad.jpg",
+    "imageUrl": "/images/products/alphonso_mangoes.jpg",
     "detailedDesc": "కార్బైడ్ లేని, సహజంగా పండిన ఆర్గానిక్ అల్ఫోన్సో మామిడి పండ్లు ధృవీకరించబడిన పొలాల నుండి నేరుగా సేకరించబడ్డాయి.",
-    "tag": "సీజనల్"
+    "tag": "సీజనల్",
+    "image": "/images/products/alphonso_mangoes.jpg"
   },
   {
     "id": 14,
@@ -163,9 +176,10 @@
     "desc": "సాంప్రదాయ పద్ధతిలో తయారు చేసిన చార్‌కోల్ లేని ధూపం.",
     "type": "Dhoop & Incense",
     "relevance": 10,
-    "imageUrl": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/premium_agarbatti.jpg",
     "detailedDesc": "స్వచ్ఛమైన దేశీ ఆవు పేడ, మూలికలు మరియు రెసిన్‌లతో తయారు చేయబడింది. గాలిని శుద్ధి చేస్తుంది మరియు ప్రశాంతమైన వాతావరణాన్ని కలిగిస్తుంది.",
-    "tag": "స్వచ్ఛమైనది"
+    "tag": "స్వచ్ఛమైనది",
+    "image": "/images/products/premium_agarbatti.jpg"
   },
   {
     "id": 15,
@@ -175,9 +189,10 @@
     "desc": "100% సహజమైన పులియబెట్టిన సిట్రస్ ఎంజైమ్.",
     "type": "Bio Enzymes",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/eco_compost.jpg",
     "detailedDesc": "పండ్ల తొక్కల నుండి తయారు చేసిన సురక్షితమైన, విషరహిత మరియు బయోడిగ్రేడబుల్ క్లీనర్. నేలలు మరియు ఉపరితలాలకు గొప్పది.",
-    "tag": "పర్యావరణ అనుకూలం"
+    "tag": "పర్యావరణ అనుకూలం",
+    "image": "/images/products/eco_compost.jpg"
   },
   {
     "id": 16,
@@ -189,7 +204,8 @@
     "relevance": 7,
     "imageUrl": "/images/deities/deity_radha.png",
     "detailedDesc": "స్థానిక కళాకారులచే అందంగా రూపొందించబడిన రాధా కృష్ణ పెయింటింగ్. మీ గదిలోకి దైవిక స్పందనలను తెస్తుంది.",
-    "tag": "కళాకారుడి ఎంపిక"
+    "tag": "కళాకారుడి ఎంపిక",
+    "image": "/images/deities/deity_radha.png"
   },
   {
     "id": 17,
@@ -201,7 +217,8 @@
     "relevance": 10,
     "imageUrl": "/images/deities/deity_ganesh.png",
     "detailedDesc": "చక్కటి పనితనంతో కూడిన భారీ ఇత్తడి గణేశుడి మూర్తి. మీ ఇంటి పూజా గదికి లేదా బహుమతిగా ఇవ్వడానికి సరిగ్గా సరిపోతుంది.",
-    "tag": "దైవికమైనది"
+    "tag": "దైవికమైనది",
+    "image": "/images/deities/deity_ganesh.png"
   },
   {
     "id": 18,
@@ -211,9 +228,10 @@
     "desc": "రాగి మరియు సజ్జలతో చేసిన ఆరోగ్యకరమైన స్నాక్స్.",
     "type": "Organic Snacks",
     "relevance": 9,
-    "imageUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/millet_cookies.jpg",
     "detailedDesc": "పురాతన ధాన్యాల నుండి తయారైన గ్లూటెన్-ఫ్రీ, షుగర్-ఫ్రీ కుకీలు. ఫైబర్ మరియు శక్తిని అందిస్తాయి.",
-    "tag": "ఆరోగ్యకరం"
+    "tag": "ఆరోగ్యకరం",
+    "image": "/images/products/millet_cookies.jpg"
   },
   {
     "id": 19,
@@ -223,9 +241,10 @@
     "desc": "పాలిష్ చేయని, అధిక ఫైబర్ కలిగిన పోషకమైన బియ్యం.",
     "type": "Staples",
     "relevance": 10,
-    "imageUrl": "https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/sona_masuri_rice.jpg",
     "detailedDesc": "నేరుగా ఆర్గానిక్ రైతుల నుండి సేకరించబడింది. తక్కువ గ్లైసెమిక్ ఇండెక్స్ మరియు విటమిన్లు పుష్కలంగా ఉంటాయి.",
-    "tag": "వంటగది అవసరం"
+    "tag": "వంటగది అవసరం",
+    "image": "/images/products/sona_masuri_rice.jpg"
   },
   {
     "id": 20,
@@ -235,9 +254,10 @@
     "desc": "పురుగుమందులు లేని ప్రోటీన్ అధికంగా ఉండే పప్పు ధాన్యాలు.",
     "type": "Staples",
     "relevance": 8,
-    "imageUrl": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/organic_toor_dal.jpg",
     "detailedDesc": "కృత్రిమ ఎరువులు లేకుండా పండించిన సాంప్రదాయ రకం. సహజ పోషకాలను కలిగి ఉంటుంది.",
-    "tag": null
+    "tag": null,
+    "image": "/images/products/organic_toor_dal.jpg"
   },
   {
     "id": 21,
@@ -247,8 +267,9 @@
     "desc": "స్వచ్ఛమైన, రిఫైన్ చేయని ఆరోగ్యకరమైన నూనె.",
     "type": "Oils",
     "relevance": 9,
-    "imageUrl": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=800&auto=format&fit=crop",
+    "imageUrl": "/images/products/groundnut_oil.jpg",
     "detailedDesc": "సాంప్రదాయ చెక్క గానుగ ద్వారా తక్కువ ఉష్ణోగ్రత వద్ద తీయబడింది. అసలు సువాసన మరియు పోషణను కలిగి ఉంటుంది.",
-    "tag": "ఉత్తమ నాణ్యత"
+    "tag": "ఉత్తమ నాణ్యత",
+    "image": "/images/products/groundnut_oil.jpg"
   }
 ]

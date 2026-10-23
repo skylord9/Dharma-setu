@@ -33,9 +33,9 @@ class SatsangWebSocketClient {
 
     private getWsUrl(): string {
         const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        // In local development with Vite dev server (e.g. port 5173), proxy to port 5000
-        const isDev = window.location.port === '5173';
-        const host = isDev ? 'localhost:5000' : window.location.host;
+        // In local development with Vite dev server (e.g. port 3000 or 5173), connect directly to backend or use Vite proxy
+        const isDev = window.location.port === '3000' || window.location.port === '5173';
+        const host = isDev ? `${window.location.hostname}:5000` : window.location.host;
         return `${protocol}//${host}/ws`;
     }
 

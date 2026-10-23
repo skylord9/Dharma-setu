@@ -5,6 +5,7 @@ import { PLACEHOLDER_IMAGE_URL } from '../constants';
 import { Icon } from './Icon';
 import { useToast } from '../contexts/ToastContext';
 import * as api from '../services/apiService';
+import { templeAudio } from '../utils/templeAudio';
 
 interface PostCardProps {
     post: Post;
@@ -79,6 +80,7 @@ export const PostCard = React.memo(({
             else addToast('Please sign in to like this sacred post.', 'info');
             return;
         }
+        templeAudio.playDiyaLight();
         onToggleLike(post.id);
     };
 
@@ -348,6 +350,24 @@ export const PostCard = React.memo(({
                     <div className="text-xs text-[#D4AF37] font-serif font-bold tracking-widest">
                         ॐ नमः शिवाय
                     </div>
+                </div>
+
+                {/* Quick Devotional Chants Row */}
+                <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar py-1 mb-2">
+                    {['हर हर महादेव 🔱', 'जय श्री राम 🏹', 'जय जगन्नाथ 🪷', 'जय माता दी 🚩'].map(chant => (
+                        <button
+                            key={chant}
+                            type="button"
+                            onClick={() => {
+                                setCommentText(chant);
+                                setShowComments(true);
+                                templeAudio.playDiyaLight();
+                            }}
+                            className="text-[10px] font-serif px-2.5 py-0.5 rounded-full bg-[#FAF5ED] hover:bg-[#6B1717] text-[#7A5B43] hover:text-white border border-[#E8DFC9] transition-all whitespace-nowrap cursor-pointer shadow-2xs"
+                        >
+                            {chant}
+                        </button>
+                    ))}
                 </div>
 
                 {/* Caption (only displayed here if not text-only card) */}
