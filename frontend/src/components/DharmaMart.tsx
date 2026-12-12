@@ -1,3 +1,4 @@
+import { httpClient, formatError } from '../services/httpClient';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Icon } from './Icon';
@@ -49,7 +50,7 @@ export const DharmaMart = ({ t, language, checkoutOpen }: { t: any, language: La
             const existing = prev.find(item => item.id === product.id);
             if (existing) {
                 addToast(t.martAddedAnother.replace('{name}', product.name), "info");
-                return prev.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item);
+                return prev.map(item => item.id === product.id ? { ...item, quantity: Math.min(99, item.quantity + 1) } : item);
             }
             addToast(t.martAddedToCollection.replace('{name}', product.name), "success");
             return [...prev, { ...product, quantity: 1 }];
@@ -60,7 +61,7 @@ export const DharmaMart = ({ t, language, checkoutOpen }: { t: any, language: La
         setCart(prev => prev.map(item => {
             if (item.id === id) {
                 const newQuantity = item.quantity + delta;
-                return newQuantity > 0 ? { ...item, quantity: newQuantity } : item;
+                return { ...item, quantity: Math.min(99, newQuantity) };
             }
             return item;
         }).filter(item => item.quantity > 0));
@@ -73,31 +74,29 @@ export const DharmaMart = ({ t, language, checkoutOpen }: { t: any, language: La
             addToast('Dharma Mart orders are currently paused.', 'info');
             return;
         }
-        if (!currentUser) {
+        if (!currentUser?.token) {
             addToast(t.loginToBook || "Please login to complete your divine acquisition.", "error");
             return;
         }
+        if (isCheckingOut || cart.length === 0) return;
         setIsCheckingOut(true);
         try {
             for (const item of cart) {
-                await fetch('/api/bookings', {
-                    method: 'POST',
-                    headers: { 'Authorization': `Bearer ${currentUser.token}`, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        type: 'mart',
-                        itemId: item.id,
-                        itemName: item.name,
-                        cost: item.price * item.quantity,
-                        details: { quantity: item.quantity, price: item.price },
-                        tierName: 'Dharma Mart'
-                    })
-                });
+                await httpClient.post('/api/bookings', {
+                    type: 'mart',
+                    itemId: item.id,
+                    itemName: item.name,
+                    cost: Math.round(item.price * 100) * item.quantity / 100,
+                    details: { quantity: item.quantity },
+                    tierName: 'Dharma Mart',
+                }, { auth: 'required', token: currentUser.token });
+                setCart(previous => previous.filter(product => product.id !== item.id));
             }
             setCart([]);
             setIsCartOpen(false);
             addToast(t.martOrderSuccess || "Your order has been blessed! We are preparing your items.", "success");
         } catch (error) {
-            addToast(t.errorTryAgain || "Something went wrong. Please try again.", "error");
+            addToast(formatError(error, t.errorTryAgain), "error");
         } finally {
             setIsCheckingOut(false);
         }
