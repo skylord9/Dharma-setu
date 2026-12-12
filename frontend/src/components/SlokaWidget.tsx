@@ -599,6 +599,20 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
     const audioUrlRef = useRef<string | null>(null);
     const { speak, stop: stopAllAudio } = useTTS();
 
+    useEffect(() => () => {
+        for (const recorder of [mediaRecorderRef.current, reciteMediaRef.current]) {
+            if (!recorder) continue;
+            recorder.onstop = null;
+            recorder.ondataavailable = null;
+            recorder.stream.getTracks().forEach(track => track.stop());
+        }
+        if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+    }, []);
+
+    useEffect(() => () => {
+        if (reciteRecording) URL.revokeObjectURL(reciteRecording);
+    }, [reciteRecording]);
+
     // --- API Integration ---
     const handleCompleteSadhana = async () => {
         if (!currentUser) {
@@ -728,8 +742,8 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
     const playRecording = () => {
         if (audioUrlRef.current) {
             const audio = new Audio(audioUrlRef.current);
-            audio.play();
             audio.onended = handleKidChantCompletion;
+            void audio.play().catch(() => addToast('Could not play your recording. Try recording again.', 'error'));
         }
     };
 
@@ -1049,7 +1063,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
                                     <p className="text-stone-500 text-sm">Record yourself chanting the sloka, then play back to compare with the correct pronunciation above.</p>
 
                                     <div className="flex flex-wrap gap-3 justify-center">
-                                        {!reciteRecording ? (
+                                        {!reciteRecording && !isReciteRecording ? (
                                             <button
                                                 onClick={async () => {
                                                     try {
@@ -1090,7 +1104,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
                                                 <button
                                                     onClick={() => {
                                                         const audio = new Audio(reciteRecording);
-                                                        audio.play();
+                                                        void audio.play().catch(() => addToast('Could not play your recording. Try recording again.', 'error'));
                                                     }}
                                                     className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-6 py-3 rounded-full font-bold flex items-center gap-2 hover:bg-emerald-500/30 transition-all hover:scale-105"
                                                 >
