@@ -9,7 +9,10 @@ import { useTheme } from '../contexts/ThemeContext';
 import { useModal } from '../contexts/ModalContext';
 import { DharmaLogo } from './DharmaLogo';
 
+import { sectionForView, type LaunchSettings } from '../services/launchSettings';
+
 interface SidebarProps {
+    launchSettings: LaunchSettings | null;
     currentLang: Language;
     setLang: (lang: Language) => void;
     t: I18nContent;
@@ -62,6 +65,7 @@ const sidebarVariant = {
 };
 
 export const Sidebar = ({
+    launchSettings,
     currentLang,
     setLang,
     t,
@@ -123,7 +127,11 @@ export const Sidebar = ({
         return currentView === id;
     };
 
-    const filteredItems = navItems.filter(item => !item.adminOnly || currentUser?.role === 'admin');
+    const filteredItems = navItems.filter(item => {
+        if (currentUser?.role === 'admin') return true;
+        const section = sectionForView(item.id);
+        return !item.adminOnly && (!section || (launchSettings && launchSettings[section] !== 'hidden'));
+    });
 
     return (
         <AnimatePresence>

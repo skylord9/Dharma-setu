@@ -106,7 +106,11 @@ const ManagementTable = <T extends { id: number, name: string, imageUrl?: string
     );
 };
 
+import { launchSections, saveLaunchStatus, type LaunchSection, type LaunchSettings, type LaunchStatus } from '../services/launchSettings';
+
 interface AdminDashboardProps {
+    launchSettings: LaunchSettings | null;
+    onLaunchChange: (settings: LaunchSettings) => void;
     t: I18nContent;
 }
 
@@ -124,7 +128,9 @@ interface AdminStats {
     products: number;
 }
 
-export const AdminDashboard = ({ t }: AdminDashboardProps) => {
+export const AdminDashboard = ({ t, launchSettings, onLaunchChange }: AdminDashboardProps) => {
+    const [savingLaunch, setSavingLaunch] = useState(false);
+    const [launchMessage, setLaunchMessage] = useState('');
     const { currentUser } = useAuth();
     const { addToast } = useToast();
     const { openModal, closeModal } = useModal();
@@ -339,6 +345,42 @@ export const AdminDashboard = ({ t }: AdminDashboardProps) => {
                     <h1 className="text-4xl font-bold font-heading">Admin Dashboard</h1>
                     <p className="text-text-muted">Welcome, {currentUser.name}. Manage the platform here.</p>
                 </div>
+
+                <section className="mb-8 rounded-xl border bg-white p-6">
+                    <h2 className="text-2xl font-bold">Launch controls</h2>
+                    <p className="mb-4 text-stone-600">Hidden removes the section from public navigation. Visible allows browsing the Seva and Mart catalogs with new bookings and orders paused. Live opens the section.</p>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                        {(Object.keys(launchSections) as LaunchSection[]).map(section => (
+                            <label key={section} className="flex items-center justify-between gap-3">
+                                <span>{launchSections[section]}</span>
+                                <select
+                                    className="rounded border p-2"
+                                    value={launchSettings?.[section] ?? ''}
+                                    disabled={savingLaunch || !launchSettings || !currentUser.token}
+                                    onChange={async event => {
+                                        if (!currentUser.token) return;
+                                        setSavingLaunch(true);
+                                        setLaunchMessage('');
+                                        try {
+                                            onLaunchChange(await saveLaunchStatus(section, event.target.value as LaunchStatus, currentUser.token));
+                                            setLaunchMessage('Launch settings saved.');
+                                        } catch {
+                                            setLaunchMessage('Could not save launch settings. Please try again.');
+                                        } finally {
+                                            setSavingLaunch(false);
+                                        }
+                                    }}
+                                >
+                                    {!launchSettings && <option value="">Unavailable</option>}
+                                    <option value="hidden">Hidden</option>
+                                    <option value="visible">Visible</option>
+                                    <option value="live">Live</option>
+                                </select>
+                            </label>
+                        ))}
+                    </div>
+                    <p role="status" className="mt-3">{launchMessage}</p>
+                </section>
 
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-12">
                     <StatCard title="Pending" value={pendingTemples.length + pendingPandits.length} icon={<Icon name="temple" className="h-6 w-6" />} />

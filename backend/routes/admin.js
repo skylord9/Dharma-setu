@@ -7,6 +7,8 @@ import { standardResponse, errorResponse } from '../middleware/responseHandler.j
 import { validateRequest } from '../middleware/validator.js';
 import logger from '../logger.js';
 
+import { defaultLaunchSettings, setLaunchStatus } from '../services/launchSettings.js';
+
 const router = express.Router();
 
 // Validation schemas
@@ -22,6 +24,14 @@ const updateRoleSchema = joi.object({
 // Apply auth middleware to all admin routes
 router.use(authenticate);
 router.use(authorize(['admin']));
+
+router.patch('/launch-settings', validateRequest(joi.object({
+    section: joi.string().valid(...Object.keys(defaultLaunchSettings)).required(),
+    status: joi.string().valid('hidden', 'visible', 'live').required(),
+})), async (req, res) => {
+    const { section, status } = req.body;
+    return standardResponse(res, 200, await setLaunchStatus(section, status));
+});
 
 // GET all users — uses repository for PG compatibility
 router.get('/users', async (req, res, next) => {

@@ -44,6 +44,7 @@ import sankalpasRoute from './routes/sankalpas.js';
 import notificationsRoute from './routes/notifications.js';
 import docsRoute from './routes/docs.js';
 import paymentsRoute from './routes/payments.js';
+import { getLaunchSettings } from './services/launchSettings.js';
 import { websocketService } from './services/websocketService.js';
 
 // Create express app
@@ -270,6 +271,18 @@ app.use('/api/chats', chatsRoute);
 app.use('/api/growth', growthRoute);
 app.use('/api/posts', postsRoute);
 app.use('/api/sankalpas', sankalpasRoute);
+app.get('/api/catalog/:collection', async (req, res) => {
+    const { collection } = req.params;
+    if (!['books', 'products', 'remote_sevas'].includes(collection)) {
+        return res.status(404).json({ success: false, error: 'Catalog not found.' });
+    }
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ success: true, data: await db.read(collection) });
+});
+app.get('/api/launch-settings', async (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ success: true, data: await getLaunchSettings() });
+});
 app.use('/api/notifications', notificationsRoute);
 app.use('/api/docs', docsRoute);
 app.use('/api/payments', paymentsRoute);

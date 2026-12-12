@@ -6,7 +6,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { Product, Language } from '../types';
 
-export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
+export const DharmaMart = ({ t, language, checkoutOpen }: { t: any, language: Language, checkoutOpen: boolean }) => {
     const { currentUser } = useAuth();
     const { addToast } = useToast();
     const [products, setProducts] = useState<Product[]>([]);
@@ -69,6 +69,10 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
     const cartTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
     const handleCheckout = async () => {
+        if (!checkoutOpen) {
+            addToast('Dharma Mart orders are currently paused.', 'info');
+            return;
+        }
         if (!currentUser) {
             addToast(t.loginToBook || "Please login to complete your divine acquisition.", "error");
             return;

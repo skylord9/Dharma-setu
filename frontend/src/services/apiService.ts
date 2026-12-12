@@ -23,7 +23,10 @@ async function fetchAndMerge<T extends { id: number }>(
     language: Language
 ): Promise<T[]> {
     // The base data (English) is fetched through the cache for performance.
-    const baseData = await dataCache.get<T>(key, `/data/${key}.json`);
+    const managedCatalog = ['books', 'products', 'remote_sevas'].includes(key);
+    const baseData = managedCatalog
+        ? await httpClient.get<T[]>(`/api/catalog/${key}`, { cache: 'no-store' })
+        : await dataCache.get<T>(key, `/data/${key}.json`);
 
     if (language === Language.EN) {
         return baseData;
