@@ -83,9 +83,15 @@ app.use(helmet({
     hsts: { maxAge: 31536000, includeSubDomains: true, preload: true }
 }));
 
-// HTTPS Redirect for Production
+// HTTPS Redirect for Production. Docker probes readiness directly over loopback.
 app.use((req, res, next) => {
-    if (isProduction && req.headers['x-forwarded-proto'] !== 'https') {
+    const peer = req.socket.remoteAddress;
+    const isLoopback = peer === '127.0.0.1' || peer === '::ffff:127.0.0.1' || peer === '::1';
+    const isLocalProbe = isLoopback && req.headers['x-forwarded-proto'] === undefined
+        && (req.method === 'GET' || req.method === 'HEAD')
+        && (req.path === '/api/health' || req.path === '/api/ready');
+
+    if (isProduction && !isLocalProbe && req.headers['x-forwarded-proto'] !== 'https') {
         return res.redirect(301, 'https://' + req.headers.host + req.url);
     }
     next();
@@ -288,7 +294,7 @@ if (isProduction) {
 
     // SPA fallback - serve index.html for all non-API routes with no-cache
     app.get('*splat', (req, res, next) => {
-        if (req.path.startsWith('/api/') || req.path.startsWith('/data/')) {
+        if (/^\/(api|data)(?:\/|$)/i.test(req.path)) {
             return next();
         }
         res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
