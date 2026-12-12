@@ -106,6 +106,7 @@ const ManagementTable = <T extends { id: number, name: string, imageUrl?: string
     );
 };
 
+import { httpClient, formatError } from '../services/httpClient';
 import { launchSections, saveLaunchStatus, type LaunchSection, type LaunchSettings, type LaunchStatus } from '../services/launchSettings';
 
 interface AdminDashboardProps {
@@ -129,6 +130,7 @@ interface AdminStats {
 }
 
 export const AdminDashboard = ({ t, launchSettings, onLaunchChange }: AdminDashboardProps) => {
+    const [savingSeva, setSavingSeva] = useState(false);
     const [savingLaunch, setSavingLaunch] = useState(false);
     const [launchMessage, setLaunchMessage] = useState('');
     const { currentUser } = useAuth();
@@ -382,6 +384,36 @@ export const AdminDashboard = ({ t, launchSettings, onLaunchChange }: AdminDashb
                     <p role="status" className="mt-3">{launchMessage}</p>
                 </section>
 
+                <section className="mb-8 rounded-xl border bg-white p-6">
+                    <h2 className="mb-4 text-2xl font-bold">Add a remote seva</h2>
+                    <form className="grid gap-3 sm:grid-cols-2" onSubmit={async event => {
+                        event.preventDefault();
+                        if (!currentUser.token || savingSeva) return;
+                        const form = event.currentTarget;
+                        const values = Object.fromEntries(new FormData(form));
+                        setSavingSeva(true);
+                        try {
+                            await httpClient.post('/api/admin/remote-sevas', values, { auth: 'required', token: currentUser.token });
+                            form.reset();
+                            addToast('Remote seva added to the catalog.', 'success');
+                        } catch (error) {
+                            addToast(formatError(error), 'error');
+                        } finally {
+                            setSavingSeva(false);
+                        }
+                    }}>
+                        <label>Name <input className="block w-full rounded border p-2" name="name" maxLength={200} required /></label>
+                        <label>Temple <select className="block w-full rounded border p-2" name="templeId" required defaultValue="">
+                            <option value="">Select a temple</option>
+                            {allTemples.map(temple => <option key={temple.id} value={temple.id}>{temple.name}</option>)}
+                        </select></label>
+                        <label>Verified pandit ID <input className="block w-full rounded border p-2" name="panditId" type="number" min="1" required /></label>
+                        <label>Price (₹) <input className="block w-full rounded border p-2" name="price" type="number" min="0" required /></label>
+                        <label>Duration <input className="block w-full rounded border p-2" name="duration" maxLength={80} required /></label>
+                        <label>Description <textarea className="block w-full rounded border p-2" name="description" maxLength={5000} required /></label>
+                        <button className="rounded bg-amber-800 p-2 text-white" disabled={savingSeva}>{savingSeva ? 'Saving…' : 'Add remote seva'}</button>
+                    </form>
+                </section>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-12">
                     <StatCard title="Pending" value={pendingTemples.length + pendingPandits.length} icon={<Icon name="temple" className="h-6 w-6" />} />
                     <StatCard title="Users" value={stats?.users ?? '...'} icon={<Icon name="users" className="h-6 w-6" />} />
