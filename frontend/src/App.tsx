@@ -1,6 +1,6 @@
 
 import React, { useMemo, useState, useEffect, useCallback, Suspense, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { getLaunchSettings, sectionForView, type LaunchSettings } from './services/launchSettings';
 import * as api from './services/apiService';
 import { Language, DarshanBookingDetails, PoojaBookingDetails, DonationOption, Pandit, View, Temple, MajorEvent, TempleSubmissionData, Book, Festival, Pooja, Yatra, User, TaskType, YatraBookingDetails, CustomYatraBookingDetails, YatraQuoteRequest, YatraPlanItem, TravelMode, Task, YatraPlanSettings, FamilyMember, Category } from './types';
@@ -67,6 +67,7 @@ interface PanditBookingDetails {
 }
 
 export const App = () => {
+  const reduceMotion = useReducedMotion();
   const [language, setLanguage] = React.useState<Language>(Language.EN);
   const { currentUser, userLoading, logout } = useAuth();
   const [launchSettings, setLaunchSettings] = useState<LaunchSettings | null>(null);
@@ -480,13 +481,13 @@ export const App = () => {
           ) : (
             <ErrorBoundary>
               <Suspense fallback={<SubscreenLoader />}>
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence initial={false} mode="wait">
                     <motion.div
                       key={view + (id || '')}
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={reduceMotion ? false : { opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                      exit={reduceMotion ? undefined : { opacity: 0 }}
+                      transition={{ duration: reduceMotion ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
                       className="h-full"
                     >
                       {renderView()}

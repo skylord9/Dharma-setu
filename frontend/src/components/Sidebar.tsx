@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import type { User, I18nContent, View, Language, IconName } from '../types';
 import { Icon } from './Icon';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -324,15 +324,16 @@ const NavButton = ({
     active,
     onClick,
 }: { item: NavItem; active: boolean; onClick: () => void }) => {
+    const reduceMotion = useReducedMotion();
     return (
         <motion.button
             onClick={onClick}
-            className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm font-serif transition-all relative overflow-hidden group cursor-pointer ${
+            className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-serif transition-colors relative overflow-hidden group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 ${
                 active 
                     ? 'bg-[#6B1717] text-white font-bold shadow-md border border-amber-400/30' 
                     : 'text-[#5D4037] hover:text-[#3B0F0F] hover:bg-[#F3EAD8]/80'
             }`}
-            whileTap={{ scale: 0.98 }}
+            whileTap={reduceMotion ? undefined : { scale: 0.98 }}
             aria-current={active ? 'page' : undefined}
         >
             <div className={`flex-shrink-0 transition-transform ${active ? 'text-amber-300 scale-110' : 'text-[#8C6D35] group-hover:scale-105'}`}>
