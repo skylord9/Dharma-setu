@@ -65,7 +65,7 @@ app.use(helmet({
     contentSecurityPolicy: {
         directives: {
             defaultSrc: ["'self'"],
-            scriptSrc: ["'self'", "'unsafe-inline'", "https://accounts.google.com"],
+            scriptSrc: ["'self'", "'unsafe-inline'", "https://accounts.google.com", "https://unpkg.com"],
             connectSrc: [
                 "'self'",
                 "https://accounts.google.com",
@@ -73,9 +73,10 @@ app.use(helmet({
                 "https://generativelanguage.googleapis.com"
             ],
             frameSrc: ["'self'", "https://accounts.google.com"],
-            styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+            styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://unpkg.com"],
             fontSrc: ["'self'", "https://fonts.gstatic.com"],
-            imgSrc: ["'self'", "data:", "https://lh3.googleusercontent.com", "https://images.unsplash.com"],
+            imgSrc: ["'self'", "data:", "https://lh3.googleusercontent.com", "https://images.unsplash.com", "https://*.tile.openstreetmap.org", "https://unpkg.com"],
+            mediaSrc: ["'self'", "blob:", "https://actions.google.com"],
             upgradeInsecureRequests: [],
         }
     },
