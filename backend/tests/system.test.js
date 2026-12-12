@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+import db from '../db.js';
 import { bookingService } from '../services/bookingService.js';
 import { sankalpaService } from '../services/sankalpaService.js';
 import { templeService } from '../services/templeService.js';
@@ -58,7 +59,9 @@ test('Backend Services - Booking Lifecycle (Create, List, Reschedule, Cancel)', 
     assert.equal(cancelled.cancelReason, 'Schedule conflict');
 });
 
-test('Backend Services - Sankalpa Lifecycle (Create, Query, Status Update)', async () => {
+test('Backend Services - Sankalpa Lifecycle (Create, Query, Status Update)', async (t) => {
+    const seva = await db.insert('remote_sevas', { id: Date.now(), name: 'Test seva', panditIds: [5] });
+    t.after(() => db.delete('remote_sevas', seva.id));
     const mockUser = {
         id: 7777,
         name: 'Sankalpa Devotee',
@@ -67,7 +70,7 @@ test('Backend Services - Sankalpa Lifecycle (Create, Query, Status Update)', asy
     };
 
     const sankalpaInput = {
-        sevaId: 50,
+        sevaId: Number(seva.id),
         devoteeName: 'Anand Kumar',
         gotra: 'Bharadwaja',
         rashi: 'Karka',
@@ -78,6 +81,11 @@ test('Backend Services - Sankalpa Lifecycle (Create, Query, Status Update)', asy
         date: '2026-08-10',
         panditId: 5
     };
+
+    await assert.rejects(
+        sankalpaService.createSankalpa({ ...sankalpaInput, panditId: 6 }, mockUser),
+        /not assigned/
+    );
 
     // 1. Create Sankalpa
     const created = await sankalpaService.createSankalpa(sankalpaInput, mockUser);
