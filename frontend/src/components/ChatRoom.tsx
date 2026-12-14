@@ -136,6 +136,8 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
     const [newMessage, setNewMessage] = useState('');
     const [isLoading, setIsLoading] = useState(true);
     const [isSending, setIsSending] = useState(false);
+    const [loadFailed, setLoadFailed] = useState(false);
+    const [loadAttempt, setLoadAttempt] = useState(0);
     const [onlineUsers, setOnlineUsers] = useState<OnlineUser[]>([]);
     const [showMembers, setShowMembers] = useState(false);
     const [activeReactionMsgId, setActiveReactionMsgId] = useState<number | string | null>(null);
@@ -209,6 +211,7 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
         // 2. Initial Data fetch via HTTP
         const fetchInitialData = async () => {
             setIsLoading(true);
+            setLoadFailed(false);
             try {
                 const [rooms, initialMsgs] = await Promise.all([
                     api.getChatRooms(),
@@ -233,7 +236,7 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
                     if (!isCancelled) setOnlineUsers(online);
                 }
             } catch {
-                if (!isCancelled) addToast("Could not load sacred circle messages.", 'error');
+                if (!isCancelled) setLoadFailed(true);
             } finally {
                 if (!isCancelled) setIsLoading(false);
             }
@@ -274,7 +277,7 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
                 api.leaveRoom(roomId, currentUser.token);
             }
         };
-    }, [roomId, addToast, currentUser?.token, updateLastMessageId]);
+    }, [roomId, addToast, currentUser?.token, updateLastMessageId, loadAttempt]);
 
     useEffect(() => {
         const container = chatContainerRef.current;
@@ -393,6 +396,18 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
         return (
             <div className="flex justify-center items-center h-full min-h-[60vh] bg-[#FAF5ED]">
                 <DharmaLoader text="Entering Sacred Satsang Circle..." subtext="प्रविशामि सत्संग संगमम्..." />
+            </div>
+        );
+    }
+
+    if (loadFailed) {
+        return (
+            <div role="alert" className="flex min-h-[60vh] flex-col items-center justify-center gap-4 p-6 text-center">
+                <h2 className="text-xl font-bold">Could not open this circle</h2>
+                <button type="button" onClick={() => setLoadAttempt(attempt => attempt + 1)} className="min-h-11 rounded-full bg-[#6B1717] px-5 text-sm font-semibold text-white">
+                    Try again
+                </button>
+                <button type="button" onClick={onBack} className="min-h-11 underline">Back to Satsang</button>
             </div>
         );
     }
