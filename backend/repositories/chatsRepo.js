@@ -1,6 +1,8 @@
+import { randomInt } from 'node:crypto';
 import db from '../db.js';
 
-const NUMERIC = (v) => (v === null || v === undefined ? v : Number(v));
+const byTime = (a, b) => new Date(a.timestamp) - new Date(b.timestamp)
+    || String(a.id).localeCompare(String(b.id));
 
 export const chatsRepo = {
     // --- Satsang Rooms ---
@@ -10,8 +12,7 @@ export const chatsRepo = {
     },
 
     async createRoom(roomData) {
-        const rooms = await db.read('chat_rooms');
-        const nextId = rooms.length > 0 ? Math.max(...rooms.map(r => Number(r.id) || 0)) + 1 : 1;
+        const nextId = randomInt(2 ** 30) + 2 ** 30;
         const newRoom = {
             id: nextId,
             name: roomData.name,
@@ -32,17 +33,31 @@ export const chatsRepo = {
     // --- Satsang Messages ---
 
     async getMessagesByRoom(roomId, { before = null, limit = 50 } = {}) {
-        let messages = await db.read('satsang_messages');
-        messages = messages.filter((m) => m.roomId === roomId);
-        if (before) {
-            messages = messages.filter((m) => m.id < before);
-        }
-        return messages.slice(-limit);
+        const messages = (await db.read('satsang_messages'))
+            .filter(message => Number(message.roomId) === Number(roomId)).sort(byTime);
+        const cursor = before ? messages.findIndex(message => String(message.id) === String(before)) : messages.length;
+        return cursor < 0 ? [] : messages.slice(Math.max(0, cursor - limit), cursor);
     },
 
     async getMessagesSince(roomId, lastId) {
         const messages = await db.read('satsang_messages');
-        return messages.filter((m) => m.roomId === roomId && m.id > lastId);
+        const ordered = messages.filter(message => Number(message.roomId) === Number(roomId)).sort(byTime);
+        const cursor = ordered.findIndex(message => String(message.id) === String(lastId));
+        return ordered.slice(cursor + 1, cursor + 101);
+    },
+
+    async getRoomMessageStats() {
+        const stats = new Map();
+        for (const message of await db.read('satsang_messages')) {
+            const roomId = Number(message.roomId);
+            const entry = stats.get(roomId);
+            if (!entry) stats.set(roomId, { count: 1, latest: message });
+            else {
+                entry.count++;
+                if (byTime(entry.latest, message) < 0) entry.latest = message;
+            }
+        }
+        return stats;
     },
 
     async insertMessage(message) {

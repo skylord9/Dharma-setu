@@ -136,6 +136,8 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
     const [newMessage, setNewMessage] = useState('');
     const [isLoading, setIsLoading] = useState(true);
     const [isSending, setIsSending] = useState(false);
+    const [loadFailed, setLoadFailed] = useState(false);
+    const [loadAttempt, setLoadAttempt] = useState(0);
     const [onlineUsers, setOnlineUsers] = useState<OnlineUser[]>([]);
     const [showMembers, setShowMembers] = useState(false);
     const [activeReactionMsgId, setActiveReactionMsgId] = useState<number | string | null>(null);
@@ -154,24 +156,18 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const chatContainerRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
-    const lastMessageIdRef = useRef<number>(0);
+    const lastMessageIdRef = useRef<string | number | null>(null);
     const typingTimeoutRef = useRef<any>(null);
 
     // Track latest message ID for incremental polling
     const updateLastMessageId = useCallback((msgs: ChatMessage[]) => {
-        if (msgs.length > 0) {
-            const numericIds = msgs.map(m => Number(m.id)).filter(id => Number.isFinite(id));
-            if (numericIds.length > 0) {
-                const maxId = Math.max(...numericIds);
-                if (maxId > lastMessageIdRef.current) {
-                    lastMessageIdRef.current = maxId;
-                }
-            }
-        }
+        if (msgs.length > 0) lastMessageIdRef.current = msgs[msgs.length - 1].id;
     }, []);
 
     useEffect(() => {
         let isCancelled = false;
+        lastMessageIdRef.current = null;
+        setOnlineUsers([]);
 
         // 1. Initialize Real-Time WebSocket Connection
         wsClient.connect(currentUser?.token);
@@ -204,20 +200,18 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
             }
         });
 
-        const unsubPresence = wsClient.onPresence((count) => {
-            if (!isCancelled) {
-                setOnlineUsers(prev => {
-                    if (prev.length === 0 && count > 0) {
-                        return Array.from({ length: count }, (_, i) => ({ id: i + 1, name: `Devotee ${i + 1}` }));
-                    }
-                    return prev;
-                });
-            }
-        });
+        const refreshPresence = async () => {
+            if (!currentUser?.token) return;
+            const online = await api.sendPresenceHeartbeat(roomId, currentUser.token);
+            if (!isCancelled) setOnlineUsers(online);
+        };
+        const unsubPresence = wsClient.onPresence(() => { void refreshPresence(); });
+        const presenceInterval = setInterval(refreshPresence, 15000);
 
         // 2. Initial Data fetch via HTTP
         const fetchInitialData = async () => {
             setIsLoading(true);
+            setLoadFailed(false);
             try {
                 const [rooms, initialMsgs] = await Promise.all([
                     api.getChatRooms(),
@@ -230,7 +224,11 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
                 if (currentRoom) setRoom(currentRoom);
                 else addToast("Chat circle not found.", 'error');
 
-                setMessages(initialMsgs);
+                setMessages(previous => {
+                    const received = new Map(initialMsgs.map(message => [String(message.id), message]));
+                    for (const message of previous) received.set(String(message.id), message);
+                    return Array.from(received.values()).sort((a, b) => a.timestamp.localeCompare(b.timestamp));
+                });
                 updateLastMessageId(initialMsgs);
 
                 if (currentUser?.token) {
@@ -238,7 +236,7 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
                     if (!isCancelled) setOnlineUsers(online);
                 }
             } catch {
-                if (!isCancelled) addToast("Could not load sacred circle messages.", 'error');
+                if (!isCancelled) setLoadFailed(true);
             } finally {
                 if (!isCancelled) setIsLoading(false);
             }
@@ -248,9 +246,11 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
 
         // 3. Resilient Fallback Polling
         const pollInterval = setInterval(async () => {
-            if (document.hidden || lastMessageIdRef.current === 0 || wsClient.isConnected()) return;
+            if (document.hidden || wsClient.isConnected()) return;
             try {
-                const newMsgs = await api.getNewMessagesSince(roomId, lastMessageIdRef.current);
+                const newMsgs = lastMessageIdRef.current === null
+                    ? await api.getChatMessages(roomId)
+                    : await api.getNewMessagesSince(roomId, lastMessageIdRef.current);
                 if (!isCancelled && newMsgs.length > 0) {
                     setMessages(prev => {
                         const existingIds = new Set(prev.map(m => String(m.id)));
@@ -270,12 +270,14 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
             unsubTyping();
             unsubPresence();
             clearInterval(pollInterval);
+            clearInterval(presenceInterval);
+            if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
             wsClient.leaveRoom(roomId);
             if (currentUser?.token) {
                 api.leaveRoom(roomId, currentUser.token);
             }
         };
-    }, [roomId, addToast, currentUser?.token, updateLastMessageId]);
+    }, [roomId, addToast, currentUser?.token, updateLastMessageId, loadAttempt]);
 
     useEffect(() => {
         const container = chatContainerRef.current;
@@ -329,28 +331,17 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
             return;
         }
 
-        const optimisticMessage: ChatMessage = {
-            id: Date.now(),
-            roomId,
-            userId: currentUser.id,
-            userName: currentUser.name || 'Seeker',
-            userAvatar: currentUser.avatarUrl || null,
-            timestamp: new Date().toISOString(),
-            text,
-            replyTo: replyingTo ? { ...replyingTo } : null,
-            reactions: {}
-        };
-
-        setMessages(prev => [...prev, optimisticMessage]);
-        setNewMessage('');
-        setReplyingTo(null);
         setIsSending(true);
 
         try {
-            await api.postChatMessage(roomId, text, currentUser, replyingTo);
+            const saved = await api.postChatMessage(roomId, text, currentUser, replyingTo);
+            setMessages(previous => previous.some(message => String(message.id) === String(saved.id))
+                ? previous : [...previous, saved]);
+            setNewMessage('');
+            setReplyingTo(null);
         } catch (error) {
             addToast(error instanceof Error ? error.message : "Failed to send message.", 'error');
-            setMessages(prev => prev.filter(m => m.id !== optimisticMessage.id));
+
         } finally {
             setIsSending(false);
             if (inputRef.current) inputRef.current.focus();
@@ -364,27 +355,14 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
             return;
         }
 
-        // Optimistic reaction update
-        setMessages(prev => prev.map(m => {
-            if (String(m.id) !== String(messageId)) return m;
-            const currentReactions = { ...(m.reactions || {}) };
-            const userList = Array.isArray(currentReactions[emoji]) ? [...currentReactions[emoji]] : [];
-            const idx = userList.indexOf(currentUser.id);
-            if (idx > -1) {
-                userList.splice(idx, 1);
-            } else {
-                userList.push(currentUser.id);
-            }
-            currentReactions[emoji] = userList;
-            return { ...m, reactions: currentReactions };
-        }));
-
         setActiveReactionMsgId(null);
 
         try {
-            await api.toggleMessageReaction(roomId, messageId, emoji, currentUser.token || '');
-        } catch {
-            // Revert silently if error
+            const reactions = await api.toggleMessageReaction(roomId, messageId, emoji, currentUser.token || '');
+            setMessages(previous => previous.map(message =>
+                String(message.id) === String(messageId) ? { ...message, reactions } : message));
+        } catch (error) {
+            addToast(error instanceof Error ? error.message : 'Could not update the reaction.', 'error');
         }
     };
 
@@ -418,6 +396,18 @@ export const ChatRoom = ({ roomId, t }: ChatRoomProps) => {
         return (
             <div className="flex justify-center items-center h-full min-h-[60vh] bg-[#FAF5ED]">
                 <DharmaLoader text="Entering Sacred Satsang Circle..." subtext="प्रविशामि सत्संग संगमम्..." />
+            </div>
+        );
+    }
+
+    if (loadFailed) {
+        return (
+            <div role="alert" className="flex min-h-[60vh] flex-col items-center justify-center gap-4 p-6 text-center">
+                <h2 className="text-xl font-bold">Could not open this circle</h2>
+                <button type="button" onClick={() => setLoadAttempt(attempt => attempt + 1)} className="min-h-11 rounded-full bg-[#6B1717] px-5 text-sm font-semibold text-white">
+                    Try again
+                </button>
+                <button type="button" onClick={onBack} className="min-h-11 underline">Back to Satsang</button>
             </div>
         );
     }

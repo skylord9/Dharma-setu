@@ -238,6 +238,20 @@ Shop for spiritual products:
 
 ---
 
+### 4.3 Launch controls and catalog changes
+
+Use **Admin Dashboard → Launch controls** to set Paroksha Seva, Dharma Gurukul, Dharma Mart, Satsang, and Other sections. Changes are saved in the app database. Reload a separate visitor tab to verify the public result.
+
+| Setting | Visitor experience |
+|---|---|
+| Hidden | The section is omitted from the public sidebar and its page shows as unavailable. |
+| Visible | Seva and Mart catalogs can be browsed with new orders paused. Gurukul and Satsang display a coming-soon page. |
+| Live | The section opens. Seva and Mart can accept new authenticated bookings or orders. |
+
+Use **Add a remote seva** to select a temple, assign a verified pandit, and publish the catalog entry. Use the book and product management tables to maintain Gurukul and Mart catalogs.
+
+A Seva booking is saved by the server as Pending. A Mart checkout records an order. It does not collect payment.
+
 ## 5. FAQ
 
 ### General

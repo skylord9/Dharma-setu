@@ -23,7 +23,10 @@ async function fetchAndMerge<T extends { id: number }>(
     language: Language
 ): Promise<T[]> {
     // The base data (English) is fetched through the cache for performance.
-    const baseData = await dataCache.get<T>(key, `/data/${key}.json`);
+    const managedCatalog = ['books', 'products', 'remote_sevas'].includes(key);
+    const baseData = managedCatalog
+        ? await httpClient.get<T[]>(`/api/catalog/${key}`, { cache: 'no-store' })
+        : await dataCache.get<T>(key, `/data/${key}.json`);
 
     if (language === Language.EN) {
         return baseData;
@@ -731,28 +734,15 @@ export const deleteUserByAdmin = async (userId: number, token: string): Promise<
 };
 
 // Satsang / Community Hub - Real API calls
-export const getChatRooms = async (): Promise<ChatRoom[]> => {
-    try {
-        return await httpClient.get<ChatRoom[]>('/api/chats/satsang/rooms');
-    } catch {
-        // Fallback to static data if API is down
-        return dataCache.get('chat_rooms', '/data/chat_rooms.json');
-    }
-};
+export const getChatRooms = (): Promise<ChatRoom[]> =>
+    httpClient.get<ChatRoom[]>('/api/chats/satsang/rooms');
 
-export const getChatMessages = async (roomId: number): Promise<ChatMessage[]> => {
-    try {
-        return await httpClient.get<ChatMessage[]>(`/api/chats/satsang/rooms/${roomId}/messages`);
-    } catch {
-        // Fallback: filter from static seed data
-        const allMessages = await dataCache.get<ChatMessage>('chat_messages', '/data/chat_messages.json');
-        return allMessages.filter(m => m.roomId === roomId);
-    }
-};
+export const getChatMessages = (roomId: number): Promise<ChatMessage[]> =>
+    httpClient.get<ChatMessage[]>(`/api/chats/satsang/rooms/${roomId}/messages`);
 
-export const getNewMessagesSince = async (roomId: number, lastId: number): Promise<ChatMessage[]> => {
+export const getNewMessagesSince = async (roomId: number, lastId: string | number): Promise<ChatMessage[]> => {
     try {
-        return await httpClient.get<ChatMessage[]>(`/api/chats/satsang/rooms/${roomId}/messages/since/${lastId}`);
+        return await httpClient.get<ChatMessage[]>(`/api/chats/satsang/rooms/${roomId}/messages/since/${encodeURIComponent(lastId)}`);
     } catch {
         return [];
     }
@@ -813,13 +803,7 @@ export const leaveRoom = async (roomId: number, token: string): Promise<void> =>
 
 // --- Satsang Social Feed ---
 
-export const getPosts = async (): Promise<Post[]> => {
-    try {
-        return await httpClient.get<Post[]>('/api/posts');
-    } catch {
-        return [];
-    }
-};
+export const getPosts = (): Promise<Post[]> => httpClient.get<Post[]>('/api/posts');
 
 export const getUserById = async (userId: number, token: string): Promise<User | undefined> => {
     const users = await getUsersList(token);

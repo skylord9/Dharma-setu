@@ -38,21 +38,23 @@ export const chatService = {
     // SATSANG COMMUNITY CHAT
     // ==========================================
 
-    async getRooms() {
+    async requirePublicRoom(roomId) {
         const rooms = await chatsRepo.getRooms();
+        const room = rooms.find(item => Number(item.id) === Number(roomId) && item.type !== 'private');
+        if (!room) throw new NotFoundError('Chat room');
+        return room;
+    },
+
+    async getRooms() {
+        const rooms = (await chatsRepo.getRooms()).filter(room => room.type !== 'private');
         cleanStalePresence();
 
         // We need all messages for stats, so fetch from raw source
-        const allMessages = [];
-        for (const room of rooms) {
-            const roomMsgs = await chatsRepo.getMessagesByRoom(room.id, { limit: 100000 });
-            allMessages.push({ roomId: room.id, messages: roomMsgs });
-        }
+        const messageStats = await chatsRepo.getRoomMessageStats();
 
         return rooms.map((room) => {
-            const roomData = allMessages.find(r => r.roomId === room.id);
-            const roomMsgs = roomData ? roomData.messages : [];
-            const lastMsg = roomMsgs.length > 0 ? roomMsgs[roomMsgs.length - 1] : null;
+            const stats = messageStats.get(Number(room.id));
+            const lastMsg = stats?.latest;
             const presence = roomPresence.get(room.id);
             const onlineCount = presence ? presence.size : 0;
 
@@ -70,7 +72,7 @@ export const chatService = {
                 ...room,
                 lastActive,
                 onlineCount,
-                messageCount: roomMsgs.length,
+                messageCount: stats?.count ?? 0,
             };
         });
     },
@@ -82,6 +84,8 @@ export const chatService = {
         if (!description || typeof description !== 'string' || description.trim().length < 10) {
             throw new ValidationError('Circle description must be at least 10 characters long');
         }
+
+        if (type === 'private') throw new ValidationError('Private circles are not available.');
 
         moderationService.assertClean(name, 'room');
         moderationService.assertClean(description, 'room');
@@ -98,8 +102,9 @@ export const chatService = {
     },
 
     async getMessages(roomId, { before, limit }) {
+        await this.requirePublicRoom(roomId);
         const parsedLimit = Math.max(1, Math.min(parseInt(limit, 10) || 50, 100));
-        const parsedBefore = before ? parseInt(before, 10) : null;
+        const parsedBefore = typeof before === 'string' ? before : null;
         return chatsRepo.getMessagesByRoom(roomId, { before: parsedBefore, limit: parsedLimit });
     },
 
@@ -111,17 +116,13 @@ export const chatService = {
             throw new ValidationError('Message too long (max 2000 characters)');
         }
 
-        // Verify room exists
-        const rooms = await chatsRepo.getRooms();
-        if (!rooms.find((r) => r.id === roomId)) {
-            throw new NotFoundError('Chat room');
-        }
+        await this.requirePublicRoom(roomId);
 
         // Check content moderation
         moderationService.assertClean(text, 'chat');
 
         const newMessage = {
-            id: crypto.randomUUID(),
+            id: crypto.randomInt(2 ** 46) + 2 ** 46,
             roomId,
             userId: user.id,
             userName: user.name || 'Seeker',
@@ -149,10 +150,11 @@ export const chatService = {
     },
 
     async toggleReaction(roomId, messageId, emoji, user) {
-        const allowedEmojis = ['🙏', '🕉️', '🪷', '❤️', '🌺'];
+        const allowedEmojis = ['🙏', '🕉️', '🪷', '❤️', '🌺', '🪔', '🚩', '🔱'];
         if (!allowedEmojis.includes(emoji)) {
             throw new ValidationError('Invalid reaction emoji');
         }
+        await this.requirePublicRoom(roomId);
         const reactions = await chatsRepo.toggleReaction(roomId, messageId, emoji, user.id);
         if (!reactions) {
             throw new NotFoundError('Message');
@@ -179,6 +181,7 @@ export const chatService = {
     },
 
     async getNewMessages(roomId, lastId) {
+        await this.requirePublicRoom(roomId);
         return chatsRepo.getMessagesSince(roomId, lastId);
     },
 

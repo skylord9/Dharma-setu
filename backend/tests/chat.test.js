@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chatService } from '../services/chatService.js';
-import { chatsRepo } from '../repositories/index.js';
+const createRoom = () => chatService.createRoom({ name: 'Test circle', description: 'A circle created by the test suite.' }, { id: 9001 });
 
 test('Chat Service - Rooms & Messages Retrieval', async () => {
-    const rooms = await chatService.getRooms();
+    const created = await createRoom();
+    const rooms = (await chatService.getRooms()).filter(room => room.id === created.id);
     assert.ok(Array.isArray(rooms));
     assert.ok(rooms.length > 0, 'Should return non-empty rooms list');
     assert.ok(rooms[0].id, 'Room should have ID');
@@ -16,8 +17,7 @@ test('Chat Service - Rooms & Messages Retrieval', async () => {
 });
 
 test('Chat Service - Message Sending & Validation', async () => {
-    const rooms = await chatService.getRooms();
-    const roomId = rooms[0].id;
+    const { id: roomId } = await createRoom();
     const mockUser = { id: 9001, name: 'Chat Seeker', avatarUrl: null };
 
     // Valid message
@@ -27,6 +27,8 @@ test('Chat Service - Message Sending & Validation', async () => {
     assert.equal(sentMsg.text, msgText);
     assert.equal(sentMsg.userId, mockUser.id);
     assert.equal(sentMsg.roomId, roomId);
+    const next = await chatService.sendMessage(roomId, 'A second saved message', mockUser);
+    assert.ok((await chatService.getNewMessages(roomId, String(sentMsg.id))).some(message => message.id === next.id));
 
     // Empty message validation
     await assert.rejects(

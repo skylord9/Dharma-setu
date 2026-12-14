@@ -7,6 +7,8 @@ import { standardResponse, errorResponse } from '../middleware/responseHandler.j
 import { validateRequest } from '../middleware/validator.js';
 import logger from '../logger.js';
 
+import { defaultLaunchSettings, setLaunchStatus } from '../services/launchSettings.js';
+
 const router = express.Router();
 
 // Validation schemas
@@ -22,6 +24,14 @@ const updateRoleSchema = joi.object({
 // Apply auth middleware to all admin routes
 router.use(authenticate);
 router.use(authorize(['admin']));
+
+router.patch('/launch-settings', validateRequest(joi.object({
+    section: joi.string().valid(...Object.keys(defaultLaunchSettings)).required(),
+    status: joi.string().valid('hidden', 'visible', 'live').required(),
+})), async (req, res) => {
+    const { section, status } = req.body;
+    return standardResponse(res, 200, await setLaunchStatus(section, status));
+});
 
 // GET all users — uses repository for PG compatibility
 router.get('/users', async (req, res, next) => {
@@ -358,6 +368,14 @@ const entitySchemas = {
         transportCostPerKm: joi.number().min(0),
         eventId: joi.number().integer(),
     }),
+    'remote-sevas': joi.object({
+        templeId: joi.number().integer().positive().required(),
+        name: joi.string().trim().min(1).max(200).required(),
+        description: joi.string().trim().min(1).max(5000).required(),
+        price: joi.number().integer().min(0).required(),
+        duration: joi.string().trim().min(1).max(80).required(),
+        panditId: joi.number().integer().positive().required(),
+    }),
     products: joi.object({
         name: joi.string().trim().min(1).max(200).required(),
         desc: joi.string().max(5000).allow('', null),
@@ -451,6 +469,21 @@ createEntityRoutes('festivals', 'festivals');
 createEntityRoutes('events', 'events');
 createEntityRoutes('pandits', 'pandits');
 createEntityRoutes('products', 'products');
+
+router.post('/remote-sevas', validateRequest(entitySchemas['remote-sevas']), async (req, res) => {
+    const { templeId, name, description, price, duration, panditId } = req.body;
+    const [temple, pandit] = await Promise.all([
+        db.findOne('temples', item => Number(item.id) === templeId),
+        db.findOne('pandits', item => Number(item.id) === panditId && item.status === 'verified'),
+    ]);
+    if (!temple || !pandit) return errorResponse(res, 400, 'Select an existing temple and verified pandit.');
+    const seva = await db.insert('remote_sevas', {
+        id: Date.now(), templeId, templeName: temple.name, templeLocation: temple.location,
+        name, description, cost: price, duration, panditIds: [panditId],
+        category: 'Other', deliverables: [],
+    });
+    return standardResponse(res, 201, seva, 'Remote seva published to the catalog.');
+});
 
 // DELETE event with cascade (also remove associated pandits)
 router.delete('/events/:id/cascade', async (req, res, next) => {

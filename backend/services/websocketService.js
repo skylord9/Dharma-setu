@@ -14,6 +14,7 @@ import { WebSocketServer, WebSocket } from 'ws';
 import jwt from 'jsonwebtoken';
 import logger from '../logger.js';
 import { chatService } from './chatService.js';
+import { isTokenRevoked } from './authService.js';
 
 let wss = null;
 // Map: roomId -> Set<WebSocket client>
@@ -47,7 +48,8 @@ function verifyToken(token) {
     if (!token) return null;
     try {
         const cleanToken = token.startsWith('Bearer ') ? token.slice(7) : token;
-        return jwt.verify(cleanToken, process.env.JWT_SECRET || 'dharma-secret-key');
+        const user = jwt.verify(cleanToken, process.env.JWT_SECRET || 'your_jwt_secret_here', { algorithms: ['HS256'] });
+        return user.jti && isTokenRevoked(user.jti) ? null : user;
     } catch {
         return null;
     }
@@ -57,7 +59,7 @@ export const websocketService = {
     init(httpServer) {
         if (wss) return wss;
 
-        wss = new WebSocketServer({ server: httpServer, path: '/ws' });
+        wss = new WebSocketServer({ server: httpServer, path: '/ws', maxPayload: 16 * 1024 });
         logger.info('🔱 Real-time Satsang WebSocket Server mounted on /ws');
 
         wss.on('connection', (ws, req) => {
@@ -90,7 +92,14 @@ export const websocketService = {
 
                         case 'join_room': {
                             const roomId = Number(packet.roomId);
-                            if (!Number.isFinite(roomId)) return;
+                            if (!Number.isSafeInteger(roomId) || roomId < 1) return;
+                            try {
+                                await chatService.requirePublicRoom(roomId);
+                            } catch {
+                                if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'error', message: 'Circle is unavailable.' }));
+                                return;
+                            }
+                            if (ws.readyState !== WebSocket.OPEN) return;
 
                             // Leave previous room if any
                             if (meta.activeRoomId && meta.activeRoomId !== roomId) {
@@ -137,7 +146,7 @@ export const websocketService = {
                             }
                             const roomId = Number(packet.roomId);
                             const text = String(packet.text || '').trim();
-                            if (!text || !Number.isFinite(roomId)) return;
+                            if (!text || meta.activeRoomId !== roomId) return;
 
                             try {
                                 const newMsg = await chatService.sendMessage(roomId, text, meta.user, packet.replyTo);
@@ -180,6 +189,7 @@ export const websocketService = {
                             const roomId = Number(packet.roomId);
                             const messageId = packet.messageId;
                             const emoji = packet.emoji;
+                            if (meta.activeRoomId !== roomId) return;
 
                             try {
                                 const updatedReactions = await chatService.toggleReaction(roomId, messageId, emoji, meta.user);
@@ -241,9 +251,15 @@ export const websocketService = {
 
         wss.on('close', () => {
             clearInterval(pingInterval);
+            wss = null;
+            roomSubscriptions.clear();
         });
 
         return wss;
+    },
+
+    publishRoomEvent(roomId, event) {
+        broadcastToRoom(roomId, { ...event, roomId });
     },
 
     broadcastGlobal(event) {

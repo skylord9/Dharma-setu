@@ -90,6 +90,10 @@ Welcome to the central documentation portal for **Dharma Setu** ("India's Phygit
 
 ---
 
+## Current launch scope
+
+The documents in this hub combine current behavior and proposed product designs. See the [User Manual](./14_USER_MANUAL.md) and [API Specification](./08_API_SPECIFICATION.md) for launch controls, catalog management, and order behavior in the current app.
+
 ## 5. Maintenance of Documentation
 
 All documentation is stored in version control alongside the source code. Any architectural change, new API endpoint, or database modification must include corresponding updates to these documentation files as part of the Pull Request checklist.

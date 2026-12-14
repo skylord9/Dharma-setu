@@ -1,18 +1,26 @@
+import { httpClient, formatError } from '../services/httpClient';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Icon } from './Icon';
 import * as api from '../services/apiService';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { Product, Language } from '../types';
 
-export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
+export const DharmaMart = ({ t, language, checkoutOpen }: { t: any, language: Language, checkoutOpen: boolean }) => {
     const { currentUser } = useAuth();
     const { addToast } = useToast();
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
     const [cart, setCart] = useState<any[]>([]);
-    const [isCartOpen, setIsCartOpen] = useState(false);
+    const cartDialog = useRef<HTMLDialogElement>(null);
+    const reduceMotion = useReducedMotion();
+    const [checkoutError, setCheckoutError] = useState('');
+    const openCart = () => {
+        setCheckoutError('');
+        cartDialog.current?.showModal();
+    };
+    const closeCart = () => cartDialog.current?.close();
     const [selectedCategory, setSelectedCategory] = useState<string>('All');
     const [isCheckingOut, setIsCheckingOut] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
@@ -49,7 +57,7 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
             const existing = prev.find(item => item.id === product.id);
             if (existing) {
                 addToast(t.martAddedAnother.replace('{name}', product.name), "info");
-                return prev.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item);
+                return prev.map(item => item.id === product.id ? { ...item, quantity: Math.min(99, item.quantity + 1) } : item);
             }
             addToast(t.martAddedToCollection.replace('{name}', product.name), "success");
             return [...prev, { ...product, quantity: 1 }];
@@ -60,7 +68,7 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
         setCart(prev => prev.map(item => {
             if (item.id === id) {
                 const newQuantity = item.quantity + delta;
-                return newQuantity > 0 ? { ...item, quantity: newQuantity } : item;
+                return { ...item, quantity: Math.min(99, newQuantity) };
             }
             return item;
         }).filter(item => item.quantity > 0));
@@ -69,31 +77,34 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
     const cartTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
     const handleCheckout = async () => {
-        if (!currentUser) {
-            addToast(t.loginToBook || "Please login to complete your divine acquisition.", "error");
+        if (!checkoutOpen) {
+            setCheckoutError('Dharma Mart orders are currently paused.');
             return;
         }
+        if (!currentUser?.token) {
+            setCheckoutError(t.loginToBook || 'Sign in to place your order.');
+            return;
+        }
+        if (isCheckingOut || cart.length === 0) return;
+        setCheckoutError('');
         setIsCheckingOut(true);
         try {
             for (const item of cart) {
-                await fetch('/api/bookings', {
-                    method: 'POST',
-                    headers: { 'Authorization': `Bearer ${currentUser.token}`, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        type: 'mart',
-                        itemId: item.id,
-                        itemName: item.name,
-                        cost: item.price * item.quantity,
-                        details: { quantity: item.quantity, price: item.price },
-                        tierName: 'Dharma Mart'
-                    })
-                });
+                await httpClient.post('/api/bookings', {
+                    type: 'mart',
+                    itemId: item.id,
+                    itemName: item.name,
+                    cost: Math.round(item.price * 100) * item.quantity / 100,
+                    details: { quantity: item.quantity },
+                    tierName: 'Dharma Mart',
+                }, { auth: 'required', token: currentUser.token });
+                setCart(previous => previous.filter(product => product.id !== item.id));
             }
             setCart([]);
-            setIsCartOpen(false);
+            closeCart();
             addToast(t.martOrderSuccess || "Your order has been blessed! We are preparing your items.", "success");
         } catch (error) {
-            addToast(t.errorTryAgain || "Something went wrong. Please try again.", "error");
+            setCheckoutError(formatError(error, t.errorTryAgain));
         } finally {
             setIsCheckingOut(false);
         }
@@ -103,23 +114,34 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
     const heroImgRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
+        if (reduceMotion || !window.matchMedia('(pointer: fine)').matches) return;
+        let frame = 0;
         const handleMove = (e: MouseEvent) => {
-            if (auraRef.current) {
-                const x = e.clientX - 300;
-                const y = e.clientY - 300;
-                auraRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-            }
-            if (heroImgRef.current) {
-                const moveX = (e.clientX / window.innerWidth - 0.5) * 40;
-                const moveY = (e.clientY / window.innerHeight - 0.5) * 40;
-                heroImgRef.current.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) scale(1.1)`;
-            }
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                if (auraRef.current) {
+                    const x = e.clientX - 300;
+                    const y = e.clientY - 300;
+                    auraRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+                }
+                if (heroImgRef.current) {
+                    const moveX = (e.clientX / window.innerWidth - 0.5) * 40;
+                    const moveY = (e.clientY / window.innerHeight - 0.5) * 40;
+                    heroImgRef.current.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) scale(1.1)`;
+                }
+            });
         };
         window.addEventListener('mousemove', handleMove, { passive: true });
-        return () => window.removeEventListener('mousemove', handleMove);
-    }, []);
+        return () => {
+            window.removeEventListener('mousemove', handleMove);
+            cancelAnimationFrame(frame);
+            auraRef.current?.style.removeProperty('transform');
+            heroImgRef.current?.style.removeProperty('transform');
+        };
+    }, [reduceMotion]);
 
     useEffect(() => {
+        if (reduceMotion || !window.matchMedia('(pointer: fine)').matches) return;
         const canvas = document.getElementById('particleCanvas') as HTMLCanvasElement;
         if (!canvas) return;
         const ctx = canvas.getContext('2d', { alpha: true });
@@ -182,8 +204,9 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
         return () => {
             window.removeEventListener('resize', resize);
             cancelAnimationFrame(animationFrameId);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
         };
-    }, []);
+    }, [reduceMotion]);
 
     if (loading) {
         return (
@@ -248,9 +271,9 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
 
                 <div className="relative z-10 text-center px-6">
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, ease: "easeOut" }}
+                        transition={{ duration: reduceMotion ? 0 : 0.32, ease: "easeOut" }}
                         className="space-y-8"
                     >
                         {/* Farm to Faith Badge */}
@@ -340,7 +363,9 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
                         </div>
                         
                         <button 
-                            onClick={() => setIsCartOpen(true)}
+                            onClick={openCart}
+                            aria-label="Open cart"
+                            aria-haspopup="dialog"
                             className="relative bg-[#FFFDF9] border border-[#E8DFC9] text-[#6B1717] p-2.5 rounded-full flex items-center justify-center hover:bg-[#FAF5ED] transition-all shadow-xs group"
                         >
                             <Icon name="shopping-bag" className="w-5 h-5 group-hover:scale-110 transition-transform" />
@@ -376,11 +401,11 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
                     <AnimatePresence mode="popLayout">
                         {filteredProducts.map((product) => (
                             <motion.div 
-                                layout
-                                initial={{ opacity: 0, scale: 0.95 }}
+                                layout={!reduceMotion}
+                                initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }}
                                 animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.95 }}
-                                transition={{ duration: 0.4 }}
+                                exit={reduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
+                                transition={{ duration: reduceMotion ? 0 : 0.2 }}
                                 key={product.id}
                                 className="group relative bg-[#FFFDF9] rounded-3xl overflow-hidden shadow-xs hover:shadow-md border border-[#E8DFC9] hover:border-[#6B1717]/40 transition-all duration-300 flex flex-col h-full"
                             >
@@ -429,100 +454,97 @@ export const DharmaMart = ({ t, language }: { t: any, language: Language }) => {
             </main>
 
             {/* --- LAYER 6: THE SACRED CART (Performance Optimized) --- */}
-            <AnimatePresence>
-                {isCartOpen && (
-                    <>
-                        <motion.div 
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            onClick={() => setIsCartOpen(false)}
-                            className="fixed inset-0 bg-ink/40 backdrop-blur-sm z-[100]"
-                        />
-                        <motion.div 
-                            initial={{ x: '100%', opacity: 0.5 }}
-                            animate={{ x: 0, opacity: 1 }}
-                            exit={{ x: '100%', opacity: 0.5 }}
-                            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                            className="fixed top-0 right-0 h-[100dvh] w-full sm:w-[450px] bg-paper shadow-2xl z-[110] flex flex-col border-l border-stone-200/50"
-                        >
-                            <div className="p-6 border-b border-stone-200/50 flex justify-between items-center bg-white/50 backdrop-blur-md">
-                                <div>
-                                    <h3 className="text-xl font-serif font-bold text-ink flex items-center gap-2">
-                                        <Icon name="shopping-bag" className="w-5 h-5 text-primary" />
-                                        Your Collection
-                                    </h3>
-                                </div>
-                                <button onClick={() => setIsCartOpen(false)} className="p-2 hover:bg-stone-100 rounded-full text-stone-500 transition-colors">
-                                    <Icon name="x" className="w-5 h-5" />
-                                </button>
+            <dialog
+                ref={cartDialog}
+                aria-labelledby="mart-cart-title"
+                onClick={event => {
+                    if (event.target === event.currentTarget) closeCart();
+                }}
+                className="mart-cart fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-none bg-paper text-ink shadow-2xl backdrop:bg-black/45 sm:w-[450px]"
+            >
+                <div className="flex h-full flex-col">
+                    <div className="p-6 border-b border-stone-200/50 flex justify-between items-center bg-white/50 backdrop-blur-md">
+                        <div>
+                            <h3 id="mart-cart-title" className="text-xl font-serif font-bold text-ink flex items-center gap-2">
+                                <Icon name="shopping-bag" className="w-5 h-5 text-primary" />
+                                Your Collection
+                            </h3>
+                        </div>
+                        <button onClick={closeCart} aria-label="Close cart" className="p-2 hover:bg-stone-100 rounded-full text-stone-500 transition-colors">
+                            <Icon name="x" className="w-5 h-5" />
+                        </button>
+                    </div>
+
+                    <div className="flex-1 overflow-y-auto p-6 space-y-4">
+                        {cart.length === 0 ? (
+                            <div className="h-full flex flex-col items-center justify-center text-stone-400 space-y-4">
+                                <Icon name="shopping-bag" className="w-16 h-16 opacity-20" />
+                                <p className="text-sm font-medium">Your collection is empty.</p>
+                                <button onClick={closeCart} className="text-primary font-bold text-xs uppercase tracking-widest hover:underline">Continue Browsing</button>
                             </div>
-                            
-                            <div className="flex-1 overflow-y-auto p-6 space-y-4">
-                                {cart.length === 0 ? (
-                                    <div className="h-full flex flex-col items-center justify-center text-stone-400 space-y-4">
-                                        <Icon name="shopping-bag" className="w-16 h-16 opacity-20" />
-                                        <p className="text-sm font-medium">Your collection is empty.</p>
-                                        <button onClick={() => setIsCartOpen(false)} className="text-primary font-bold text-xs uppercase tracking-widest hover:underline">Continue Browsing</button>
+                        ) : (
+                            cart.map(item => (
+                                <div key={item.id} className="flex gap-4 p-4 bg-white border border-stone-200 rounded-2xl shadow-sm group animate-fadeIn">
+                                    <div className="w-20 h-20 rounded-xl overflow-hidden bg-stone-100 flex-shrink-0">
+                                        <img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                                     </div>
-                                ) : (
-                                    cart.map(item => (
-                                        <div key={item.id} className="flex gap-4 p-4 bg-white border border-stone-200 rounded-2xl shadow-sm group animate-fadeIn">
-                                            <div className="w-20 h-20 rounded-xl overflow-hidden bg-stone-100 flex-shrink-0">
-                                                <img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                                            </div>
-                                            <div className="flex-1 flex flex-col justify-center">
-                                                <div className="flex justify-between items-start mb-1">
-                                                    <h4 className="font-bold text-sm text-ink line-clamp-1">{item.name}</h4>
-                                                    <button onClick={() => updateQuantity(item.id, -item.quantity)} className="text-stone-400 hover:text-red-500 transition-colors">
-                                                        <Icon name="trash" className="w-4 h-4" />
-                                                    </button>
-                                                </div>
-                                                <p className="text-xs text-stone-500 mb-3 font-medium">₹{item.price}</p>
-                                                <div className="flex items-center gap-3">
-                                                    <div className="flex items-center bg-stone-50 border border-stone-200 rounded-lg p-0.5 shadow-inner">
-                                                        <button onClick={() => updateQuantity(item.id, -1)} className="p-1 hover:bg-white rounded text-stone-600 hover:text-primary hover:shadow-sm transition-all"><Icon name="minus" className="w-3 h-3" /></button>
-                                                        <span className="w-8 text-center text-xs font-bold text-ink">{item.quantity}</span>
-                                                        <button onClick={() => updateQuantity(item.id, 1)} className="p-1 hover:bg-white rounded text-stone-600 hover:text-primary hover:shadow-sm transition-all"><Icon name="plus" className="w-3 h-3" /></button>
-                                                    </div>
-                                                </div>
+                                    <div className="flex-1 flex flex-col justify-center">
+                                        <div className="flex justify-between items-start mb-1">
+                                            <h4 className="font-bold text-sm text-ink line-clamp-1">{item.name}</h4>
+                                            <button aria-label={`Remove ${item.name}`} disabled={isCheckingOut} onClick={() => updateQuantity(item.id, -item.quantity)} className="text-stone-400 hover:text-red-500 transition-colors">
+                                                <Icon name="trash" className="w-4 h-4" />
+                                            </button>
+                                        </div>
+                                        <p className="text-xs text-stone-500 mb-3 font-medium">₹{item.price}</p>
+                                        <div className="flex items-center gap-3">
+                                            <div className="flex items-center bg-stone-50 border border-stone-200 rounded-lg p-0.5 shadow-inner">
+                                                <button aria-label={`Decrease quantity of ${item.name}`} disabled={isCheckingOut} onClick={() => updateQuantity(item.id, -1)} className="p-1 hover:bg-white rounded text-stone-600 hover:text-primary hover:shadow-sm transition-all"><Icon name="minus" className="w-3 h-3" /></button>
+                                                <span className="w-8 text-center text-xs font-bold text-ink">{item.quantity}</span>
+                                                <button aria-label={`Increase quantity of ${item.name}`} disabled={isCheckingOut || item.quantity >= 99} onClick={() => updateQuantity(item.id, 1)} className="p-1 hover:bg-white rounded text-stone-600 hover:text-primary hover:shadow-sm transition-all"><Icon name="plus" className="w-3 h-3" /></button>
                                             </div>
                                         </div>
-                                    ))
-                                )}
-                            </div>
-
-                            {cart.length > 0 && (
-                                <div className="p-6 bg-white border-t border-stone-200/50 shadow-[0_-10px_30px_rgba(0,0,0,0.02)] relative z-10">
-                                    <div className="flex justify-between items-center mb-2 text-sm">
-                                        <span className="text-stone-500 font-medium">Subtotal</span>
-                                        <span className="font-bold text-ink">₹{cartTotal}</span>
                                     </div>
-                                    <div className="flex justify-between items-center mb-6 text-sm">
-                                        <span className="text-stone-500 font-medium">Delivery</span>
-                                        <span className="font-bold text-emerald-600">Free</span>
-                                    </div>
-                                    <button 
-                                        onClick={handleCheckout}
-                                        disabled={isCheckingOut}
-                                        className="btn-primary w-full py-4 text-[12px]"
-                                    >
-                                        {isCheckingOut ? (
-                                            <Icon name="om" className="w-5 h-5 animate-spin" />
-                                        ) : (
-                                            <>
-                                                Proceed to Sankalpa • ₹{cartTotal}
-                                            </>
-                                        )}
-                                    </button>
                                 </div>
-                            )}
-                        </motion.div>
-                    </>
-                )}
-            </AnimatePresence>
+                            ))
+                        )}
+                    </div>
+
+                    {cart.length > 0 && (
+                        <div className="p-6 bg-white border-t border-stone-200/50 shadow-[0_-10px_30px_rgba(0,0,0,0.02)] relative z-10">
+                            <div className="flex justify-between items-center mb-2 text-sm">
+                                <span className="text-stone-500 font-medium">Subtotal</span>
+                                <span className="font-bold text-ink">₹{cartTotal}</span>
+                            </div>
+                            <div className="flex justify-between items-center mb-6 text-sm">
+                                <span className="text-stone-500 font-medium">Delivery</span>
+                                <span className="font-bold text-emerald-600">Free</span>
+                            </div>
+                            {checkoutError && <p role="alert" className="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{checkoutError}</p>}
+                            {!checkoutOpen && <p className="mb-3 text-sm text-stone-600">Ordering is currently paused.</p>}
+                            <button
+                                onClick={handleCheckout}
+                                disabled={isCheckingOut || !checkoutOpen}
+                                className="btn-primary disabled:opacity-50 w-full py-4 text-[12px]"
+                            >
+                                {isCheckingOut ? (
+                                    <span role="status">Placing order…</span>
+                                ) : (
+                                    <>
+                                        Place order • ₹{cartTotal}
+                                    </>
+                                )}
+                            </button>
+                        </div>
+                    )}
+                </div>
+            </dialog>
 
             <style>{`
+                @keyframes cart-enter { from { opacity: 0; transform: translateX(16px); } }
+                .mart-cart[open] { animation: cart-enter 180ms ease-out; }
+                @media (prefers-reduced-motion: reduce) {
+                    .mart-cart[open], .animate-marquee, .animate-fadeIn { animation: none !important; }
+                }
                 @keyframes marquee {
                     0% { transform: translateX(0); }
                     100% { transform: translateX(-50%); }

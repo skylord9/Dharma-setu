@@ -5,6 +5,8 @@ import { authenticate, authorize } from './middleware/auth.js';
 import { standardResponse } from '../middleware/responseHandler.js';
 import { validateRequest } from '../middleware/validator.js';
 
+import { requireLiveSection } from '../services/launchSettings.js';
+
 const router = express.Router();
 
 const SANKALPA_STATUSES = [
@@ -37,7 +39,7 @@ const sankalpaStatusSchema = joi.object({
 });
 
 // Create a sankalpa
-router.post('/', authenticate, validateRequest(sankalpaSchema), async (req, res, next) => {
+router.post('/', authenticate, validateRequest(sankalpaSchema), requireLiveSection(() => 'seva'), async (req, res, next) => {
     try {
         const sankalpa = await sankalpaService.createSankalpa(req.body, req.user);
         return standardResponse(res, 201, { sankalpa }, 'Sankalpa created successfully!');

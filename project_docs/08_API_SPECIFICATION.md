@@ -362,6 +362,21 @@ All admin endpoints require `Authorization: Bearer <admin_token>` and `role: adm
 
 ---
 
+### 15.1 Launch settings and managed catalogs
+
+| Method and path | Access | Behavior |
+|---|---|---|
+| GET `/api/launch-settings` | Public | Returns section states without caching. |
+| PATCH `/api/admin/launch-settings` | Admin | Saves a `section` and `status` pair. |
+| GET `/api/catalog/:collection` | Public | Reads `books`, `products`, or `remote_sevas` from the database. |
+| POST `/api/admin/remote-sevas` | Admin | Adds a catalog entry with an existing temple and verified pandit. |
+
+Section keys are `seva`, `gurukul`, `mart`, `satsang`, and `other`. Valid states are `hidden`, `visible`, and `live`. The server returns HTTP 409 for new bookings or orders when their section is paused. Existing booking history remains accessible to its owner.
+
+### 15.2 Documentation
+
+`GET /api/docs` returns the documentation catalog. `GET /api/docs/:id` returns the Markdown for a catalog entry. The runtime image packages the catalog files, including the root architecture and deployment guides.
+
 ## 16. Static Data (`/data`)
 
 Static JSON data served via Express.static with allow-list security:

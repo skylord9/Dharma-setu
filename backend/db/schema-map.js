@@ -148,6 +148,23 @@ export const COLLECTION_MAP = {
         ],
         extra: true,
     },
+    'products': {
+        table: 'products',
+        columns: [
+            T('id', 'id', 'int'),
+            T('name', 'name'),
+            T('desc', 'description'),
+            T('price', 'price', 'numeric'),
+            T('type', 'category'),
+            T('imageUrl', 'image_url'),
+            T('inStock', 'in_stock', 'bool'),
+            T('rating', 'rating', 'numeric'),
+            T('origin', 'origin'),
+            T('ecoCertified', 'eco_certified', 'bool'),
+            T('satvikVerified', 'satvik_verified', 'bool'),
+        ],
+        extra: true,
+    },
     'remote_sevas': {
         table: 'remote_sevas',
         columns: [
@@ -340,7 +357,7 @@ export const COLLECTION_MAP = {
             T('text', 'text'),
             T('timestamp', 'created_at', 'timestamp'),
         ],
-        extra: false,
+        extra: true,
     },
     'chat_history': {
         table: 'chat_history',

@@ -1,6 +1,7 @@
 
 import React, { useMemo, useState, useEffect, useCallback, Suspense, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { getLaunchSettings, sectionForView, type LaunchSettings } from './services/launchSettings';
 import * as api from './services/apiService';
 import { Language, DarshanBookingDetails, PoojaBookingDetails, DonationOption, Pandit, View, Temple, MajorEvent, TempleSubmissionData, Book, Festival, Pooja, Yatra, User, TaskType, YatraBookingDetails, CustomYatraBookingDetails, YatraQuoteRequest, YatraPlanItem, TravelMode, Task, YatraPlanSettings, FamilyMember, Category } from './types';
 import { I18N_DATA } from './constants';
@@ -66,8 +67,14 @@ interface PanditBookingDetails {
 }
 
 export const App = () => {
+  const reduceMotion = useReducedMotion();
   const [language, setLanguage] = React.useState<Language>(Language.EN);
   const { currentUser, userLoading, logout } = useAuth();
+  const [launchSettings, setLaunchSettings] = useState<LaunchSettings | null>(null);
+  const [launchError, setLaunchError] = useState(false);
+  useEffect(() => {
+    getLaunchSettings().then(setLaunchSettings).catch(() => setLaunchError(true));
+  }, []);
   const { modalProps, openModal, closeModal } = useModal();
   const { addToast } = useToast();
   const { view, id } = useHashRouter();
@@ -343,11 +350,22 @@ export const App = () => {
   };
 
 
+  const section = sectionForView(view);
   const renderView = () => {
+    const homeLaunchProps = { launchSettings, launchUnavailable: launchError };
+    if (section && !launchSettings) {
+      return <p className="p-8" role="status">{launchError ? 'Could not load availability. Please refresh and try again.' : 'Loading availability…'}</p>;
+    }
+    if (section && launchSettings?.[section] === 'hidden' && currentUser?.role !== 'admin') {
+      return <p className="p-8" role="status">This section is currently unavailable.</p>;
+    }
+    if (section && (section === 'gurukul' || section === 'satsang') && launchSettings?.[section] === 'visible') {
+      return <section className="p-8"><h1 className="text-2xl font-bold">{section === 'gurukul' ? 'Dharma Gurukul' : 'Satsang'}</h1><p>Coming soon.</p></section>;
+    }
     const yatraPlanProps = { yatraPlan: yatraPlan.map(item => item.temple), isInYatraPlan, onToggleYatraPlan: toggleInYatraPlan, onMenuClick: () => setIsSidebarOpen(true) };
     switch (view) {
       case 'home':
-        return <Home t={t} language={language} setLanguage={setLanguage} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
+        return <Home {...homeLaunchProps} t={t} language={language} setLanguage={setLanguage} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
       case 'temples':
       case 'poojas':
       case 'yatras':
@@ -376,11 +394,11 @@ export const App = () => {
       case 'bookReader':
         return <BookReader bookId={id!} t={t} language={language} />;
       case 'settings':
-        return currentUser ? <SettingsView user={currentUser} t={t} setLang={setLanguage} currentLang={language} /> : <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
+        return currentUser ? <SettingsView user={currentUser} t={t} setLang={setLanguage} currentLang={language} /> : <Home {...homeLaunchProps} t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
       case 'dashboard':
-        return currentUser?.role === 'admin' ? <AdminDashboard t={t} /> : <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
+        return currentUser?.role === 'admin' ? <AdminDashboard t={t} launchSettings={launchSettings} onLaunchChange={setLaunchSettings} /> : <Home {...homeLaunchProps} t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
       case 'savedInsights':
-        return currentUser ? <SavedInsights t={t} /> : <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
+        return currentUser ? <SavedInsights t={t} /> : <Home {...homeLaunchProps} t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
       case 'stateSanctuary':
         return <StateSanctuary t={t} language={language} onNavigate={setView} />;
       case 'restorationSanctuary':
@@ -388,13 +406,13 @@ export const App = () => {
       case 'restorationSubmission':
         return <RestorationSubmission t={t} language={language} onNavigate={setView} onSubmit={handleTempleSubmission} />;
       case 'divyaMarga':
-        return <DivyaMarga t={t} language={language} onNavigate={setView} openModal={openModal} initialTab={id === 'sadhana' ? 'sadhana' : id === 'bookings' ? 'bookings' : 'explore'} />;
+        return <DivyaMarga bookingOpen={launchSettings?.seva === 'live'} t={t} language={language} onNavigate={setView} openModal={openModal} initialTab={id === 'sadhana' ? 'sadhana' : id === 'bookings' ? 'bookings' : 'explore'} />;
       case 'meditationZone':
         return <MeditationZone t={t} />;
       case 'cosmos':
         return <CosmosView t={t} />;
       case 'mart':
-        return <DharmaMart t={t} language={language} />;
+        return <DharmaMart checkoutOpen={launchSettings?.mart === 'live'} t={t} language={language} />;
       case 'library':
         return <VedasView t={t} />;
       case 'explore':
@@ -404,7 +422,7 @@ export const App = () => {
       case 'docs':
         return <DocsView t={t} initialDocId={id} />;
       default:
-        return <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
+        return <Home {...homeLaunchProps} t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
     }
   };
 
@@ -423,6 +441,7 @@ export const App = () => {
       <NetworkStatus />
       <AnimatedBackground />
       <Sidebar
+        launchSettings={launchSettings}
         currentLang={language}
         setLang={setLanguage}
         t={t}
@@ -463,13 +482,13 @@ export const App = () => {
           ) : (
             <ErrorBoundary>
               <Suspense fallback={<SubscreenLoader />}>
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence initial={false} mode="wait">
                     <motion.div
                       key={view + (id || '')}
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={reduceMotion ? false : { opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                      exit={reduceMotion ? undefined : { opacity: 0 }}
+                      transition={{ duration: reduceMotion ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
                       className="h-full"
                     >
                       {renderView()}
@@ -531,7 +550,7 @@ export const App = () => {
       />
 
       {currentUser && <AmritCollector />}
-      <FloatingDock />
+      {!(view === 'satsang' && id) && <FloatingDock view={view} settings={launchSettings} />}
 
       {/* Daily Panchang Floating Button with Solar Radiance & Tooltip */}
       {view !== 'satsang' && (

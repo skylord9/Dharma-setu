@@ -1,5 +1,6 @@
 import express from 'express';
 import joi from 'joi';
+import { websocketService } from '../services/websocketService.js';
 import { chatService } from '../services/chatService.js';
 import { authenticate } from './middleware/auth.js';
 import { standardResponse } from '../middleware/responseHandler.js';
@@ -15,7 +16,7 @@ const roomIdParamsSchema = joi.object({
 
 const messagesSinceParamsSchema = joi.object({
     roomId: joi.number().integer().positive().required(),
-    lastId: joi.number().integer().positive().required(),
+    lastId: joi.string().max(64).required(),
 });
 
 const sendMessageSchema = joi.object({
@@ -33,7 +34,7 @@ const createRoomSchema = joi.object({
     category: joi.string().trim().max(30).optional(),
     icon: joi.string().trim().max(50).optional(),
     tags: joi.array().items(joi.string().trim().max(20)).optional(),
-    type: joi.string().valid('public', 'private').optional()
+    type: joi.string().valid('public').optional()
 });
 
 const messageReactionParamsSchema = joi.object({
@@ -102,6 +103,7 @@ router.post('/satsang/rooms/:roomId/messages', authenticate, validateRequest(roo
     try {
         const roomId = parseInt(req.params.roomId);
         const message = await chatService.sendMessage(roomId, req.body.text, req.user, req.body.replyTo);
+        websocketService.publishRoomEvent(roomId, { type: 'new_message', message });
         return standardResponse(res, 201, message, 'Message sent');
     } catch (error) {
         next(error);
@@ -113,6 +115,7 @@ router.post('/satsang/rooms/:roomId/messages/:messageId/react', authenticate, va
     try {
         const roomId = parseInt(req.params.roomId);
         const reactions = await chatService.toggleReaction(roomId, req.params.messageId, req.body.emoji, req.user);
+        websocketService.publishRoomEvent(roomId, { type: 'reaction_updated', messageId: req.params.messageId, reactions });
         return standardResponse(res, 200, reactions, 'Reaction updated');
     } catch (error) {
         next(error);
@@ -123,6 +126,7 @@ router.post('/satsang/rooms/:roomId/messages/:messageId/react', authenticate, va
 router.post('/satsang/rooms/:roomId/presence', authenticate, validateRequest(roomIdParamsSchema, 'params'), async (req, res, next) => {
     try {
         const roomId = parseInt(req.params.roomId);
+        await chatService.requirePublicRoom(roomId);
         const onlineUsers = chatService.heartbeat(roomId, req.user);
         return standardResponse(res, 200, onlineUsers);
     } catch (error) {
@@ -145,7 +149,7 @@ router.delete('/satsang/rooms/:roomId/presence', authenticate, validateRequest(r
 router.get('/satsang/rooms/:roomId/messages/since/:lastId', validateRequest(messagesSinceParamsSchema, 'params'), async (req, res, next) => {
     try {
         const roomId = parseInt(req.params.roomId);
-        const lastId = parseInt(req.params.lastId);
+        const lastId = req.params.lastId;
         const messages = await chatService.getNewMessages(roomId, lastId);
         return standardResponse(res, 200, messages);
     } catch (error) {

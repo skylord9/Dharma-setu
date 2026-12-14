@@ -28,6 +28,8 @@ COPY --from=build /app/package*.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/backend ./backend
+COPY --from=build /app/project_docs ./project_docs
+COPY --from=build /app/ARCHITECTURE.md /app/DEPLOYMENT.md /app/DHARMA_SETU_ALGORITHMIC_PATENT_SPECIFICATION.md ./
 COPY --from=build /app/frontend/public/data ./frontend/public/data
 
 # Drop privileges

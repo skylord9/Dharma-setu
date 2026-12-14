@@ -45,7 +45,7 @@ export { isSafeWebhookUrl };
  * Verifies the client-submitted cost against the actual price stored in the
  * database. Returns the verified cost on success, throws on mismatch.
  */
-const verifyPrice = async (type, itemId, submittedCost, tierName) => {
+const verifyPrice = async (type, itemId, submittedCost, tierName, details) => {
     if (submittedCost < 0) {
         throw new ValidationError('Cost cannot be negative');
     }
@@ -61,7 +61,7 @@ const verifyPrice = async (type, itemId, submittedCost, tierName) => {
 
     if (!item) {
         // In production, items must exist in the database
-        if (process.env.NODE_ENV === 'production') {
+        if (type === 'mart' || process.env.NODE_ENV === 'production') {
             throw new NotFoundError(`${type} item`);
         }
         // In development/test, allow mock or test IDs if cost is valid
@@ -69,6 +69,21 @@ const verifyPrice = async (type, itemId, submittedCost, tierName) => {
     }
 
     const actualPrice = Number(item[lookup.priceField]);
+
+    if (type === 'mart') {
+        const quantity = details?.quantity ?? 1;
+        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+            throw new ValidationError('Choose a quantity between 1 and 99.');
+        }
+        if (item.inStock === false || !Number.isFinite(actualPrice) || actualPrice < 0) {
+            throw new ValidationError('This product is unavailable.');
+        }
+        const total = Math.round(actualPrice * 100) * quantity;
+        if (Math.round(submittedCost * 100) !== total) {
+            throw new ValidationError('The product price changed. Refresh your cart and try again.');
+        }
+        return total / 100;
+    }
 
     // For yatras with tiered pricing, look up the specific tier cost
     if (type === 'yatra' && item.tiers && Array.isArray(item.tiers) && tierName) {
@@ -94,7 +109,7 @@ const verifyPrice = async (type, itemId, submittedCost, tierName) => {
 export const bookingService = {
     async createBooking({ type, itemId, itemName, cost, details, tierName, duration }, user) {
         // SECURITY: Verify the submitted price against the database
-        const verifiedCost = await verifyPrice(type, itemId, cost, tierName);
+        const verifiedCost = await verifyPrice(type, itemId, cost, tierName, details);
 
         const draft = createBookingObject(type, user, itemId, itemName, verifiedCost, details, tierName, duration);
         const persisted = await bookingsRepo.insert(draft);

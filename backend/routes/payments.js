@@ -5,6 +5,8 @@ import { paymentService } from '../services/paymentService.js';
 import { standardResponse } from '../middleware/responseHandler.js';
 import { validateRequest } from '../middleware/validator.js';
 
+import { requireLiveSection } from '../services/launchSettings.js';
+
 const router = express.Router();
 
 const createOrderSchema = joi.object({
@@ -22,7 +24,7 @@ const verifyPaymentSchema = joi.object({
 });
 
 // Create payment order with server-verified cost
-router.post('/create-order', authenticate, validateRequest(createOrderSchema), async (req, res, next) => {
+router.post('/create-order', authenticate, validateRequest(createOrderSchema), requireLiveSection(req => req.body.type === 'mart' ? 'mart' : 'other'), async (req, res, next) => {
     try {
         const order = await paymentService.createOrder(req.body, req.user);
         return standardResponse(res, 201, order, 'Payment order created');

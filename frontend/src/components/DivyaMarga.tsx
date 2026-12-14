@@ -15,6 +15,7 @@ interface DivyaMargaProps {
     language: Language;
     onNavigate: (view: View, props?: any) => void;
     openModal: (type: ModalType, props?: any) => void;
+    bookingOpen: boolean;
     initialTab?: 'explore' | 'bookings' | 'sadhana';
 }
 
@@ -41,13 +42,7 @@ const NAKSHATRA_LIST = [
 
 const SEVA_CATEGORIES = ['All', 'Abhishekam', 'Homa', 'Graha Shanti', 'Dosh Nivaran', 'Katha', 'Shakti Pooja', 'Prasad Seva', 'Aarti & Darshan'];
 
-// Sankalpas loaded from backend (localStorage as fallback)
-const STORAGE_KEY = 'dharmasetu_sankalpas';
-function loadLocalSankalpas(): Sankalpa[] {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
-}
-
-export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: DivyaMargaProps) => {
+export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab, bookingOpen }: DivyaMargaProps) => {
     const [sevas, setSevas] = useState<RemoteSeva[]>([]);
     const [temples, setTemples] = useState<Temple[]>([]);
     const [pandits, setPandits] = useState<Pandit[]>([]);
@@ -77,6 +72,8 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: D
     const { addNotification } = useNotifications();
 
     useEffect(() => {
+        let cancelled = false;
+        setSankalpas([]);
         const load = async () => {
             try {
                 const [sevaData, templeData, panditData] = await Promise.all([
@@ -88,17 +85,9 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: D
                 setTemples(templeData);
                 setPandits(panditData.filter(p => p.status === 'verified'));
 
-                // Load sankalpas from backend (fallback to localStorage)
                 if (currentUser?.token) {
-                    try {
-                        const serverSankalpas = await api.getUserSankalpas(currentUser.token);
-                        setSankalpas(serverSankalpas);
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(serverSankalpas));
-                    } catch {
-                        setSankalpas(loadLocalSankalpas());
-                    }
-                } else {
-                    setSankalpas(loadLocalSankalpas());
+                    const bookings = await api.getUserSankalpas(currentUser.token);
+                    if (!cancelled) setSankalpas(bookings);
                 }
             } catch {
                 addToast('Failed to load remote sevas', 'error');
@@ -107,6 +96,7 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: D
             }
         };
         load();
+        return () => { cancelled = true; };
     }, [language, addToast, currentUser]);
 
     const templeMap = useMemo(() => new Map(temples.map(t => [t.id, t])), [temples]);
@@ -129,6 +119,10 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: D
     }, [templeMap]);
 
     const handleBookSeva = (seva: RemoteSeva) => {
+        if (!bookingOpen) {
+            addToast('Seva bookings are currently paused.', 'info');
+            return;
+        }
         if (!currentUser) {
             openModal('login');
             return;
@@ -143,7 +137,11 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: D
     };
 
     const handleSubmitSankalpa = async () => {
-        if (!selectedSeva || !currentUser) return;
+        if (!selectedSeva || !bookingOpen) return;
+        if (!currentUser?.token) {
+            openModal('login');
+            return;
+        }
         const { devoteeName, gotra, address, pincode, phone, selectedDate } = bookingForm;
         if (!devoteeName.trim() || !gotra || !address.trim() || !pincode.trim() || !phone.trim() || !selectedDate) {
             addToast('Please fill all required fields', 'error');
@@ -164,23 +162,8 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: D
         };
 
         try {
-            if (currentUser.token) {
-                const created = await api.createSankalpa(sankalpaData, currentUser.token);
-                const updated = [created, ...sankalpas];
-                setSankalpas(updated);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-            } else {
-                // Fallback: localStorage only
-                const newSankalpa: Sankalpa = {
-                    id: `sk-${Date.now()}`,
-                    userId: currentUser.email,
-                    status: 'Pending',
-                    ...sankalpaData,
-                };
-                const updated = [newSankalpa, ...sankalpas];
-                setSankalpas(updated);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-            }
+            const created = await api.createSankalpa(sankalpaData, currentUser.token);
+            setSankalpas(previous => [created, ...previous]);
             setSelectedSeva(null);
             setDevoteeSubTab('bookings');
             addToast(`Sankalpa booked for ${selectedSeva.name}! The pandit will receive your details.`, 'success');
@@ -197,14 +180,12 @@ export const DivyaMarga = ({ t, language, onNavigate, openModal, initialTab }: D
 
     const updateSankalpaStatus = async (id: string, status: Sankalpa['status'], extras?: Partial<Sankalpa>) => {
         try {
-            if (currentUser?.token) {
-                await api.updateSankalpaStatus(id, status, currentUser.token, extras as any);
-            }
+            if (!currentUser?.token) return;
+            await api.updateSankalpaStatus(id, status, currentUser.token, extras as any);
             const updated = sankalpas.map(s =>
                 s.id === id ? { ...s, status, ...extras } : s
             );
             setSankalpas(updated);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
             addToast(`Seva status updated to: ${status}`, 'success');
         } catch (err: any) {
             addToast(err.message || 'Failed to update status', 'error');

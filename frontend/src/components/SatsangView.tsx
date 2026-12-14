@@ -158,6 +158,13 @@ interface CreateCircleModalProps {
     onCreated: (newRoom: ChatRoomType) => void;
 }
 
+const LoadFailure = ({ message, retry }: { message: string; retry: () => void }) => (
+    <div role="alert" className="mx-auto max-w-md rounded-2xl border border-[#E8DFC9] bg-[#FFFDF9] p-6 text-center">
+        <p className="mb-3 text-sm text-[#3B0F0F]">{message}</p>
+        <button type="button" onClick={retry} className="min-h-11 rounded-full bg-[#6B1717] px-5 text-sm font-semibold text-white">Try again</button>
+    </div>
+);
+
 const CreateCircleModal = ({ isOpen, onClose, onCreated }: CreateCircleModalProps) => {
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
@@ -352,7 +359,9 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
     const [rooms, setRooms] = useState<ChatRoomType[]>([]);
     const [posts, setPosts] = useState<Post[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [isPostsLoading, setIsPostsLoading] = useState(false);
+    const [isPostsLoading, setIsPostsLoading] = useState(true);
+    const [roomsFailed, setRoomsFailed] = useState(false);
+    const [postsFailed, setPostsFailed] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const [activeCategory, setActiveCategory] = useState('All');
     const [feedCategory, setFeedCategory] = useState<'all' | 'darshan' | 'reels' | 'question' | 'bhakti'>('all');
@@ -366,27 +375,29 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
 
     const fetchRooms = useCallback(async () => {
         setIsLoading(true);
+        setRoomsFailed(false);
         try {
             const data = await api.getChatRooms();
             setRooms(data);
         } catch {
-            addToast("Failed to load satsang circles.", 'error');
+            setRoomsFailed(true);
         } finally {
             setIsLoading(false);
         }
-    }, [addToast]);
+    }, []);
 
     const fetchPosts = useCallback(async () => {
         setIsPostsLoading(true);
+        setPostsFailed(false);
         try {
             const data = await api.getPosts();
             setPosts(data);
         } catch {
-            addToast("Could not load community feed.", 'error');
+            setPostsFailed(true);
         } finally {
             setIsPostsLoading(false);
         }
-    }, [addToast]);
+    }, []);
 
     useEffect(() => {
         fetchRooms();
@@ -555,6 +566,7 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
                 {/* Primary Mode Switcher Tabs */}
                 <div className="flex items-center justify-center gap-2 max-w-md mx-auto p-1.5 bg-[#FFFDF9] rounded-full border border-[#E8DFC9] shadow-sm mb-6">
                     <button
+                        aria-pressed={activeTab === 'circles'}
                         onClick={() => setActiveTab('circles')}
                         className={`flex-1 py-2.5 px-3 rounded-full text-xs font-serif font-bold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer ${
                             activeTab === 'circles'
@@ -568,6 +580,7 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
                     </button>
 
                     <button
+                        aria-pressed={activeTab === 'feed'}
                         onClick={() => setActiveTab('feed')}
                         className={`flex-1 py-2.5 px-3 rounded-full text-xs font-serif font-bold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer ${
                             activeTab === 'feed'
@@ -581,6 +594,7 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
                     </button>
 
                     <button
+                        aria-pressed={activeTab === 'charcha'}
                         onClick={() => setActiveTab('charcha')}
                         className={`flex-1 py-2.5 px-3 rounded-full text-xs font-serif font-bold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer ${
                             activeTab === 'charcha'
@@ -627,6 +641,7 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
                                 <Icon name="search" className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8C6D53]" />
                                 <input
                                     type="text"
+                                    aria-label="Search circles and tags"
                                     placeholder="Search circles, tags..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -652,18 +667,20 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
                                 <div key={i} className="bg-[#FFFDF9] rounded-2xl border border-[#E8DFC9] animate-pulse h-72" />
                             ))}
                         </div>
+                    ) : roomsFailed ? (
+                        <LoadFailure message="Could not load circles." retry={fetchRooms} />
                     ) : filteredRooms.length === 0 ? (
                         <div className="text-center py-20 bg-[#FFFDF9] rounded-3xl border border-[#E8DFC9] p-8 max-w-md mx-auto">
                             <div className="w-16 h-16 bg-[#FAF5ED] rounded-full flex items-center justify-center mx-auto mb-4 border border-[#E8DFC9]">
                                 <Icon name="search" className="w-8 h-8 text-[#8C6D53]" />
                             </div>
-                            <h3 className="text-lg font-serif font-bold text-[#3B0F0F] mb-1">No circles found</h3>
-                            <p className="text-[#5C3A21] text-xs mb-5">Start your own circle or try another search filter.</p>
+                            <h3 className="text-lg font-serif font-bold text-[#3B0F0F] mb-1">{rooms.length ? 'No circles match your filters' : 'No circles yet'}</h3>
+                            <p className="text-[#5C3A21] text-sm mb-5">{rooms.length ? 'Clear your search and category to see all circles.' : 'Start a circle to bring people together around a topic.'}</p>
                             <button
-                                onClick={handleCreateCircleClick}
+                                onClick={rooms.length ? () => { setSearchQuery(''); setActiveCategory('All'); } : handleCreateCircleClick}
                                 className="px-6 py-2 bg-[#6B1717] text-white rounded-full text-xs font-serif font-bold cursor-pointer"
                             >
-                                Start New Circle
+                                {rooms.length ? 'Clear filters' : 'Start a circle'}
                             </button>
                         </div>
                     ) : (
@@ -757,6 +774,8 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
                                 <div key={i} className="bg-[#FFFDF9] rounded-3xl border border-[#E8DFC9] animate-pulse h-96" />
                             ))}
                         </div>
+                    ) : postsFailed ? (
+                        <LoadFailure message="Could not load community posts." retry={fetchPosts} />
                     ) : filteredPosts.length === 0 ? (
                         <div className="text-center py-16 bg-[#FFFDF9] rounded-3xl border border-[#E8DFC9] p-6">
                             <Icon name="flower" className="w-12 h-12 text-[#D4AF37] mx-auto mb-3" />
@@ -811,7 +830,11 @@ export const SatsangView = ({ t }: { t: I18nContent }) => {
                     </div>
 
                     {/* Q&A Cards List */}
-                    {filteredPosts.length === 0 ? (
+                    {isPostsLoading ? (
+                        <p role="status" className="rounded-2xl border bg-white p-6 text-center">Loading questions…</p>
+                    ) : postsFailed ? (
+                        <LoadFailure message="Could not load community questions." retry={fetchPosts} />
+                    ) : filteredPosts.length === 0 ? (
                         <div className="text-center py-16 bg-[#FFFDF9] rounded-3xl border border-[#E8DFC9] p-6">
                             <Icon name="om" className="w-12 h-12 text-[#D4AF37] mx-auto mb-3" />
                             <h3 className="font-serif font-bold text-lg text-[#3B0F0F] mb-1">No spiritual inquiries posted yet</h3>

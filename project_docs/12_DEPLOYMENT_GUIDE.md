@@ -353,3 +353,8 @@ docker-compose up --scale app=3
 
 *Dharma Setu — The Bridge to Dharma*  
 *© 2026 Dharma Setu Technologies. All Rights Reserved.*
+
+
+### Satsang database update
+
+Apply `backend/migrations/004_satsang_message_metadata.sql` to PostgreSQL before starting this Satsang version. It adds storage for replies and reactions. Existing community records are preserved. Fresh installs no longer seed demo rooms, messages, or posts.

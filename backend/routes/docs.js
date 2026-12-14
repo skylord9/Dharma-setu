@@ -1,5 +1,5 @@
 import express from 'express';
-import fs from 'fs';
+import { readFile } from 'node:fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { standardResponse, errorResponse } from '../middleware/responseHandler.js';
@@ -8,7 +8,6 @@ const router = express.Router();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '../../');
-const docsDir = path.resolve(projectRoot, 'project_docs');
 
 // Catalog of all engineering specifications
 export const DOCS_CATALOG = [
@@ -132,6 +131,17 @@ export const DOCS_CATALOG = [
         path: 'project_docs/11_TEST_PLAN.md',
         category: 'Testing',
         tags: ['QA', 'Test Plan', 'CI/CD', 'Coverage']
+    },
+    {
+        id: 'DEPLOYMENT',
+        title: 'Deployment Quick Start',
+        subtitle: 'Local setup and deployment notes',
+        phase: 'Phase 5: Operations & SRE',
+        phaseNum: 5,
+        filename: 'DEPLOYMENT.md',
+        path: 'DEPLOYMENT.md',
+        category: 'DevOps',
+        tags: ['Deployment', 'Configuration'],
     },
     {
         id: '12_DEPLOYMENT_GUIDE',
@@ -262,7 +272,7 @@ router.get('/', (_req, res) => {
 });
 
 // GET /api/docs/:id — returns content of specific markdown spec
-router.get('/:id', (req, res) => {
+router.get('/:id', async (req, res, next) => {
     const docMeta = DOCS_CATALOG.find(d => d.id === req.params.id);
     if (!docMeta) {
         return errorResponse(res, 404, `Specification document '${req.params.id}' not found`);
@@ -270,22 +280,15 @@ router.get('/:id', (req, res) => {
 
     const filePath = path.resolve(projectRoot, docMeta.path);
 
-    // Guard against directory traversal
-    if (!filePath.startsWith(projectRoot)) {
-        return errorResponse(res, 403, 'Access denied');
-    }
-
     try {
-        if (!fs.existsSync(filePath)) {
-            return errorResponse(res, 404, 'Document file not found on disk');
-        }
-        const content = fs.readFileSync(filePath, 'utf-8');
+        const content = await readFile(filePath, 'utf8');
         return standardResponse(res, 200, {
             ...docMeta,
             content
         });
     } catch (err) {
-        return errorResponse(res, 500, 'Error reading documentation file', err.message);
+        if (err.code === 'ENOENT') return errorResponse(res, 404, 'Document file is unavailable.');
+        return next(err);
     }
 });
 

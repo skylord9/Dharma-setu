@@ -5,6 +5,7 @@ import { templeAudio } from '../utils/templeAudio';
 import { useToast } from '../contexts/ToastContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { DharmaLogo } from './DharmaLogo';
+import type { LaunchSettings } from '../services/launchSettings';
 
 export type TimeOfDay = 'morning' | 'afternoon' | 'sunset' | 'night';
 
@@ -76,6 +77,7 @@ function getAutoTimeOfDay(): TimeOfDay {
 }
 
 interface TempleHeroProps {
+    launchSettings: LaunchSettings | null;
     t: I18nContent;
     currentLang: Language;
     setLang: (lang: Language) => void;
@@ -87,6 +89,7 @@ interface TempleHeroProps {
 }
 
 export const TempleHero: React.FC<TempleHeroProps> = ({
+    launchSettings,
     t,
     currentLang,
     setLang,
@@ -148,7 +151,9 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
     const scrollToSection = (id: string) => {
         const el = document.getElementById(id);
         if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
+            el.focus({ preventScroll: true });
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
         }
     };
 
@@ -215,38 +220,13 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                     </div>
                 </div>
 
-                {/* Center Navigation Links Matching Image */}
-                <nav className="hidden lg:flex items-center gap-8">
-                    <button
-                        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                        className="font-serif text-sm font-semibold text-[#3B0F0F] hover:text-[#781D1D] transition-colors border-b-2 border-[#781D1D] pb-0.5 cursor-pointer"
-                    >
-                        Home
+                <nav aria-label="Home navigation" className="hidden items-center gap-6 lg:flex">
+                    <button type="button" onClick={() => scrollToSection('three-pillars')} className="min-h-11 px-2 font-serif text-sm font-semibold text-[#3B0F0F] hover:underline">
+                        Explore
                     </button>
-                    <button
-                        onClick={() => scrollToSection('what-we-offer')}
-                        className="font-serif text-sm font-normal text-[#5D4037] hover:text-[#781D1D] transition-colors pb-0.5 cursor-pointer"
-                    >
-                        About
-                    </button>
-                    <button
-                        onClick={() => scrollToSection('three-pillars')}
-                        className="font-serif text-sm font-normal text-[#5D4037] hover:text-[#781D1D] transition-colors pb-0.5 cursor-pointer"
-                    >
-                        Features
-                    </button>
-                    <button
-                        onClick={() => onNavigate('/knowledge')}
-                        className="font-serif text-sm font-normal text-[#5D4037] hover:text-[#781D1D] transition-colors pb-0.5 cursor-pointer"
-                    >
-                        Blog
-                    </button>
-                    <button
-                        onClick={() => scrollToSection('satsang')}
-                        className="font-serif text-sm font-normal text-[#5D4037] hover:text-[#781D1D] transition-colors pb-0.5 cursor-pointer"
-                    >
-                        Contact
-                    </button>
+                    {launchSettings && launchSettings.satsang !== 'hidden' && (
+                        <a href="#/satsang" className="inline-flex min-h-11 items-center px-2 font-serif text-sm font-semibold text-[#3B0F0F] hover:underline">Satsang</a>
+                    )}
                 </nav>
 
                 {/* Right Action: Language Switcher + Get Started Maroon Pill Button */}
@@ -475,78 +455,23 @@ export const TempleHero: React.FC<TempleHeroProps> = ({
                     className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 justify-center w-full sm:w-auto px-4"
                 >
                     <button
-                        onClick={() => onNavigate('/poojas')}
+                        onClick={() => scrollToSection('three-pillars')}
                         className="w-full sm:w-auto bg-[#6B1717] hover:bg-[#801C1C] text-white px-8 sm:px-10 py-3 sm:py-4 rounded-full text-base sm:text-lg font-serif font-bold tracking-wide shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-3 cursor-pointer group"
                     >
                         <span>Explore Now</span>
                         <span className="text-amber-300 group-hover:translate-x-1.5 transition-transform duration-300">&rarr;</span>
                     </button>
 
-                    <button
+                    {launchSettings?.gurukul === 'live' && <button
                         onClick={() => openModal('aiGuruChat')}
                         className="w-full sm:w-auto bg-white/85 hover:bg-white text-[#4A1515] border border-[#B8860B]/40 px-6 py-3 sm:py-3.5 rounded-full text-sm font-serif font-semibold shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
                     >
                         <span>Ask AI Guru</span>
                         <span className="text-amber-600">🕉️</span>
-                    </button>
+                    </button>}
                 </motion.div>
             </div>
 
-            {/* Bottom 3-Pillar Highlight Strip */}
-            <div className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 w-full pb-8">
-                <div className="bg-white/90 backdrop-blur-md rounded-2xl sm:rounded-full p-2.5 sm:p-3 border border-[#E0D5C1] shadow-lg grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    {/* Core Pillar 1: Paroksha Seva in Agni Orange */}
-                    <div
-                        onClick={() => onNavigate('/divyaMarga')}
-                        className="cursor-pointer p-2.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-full hover:bg-[#FF6B35]/10 border border-transparent hover:border-[#FF6B35]/30 transition-all flex items-center gap-3 group"
-                    >
-                        <div className="w-9 h-9 rounded-full bg-[#FF6B35]/15 text-[#FF6B35] flex items-center justify-center font-bold text-base group-hover:scale-110 transition-transform">
-                            🪔
-                        </div>
-                        <div className="text-left">
-                            <div className="flex items-center gap-1.5">
-                                <span className="font-bold text-xs sm:text-sm text-[#3E1212] group-hover:text-[#FF6B35] transition-colors">Paroksha Seva</span>
-                                <span className="text-[9px] font-bold bg-[#FF6B35]/20 text-[#D84315] px-1.5 py-0.5 rounded">Core</span>
-                            </div>
-                            <p className="text-[11px] text-[#795548] line-clamp-1">Remote & ancient temple poojas</p>
-                        </div>
-                    </div>
-
-                    {/* Core Pillar 2: Dharma Mart in Vanaspati Green */}
-                    <div
-                        onClick={() => onNavigate('/mart')}
-                        className="cursor-pointer p-2.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-full hover:bg-[#00C853]/10 border border-transparent hover:border-[#00C853]/30 transition-all flex items-center gap-3 group"
-                    >
-                        <div className="w-9 h-9 rounded-full bg-[#00C853]/15 text-[#00C853] flex items-center justify-center font-bold text-base group-hover:scale-110 transition-transform">
-                            🌾
-                        </div>
-                        <div className="text-left">
-                            <div className="flex items-center gap-1.5">
-                                <span className="font-bold text-xs sm:text-sm text-[#3E1212] group-hover:text-[#00C853] transition-colors">Dharma Mart</span>
-                                <span className="text-[9px] font-bold bg-[#00C853]/20 text-[#2E7D32] px-1.5 py-0.5 rounded">Organic</span>
-                            </div>
-                            <p className="text-[11px] text-[#795548] line-clamp-1">Direct from farmers • Lab tested</p>
-                        </div>
-                    </div>
-
-                    {/* Core Pillar 3: Knowledge in Royal Neelam */}
-                    <div
-                        onClick={() => onNavigate('/knowledge')}
-                        className="cursor-pointer p-2.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-full hover:bg-[#7C4DFF]/10 border border-transparent hover:border-[#7C4DFF]/30 transition-all flex items-center gap-3 group"
-                    >
-                        <div className="w-9 h-9 rounded-full bg-[#7C4DFF]/15 text-[#7C4DFF] flex items-center justify-center font-bold text-base group-hover:scale-110 transition-transform">
-                            📚
-                        </div>
-                        <div className="text-left">
-                            <div className="flex items-center gap-1.5">
-                                <span className="font-bold text-xs sm:text-sm text-[#3E1212] group-hover:text-[#7C4DFF] transition-colors">Knowledge</span>
-                                <span className="text-[9px] font-bold bg-[#7C4DFF]/20 text-[#512DA8] px-1.5 py-0.5 rounded">Free Access</span>
-                            </div>
-                            <p className="text-[11px] text-[#795548] line-clamp-1">College sessions, books & classes</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </section>
     );
 };

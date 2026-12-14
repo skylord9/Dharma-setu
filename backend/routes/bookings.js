@@ -5,6 +5,8 @@ import { authenticate } from './middleware/auth.js';
 import { standardResponse } from '../middleware/responseHandler.js';
 import { validateRequest } from '../middleware/validator.js';
 
+import { requireLiveSection } from '../services/launchSettings.js';
+
 const router = express.Router();
 
 const bookingSchema = joi.object({
@@ -25,7 +27,7 @@ const userIdParamsSchema = joi.object({ userId: joi.number().integer().required(
 const bookingIdParamsSchema = joi.object({ bookingId: joi.number().integer().required() });
 
 // Create a booking
-router.post('/', authenticate, validateRequest(bookingSchema), async (req, res, next) => {
+router.post('/', authenticate, validateRequest(bookingSchema), requireLiveSection(req => req.body.type === 'mart' ? 'mart' : 'other'), async (req, res, next) => {
     try {
         const newBooking = await bookingService.createBooking(req.body, req.user);
         const { type, itemName, cost } = req.body;

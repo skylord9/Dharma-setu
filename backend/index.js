@@ -44,6 +44,7 @@ import sankalpasRoute from './routes/sankalpas.js';
 import notificationsRoute from './routes/notifications.js';
 import docsRoute from './routes/docs.js';
 import paymentsRoute from './routes/payments.js';
+import { getLaunchSettings } from './services/launchSettings.js';
 import { websocketService } from './services/websocketService.js';
 
 // Create express app
@@ -65,7 +66,7 @@ app.use(helmet({
     contentSecurityPolicy: {
         directives: {
             defaultSrc: ["'self'"],
-            scriptSrc: ["'self'", "'unsafe-inline'", "https://accounts.google.com"],
+            scriptSrc: ["'self'", "'unsafe-inline'", "https://accounts.google.com", "https://unpkg.com"],
             connectSrc: [
                 "'self'",
                 "https://accounts.google.com",
@@ -73,9 +74,10 @@ app.use(helmet({
                 "https://generativelanguage.googleapis.com"
             ],
             frameSrc: ["'self'", "https://accounts.google.com"],
-            styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+            styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://unpkg.com"],
             fontSrc: ["'self'", "https://fonts.gstatic.com"],
-            imgSrc: ["'self'", "data:", "https://lh3.googleusercontent.com", "https://images.unsplash.com"],
+            imgSrc: ["'self'", "data:", "https://lh3.googleusercontent.com", "https://images.unsplash.com", "https://*.tile.openstreetmap.org", "https://unpkg.com"],
+            mediaSrc: ["'self'", "blob:", "https://actions.google.com"],
             upgradeInsecureRequests: [],
         }
     },
@@ -83,9 +85,15 @@ app.use(helmet({
     hsts: { maxAge: 31536000, includeSubDomains: true, preload: true }
 }));
 
-// HTTPS Redirect for Production
+// HTTPS Redirect for Production. Docker probes readiness directly over loopback.
 app.use((req, res, next) => {
-    if (isProduction && req.headers['x-forwarded-proto'] !== 'https') {
+    const peer = req.socket.remoteAddress;
+    const isLoopback = peer === '127.0.0.1' || peer === '::ffff:127.0.0.1' || peer === '::1';
+    const isLocalProbe = isLoopback && req.headers['x-forwarded-proto'] === undefined
+        && (req.method === 'GET' || req.method === 'HEAD')
+        && (req.path === '/api/health' || req.path === '/api/ready');
+
+    if (isProduction && !isLocalProbe && req.headers['x-forwarded-proto'] !== 'https') {
         return res.redirect(301, 'https://' + req.headers.host + req.url);
     }
     next();
@@ -263,6 +271,18 @@ app.use('/api/chats', chatsRoute);
 app.use('/api/growth', growthRoute);
 app.use('/api/posts', postsRoute);
 app.use('/api/sankalpas', sankalpasRoute);
+app.get('/api/catalog/:collection', async (req, res) => {
+    const { collection } = req.params;
+    if (!['books', 'products', 'remote_sevas'].includes(collection)) {
+        return res.status(404).json({ success: false, error: 'Catalog not found.' });
+    }
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ success: true, data: await db.read(collection) });
+});
+app.get('/api/launch-settings', async (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ success: true, data: await getLaunchSettings() });
+});
 app.use('/api/notifications', notificationsRoute);
 app.use('/api/docs', docsRoute);
 app.use('/api/payments', paymentsRoute);
@@ -288,7 +308,7 @@ if (isProduction) {
 
     // SPA fallback - serve index.html for all non-API routes with no-cache
     app.get('*splat', (req, res, next) => {
-        if (req.path.startsWith('/api/') || req.path.startsWith('/data/')) {
+        if (/^\/(api|data)(?:\/|$)/i.test(req.path)) {
             return next();
         }
         res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
