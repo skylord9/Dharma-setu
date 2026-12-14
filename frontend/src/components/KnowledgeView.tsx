@@ -332,6 +332,10 @@ export const KnowledgeView = ({ t, language }: { t: I18nContent, language: Langu
             {t.knowledgeHubTitle || 'Dharma Gurukul'}
           </h1>
 
+          <a href="#/chantingZone" className="inline-flex min-h-11 items-center rounded-full border border-[#6B1717]/30 bg-[#FFFDF9] px-5 font-semibold text-[#6B1717] hover:bg-[#F3EAD8]">
+            Chanting &amp; Sadhana
+          </a>
+
           {/* Search Bar */}
           <div className="max-w-2xl mx-auto mt-6">
             <div className="relative shadow-sm rounded-full">
