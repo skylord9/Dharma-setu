@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { httpClient } from '../services/httpClient';
 import { motion, AnimatePresence } from 'motion/react';
 import { Icon } from './Icon';
 import { DharmaLoader } from './DharmaLoader';
@@ -39,52 +42,52 @@ export const DocsView: React.FC<DocsViewProps> = ({ t, initialDocId }) => {
     const [selectedPhase, setSelectedPhase] = useState<number>(0);
     const [activeDoc, setActiveDoc] = useState<DocItem | null>(null);
     const [docLoading, setDocLoading] = useState(false);
-    const [copied, setCopied] = useState(false);
+    const [copyMessage, setCopyMessage] = useState('');
+    const [catalogError, setCatalogError] = useState(false);
+    const [catalogAttempt, setCatalogAttempt] = useState(0);
+    const [docError, setDocError] = useState(false);
+    const [docAttempt, setDocAttempt] = useState(0);
+    const activeId = activeDoc?.id;
 
     useEffect(() => {
-        const fetchDocs = async () => {
-            try {
-                const res = await fetch('/api/docs');
-                const data = await res.json();
-                if (data.success && Array.isArray(data.data)) {
-                    setDocs(data.data);
-                    if (initialDocId) {
-                        const target = data.data.find((d: DocItem) => d.id === initialDocId);
-                        if (target) loadDocContent(target);
-                    }
+        const controller = new AbortController();
+        setLoading(true);
+        setCatalogError(false);
+        httpClient.get<DocItem[]>('/api/docs', { auth: 'none', signal: controller.signal })
+            .then(items => {
+                if (controller.signal.aborted) return;
+                setDocs(items);
+                if (initialDocId) {
+                    const doc = items.find(item => item.id === initialDocId);
+                    if (doc) setActiveDoc(doc);
                 }
-            } catch (err) {
-                console.error('Failed to load documentation catalog', err);
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchDocs();
-    }, [initialDocId]);
+            })
+            .catch(() => { if (!controller.signal.aborted) setCatalogError(true); })
+            .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+        return () => controller.abort();
+    }, [initialDocId, catalogAttempt]);
 
-    const loadDocContent = async (doc: DocItem) => {
+    useEffect(() => {
+        if (!activeId) return;
+        const controller = new AbortController();
         setDocLoading(true);
-        try {
-            const res = await fetch(`/api/docs/${doc.id}`);
-            const data = await res.json();
-            if (data.success) {
-                setActiveDoc(data.data);
-            } else {
-                setActiveDoc(doc);
-            }
-        } catch (err) {
-            console.error('Failed to fetch doc content', err);
-            setActiveDoc(doc);
-        } finally {
-            setDocLoading(false);
-        }
-    };
+        setDocError(false);
+        setCopyMessage('');
+        httpClient.get<DocItem>(`/api/docs/${encodeURIComponent(activeId)}`, { auth: 'none', signal: controller.signal })
+            .then(doc => { if (!controller.signal.aborted) setActiveDoc(doc); })
+            .catch(() => { if (!controller.signal.aborted) setDocError(true); })
+            .finally(() => { if (!controller.signal.aborted) setDocLoading(false); });
+        return () => controller.abort();
+    }, [activeId, docAttempt]);
 
-    const handleCopy = () => {
+    const handleCopy = async () => {
         if (!activeDoc?.content) return;
-        navigator.clipboard.writeText(activeDoc.content);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+        try {
+            await navigator.clipboard.writeText(activeDoc.content);
+            setCopyMessage('Copied');
+        } catch {
+            setCopyMessage('Could not copy');
+        }
     };
 
     const filteredDocs = docs.filter(doc => {
@@ -108,7 +111,7 @@ export const DocsView: React.FC<DocsViewProps> = ({ t, initialDocId }) => {
                     Dharma Setu Specifications & Engineering Hub
                 </h1>
                 <p className="text-[#5C3A21] max-w-3xl mx-auto text-sm sm:text-base font-serif">
-                    Comprehensive technical specifications, IEEE 830 system standards, patent-pending algorithmic architectures, threat models, and operational runbooks governing the platform.
+                    Browse product plans, technical designs, API references, and operational guides. Design notes can describe features that are still planned.
                 </p>
 
                 {/* Search and Filters */}
@@ -119,12 +122,14 @@ export const DocsView: React.FC<DocsViewProps> = ({ t, initialDocId }) => {
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
+                            aria-label="Search documentation"
                             placeholder="Search by keyword, phase, algorithm, or standard (e.g., PoS, SRS, STRIDE)..."
                             className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#FFFDF9] border border-[#E8DFC9] text-[#3B0F0F] placeholder-[#9E8E7A] text-sm focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all shadow-sm"
                         />
                         {searchQuery && (
                             <button
                                 onClick={() => setSearchQuery('')}
+                                aria-label="Clear search"
                                 className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8C6D53] hover:text-[#3B0F0F]"
                             >
                                 <Icon name="x" className="w-4 h-4" />
@@ -139,6 +144,7 @@ export const DocsView: React.FC<DocsViewProps> = ({ t, initialDocId }) => {
                         <button
                             key={p.num}
                             onClick={() => setSelectedPhase(p.num)}
+                            aria-pressed={selectedPhase === p.num}
                             className={`px-4 py-1.5 rounded-full text-xs font-serif font-semibold transition-all cursor-pointer ${
                                 selectedPhase === p.num
                                     ? 'bg-[#6B1717] text-white shadow-sm border border-[#6B1717]'
@@ -159,7 +165,7 @@ export const DocsView: React.FC<DocsViewProps> = ({ t, initialDocId }) => {
                     </div>
                     <div>
                         <h2 className="font-serif text-lg font-bold text-[#3B0F0F]">
-                            4 Patent-Pending Algorithmic Compute Engines
+                            Platform algorithm designs
                         </h2>
                         <p className="text-xs text-[#5C3A21] font-serif">
                             Proprietary spiritual verification and progression mechanisms detailed in formal patent disclosures.
@@ -208,6 +214,11 @@ export const DocsView: React.FC<DocsViewProps> = ({ t, initialDocId }) => {
                     <div className="flex justify-center items-center py-20">
                         <DharmaLoader text="Loading Documentation Index..." subtext="शास्त्र संग्रह..." />
                     </div>
+                ) : catalogError ? (
+                    <div role="alert" className="mx-auto max-w-md rounded-2xl border bg-white p-6 text-center">
+                        <p>Could not load the documentation index.</p>
+                        <button className="mt-3 underline" onClick={() => setCatalogAttempt(n => n + 1)}>Try again</button>
+                    </div>
                 ) : filteredDocs.length === 0 ? (
                     <div className="text-center py-20 bg-[#FFFDF9] rounded-2xl border border-[#E8DFC9] p-8 max-w-md mx-auto">
                         <Icon name="info-circle" className="w-10 h-10 text-[#8C6D53] mx-auto mb-3" />
@@ -254,7 +265,7 @@ export const DocsView: React.FC<DocsViewProps> = ({ t, initialDocId }) => {
                                 </div>
 
                                 <button
-                                    onClick={() => loadDocContent(doc)}
+                                    onClick={() => setActiveDoc(doc)}
                                     className="w-full mt-2 py-2 px-3 rounded-full bg-[#6B1717] hover:bg-[#851D1D] text-white text-xs font-serif font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
                                 >
                                     <Icon name="book-open" className="w-3.5 h-3.5" />
@@ -297,13 +308,15 @@ export const DocsView: React.FC<DocsViewProps> = ({ t, initialDocId }) => {
                                         onClick={handleCopy}
                                         className="px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF5ED] text-xs font-serif font-medium text-[#3B0F0F] border border-[#E8DFC9] flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
                                         title="Copy document content"
+                                        disabled={!activeDoc.content || docLoading}
                                     >
-                                        <Icon name={copied ? 'check' : 'copy'} className="w-3.5 h-3.5 text-[#6B1717]" />
-                                        <span>{copied ? 'Copied' : 'Copy'}</span>
+                                        <Icon name={copyMessage === 'Copied' ? 'check' : 'copy'} className="w-3.5 h-3.5 text-[#6B1717]" />
+                                        <span aria-live="polite">{copyMessage || 'Copy'}</span>
                                     </button>
 
                                     <button
                                         onClick={() => setActiveDoc(null)}
+                                        aria-label="Close document"
                                         className="p-1.5 rounded-full bg-white hover:bg-[#FAF5ED] text-[#5C3A21] hover:text-[#3B0F0F] border border-[#E8DFC9] transition-colors cursor-pointer shadow-sm"
                                     >
                                         <Icon name="x" className="w-5 h-5" />
@@ -317,10 +330,26 @@ export const DocsView: React.FC<DocsViewProps> = ({ t, initialDocId }) => {
                                     <div className="flex items-center justify-center py-20">
                                         <DharmaLoader text="Unrolling Document..." subtext="प्रलेखन वाचन..." />
                                     </div>
+                                ) : docError ? (
+                                    <div role="alert">
+                                        <p>Could not load this document.</p>
+                                        <button className="mt-3 underline" onClick={() => setDocAttempt(n => n + 1)}>Try again</button>
+                                    </div>
                                 ) : (
-                                    <pre className="font-mono text-xs sm:text-sm text-[#3B0F0F] whitespace-pre-wrap leading-relaxed select-text font-normal p-4 bg-[#FFFDF9] rounded-2xl border border-[#E8DFC9]">
-                                        {activeDoc.content || 'Content not loaded'}
-                                    </pre>
+                                    <article className="space-y-3 break-words leading-relaxed [&_a]:underline [&_h1]:text-2xl [&_h2]:text-xl [&_h3]:text-lg [&_h1]:font-bold [&_h2]:font-bold [&_h3]:font-semibold [&_li]:ml-5 [&_ol]:list-decimal [&_ul]:list-disc [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-stone-100 [&_pre]:p-4 [&_td]:border [&_td]:p-2 [&_th]:border [&_th]:bg-stone-100 [&_th]:p-2">
+                                        <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
+                                            a: ({ href, children }) => {
+                                                const filename = href?.split('#')[0].split('/').at(-1);
+                                                const linkedDoc = !href?.includes(':') && docs.find(doc => doc.filename === filename);
+                                                if (linkedDoc) return <a href={`#/docs/${linkedDoc.id}`}>{children}</a>;
+                                                if (href && /^https?:\/\//i.test(href)) return <a href={href}>{children}</a>;
+                                                return <span>{children}</span>;
+                                            },
+                                            table: ({ children }) => <div className="overflow-x-auto"><table className="w-full border-collapse">{children}</table></div>,
+                                        }}>
+                                            {activeDoc.content || ''}
+                                        </ReactMarkdown>
+                                    </article>
                                 )}
                             </div>
                         </motion.div>
