@@ -1,0 +1,1 @@
+ALTER TABLE satsang_messages ADD COLUMN IF NOT EXISTS extra JSONB NOT NULL DEFAULT '{}'::jsonb;

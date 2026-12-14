@@ -357,7 +357,7 @@ export const COLLECTION_MAP = {
             T('text', 'text'),
             T('timestamp', 'created_at', 'timestamp'),
         ],
-        extra: false,
+        extra: true,
     },
     'chat_history': {
         table: 'chat_history',

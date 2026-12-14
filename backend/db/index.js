@@ -10,7 +10,7 @@ let driver;
 
 const isTest = process.env.NODE_ENV === 'test' || process.argv.some(arg => arg.includes('test'));
 const defaultSqlitePath = isTest
-    ? path.join(__dirname, '../data/test_dharmasetu.db')
+    ? (process.env.TEST_SQLITE_DB_PATH || path.join(__dirname, '../data/test_dharmasetu.db'))
     : (process.env.SQLITE_DB_PATH || path.join(__dirname, '../data/dharmasetu.db'));
 
 if (process.env.DATABASE_URL && !isTest) {

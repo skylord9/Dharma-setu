@@ -95,8 +95,7 @@ describe('Satsang Community & Content Moderation Tests', () => {
     });
 
     it('Chat Service: Sacred reactions toggle correctly', async () => {
-        const rooms = await chatService.getRooms();
-        const room = rooms[0];
+        const room = await chatService.createRoom({ name: 'Reaction test circle', description: 'A circle for verifying reactions.' }, { id: 1 });
         const user = { id: 1, name: 'Seeker' };
 
         const msg = await chatService.sendMessage(room.id, 'हर हर महादेव 🔱', user);
