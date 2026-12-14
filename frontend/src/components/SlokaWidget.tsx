@@ -617,7 +617,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
     };
 
     return (
-        <div className="min-h-full flex flex-col items-center justify-center p-4 md:p-8 text-center bg-black relative overflow-hidden">
+        <div className={`relative flex min-h-full flex-col items-center overflow-hidden px-3 py-6 text-center sm:p-8 ${viewMode === 'kids' ? 'bg-[#291629]' : 'bg-[#142724]'}`}>
             {/* Level Up Celebration */}
             {showLevelUp && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm animate-fade-in">
@@ -631,22 +631,22 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
             )}
 
             {/* Ambient Background Glow */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
-                <div className="absolute top-1/4 right-1/4 w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] bg-amber-600/20 rounded-full blur-[120px] opacity-40 mix-blend-screen animate-pulse"></div>
-                <div className="absolute bottom-1/4 left-1/4 w-[30vw] h-[30vw] max-w-[400px] max-h-[400px] bg-orange-600/20 rounded-full blur-[100px] opacity-40 mix-blend-screen animate-pulse" style={{ animationDelay: '2s' }}></div>
-            </div>
+            {viewMode === 'kids' && <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
+                <div className="absolute top-1/4 right-1/4 w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] bg-amber-600/20 rounded-full blur-[120px] opacity-40 mix-blend-screen motion-safe:animate-pulse"></div>
+                <div className="absolute bottom-1/4 left-1/4 w-[30vw] h-[30vw] max-w-[400px] max-h-[400px] bg-orange-600/20 rounded-full blur-[100px] opacity-40 mix-blend-screen motion-safe:animate-pulse" style={{ animationDelay: '2s' }}></div>
+            </div>}
 
             <header className="relative z-10 w-full max-w-4xl mx-auto mb-8 pt-4">
-                <h1 className="text-4xl md:text-6xl font-serif text-white tracking-widest drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">{t.chantingZoneTitle}</h1>
-                <div className="mt-6 bg-white/5 backdrop-blur-md p-1.5 rounded-full border border-white/10 inline-flex gap-2">
-                    <button aria-pressed={viewMode === 'kids'} onClick={() => { resetAdultSession(); setViewMode('kids'); }} className={`px-6 py-2.5 rounded-full text-sm tracking-wider uppercase transition-all duration-300 ${viewMode === 'kids' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]' : 'text-stone-500 hover:text-white'}`}>{t.chantingZoneKidsMode}</button>
-                    <button aria-pressed={viewMode === 'sadhana'} onClick={() => { stopAllAudio(); setViewMode('sadhana'); }} className={`px-6 py-2.5 rounded-full text-sm tracking-wider uppercase transition-all duration-300 ${viewMode === 'sadhana' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]' : 'text-stone-500 hover:text-white'}`}>{t.chantingZoneSadhanaMode}</button>
+                <h1 className="font-serif text-3xl font-bold text-white sm:text-5xl">{t.chantingZoneTitle}</h1>
+                <div role="group" aria-label="Chanting practice mode" className="mx-auto mt-5 grid max-w-lg grid-cols-2 gap-2 rounded-2xl border border-white/15 bg-black/20 p-2">
+                    <button aria-pressed={viewMode === 'kids'} onClick={() => { resetAdultSession(); setViewMode('kids'); }} className={`min-h-12 rounded-xl px-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 ${viewMode === 'kids' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]' : 'text-stone-200 hover:bg-white/10'}`}>{t.chantingZoneKidsMode}</button>
+                    <button aria-pressed={viewMode === 'sadhana'} onClick={() => { stopAllAudio(); setViewMode('sadhana'); }} className={`min-h-12 rounded-xl px-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 ${viewMode === 'sadhana' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]' : 'text-stone-200 hover:bg-white/10'}`}>{t.chantingZoneSadhanaMode}</button>
                 </div>
             </header>
 
             <div className="w-full max-w-4xl mx-auto animate-fade-in">
                 {viewMode === 'kids' && (
-                    <div className="relative bg-white/5 backdrop-blur-2xl rounded-[2.5rem] border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] p-4 sm:p-8 md:p-12 flex flex-col items-center font-kid-friendly overflow-hidden">
+                    <div className="relative flex flex-col items-center overflow-hidden rounded-[2rem] border border-fuchsia-100/20 bg-[#38223c] p-4 font-kid-friendly shadow-xl sm:p-8">
                         {/* Inner subtle glow */}
                         <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none"></div>
 
@@ -716,7 +716,7 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
                                     <AnimatedDeity chant={selectedChant} currentUser={currentUser} />
                                 </div>
 
-                                <div className="relative z-10 text-3xl md:text-5xl font-serif text-amber-300 mb-6 h-32 flex items-center justify-center p-4 text-center leading-relaxed drop-shadow-[0_2px_10px_rgba(245,158,11,0.3)]">
+                                <div className="relative z-10 text-3xl md:text-5xl font-serif text-amber-300 mb-6 min-h-24 flex items-center justify-center p-3 text-center leading-relaxed drop-shadow-[0_2px_10px_rgba(245,158,11,0.3)]">
                                     <p>{selectedChant.sanskrit}</p>
                                 </div>
 
@@ -774,9 +774,9 @@ export const ChantingZone = ({ t }: { t: I18nContent }) => {
                     </div>
                 )}
                 {viewMode === 'sadhana' && (
-                    <div className="relative bg-white/5 backdrop-blur-2xl rounded-[2.5rem] border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] p-8 md:p-12 flex flex-col items-center overflow-hidden">
+                    <div className="relative flex flex-col items-center overflow-hidden rounded-[2rem] border border-emerald-100/20 bg-[#20332f] p-4 shadow-xl sm:p-8">
                         <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none"></div>
-                        <h2 className="relative z-10 text-3xl md:text-4xl font-serif text-white tracking-widest mb-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">{t.sadhanaModeTitle}</h2>
+                        <h2 className="relative z-10 text-3xl md:text-4xl font-serif text-white tracking-widest mb-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">Adult Sadhana</h2>
                         <p className="relative z-10 mb-6 max-w-lg text-sm text-stone-300">Choose hymn study, a counted japa round, or reading and recitation practice.</p>
 
                         {/* Sadhana Sub-Mode Tabs */}

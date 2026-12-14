@@ -34,7 +34,8 @@ import { getDailySloka } from '../services/aiService';
 import { TempleHero } from './TempleHero';
 import { WhatWeOffer } from './WhatWeOffer';
 import { HowItWorks } from './HowItWorks';
-import { TriPillarShowcase } from './TriPillarShowcase';
+import { LaunchShowcase } from './LaunchShowcase';
+import type { LaunchSettings } from '../services/launchSettings';
 import { SacredShlokaBanner } from './SacredShlokaBanner';
 
 // Skeletons
@@ -44,6 +45,8 @@ import { YatraCardSkeleton } from './YatraCardSkeleton';
 import { EventCardSkeleton } from './EventCardSkeleton';
 
 export interface HomeProps {
+    launchSettings: LaunchSettings | null;
+    launchUnavailable: boolean;
     t: I18nContent;
     language: Language;
     setLanguage?: (lang: Language) => void;
@@ -54,7 +57,9 @@ export interface HomeProps {
     onMenuClick?: () => void;
 }
 
-export const Home = ({ 
+export const Home = ({
+    launchSettings,
+    launchUnavailable,
     t, 
     language, 
     setLanguage, 
@@ -64,6 +69,7 @@ export const Home = ({
     onToggleYatraPlan, 
     onMenuClick 
 }: HomeProps) => {
+    const showOther = !!launchSettings && launchSettings.other !== 'hidden';
     const { openModal } = useModal();
     const { currentUser } = useAuth();
     const { addToast } = useToast();
@@ -115,6 +121,7 @@ export const Home = ({
             {/* 1. Authentic Temple Hero Vista */}
             <TempleHero
                 t={t}
+                launchSettings={launchSettings}
                 currentLang={language}
                 setLang={setLanguage || ((lang: Language) => {
                     localStorage.setItem('dharma_lang', lang);
@@ -128,6 +135,7 @@ export const Home = ({
             />
 
             <div className="bg-[#FAF5ED] relative text-[#3B0F0F]">
+                <LaunchShowcase settings={launchSettings} unavailable={launchUnavailable} />
                 {/* 2. Daily Sloka & Daily Dharma Quest (Immediate Sacred Touchpoint) */}
                 <div className="container mx-auto px-4 sm:px-6 pt-8 pb-4">
                     {dailySloka && (
@@ -137,7 +145,7 @@ export const Home = ({
                     )}
 
                     {/* Daily Dharma Quest (when logged in) */}
-                    {currentUser && (
+                    {currentUser && launchSettings?.gurukul === 'live' && (
                         <div className="mb-10 animate-fade-in-up">
                             <div className="bg-white/95 border border-[#E8DFC9] rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-5 overflow-hidden relative group shadow-[0_8px_30px_rgba(140,109,53,0.06)] hover:border-[#D4AF37]/50 transition-all">
                                 <div className="absolute -right-10 -top-10 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl group-hover:bg-amber-500/10 transition-colors duration-700 pointer-events-none" />
@@ -157,14 +165,14 @@ export const Home = ({
                                 </div>
 
                                 <div className="flex w-full md:w-auto gap-3 z-10">
-                                    <button
+                                    {showOther && <button
                                         type="button"
                                         onClick={() => navigateTo('/chakraSanctuary')}
                                         className="flex-1 md:flex-none px-5 py-2.5 bg-amber-50/80 text-[#8C6D35] border border-amber-300/50 hover:bg-amber-100 font-serif font-bold text-xs sm:text-sm rounded-full shadow-xs hover:shadow transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
                                     >
                                         <Icon name="flame" className="w-4 h-4 text-amber-600" />
                                         <span>Light Diya</span>
-                                    </button>
+                                    </button>}
                                     <button
                                         type="button"
                                         onClick={() => navigateTo('/chantingZone')}
@@ -179,6 +187,7 @@ export const Home = ({
                     )}
                 </div>
 
+                {showOther && <>
                 {/* 3. WHAT WE OFFER: 5 Circular Medallions */}
                 <div id="what-we-offer">
                     <WhatWeOffer
@@ -186,9 +195,6 @@ export const Home = ({
                         onOpenGuru={() => openModal('aiGuruChat')}
                     />
                 </div>
-
-                {/* 4. THE THREE PRIMARY PILLARS: Paroksha Seva, Dharma Mart, Knowledge */}
-                <TriPillarShowcase onNavigate={navigateTo} />
 
                 {/* 5. Personalized Recommendations Feed (if available) */}
                 <PersonalizedFeed t={t} language={language} />
@@ -511,8 +517,10 @@ export const Home = ({
                     </Section>
                 )}
 
+                </>}
+
                 {/* 17. Sacred Maha Shloka Finale: "धर्मो रक्षति रक्षितः" */}
-                <SacredShlokaBanner onNavigate={navigateTo} />
+                {launchSettings?.gurukul === 'live' && <SacredShlokaBanner onNavigate={navigateTo} />}
             </div>
 
             {/* 18. Sacred Footer */}

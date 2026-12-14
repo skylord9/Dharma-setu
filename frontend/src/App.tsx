@@ -352,6 +352,7 @@ export const App = () => {
 
   const section = sectionForView(view);
   const renderView = () => {
+    const homeLaunchProps = { launchSettings, launchUnavailable: launchError };
     if (section && !launchSettings) {
       return <p className="p-8" role="status">{launchError ? 'Could not load availability. Please refresh and try again.' : 'Loading availability…'}</p>;
     }
@@ -364,7 +365,7 @@ export const App = () => {
     const yatraPlanProps = { yatraPlan: yatraPlan.map(item => item.temple), isInYatraPlan, onToggleYatraPlan: toggleInYatraPlan, onMenuClick: () => setIsSidebarOpen(true) };
     switch (view) {
       case 'home':
-        return <Home t={t} language={language} setLanguage={setLanguage} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
+        return <Home {...homeLaunchProps} t={t} language={language} setLanguage={setLanguage} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
       case 'temples':
       case 'poojas':
       case 'yatras':
@@ -393,11 +394,11 @@ export const App = () => {
       case 'bookReader':
         return <BookReader bookId={id!} t={t} language={language} />;
       case 'settings':
-        return currentUser ? <SettingsView user={currentUser} t={t} setLang={setLanguage} currentLang={language} /> : <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
+        return currentUser ? <SettingsView user={currentUser} t={t} setLang={setLanguage} currentLang={language} /> : <Home {...homeLaunchProps} t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
       case 'dashboard':
-        return currentUser?.role === 'admin' ? <AdminDashboard t={t} launchSettings={launchSettings} onLaunchChange={setLaunchSettings} /> : <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
+        return currentUser?.role === 'admin' ? <AdminDashboard t={t} launchSettings={launchSettings} onLaunchChange={setLaunchSettings} /> : <Home {...homeLaunchProps} t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
       case 'savedInsights':
-        return currentUser ? <SavedInsights t={t} /> : <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
+        return currentUser ? <SavedInsights t={t} /> : <Home {...homeLaunchProps} t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
       case 'stateSanctuary':
         return <StateSanctuary t={t} language={language} onNavigate={setView} />;
       case 'restorationSanctuary':
@@ -421,7 +422,7 @@ export const App = () => {
       case 'docs':
         return <DocsView t={t} initialDocId={id} />;
       default:
-        return <Home t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
+        return <Home {...homeLaunchProps} t={t} language={language} onDarshanClick={handleDarshanClick} {...yatraPlanProps} />;
     }
   };
 
@@ -549,7 +550,7 @@ export const App = () => {
       />
 
       {currentUser && <AmritCollector />}
-      <FloatingDock />
+      {!(view === 'satsang' && id) && <FloatingDock view={view} settings={launchSettings} />}
 
       {/* Daily Panchang Floating Button with Solar Radiance & Tooltip */}
       {view !== 'satsang' && (
